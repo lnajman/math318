@@ -1,0 +1,42 @@
+---
+title: Urbanization and CO₂ emissions
+subtitle: MATH 318 group project
+---
+
+How is urbanization associated with CO₂ emissions per person in low- and middle-income economies? Is there evidence of a turning point, and does the association differ between low- and lower-middle-income economies?
+
+The project is worth 25% of the course grade. Work in groups of three or four. Use R or Python to analyze the data and submit a reproducible report.
+
+## Data
+
+Use the [expanded country-year dataset](data/urbanization-expanded-1991-2018.csv) and its [data dictionary](project-data.qmd). The file covers 174 economies from 1991 through 2018. The outcome is CO₂ emissions in tonnes per person. The main predictor is the percentage of the population living in urban areas. Use GDP per person and energy use per person as controls.
+
+Assign each economy to its World Bank income group in 1991 throughout the analysis. Use the low-, lower-middle-, and upper-middle-income groups for the main regression analysis. Use high-income economies for descriptive comparison. Report how many economies have no 1991 income classification and how many observations the modeling sample contains.
+
+## Required analysis
+
+1. **Describe the data.** Summarize the variables and missing values. Plot CO₂ emissions per person against urbanization for all four income groups. Include time trends for at least three economies and a correlation display for the baseline variables.
+2. **Compare models.** Fit a pooled linear regression with urbanization, GDP per person, and energy use per person. Fit a pooled quadratic with the same controls. Then fit the quadratic with country and year fixed effects. Use the same country-year observations for all three fits and report country-clustered standard errors. Check fit, examine residuals, and consider collinearity when interpreting the model coefficients.
+3. **Assess the turning point.** If a model implies a peak, report the urban population percentage at the peak. Show where the observations lie relative to the peak and count the economies observed on both sides. Use uncertainty in the estimated slopes to explain how strongly the data support a rise followed by a fall.
+4. **Compare two income groups.** Identify a range with observations from both low- and lower-middle-income economies. Within that range, fit a linear model with the baseline controls, country and year fixed effects, and an interaction that allows the urbanization slope to differ by income group. Interpret the estimated slope difference and its uncertainty.
+
+Explain how the pooled and fixed-effects comparisons use different sources of variation. State your conclusion about the turning point and the income-group comparison, including any limits due to missing data or sparse coverage. Discuss one plausible explanation for the observed pattern and one policy implication that the evidence supports. An inconclusive result can earn full credit when you explain the evidence for it.
+
+## Submission {#submission}
+
+The project is assigned in **Week 4**. Submit the **6–8 page group report** in **Week 14**, excluding figures, tables, and appendices from the page count. Include a short abstract and the R or Python code used to generate your tables, figures, and estimates.
+
+## Project assessment supplement {#assessment-supplement}
+
+The instructor announces the Week 15 assessment format once the groups are confirmed. This supplement specifies the format for the project. See the [official syllabus](syllabus.qmd) for the course assessment weights and the [weekly plan](weekly-plan.qmd#week-15) for scheduling.
+
+| Number of groups | Week 15 assessment |
+| --- | --- |
+| Up to five | Each group gives a 25-minute oral presentation. Every group member takes part. A student who does not present receives 50% of the group's grade. |
+| Six or more | Each student completes a supervised, 35-minute individual written defense. The group report and code account for 80% of the project mark. The written defense accounts for 20%, equivalent to 5% of the course grade. |
+
+The written defense uses figures and regression output supplied by the instructor, including a figure or table from the student's group report. Students assess the evidence for a turning point, interpret an income-group comparison over a shared range of urbanization, and justify one conclusion from their own group's analysis.
+
+## Use of AI
+
+You may use an LLM while preparing the group analysis and report. Include an **AI Interaction Log** with the prompts and outputs used in the project, and identify any AI-generated text or code that you incorporated. Each group member is responsible for verifying and explaining the analysis. Materials for the supervised written defense are provided by the instructor.

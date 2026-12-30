@@ -9,6 +9,8 @@ project:
   - pilot/practice.qmd
   - pilot/ai-review.qmd
   - resources.qmd
+  - project.qmd
+  - project-data.qmd
   - resampling/index.qmd
   - resampling/cross-validation.qmd
   - resampling/bootstrap.qmd
@@ -123,6 +125,8 @@ project:
   - '!instructor/**'
   - '!scripts/**'
   - '!output/**'
+  - '!outputs/**'
+  - '!tmp/**'
   - '!.venv/**'
   - code/foundations_basics.py
   - notebooks/foundations-basics.ipynb
@@ -240,6 +244,8 @@ website:
       text: Weekly plan
     - text: Study
       menu:
+      - href: project.qmd
+        text: Group project
       - href: teaching-map.qmd
         text: Learning map
       - href: notation.qmd

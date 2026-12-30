@@ -1,0 +1,31 @@
+---
+title: Urbanization project data
+subtitle: 174 economies, 1991–2018
+---
+
+[Download the dataset (CSV)](data/urbanization-expanded-1991-2018.csv){.btn .btn-primary download="urbanization-expanded-1991-2018.csv"}
+
+The [group project](project.qmd) uses this panel of 4,872 country-year rows. There are 4,141 rows with observations for all four baseline variables. The panel includes economies with at least one complete baseline observation and excludes regional and income-group aggregates. Blank cells represent unavailable values. Use the same complete-case rows for the pooled and fixed-effects regressions.
+
+## Data dictionary
+
+| Column | Definition |
+| --- | --- |
+| `country` | Economy name from the World Bank country API |
+| `country_code` | Three-letter World Bank economy code |
+| `year` | Calendar year |
+| `co2_pc` | Territorial fossil and industrial CO₂ emissions in tonnes per person |
+| `urban` | Urban population as a percentage of total population |
+| `gdp_pc` | GDP per capita in constant 2015 US dollars |
+| `energy_pc` | Energy use in kilograms of oil equivalent per capita |
+| `population` | Population in millions of people |
+| `region` | World Bank geographic region |
+| `income_group` | World Bank historical income classification for the GNI reference year shown in `year` |
+
+For the project, take the income group from each economy's 1991 row and match it by `country_code` to observations in all years.
+
+## Sources
+
+CO₂ and population come from the February 2022 Our World in Data snapshot. World Development Indicators supply urbanization, GDP, and energy use across all economies. The WDI API reported an update date of December 16, 2026, when the panel was assembled. [Our World in Data snapshot](https://github.com/owid/co2-data/blob/9757da1fefa94a5f06f627a113535856011cada0/owid-co2-data.csv) · [WDI urbanization](https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS) · [WDI GDP](https://data.worldbank.org/indicator/NY.GDP.PCAP.KD) · [WDI energy use](https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE)
+
+Regions come from the World Bank country API. Income groups use the calendar-year header of the historical World Bank workbook. [World Bank country API](https://api.worldbank.org/v2/country?format=json&per_page=400) · [World Bank classification definitions](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups) · [Archived copy of the historical workbook](https://github.com/datasets/world-bank-income-groups/blob/95ee8c1fa59c977e1c6debe43f2cf769191a7c36/archive/oghist.xlsx)

@@ -11,6 +11,10 @@ subtitle: Downloads, software, and references for Chapters 1–9 and 12–13.
 
 [Read the syllabus](syllabus.qmd) · [15-week teaching plan](weekly-plan.qmd) · [Download the original PDF](downloads/math318-official-syllabus-ucc-oct-2026.pdf)
 
+## Group project
+
+[Project brief](project.qmd) · [Week 15 assessment supplement](project.qmd#assessment-supplement) · [Dataset and data dictionary](project-data.qmd)
+
 ## Lecture slides
 
 | Chapter | Present online | PDF |

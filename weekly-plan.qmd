@@ -4,7 +4,7 @@ subtitle: MATH 318 · From the official syllabus to the weekly meetings
 toc-depth: 2
 ---
 
-The official syllabus sets the weekly topics, assessment windows, and two 75-minute lectures per week. The two meeting outlines below propose how to use that time. The dates are copied as printed in the tentative teaching plan. The instructor confirms the meeting order, assessment timing, and presentation roster. [Official syllabus](syllabus.qmd#syllabus-page-5)
+The official syllabus sets the weekly topics, assessment windows, and two 75-minute lectures per week. The dates are copied as printed in the tentative teaching plan. The instructor confirms the meeting order and assessment timing. [Official syllabus](syllabus.qmd#syllabus-page-5) · [Project assessment supplement](project.qmd#assessment-supplement)
 
 The links identify teaching blocks and activity checkpoints. Use the complete chapter decks to continue a topic across meetings. [Learning map](teaching-map.qmd) · [Lecture slides](lecture-slides.qmd)
 
@@ -26,11 +26,11 @@ The links identify teaching blocks and activity checkpoints. Use the complete ch
 | [Week 12](#week-12) | Apr 5 – 9 | Support vector machines and margins |
 | [Week 13](#week-13) | Apr 12 – 16 | Extend SVMs and connect to logistic regression |
 | [Week 14](#week-14) | Apr 19 – 23 | Start unsupervised learning and submit the project |
-| [Week 15](#week-15) | Apr 26 – 30 | Wrap up unsupervised learning and present projects |
+| [Week 15](#week-15) | Apr 26 – 30 | Wrap up unsupervised learning and assess the group project |
 
 :::
 
-A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 minutes for explanation and worked examples, 25 minutes for the selected activity or discussion, and 5 minutes for a check of understanding. Quiz meetings use the time available after the quiz. In Week 15, the wrap-up and 25-minute presentations share the available meetings according to the confirmed group roster.
+A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 minutes for explanation and worked examples, 25 minutes for the selected activity or discussion, and 5 minutes for a check of understanding. Quiz meetings use the time available after the quiz. In Week 15, the wrap-up and project assessment share the available meetings according to the confirmed number of groups.
 
 ## Week 1 · Introduce statistical learning and install the course software {#week-1}
 
@@ -76,7 +76,7 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 
 **Meeting 1 · 75 minutes.** Allow time for **Quiz 1 on linear regression**. Use the remaining time to introduce binary classification and fit a logistic probability model. [4A](teaching-map.qmd#block-4a)
 
-**Meeting 2 · 75 minutes.** Introduce Bayes classification and the shared-covariance idea in LDA. Allow time to **assign the group project** and explain the requirements in the syllabus. [4D](teaching-map.qmd#block-4d)
+**Meeting 2 · 75 minutes.** Introduce Bayes classification and the shared-covariance idea in LDA. Allow time to **assign the [group project](project.qmd)** and introduce the [dataset](project-data.qmd). [4D](teaching-map.qmd#block-4d)
 
 **Follow-up.** Complete the Default comparisons and read the case-control correction. [4B](teaching-map.qmd#block-4b), [4C](teaching-map.qmd#block-4c)
 
@@ -196,20 +196,18 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 
 **Meeting 1 · 75 minutes.** Allow time for **Quiz 2 on support vector machines**. Use the remaining time to read scores, loadings, and the USArrests variance plot. [12A](teaching-map.qmd#block-12a) · [12B](teaching-map.qmd#block-12b) · [12C](teaching-map.qmd#block-12c)
 
-**Meeting 2 · 75 minutes.** Run a K-means update and introduce the agglomerative merge rule. **Hand in the group project report and code** during the week using the instructor’s announced submission arrangement. [12D](teaching-map.qmd#block-12d) · [12E](teaching-map.qmd#block-12e)
+**Meeting 2 · 75 minutes.** Run a K-means update and introduce the agglomerative merge rule. **Hand in the [group project report and code](project.qmd#submission)** during the week using the instructor’s announced submission arrangement. [12D](teaching-map.qmd#block-12d) · [12E](teaching-map.qmd#block-12e)
 
-**Follow-up.** Compare scale and linkage choices in Activity L. Prepare the group presentation using the syllabus requirements. [PCA checkpoint](unsupervised/labs.qmd#pca-checkpoint) · [Clustering checkpoint](unsupervised/labs.qmd#clustering-checkpoint)
+**Follow-up.** Compare scale and linkage choices in Activity L. Prepare for the confirmed [Week 15 assessment format](project.qmd#assessment-supplement). [PCA checkpoint](unsupervised/labs.qmd#pca-checkpoint) · [Clustering checkpoint](unsupervised/labs.qmd#clustering-checkpoint)
 
-## Week 15 · Wrap up unsupervised learning and present projects {#week-15}
+## Week 15 · Wrap up unsupervised learning and assess the group project {#week-15}
 
 **Apr 26 – 30**
 
-**Preparation.** Prepare the group presentation and revisit the clustering comparison.
+**Preparation.** Review the [project brief](project.qmd) and revisit the clustering comparison.
 
-**Meeting 1 · 75 minutes.** Wrap up clustering and introduce the observed-entry loss for matrix completion. Use the remaining time for scheduled group presentations. [12E](teaching-map.qmd#block-12e) · [12F](teaching-map.qmd#block-12f)
-
-**Meeting 2 · 75 minutes.** Continue **group project presentations**. Reserve 25 minutes per group as specified in the syllabus and confirm the order and available slots with the instructor.
+**Meetings 1 and 2 · 75 minutes each.** Wrap up clustering and introduce the observed-entry loss for matrix completion around the confirmed project assessment schedule. Up to five groups give 25-minute presentations. With six or more groups, reserve one 35-minute slot for the supervised individual written defense. [Assessment supplement](project.qmd#assessment-supplement) · [12E](teaching-map.qmd#block-12e) · [12F](teaching-map.qmd#block-12f)
 
 **Follow-up.** Work through the matrix-completion algorithm and masked rank validation in the complete block. Connect the project conclusions to the evidence, including the method’s assumptions and limits. [Completion checkpoint](unsupervised/labs.qmd#completion-checkpoint) · [Chapter 12 practice](unsupervised/practice.qmd)
 
-The syllabus lists the final examination date as TBA. Consult the syllabus for assessment weights, project requirements, and the tentative schedule. [Assessment and policies](syllabus.qmd#syllabus-page-2)
+The syllabus lists the final examination date as TBA. [Assessment and policies](syllabus.qmd#syllabus-page-2) · [Project requirements](project.qmd)

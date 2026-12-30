@@ -34,6 +34,10 @@ page-layout: full
 </div>
 ```
 
+## Group project
+
+Study urbanization and CO₂ emissions across 174 economies. [Project brief and assessment](project.qmd) · [Download the data and read the dictionary](project-data.qmd)
+
 ## Redesigned lecture slides
 
 [Open the slide decks](lecture-slides.qmd){.button-link}
