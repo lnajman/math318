@@ -1,0 +1,48 @@
+---
+title: Moving beyond linearity
+subtitle: A complete topic companion to the original Chapter 7 slides and lab.
+---
+
+[Present Chapter 7 slides](../slides/chapter7.qmd){.button-link}
+[Download slide PDF](../downloads/chapter7-slides.pdf){download="math318-chapter7-slides.pdf"}
+
+
+<p class="eyebrow">Chapter 7 / Flexible functions, familiar models</p>
+
+**How can we model a curved relationship while keeping the structure of regression interpretable?**
+
+The original chapter begins with a useful qualification: a linear approximation can be good enough even when the underlying relationship is not exactly linear. When it is inadequate, transformed predictors, local fits, and additive functions provide flexibility. This companion follows all 23 logical slides, including their overlays, and the full original Python lab.
+
+## Follow the original sequence
+
+| Reading block | Retained content | Companion / activity |
+|---|---|---|
+| **1. Fit a polynomial** | Powers as predictors; fitted values and pointwise SE; degree choice; nested ANOVA; polynomial logistic regression | [Polynomials](polynomials.qmd); Activity G §§1–3, 5 |
+| **2. Divide into regions** | Indicator functions; cutpoints; reference coding; interactions | [Steps and bases](steps-bases.qmd); Activity G §4 |
+| **3. Fit smooth pieces** | Piecewise polynomials; linear/cubic/natural splines; truncated powers; knot placement and df; roughness penalties; smoother matrices and LOO | [Regression splines](splines.qmd), [smoothing splines](smoothing-splines.qmd); Activity H §§1–4 |
+| **4. Fit locally** | Sliding weighted least squares; span; local lines; robust LOWESS | [Local regression](local-regression.qmd); Activity H §§5–6 |
+| **5. Combine functions** | Additive regression; natural and penalized bases; mixed terms; component plots; ANOVA; interactions; logistic GAMs | [Additive models](additive-models.qmd); Activity I |
+
+The [lab route](labs.qmd) identifies checkpoints and downloads. The [20-question practice bank](practice.qmd) covers calculations, derivations, and interpretation. The instructor selects class and follow-up work; these resources create no new submission requirement.
+
+## Keep the original case identifiable {#original-case}
+
+The original **Wage** case relates wage to age and models the event **Wage > 250**, with wage measured in thousands of dollars. Its GAM adds year and education, comparing absent, linear, and nonlinear terms and displaying fitted component functions. The original lab also discusses a low-education category with no observed high earners and then restricts the analysis to other categories. That restriction changes the population being modeled and deserves an explicit explanation.
+
+The numerical activities here use **new synthetic observations**, not Wage records or reconstructions of its plots. G and I generate wage-like responses and use the same threshold to illustrate the original binary question; H uses a smaller generic smooth-function example to expose the matrices. Their samples and losses differ, so their test scores are not a common-dataset method comparison. The original slides and lab remain the lecture references.
+
+## What the notation counts {#conventions}
+
+A polynomial of degree $d$ has $d+1$ coefficients including the intercept. For regression splines, $m$ counts **interior** knots and $a,b$ are two boundary knots. A cubic spline then has $m+4$ mean-model parameters, and a natural cubic spline has $m+2$. If $K=m+2$ instead counts all natural-spline knots including boundaries, the natural space has dimension $K$. The [spline page](splines.qmd#natural-counts) reconciles these conventions with the source's four-constraint statement.
+
+An unpenalized basis dimension and a penalized smoother's **effective** degrees of freedom are different quantities. The latter is $\operatorname{tr}(S_\lambda)$ for a fixed linear smoothing matrix. Confidence bands are pointwise/model-based unless stated otherwise. Neither tuning nor a visually smooth plot automatically validates post-selection inference.
+
+## How to use the chapter
+
+<span class="label">Concepts</span> All original topic groups remain in the reading route. Detailed matrix, likelihood, and contrast calculations make their assumptions inspectable.
+
+<span class="label label-guided">Guided computation</span> Use selected notebook cells and explain their outputs. Every notebook is self-contained, runs without a dataset download, and has a matching plain script. The original lab already uses Python; this changes the packaging and transparency of the calculations.
+
+No two-session timing is assumed for the full chapter. Prerequisites are least squares, basic inference, matrix notation, Chapter 5 validation, and Chapter 6 penalties. Learner/TA timing remains to be measured against the actual teaching allocation. Begin with [Polynomial regression](polynomials.qmd).
+
+[Notation and conventions](../notation.qmd) · [Learning map](../teaching-map.qmd)

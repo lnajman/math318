@@ -1,0 +1,1297 @@
+[
+  {
+    "id": "1A",
+    "chapter": 1,
+    "title": "Learning from examples",
+    "start": "intro-route",
+    "end": "learning-types",
+    "start_slide": 2,
+    "end_slide": 6,
+    "resume": "apartments-data",
+    "objectives": [
+      "Distinguish supervised prediction from grouping unlabeled observations.",
+      "Exhibit competing rules consistent with the initial number labels."
+    ],
+    "question": "What extra assumption allows a rule learned from five examples to predict a sixth?",
+    "recall": []
+  },
+  {
+    "id": "1B",
+    "chapter": 1,
+    "title": "Apartment decisions",
+    "start": "apartments-data",
+    "end": "city-generalization",
+    "start_slide": 7,
+    "end_slide": 13,
+    "resume": "data-table",
+    "objectives": [
+      "Recompute the two apartment threshold accuracies from their confusion counts.",
+      "Separate training fit from the reported performance on unseen apartments."
+    ],
+    "question": "Why does moving an altitude threshold change some errors but not others?",
+    "recall": [
+      "1A"
+    ]
+  },
+  {
+    "id": "1C",
+    "chapter": 1,
+    "title": "Data and task definitions",
+    "start": "data-table",
+    "end": "algorithm-map",
+    "start_slide": 14,
+    "end_slide": 17,
+    "resume": "house-question",
+    "objectives": [
+      "Identify an observation, its available features, and its response.",
+      "Choose a response type and explain the role of a model family and its parameters."
+    ],
+    "question": "Which features would actually be available at prediction time?",
+    "recall": [
+      "1A"
+    ]
+  },
+  {
+    "id": "1D",
+    "chapter": 1,
+    "title": "Model families and flexibility",
+    "start": "house-question",
+    "end": "fit-discussion",
+    "start_slide": 18,
+    "end_slide": 23,
+    "resume": "training-loss",
+    "objectives": [
+      "Write the polynomial and square-root feature families shown in the original example.",
+      "Explain how approximation error and sample sensitivity affect the housing fits."
+    ],
+    "question": "What evidence would distinguish approximation error from fitting sample noise?",
+    "recall": [
+      "1B",
+      "1C"
+    ]
+  },
+  {
+    "id": "1E",
+    "chapter": 1,
+    "title": "A complete assessment procedure",
+    "start": "training-loss",
+    "end": "learning-system",
+    "start_slide": 24,
+    "end_slide": 29,
+    "resume": null,
+    "objectives": [
+      "Assign fitting, model choice, and final assessment to distinct data roles.",
+      "Keep learned preprocessing inside the same training boundary as the model."
+    ],
+    "question": "Which data may choose a model and which data should assess the chosen procedure?",
+    "recall": [
+      "1D"
+    ]
+  },
+  {
+    "id": "2A",
+    "chapter": 2,
+    "title": "Conditional prediction targets",
+    "start": "advertising",
+    "end": "regression-function",
+    "start_slide": 2,
+    "end_slide": 5,
+    "resume": "neighborhood-mean",
+    "objectives": [
+      "Derive the conditional-mean predictor by expanding squared loss.",
+      "Distinguish reducible prediction error from conditional response noise."
+    ],
+    "question": "Why is the conditional mean the squared-error target?",
+    "recall": [
+      "1C",
+      "1E"
+    ]
+  },
+  {
+    "id": "2B",
+    "chapter": 2,
+    "title": "Neighborhoods and dimension",
+    "start": "neighborhood-mean",
+    "end": "curse-explanation",
+    "start_slide": 6,
+    "end_slide": 9,
+    "resume": "parametric-linear",
+    "objectives": [
+      "Define a local average and explain how distance and scale determine its neighbors.",
+      "Use the hypercube volume calculation to explain sparse neighborhoods in high dimension."
+    ],
+    "question": "How does adding dimensions change what counts as a local neighborhood?",
+    "recall": [
+      "2A"
+    ]
+  },
+  {
+    "id": "2C",
+    "chapter": 2,
+    "title": "Parametric and flexible approximations",
+    "start": "parametric-linear",
+    "end": "interpretability",
+    "start_slide": 10,
+    "end_slide": 18,
+    "resume": "train-test-mse",
+    "objectives": [
+      "Contrast a parametric linear family with flexible surface estimates.",
+      "Explain what the four original income surfaces reveal about flexibility and interpretation."
+    ],
+    "question": "What is gained and lost by replacing an unrestricted surface with a small family?",
+    "recall": [
+      "2A",
+      "2B"
+    ]
+  },
+  {
+    "id": "2D",
+    "chapter": 2,
+    "title": "Prediction risk, bias, and variance",
+    "start": "train-test-mse",
+    "end": "bias-variance-cases",
+    "start_slide": 19,
+    "end_slide": 24,
+    "resume": "class-probabilities",
+    "objectives": [
+      "Distinguish empirical training/test MSE from expected prediction risk.",
+      "Identify which randomness contributes bias, estimation variance, and response noise."
+    ],
+    "question": "Which expectation in the decomposition averages over training samples?",
+    "recall": [
+      "2C"
+    ]
+  },
+  {
+    "id": "2E",
+    "chapter": 2,
+    "title": "Probabilities and KNN",
+    "start": "class-probabilities",
+    "end": "knn-errors",
+    "start_slide": 25,
+    "end_slide": 33,
+    "resume": "computing-foundations",
+    "objectives": [
+      "Derive the equal-cost Bayes decision from class probabilities.",
+      "Construct KNN probability estimates and explain the effect of changing the neighbor count."
+    ],
+    "question": "How can class decisions remain stable while estimated probabilities change?",
+    "recall": [
+      "1A",
+      "2A",
+      "2B"
+    ]
+  },
+  {
+    "id": "2F",
+    "chapter": 2,
+    "title": "Computing foundations",
+    "start": "computing-foundations",
+    "end": "computing-foundations",
+    "start_slide": 34,
+    "end_slide": 34,
+    "resume": null,
+    "objectives": [
+      "Select array rows, columns, and submatrices using slices or Boolean conditions.",
+      "Import and summarize a table, distinguish loc from iloc, and plot selected columns."
+    ],
+    "question": "What is the difference between a row label and its position?",
+    "recall": []
+  },
+  {
+    "id": "3A",
+    "chapter": 3,
+    "title": "OLS and the RSS derivation",
+    "start": "linear-route",
+    "end": "rss-example",
+    "start_slide": 2,
+    "end_slide": 9,
+    "resume": "standard-errors",
+    "objectives": [
+      "Derive simple OLS coefficients and the matrix normal equations.",
+      "Verify residual orthogonality and RSS in the original three-point example."
+    ],
+    "question": "Why are least-squares residuals orthogonal to every fitted design column?",
+    "recall": [
+      "2A",
+      "2C"
+    ]
+  },
+  {
+    "id": "3B",
+    "chapter": 3,
+    "title": "Uncertainty and fit summaries",
+    "start": "standard-errors",
+    "end": "correlation",
+    "start_slide": 10,
+    "end_slide": 15,
+    "resume": "multiple-model",
+    "objectives": [
+      "State the sampling assumptions behind OLS SEs, confidence intervals, and t tests.",
+      "Interpret RSE, R-squared, and the simple-regression correlation identity."
+    ],
+    "question": "Which assumptions justify an exact t reference rather than only a fitted coefficient?",
+    "recall": [
+      "3A"
+    ]
+  },
+  {
+    "id": "3C",
+    "chapter": 3,
+    "title": "Conditional slopes and model choice",
+    "start": "multiple-model",
+    "end": "model-selection-preview",
+    "start_slide": 16,
+    "end_slide": 23,
+    "resume": "qualitative-variables",
+    "objectives": [
+      "Interpret a multiple-regression slope conditional on the included predictors.",
+      "Distinguish a global F test, subset search, fit assessment, and prediction uncertainty."
+    ],
+    "question": "Why can a conditional slope differ from a marginal association?",
+    "recall": [
+      "3A",
+      "3B"
+    ]
+  },
+  {
+    "id": "3D",
+    "chapter": 3,
+    "title": "Qualitative predictors",
+    "start": "qualitative-variables",
+    "end": "three-levels",
+    "start_slide": 24,
+    "end_slide": 27,
+    "resume": "interaction-model",
+    "objectives": [
+      "Construct reference-coded indicators for two or three categories.",
+      "Recover fitted group means and explain what changes under a different reference level."
+    ],
+    "question": "Which predictions stay unchanged when the reference category changes?",
+    "recall": [
+      "3C"
+    ]
+  },
+  {
+    "id": "3E",
+    "chapter": 3,
+    "title": "Interactions and hierarchy",
+    "start": "interaction-model",
+    "end": "credit-interaction",
+    "start_slide": 28,
+    "end_slide": 33,
+    "resume": "auto-polynomial",
+    "objectives": [
+      "Derive context-dependent slopes from a product interaction.",
+      "Explain indicator interactions and the coding rationale for retaining main effects."
+    ],
+    "question": "How does the slope change when a product term is included?",
+    "recall": [
+      "3D"
+    ]
+  },
+  {
+    "id": "3F",
+    "chapter": 3,
+    "title": "Nonlinear features and diagnostics",
+    "start": "auto-polynomial",
+    "end": "linear-next",
+    "start_slide": 34,
+    "end_slide": 38,
+    "resume": null,
+    "objectives": [
+      "Construct a nonlinear feature while keeping linear coefficient estimation.",
+      "Distinguish residual patterns, response outliers, leverage, and influence."
+    ],
+    "question": "Which patterns would prompt you to question the mean or variance model?",
+    "recall": [
+      "3E",
+      "1E"
+    ]
+  },
+  {
+    "id": "4A",
+    "chapter": 4,
+    "title": "Binary probability models",
+    "start": "classification-route",
+    "end": "default-logit",
+    "start_slide": 2,
+    "end_slide": 9,
+    "resume": "student-logit",
+    "objectives": [
+      "Convert between a linear logit, odds, and probability.",
+      "Write the Bernoulli likelihood and explain why binary OLS has different constraints."
+    ],
+    "question": "Why does a logistic curve remain in the probability range?",
+    "recall": [
+      "2E",
+      "3A"
+    ]
+  },
+  {
+    "id": "4B",
+    "chapter": 4,
+    "title": "Marginal and conditional associations",
+    "start": "student-logit",
+    "end": "confounding-meaning",
+    "start_slide": 10,
+    "end_slide": 13,
+    "resume": "heart-design",
+    "objectives": [
+      "Distinguish marginal from conditional student comparisons in the Default case.",
+      "Explain a coefficient-sign change without interpreting it as a causal effect."
+    ],
+    "question": "How can the student coefficient change sign after including balance?",
+    "recall": [
+      "4A",
+      "3C"
+    ]
+  },
+  {
+    "id": "4C",
+    "chapter": 4,
+    "title": "Case-control design and correction",
+    "start": "heart-design",
+    "end": "control-ratio",
+    "start_slide": 14,
+    "end_slide": 19,
+    "resume": "generative-bayes",
+    "objectives": [
+      "Derive the outcome-only sampling odds identity using Bayes\u2019 rule.",
+      "Correct the population intercept using consistent sample and target prevalences."
+    ],
+    "question": "Why does outcome-only sampling alter log odds by a constant?",
+    "recall": [
+      "4A"
+    ]
+  },
+  {
+    "id": "4D",
+    "chapter": 4,
+    "title": "Generative Bayes and LDA",
+    "start": "generative-bayes",
+    "end": "lda-posteriors",
+    "start_slide": 20,
+    "end_slide": 31,
+    "resume": "default-confusion",
+    "objectives": [
+      "Compute class posteriors from priors and class-conditional densities.",
+      "Derive the LDA score and state its covariance and discriminant-rank conditions."
+    ],
+    "question": "Which quadratic terms cancel in LDA and which assumptions allow this?",
+    "recall": [
+      "2E",
+      "4A"
+    ]
+  },
+  {
+    "id": "4E",
+    "chapter": 4,
+    "title": "Thresholds and assessment",
+    "start": "default-confusion",
+    "end": "roc-interpretation",
+    "start_slide": 32,
+    "end_slide": 36,
+    "resume": "generative-alternatives",
+    "objectives": [
+      "Compute overall error, FPR, and FNR from the original Default matrix.",
+      "Choose an error-cost threshold and distinguish ROC ranking from calibration."
+    ],
+    "question": "When can a small overall error hide a costly decision rule?",
+    "recall": [
+      "4D"
+    ]
+  },
+  {
+    "id": "4F",
+    "chapter": 4,
+    "title": "QDA, multiclass, and na\u00efve Bayes",
+    "start": "generative-alternatives",
+    "end": "naive-bayes-normalization",
+    "start_slide": 37,
+    "end_slide": 45,
+    "resume": "glm-response",
+    "objectives": [
+      "Compare QDA covariance assumptions with conditional-independence assumptions.",
+      "Identify softmax contrasts and normalize the original mixed-feature na\u00efve Bayes scores."
+    ],
+    "question": "What differs between a joint Gaussian density and a product of one-feature models?",
+    "recall": [
+      "4A",
+      "4D"
+    ],
+    "additional_readings": [
+      {
+        "url": "classification/discriminant.qmd#topic-c08",
+        "label": "QDA, Gaussian na\u00efve Bayes, and generative versus conditional models"
+      }
+    ]
+  },
+  {
+    "id": "4G",
+    "chapter": 4,
+    "title": "Counts and the GLM framework",
+    "start": "glm-response",
+    "end": "classification-review",
+    "start_slide": 46,
+    "end_slide": 56,
+    "resume": null,
+    "objectives": [
+      "Specify Gaussian, binary, and Poisson mean links for the response type.",
+      "Interpret log-mean effects and explain the original overdispersion warning."
+    ],
+    "question": "Which part of the Poisson model fails when conditional variance exceeds its mean?",
+    "recall": [
+      "4A",
+      "3D"
+    ]
+  },
+  {
+    "id": "5A",
+    "chapter": 5,
+    "title": "Prediction error and K-fold validation",
+    "start": "chapter-route",
+    "end": "weighted-cv",
+    "start_slide": 2,
+    "end_slide": 14,
+    "resume": "loocv",
+    "objectives": [
+      "Distinguish fitting loss from error on independent observations.",
+      "Construct a random split and a correctly weighted K-fold estimate."
+    ],
+    "question": "Which observations may learn a preprocessing transformation, and which may only evaluate it?",
+    "recall": [
+      "1E",
+      "2D"
+    ]
+  },
+  {
+    "id": "5B",
+    "chapter": 5,
+    "title": "LOOCV, leverage, and classification error",
+    "start": "loocv",
+    "end": "classification-counts",
+    "start_slide": 15,
+    "end_slide": 23,
+    "resume": "selection-leakage",
+    "objectives": [
+      "Derive the least-squares deleted-residual identity under its assumptions.",
+      "Compare Auto partition variability and compute classification loss for unequal folds."
+    ],
+    "question": "When can a leverage formula replace explicit refitting, and when must the complete learning procedure be repeated?",
+    "recall": [
+      "5A",
+      "3A"
+    ]
+  },
+  {
+    "id": "5C",
+    "chapter": 5,
+    "title": "Validate the complete selection procedure",
+    "start": "selection-leakage",
+    "end": "selection-assessment",
+    "start_slide": 24,
+    "end_slide": 27,
+    "resume": "bootstrap",
+    "objectives": [
+      "Draw the boundary around all outcome-dependent selection.",
+      "Separate model choice from final performance assessment."
+    ],
+    "question": "Why can completely uninformative predictors appear predictive after full-data screening?",
+    "recall": [
+      "5A"
+    ]
+  },
+  {
+    "id": "5D",
+    "chapter": 5,
+    "title": "Bootstrap uncertainty and overlap",
+    "start": "bootstrap",
+    "end": "oob-plot",
+    "start_slide": 28,
+    "end_slide": 47,
+    "resume": "prevalidation",
+    "objectives": [
+      "Derive the paired-return allocation statistic and distinguish sampling SE from Monte Carlo error.",
+      "Construct paired resamples and explain bootstrap training/OOB overlap."
+    ],
+    "question": "What improves when B increases, and what remains limited by the original sample?",
+    "recall": [
+      "3B",
+      "5A"
+    ]
+  },
+  {
+    "id": "5E",
+    "chapter": 5,
+    "title": "Pre-validation and the second stage",
+    "start": "prevalidation",
+    "end": "prevalidation-qualification",
+    "start_slide": 48,
+    "end_slide": 58,
+    "resume": "permutation",
+    "objectives": [
+      "Construct one omitted-fold adaptive score per observation.",
+      "Distinguish prediction evaluation from testing added predictor value."
+    ],
+    "question": "Does withholding each observation\u2019s own outcome automatically justify an ordinary second-stage p-value?",
+    "recall": [
+      "5C",
+      "4A"
+    ]
+  },
+  {
+    "id": "5F",
+    "chapter": 5,
+    "title": "Permutation references and multiplicity",
+    "start": "permutation",
+    "end": "activities",
+    "start_slide": 59,
+    "end_slide": 65,
+    "resume": null,
+    "objectives": [
+      "Specify a null, exchangeable unit, statistic, and Monte Carlo tail rule.",
+      "Distinguish a sampling distribution from a null reference and recognize multiplicity."
+    ],
+    "question": "Which parts of an adaptive statistic must be repeated after labels are permuted?",
+    "recall": [
+      "5D",
+      "5E"
+    ]
+  },
+  {
+    "id": "6A",
+    "chapter": 6,
+    "title": "Least squares as a projection",
+    "start": "motivation",
+    "end": "rss-numeric",
+    "start_slide": 2,
+    "end_slide": 11,
+    "resume": "subsets",
+    "objectives": [
+      "Derive normal equations and explain the fitted projection.",
+      "State rank and error assumptions before using inverse formulas or estimator variances."
+    ],
+    "question": "Which part of the least-squares argument is algebra, and which part needs a sampling model?",
+    "recall": [
+      "3A",
+      "3B"
+    ],
+    "return_note": "The full RSS derivation remains available as a refresher. Use the three-point residual check to decide how much to revisit before selection and shrinkage.",
+    "additional_readings": [
+      {
+        "url": "model-selection/ridge.qmd#objective",
+        "label": "Next: how a ridge penalty changes the OLS objective"
+      }
+    ],
+    "additional_practice": [
+      {
+        "url": "model-selection/practice.qmd#question-8",
+        "label": "Chapter 6, Question 8: ridge comparison"
+      }
+    ]
+  },
+  {
+    "id": "6B",
+    "chapter": 6,
+    "title": "Exact and greedy subset paths",
+    "start": "subsets",
+    "end": "l0",
+    "start_slide": 12,
+    "end_slide": 20,
+    "resume": "model-size",
+    "objectives": [
+      "Count subset candidates and compare exact, forward, and backward searches.",
+      "Separate original variables, encoded columns, size constraints, and penalties."
+    ],
+    "question": "Why can the best four-variable model discard a variable selected in the best three-variable model?",
+    "recall": [
+      "6A"
+    ]
+  },
+  {
+    "id": "6C",
+    "chapter": 6,
+    "title": "Choose model size",
+    "start": "model-size",
+    "end": "subset-cv-plot",
+    "start_slide": 21,
+    "end_slide": 34,
+    "resume": "shrinkage",
+    "objectives": [
+      "Use Cp/AIC/BIC and adjusted R-squared with consistent parameter counts.",
+      "Apply validation and a qualified one-SE rule to the complete search."
+    ],
+    "question": "What must stay common for the displayed Cp and AIC rankings to be exactly equivalent?",
+    "recall": [
+      "6B",
+      "5C"
+    ]
+  },
+  {
+    "id": "6D",
+    "chapter": 6,
+    "title": "Ridge objectives and risk",
+    "start": "shrinkage",
+    "end": "ridge-risk-norm",
+    "start_slide": 35,
+    "end_slide": 45,
+    "resume": "lasso-objective",
+    "objectives": [
+      "Derive ridge shrinkage in standardized coordinates.",
+      "Read conditional bias, variance, and response risk against lambda or coefficient norm."
+    ],
+    "question": "Why does a change of measurement units alter an unstandardized ridge penalty?",
+    "recall": [
+      "6A",
+      "2D"
+    ]
+  },
+  {
+    "id": "6E",
+    "chapter": 6,
+    "title": "Lasso geometry and signal structure",
+    "start": "lasso-objective",
+    "end": "sparse-common-fit",
+    "start_slide": 46,
+    "end_slide": 59,
+    "resume": "tuning",
+    "objectives": [
+      "Use constraint geometry, KKT conditions, and the orthogonal soft threshold to explain zeros.",
+      "Compare dense and sparse simulations without claiming universal method rankings."
+    ],
+    "question": "Why can a diamond constraint select a zero coefficient where a smooth disk usually does not?",
+    "recall": [
+      "6D"
+    ]
+  },
+  {
+    "id": "6F",
+    "chapter": 6,
+    "title": "Tune, refit, and match software conventions",
+    "start": "tuning",
+    "end": "hitters-lab",
+    "start_slide": 60,
+    "end_slide": 67,
+    "resume": "dimension-reduction",
+    "objectives": [
+      "Link a CV-selected penalty to the corresponding coefficient vector.",
+      "Translate between mathematical penalties, software normalization, and original units."
+    ],
+    "question": "Can the same number passed to two software penalty parameters represent the same mathematical objective?",
+    "recall": [
+      "6E",
+      "5C"
+    ]
+  },
+  {
+    "id": "6G",
+    "chapter": 6,
+    "title": "PCA geometry and coordinate choices",
+    "start": "dimension-reduction",
+    "end": "pca-score-two",
+    "start_slide": 68,
+    "end_slide": 81,
+    "resume": "pcr",
+    "objectives": [
+      "Derive variance maximization and perpendicular reconstruction from the eigensystem.",
+      "Distinguish covariance PCA from correlation PCA using the same observations."
+    ],
+    "question": "Does standardization merely change the drawing, or can it change the principal directions?",
+    "recall": [
+      "6A"
+    ]
+  },
+  {
+    "id": "6H",
+    "chapter": 6,
+    "title": "PCR, PLS, and predictive component choice",
+    "start": "pcr",
+    "end": "review",
+    "start_slide": 82,
+    "end_slide": 93,
+    "resume": null,
+    "objectives": [
+      "Contrast X-only PCR directions with response-aware PLS directions.",
+      "Choose component count by eligible response validation."
+    ],
+    "question": "Why can a late principal component matter greatly for prediction even when it explains little X variation?",
+    "recall": [
+      "6G",
+      "6F"
+    ]
+  },
+  {
+    "id": "7A",
+    "chapter": 7,
+    "title": "Polynomial mean and probability models",
+    "start": "motivation",
+    "end": "question-polynomial",
+    "start_slide": 2,
+    "end_slide": 18,
+    "resume": "steps",
+    "objectives": [
+      "Build a polynomial design and distinguish linearity in coefficients from curvature in inputs.",
+      "Distinguish mean/prediction intervals, nested F tests, and logit-transformed probability intervals."
+    ],
+    "question": "What uncertainty target changes when an individual prediction interval replaces a fitted-mean interval?",
+    "recall": [
+      "3A",
+      "3B",
+      "4A",
+      "5C"
+    ]
+  },
+  {
+    "id": "7B",
+    "chapter": 7,
+    "title": "Steps, coding, and grouped slopes",
+    "start": "steps",
+    "end": "question-steps",
+    "start_slide": 19,
+    "end_slide": 26,
+    "resume": "regression-splines",
+    "objectives": [
+      "Construct nonoverlapping indicator bins and interpret reference coding.",
+      "Explain cutpoint ties, one-class bins, and group-specific slopes."
+    ],
+    "question": "Why do all bin indicators together with a separate intercept create a rank problem?",
+    "recall": [
+      "3D",
+      "7A"
+    ]
+  },
+  {
+    "id": "7C",
+    "chapter": 7,
+    "title": "Regression splines and natural boundaries",
+    "start": "regression-splines",
+    "end": "equal-dimension-extrapolation",
+    "start_slide": 27,
+    "end_slide": 44,
+    "resume": "smoothing",
+    "objectives": [
+      "Count continuity constraints and build linear/cubic hinge spaces.",
+      "Reconcile interior/boundary knots, constant conventions, equal dimension, and extrapolation."
+    ],
+    "question": "How can two natural-spline df formulas both be correct while counting different knot or intercept conventions?",
+    "recall": [
+      "7A",
+      "7B"
+    ]
+  },
+  {
+    "id": "7D",
+    "chapter": 7,
+    "title": "Smoothing penalties and effective df",
+    "start": "smoothing",
+    "end": "question-splines",
+    "start_slide": 45,
+    "end_slide": 56,
+    "resume": "local",
+    "objectives": [
+      "Connect integrated curvature, the smoother matrix, and trace-defined effective df.",
+      "Compare exact LOO, GCV, and software smoothness choices."
+    ],
+    "question": "How can a smoother use one basis direction per observation yet have a noninteger effective df?",
+    "recall": [
+      "7C",
+      "6D",
+      "5B"
+    ]
+  },
+  {
+    "id": "7E",
+    "chapter": 7,
+    "title": "Local weighted regression",
+    "start": "local",
+    "end": "question-local-gam",
+    "start_slide": 57,
+    "end_slide": 63,
+    "resume": "gams",
+    "objectives": [
+      "Fit a weighted line at one target and explain the moving neighborhood.",
+      "Distinguish fixed-weight local fitting from robust response-dependent LOWESS."
+    ],
+    "question": "Which weights change when only the prediction target moves, and which can change after observing residuals?",
+    "recall": [
+      "2B",
+      "7C"
+    ]
+  },
+  {
+    "id": "7F",
+    "chapter": 7,
+    "title": "Additive effects, uncertainty, and interactions",
+    "start": "gams",
+    "end": "gam-interactions",
+    "start_slide": 64,
+    "end_slide": 76,
+    "resume": "logistic-gam",
+    "objectives": [
+      "Identify centered component functions and propagate uncertainty for centered contrasts.",
+      "Compare absent, linear, and nonlinear terms and explain low-order interactions."
+    ],
+    "question": "Why must an estimated centering contrast be included when calculating a component interval?",
+    "recall": [
+      "3E",
+      "7C",
+      "7D"
+    ]
+  },
+  {
+    "id": "7G",
+    "chapter": 7,
+    "title": "Logistic GAMs and the target population",
+    "start": "logistic-gam",
+    "end": "review",
+    "start_slide": 77,
+    "end_slide": 88,
+    "resume": null,
+    "objectives": [
+      "Interpret additive components on the log-odds scale and combine them before inverse-link prediction.",
+      "Explain outcome-only sampling, separation, category exclusion, and probability-scale evaluation."
+    ],
+    "question": "What changes when a no-event education category is removed from the analysis?",
+    "recall": [
+      "4C",
+      "7F"
+    ],
+    "return_note": "Recall the case-control derivation in block 4C, then check which claims still apply to additive log odds and penalized finite fits."
+  },
+  {
+    "id": "8A",
+    "chapter": 8,
+    "title": "Grow a regression tree",
+    "start": "tree-route",
+    "end": "split-check",
+    "start_slide": 2,
+    "end_slide": 10,
+    "resume": "grow-then-prune",
+    "objectives": [
+      "Trace a Hitters leaf and identify its fixed region.",
+      "Calculate the RSS gain for a candidate binary split."
+    ],
+    "question": "Why can the best immediate split fail to produce the best small tree?",
+    "recall": [
+      "1B",
+      "3A"
+    ]
+  },
+  {
+    "id": "8B",
+    "chapter": 8,
+    "title": "Prune and validate a subtree",
+    "start": "grow-then-prune",
+    "end": "hitters-cv",
+    "start_slide": 11,
+    "end_slide": 15,
+    "resume": "leaf-classes",
+    "objectives": [
+      "Compare trees using RSS plus a penalty per leaf.",
+      "Build paths inside the eligible folds and explain the selected subtree."
+    ],
+    "question": "When do two subtrees tie under cost-complexity pruning?",
+    "recall": [
+      "8A",
+      "5A"
+    ]
+  },
+  {
+    "id": "8C",
+    "chapter": 8,
+    "title": "Grow a classification tree",
+    "start": "leaf-classes",
+    "end": "tree-tradeoffs",
+    "start_slide": 16,
+    "end_slide": 22,
+    "resume": "bag-mean",
+    "objectives": [
+      "Compute weighted Gini or entropy after splitting a node.",
+      "Explain why classification error can miss improvements in purity."
+    ],
+    "question": "Can a split improve entropy without reducing the misclassification count?",
+    "recall": [
+      "8B",
+      "4E"
+    ]
+  },
+  {
+    "id": "8D",
+    "chapter": 8,
+    "title": "Bagging and random forests",
+    "start": "bag-mean",
+    "end": "gene-forest-curves",
+    "start_slide": 23,
+    "end_slide": 28,
+    "resume": "boosting-update",
+    "objectives": [
+      "Construct an out-of-bag prediction from eligible trees.",
+      "Explain the effect of predictor subsampling on correlation and ensemble error."
+    ],
+    "question": "Which fitted trees can predict a row without having trained on it?",
+    "recall": [
+      "8C",
+      "5D"
+    ]
+  },
+  {
+    "id": "8E",
+    "chapter": 8,
+    "title": "Boosting and variable importance",
+    "start": "boosting-update",
+    "end": "heart-importance-figure",
+    "start_slide": 29,
+    "end_slide": 36,
+    "resume": "bart-model",
+    "objectives": [
+      "Update a squared-loss fit and its residual with one shrunken tree.",
+      "Explain the stage selection and interpret split-based importance."
+    ],
+    "question": "What makes the next boosted tree depend on the earlier fits?",
+    "recall": [
+      "8D",
+      "5C"
+    ]
+  },
+  {
+    "id": "8F",
+    "chapter": 8,
+    "title": "Bayesian additive regression trees",
+    "start": "bart-model",
+    "end": "tree-lab-cases",
+    "start_slide": 37,
+    "end_slide": 46,
+    "resume": null,
+    "objectives": [
+      "Calculate the partial residual using the latest available trees.",
+      "Summarize retained ensemble draws and state the interval target."
+    ],
+    "question": "How does the partial residual change as a BART sweep moves from one tree to the next?",
+    "recall": [
+      "8E",
+      "3B"
+    ]
+  },
+  {
+    "id": "9A",
+    "chapter": 9,
+    "title": "Separating hyperplanes and maximal margin",
+    "start": "svm-route",
+    "end": "svm-hard-qp",
+    "start_slide": 2,
+    "end_slide": 8,
+    "resume": "svm-nonseparable",
+    "objectives": [
+      "Determine the signed distance to a hyperplane.",
+      "Derive the canonical quadratic program and find the nearest training points."
+    ],
+    "question": "If we double every coefficient in the score, what happens to the hyperplane, the distance, and the margin?",
+    "recall": [
+      "4D",
+      "8C"
+    ]
+  },
+  {
+    "id": "9B",
+    "chapter": 9,
+    "title": "Soft margins and regularization",
+    "start": "svm-nonseparable",
+    "end": "svm-penalty",
+    "start_slide": 9,
+    "end_slide": 14,
+    "resume": "svm-linear-limits",
+    "objectives": [
+      "Compute minimal slack from signed scores.",
+      "Distinguish how the budget and software penalty act on margin violations."
+    ],
+    "question": "Which slack values put a point inside the margin, on the boundary, and on the wrong side?",
+    "recall": [
+      "9A",
+      "6D"
+    ]
+  },
+  {
+    "id": "9C",
+    "chapter": 9,
+    "title": "Feature expansions and support vectors",
+    "start": "svm-linear-limits",
+    "end": "svm-support-score",
+    "start_slide": 15,
+    "end_slide": 21,
+    "resume": "svm-kernel-trick",
+    "objectives": [
+      "Express the circle and the cubic boundary in expanded features.",
+      "Determine which coefficients contribute to a support-vector prediction."
+    ],
+    "question": "How can a plane in lifted coordinates have a curved boundary in the original plane?",
+    "recall": [
+      "9A",
+      "7B"
+    ]
+  },
+  {
+    "id": "9D",
+    "chapter": 9,
+    "title": "Kernel functions and Gram matrices",
+    "start": "svm-kernel-trick",
+    "end": "svm-radial-fit",
+    "start_slide": 22,
+    "end_slide": 28,
+    "resume": "svm-tuning",
+    "objectives": [
+      "Rebuild a polynomial kernel using weighted monomials.",
+      "Explain the symmetry and positive semidefiniteness of a Gram matrix."
+    ],
+    "question": "What weights give exactly the square of one plus a dot product for two predictors?",
+    "recall": [
+      "9C",
+      "6G"
+    ]
+  },
+  {
+    "id": "9E",
+    "chapter": 9,
+    "title": "Tuning and Heart ROC",
+    "start": "svm-tuning",
+    "end": "svm-heart-test-roc",
+    "start_slide": 29,
+    "end_slide": 32,
+    "resume": "svm-ova",
+    "objectives": [
+      "Tune scaling, the kernel, and the penalty within development folds.",
+      "Compute TPR and FPR and distinguish training ROC from test ROC."
+    ],
+    "question": "What changes in the prediction when the model is fixed and the ROC threshold moves?",
+    "recall": [
+      "5C",
+      "4E",
+      "9D"
+    ]
+  },
+  {
+    "id": "9F",
+    "chapter": 9,
+    "title": "Multiclass decisions and loss functions",
+    "start": "svm-ova",
+    "end": "svm-khan-lab",
+    "start_slide": 33,
+    "end_slide": 39,
+    "resume": null,
+    "objectives": [
+      "Explain one-versus-all score comparison and one-versus-one voting.",
+      "Derive hinge loss and compare it with logistic loss."
+    ],
+    "question": "At signed score 2, how much do the hinge and logistic losses contribute?",
+    "recall": [
+      "9B",
+      "9E",
+      "4F"
+    ]
+  },
+  {
+    "id": "12A",
+    "chapter": 12,
+    "title": "Unsupervised goals and PCA directions",
+    "start": "unsup-route",
+    "end": "unsup-pca-later",
+    "start_slide": 2,
+    "end_slide": 7,
+    "resume": "unsup-arrests-data",
+    "objectives": [
+      "Explain the different roles of a score, loading and eigenvalue.",
+      "Connect the first direction to variance maximization."
+    ],
+    "question": "What prevents us from doubling every loading to make its score variance larger?",
+    "recall": [
+      "6G"
+    ]
+  },
+  {
+    "id": "12B",
+    "chapter": 12,
+    "title": "Projection and covariance versus correlation",
+    "start": "unsup-arrests-data",
+    "end": "unsup-arrests-scaled",
+    "start_slide": 8,
+    "end_slide": 15,
+    "resume": "unsup-pve",
+    "objectives": [
+      "Read a biplot using the score and loading axes.",
+      "Explain when standardization can change principal directions and reconstruction."
+    ],
+    "question": "Which matrix gives the loadings after we give every column unit variance?",
+    "recall": [
+      "12A"
+    ]
+  },
+  {
+    "id": "12C",
+    "chapter": 12,
+    "title": "Variance explained and choosing dimension",
+    "start": "unsup-pve",
+    "end": "unsup-choose-m",
+    "start_slide": 16,
+    "end_slide": 18,
+    "resume": "unsup-clustering-goal",
+    "objectives": [
+      "Calculate marginal and cumulative explained variance.",
+      "Choose dimension using an interpretation or a measurable validation objective."
+    ],
+    "question": "Why does training reconstruction error alone tend to favor the largest available rank?",
+    "recall": [
+      "12A",
+      "5C"
+    ]
+  },
+  {
+    "id": "12D",
+    "chapter": 12,
+    "title": "K-means partitions and local solutions",
+    "start": "unsup-clustering-goal",
+    "end": "unsup-kmeans-choice",
+    "start_slide": 19,
+    "end_slide": 26,
+    "resume": "unsup-hierarchy-start",
+    "objectives": [
+      "Derive the equality between ordered-pair WCV and twice inertia.",
+      "Explain why alternating updates can reach different solutions."
+    ],
+    "question": "Why can each K-means step lower inertia while different starts still finish at different values?",
+    "recall": [
+      "12B",
+      "8A"
+    ]
+  },
+  {
+    "id": "12E",
+    "chapter": 12,
+    "title": "Hierarchical clustering and choice of dissimilarity",
+    "start": "unsup-hierarchy-start",
+    "end": "unsup-clustering-conclusion",
+    "start_slide": 27,
+    "end_slide": 39,
+    "resume": "unsup-missing-target",
+    "objectives": [
+      "Compute single, complete, average, and centroid linkage.",
+      "Interpret a dendrogram cut and evaluate scale and feature choices."
+    ],
+    "question": "Why can a cut at one height give different groups under two linkage rules?",
+    "recall": [
+      "12D",
+      "12B"
+    ]
+  },
+  {
+    "id": "12F",
+    "chapter": 12,
+    "title": "Low-rank completion and masked validation",
+    "start": "unsup-missing-target",
+    "end": "unsup-choose-rank",
+    "start_slide": 40,
+    "end_slide": 47,
+    "resume": null,
+    "objectives": [
+      "Fit rank-M approximations with an observed-entry objective.",
+      "Explain the iterative replacement step and select rank on masked entries."
+    ],
+    "question": "Which cells may influence the fit when some known values are deliberately masked for validation?",
+    "recall": [
+      "12B",
+      "12C",
+      "5B"
+    ]
+  },
+  {
+    "id": "13A",
+    "chapter": 13,
+    "title": "One test and its possible errors",
+    "start": "testing-route",
+    "end": "testing-single-errors",
+    "start_slide": 2,
+    "end_slide": 5,
+    "resume": "testing-fair-coins",
+    "objectives": [
+      "Specify the null, alternative, statistic, and reference distribution.",
+      "Distinguish Type I error, Type II error, and power."
+    ],
+    "question": "What random quantity is in the tail probability defining a p-value?",
+    "recall": [
+      "3B"
+    ]
+  },
+  {
+    "id": "13B",
+    "chapter": 13,
+    "title": "From marginal error to family-wise error",
+    "start": "testing-fair-coins",
+    "end": "testing-bonferroni",
+    "start_slide": 6,
+    "end_slide": 10,
+    "resume": "testing-fund-table",
+    "objectives": [
+      "Distinguish the expected false-rejection count from the chance of any false rejection.",
+      "Derive Bonferroni from the union bound."
+    ],
+    "question": "How can the expected number of false rejections stay the same when dependence changes?",
+    "recall": [
+      "13A"
+    ]
+  },
+  {
+    "id": "13C",
+    "chapter": 13,
+    "title": "Holm and structured comparisons",
+    "start": "testing-fund-table",
+    "end": "testing-structured-families",
+    "start_slide": 11,
+    "end_slide": 17,
+    "resume": "testing-fdr-definition",
+    "objectives": [
+      "Apply Holm in increasing p-value order and check the first failed rank.",
+      "Explain the relation between general and structured simultaneous procedures."
+    ],
+    "question": "What happens to the remaining hypotheses after the first failed Holm comparison?",
+    "recall": [
+      "13B"
+    ]
+  },
+  {
+    "id": "13D",
+    "chapter": 13,
+    "title": "False discovery rate and step-up testing",
+    "start": "testing-fdr-definition",
+    "end": "testing-fund-decisions",
+    "start_slide": 18,
+    "end_slide": 22,
+    "resume": "testing-null-reference",
+    "objectives": [
+      "Compute false discovery proportions, including runs with zero rejections.",
+      "Apply BH and state the dependence conditions of its guarantee."
+    ],
+    "question": "Can a p-value above its own BH cutoff still be in the rejected set?",
+    "recall": [
+      "13B",
+      "13C"
+    ]
+  },
+  {
+    "id": "13E",
+    "chapter": 13,
+    "title": "Permutation references and selection",
+    "start": "testing-null-reference",
+    "end": "testing-wrap",
+    "start_slide": 23,
+    "end_slide": 29,
+    "resume": null,
+    "objectives": [
+      "Construct an exchangeable two-sample shuffle and count the two-sided tail.",
+      "Distinguish a global reshuffle from a conditional added-value null."
+    ],
+    "question": "Which steps need to be rerun when screening uses the labels?",
+    "recall": [
+      "5F",
+      "13D"
+    ]
+  }
+]

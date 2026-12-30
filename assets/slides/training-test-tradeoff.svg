@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="756pt" height="345.6pt" viewBox="0 0 756 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 345.6 
+L 756 345.6 
+L 756 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 33.31 312.29 
+L 743.25 312.29 
+L 743.25 12.75 
+L 33.31 12.75 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="text_1">
+     <text style="fill: #17343c; font: 18px 'Arial'; text-anchor: middle" x="388.28" y="329.393437" transform="rotate(-0 388.28 329.393437)">Model flexibility</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="text_2">
+     <text style="fill: #17343c; font: 18px 'Arial'; text-anchor: middle" x="25.7325" y="162.52" transform="rotate(-90 25.7325 162.52)">Prediction loss</text>
+    </g>
+   </g>
+   <g id="line2d_1">
+    <path d="M 65.58 147.062268 
+L 74.214114 153.33906 
+L 82.848227 159.368928 
+L 91.482341 165.161587 
+L 100.116455 170.726368 
+L 108.750569 176.072235 
+L 119.543211 182.459809 
+L 130.335853 188.534842 
+L 141.128495 194.312626 
+L 151.921137 199.807705 
+L 162.713779 205.033912 
+L 173.506421 210.004402 
+L 184.299064 214.731688 
+L 195.091706 219.22767 
+L 205.884348 223.503665 
+L 216.67699 227.570437 
+L 229.628161 232.188768 
+L 242.579331 236.537275 
+L 255.530502 240.631724 
+L 268.481672 244.486956 
+L 281.432843 248.116949 
+L 294.384013 251.534862 
+L 309.493712 255.27087 
+L 324.603411 258.753486 
+L 339.71311 261.999895 
+L 354.822809 265.026119 
+L 369.932508 267.847091 
+L 387.200736 270.837543 
+L 404.468963 273.597341 
+L 421.737191 276.144273 
+L 441.163946 278.775525 
+L 460.590702 281.179585 
+L 482.175987 283.608103 
+L 503.761271 285.804782 
+L 527.505084 287.979707 
+L 551.248896 289.927361 
+L 577.151237 291.820714 
+L 605.212107 293.630265 
+L 633.272977 295.218533 
+L 663.492375 296.712468 
+L 695.870301 298.096558 
+L 710.98 298.674545 
+L 710.98 298.674545 
+" clip-path="url(#p1c1fad5559)" style="fill: none; stroke-dasharray: 3,4.95; stroke-dashoffset: 0; stroke: #738b91; stroke-width: 3"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 65.58 130.04295 
+L 74.214114 136.274053 
+L 82.848227 142.166854 
+L 91.482341 147.731068 
+L 100.116455 152.976026 
+L 108.750569 157.910693 
+L 117.384682 162.543681 
+L 126.018796 166.883262 
+L 134.65291 170.937385 
+L 143.287023 174.713684 
+L 151.921137 178.219493 
+L 160.555251 181.46186 
+L 169.189365 184.447552 
+L 177.823478 187.183073 
+L 186.457592 189.674669 
+L 195.091706 191.928341 
+L 203.725819 193.949855 
+L 212.359933 195.744748 
+L 220.994047 197.318341 
+L 229.628161 198.675744 
+L 238.262274 199.821869 
+L 246.896388 200.761431 
+L 255.530502 201.498961 
+L 264.164615 202.038814 
+L 272.798729 202.38517 
+L 281.432843 202.542047 
+L 290.066957 202.513304 
+L 298.70107 202.302649 
+L 309.493712 201.788927 
+L 320.286355 201.003172 
+L 331.078997 199.951707 
+L 341.871639 198.640548 
+L 352.664281 197.075415 
+L 363.456923 195.261749 
+L 374.249565 193.204724 
+L 385.042207 190.909263 
+L 395.834849 188.380045 
+L 406.627492 185.621522 
+L 417.420134 182.637928 
+L 428.212776 179.433289 
+L 439.005418 176.011435 
+L 449.79806 172.376008 
+L 460.590702 168.530473 
+L 471.383344 164.478123 
+L 482.175987 160.222091 
+L 495.127157 154.85018 
+L 508.078328 149.194125 
+L 521.029498 143.258516 
+L 533.980669 137.047672 
+L 546.931839 130.565662 
+L 559.88301 123.816317 
+L 572.834181 116.803243 
+L 585.785351 109.529837 
+L 598.736522 101.999297 
+L 611.687692 94.214633 
+L 624.638863 86.17868 
+L 637.590033 77.894108 
+L 650.541204 69.36343 
+L 663.492375 60.589012 
+L 676.443545 51.573083 
+L 689.394716 42.317741 
+L 702.345886 32.824961 
+L 710.98 26.365455 
+L 710.98 26.365455 
+" clip-path="url(#p1c1fad5559)" style="fill: none; stroke: #00695c; stroke-width: 3; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 33.31 312.29 
+L 33.31 12.75 
+" style="fill: none; stroke: #738b91; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 33.31 312.29 
+L 743.25 312.29 
+" style="fill: none; stroke: #738b91; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 385.293442 37.806272 
+Q 334.967708 119.328265 284.641974 200.850258 
+" style="fill: none; stroke: #a65c1b; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="fill: #17343c; font: 17px 'Arial'; text-anchor: start" x="317.286" y="30.7224" transform="rotate(-0 317.286 30.7224)">Illustrative minimum</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #17343c; font: 17px 'Arial'; text-anchor: start" x="47.5088" y="96.6212" transform="rotate(-0 47.5088 96.6212)">Underfitting</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #17343c; font: 17px 'Arial'; text-anchor: start" x="587.0632" y="96.6212" transform="rotate(-0 587.0632 96.6212)">Overfitting</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m6f9e0637de" d="M 0 4.472136 
+C 1.186024 4.472136 2.323632 4.000923 3.162278 3.162278 
+C 4.000923 2.323632 4.472136 1.186024 4.472136 0 
+C 4.472136 -1.186024 4.000923 -2.323632 3.162278 -3.162278 
+C 2.323632 -4.000923 1.186024 -4.472136 0 -4.472136 
+C -1.186024 -4.472136 -2.323632 -4.000923 -3.162278 -3.162278 
+C -4.000923 -2.323632 -4.472136 -1.186024 -4.472136 0 
+C -4.472136 1.186024 -4.000923 2.323632 -3.162278 3.162278 
+C -2.323632 4.000923 -1.186024 4.472136 0 4.472136 
+z
+" style="stroke: #a65c1b"/>
+    </defs>
+    <g clip-path="url(#p1c1fad5559)">
+     <use xlink:href="#m6f9e0637de" x="283.591371" y="202.552116" style="fill: #a65c1b; stroke: #a65c1b"/>
+    </g>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_3">
+     <path d="M 46.81 269.165 
+L 61.81 269.165 
+L 76.81 269.165 
+" style="fill: none; stroke-dasharray: 3,4.95; stroke-dashoffset: 0; stroke: #738b91; stroke-width: 3"/>
+    </g>
+    <g id="text_6">
+     <text style="fill: #17343c; font: 15px 'Arial'; text-anchor: start" x="88.81" y="274.415" transform="rotate(-0 88.81 274.415)">Training loss</text>
+    </g>
+    <g id="line2d_4">
+     <path d="M 46.81 290.55875 
+L 61.81 290.55875 
+L 76.81 290.55875 
+" style="fill: none; stroke: #00695c; stroke-width: 3; stroke-linecap: square"/>
+    </g>
+    <g id="text_7">
+     <text style="fill: #17343c; font: 15px 'Arial'; text-anchor: start" x="88.81" y="295.80875" transform="rotate(-0 88.81 295.80875)">Test loss</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1c1fad5559">
+   <rect x="33.31" y="12.75" width="709.94" height="299.54"/>
+  </clipPath>
+ </defs>
+</svg>

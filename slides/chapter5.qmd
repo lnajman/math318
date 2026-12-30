@@ -1,0 +1,1371 @@
+---
+title: Resampling methods
+subtitle: Chapter 5
+author: Laurent Najman
+include-after-body: navigation.html
+format:
+  revealjs:
+    theme: [default, theme.scss]
+    width: 1280
+    height: 720
+    margin: 0.08
+    center: false
+    slide-number: c/t
+    transition: none
+    auto-stretch: false
+    pdf-max-pages-per-slide: 1
+    pdf-separate-fragments: false
+    show-notes: false
+    html-math-method:
+      method: katex
+      url: ../assets/vendor/katex/
+---
+
+## Questions for this chapter {#chapter-route data-source="1-3" data-topic="R01"}
+
+1. How accurately will a procedure predict new observations?
+2. How variable is an estimate across samples?
+3. How can we compare an adaptive predictor with existing predictors?
+4. What distribution represents a hypothesis-test null?
+
+Validation and CV address prediction. Bootstrap resampling estimates sampling uncertainty. Permutations represent an appropriate null.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 1–3</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 5A: Prediction error and K-fold validation.
+- Objectives: Distinguish fitting loss from error on independent observations. Construct a random split and a correctly weighted K-fold estimate.
+- Discussion: Which observations may learn a preprocessing transformation, and which may only evaluate it?
+- Recall: [1E](../teaching-map.qmd#block-1e), [2D](../teaching-map.qmd#block-2d).
+- [Notation and conventions](../notation.qmd) reconcile symbols, parameter counts, data roles, and uncertainty targets across chapters.
+
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 1–3.
+:::
+
+## Prediction error {.divider #prediction-error data-source="4-6" data-topic="R01"}
+
+Estimate error using observations that did not train the prediction
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 4–6</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 4–6.
+:::
+
+## Training and test error {#training-test data-source="4-5" data-topic="R01"}
+
+$$
+\widehat E_{\rm train}=\frac1n\sum_i L\{y_i,\hat f(x_i)\}
+$$
+
+The fitted function already used these observations.
+
+$$
+E_{\rm test}=\mathbb E_{X_0,Y_0}
+[L\{Y_0,\hat f(X_0)\}\mid\mathcal D]
+$$
+
+The new pair follows the target observation process and is independent of the fitting sample.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 4–5</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 4–5.
+:::
+
+## Flexibility changes the error {#complexity data-source="5-6" data-topic="R01"}
+
+- Larger nested least-squares models cannot increase minimized training RSS
+- Prediction variance can increase with flexibility
+- An independent test set assesses a frozen procedure
+- Cp, AIC, and BIC adjust training fit analytically
+
+This chapter estimates error using held-out observations.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 5–6</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 5–6.
+:::
+
+## Flexibility and prediction error {.plot #error-tradeoff-picture data-source="5-6" data-topic="R01" data-figure-kind="schematic"}
+
+![Conceptual illustration of training and test loss; the test-curve shape depends on the learning problem.](../assets/slides/training-test-tradeoff.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 5–6</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 5–6.
+:::
+
+## A validation split {#validation-split data-source="7-8" data-topic="R02"}
+
+| Operation | Fitting portion | Validation portion |
+|---|---|---|
+| Learn preprocessing | Yes | Apply training transformation |
+| Fit coefficients | Yes | Predict only |
+| Calculate held-out loss |  | Yes |
+
+Use MSE for a quantitative response, or a suitable classification loss for a discrete response.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 7–8</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 7–8.
+:::
+
+## Randomly partition observations {.plot #validation-partition-picture data-source="7-8" data-topic="R02" data-figure-kind="schematic"}
+
+![Illustrative row IDs: random allocation creates disjoint training and validation portions.](../assets/slides/validation-partition.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 7–8</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 7–8.
+:::
+
+## Original Auto example {#auto-example data-source="9" data-topic="R02"}
+
+How much polynomial flexibility does the horsepower–fuel-economy relationship need?
+
+- The source uses 392 complete observations
+- Fit on 196 rows and validate on the remaining 196
+- Compare degrees on their common validation rows
+- Repeating the partition changes the error curve
+
+The website's computational illustration uses a separate synthetic sample.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 9</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 9.
+:::
+
+## Auto: one split and repeated splits {.plot #auto-validation-source data-source="9" data-topic="R02" data-figure-kind="source" data-original-figure="auto-validation"}
+
+![Original Auto results: one 196/196 split at left, repeated random splits at right; degrees 1–10.](../assets/slides/source/auto-validation.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 9</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 9.
+- Original exhibit retained from Ch5_Resampling_Methods.pdf, physical PDF page 9. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Why one split can be unstable {#validation-drawbacks data-source="10-11" data-topic="R02"}
+
+**Partition variation:** different subsets can produce different errors and preferred models.
+
+**Training size:** fitting on fewer observations can give worse predictions than refitting on all development rows.
+
+Validation error often overestimates error for the larger-data fit. This is a tendency, not a universal sample-by-sample ordering.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 10–11</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 10–11.
+:::
+
+## K-fold cross-validation {#kfold-algorithm data-source="12-13" data-topic="R03"}
+
+1. Partition development indices into $C_1,\ldots,C_K$
+2. Fit the complete procedure outside $C_k$
+3. Predict observations in $C_k$
+4. Repeat and combine held-out losses
+
+Each row receives one out-of-fold prediction for a fixed partition and candidate.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 12–13</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 12–13.
+:::
+
+## Five folds, five held-out groups {#fold-diagram data-source="13" data-topic="R03"}
+
+| Fit | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|
+| 1 | **Validate** | Train | Train | Train | Train |
+| 2 | Train | **Validate** | Train | Train | Train |
+| 3 | Train | Train | **Validate** | Train | Train |
+| 4 | Train | Train | Train | **Validate** | Train |
+| 5 | Train | Train | Train | Train | **Validate** |
+
+Learn every transformation using the eligible training folds.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 13</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 13.
+:::
+
+## Weight unequal folds correctly {#weighted-cv data-source="14-15" data-topic="R03"}
+
+Let $n_k=|C_k|$, and let $\hat f^{(-k)}$ omit fold k.
+
+$$
+E_k=\frac1{n_k}\sum_{i\in C_k}
+\{y_i-\hat f^{(-k)}(x_i)\}^2
+$$
+
+$$
+\widehat E_{\rm CV}
+=\sum_k\frac{n_k}{n}E_k
+=\frac1n\sum_i(y_i-\hat y_i^{\rm OOF})^2
+$$
+
+An unweighted mean of fold MSEs agrees for equal fold sizes, or by coincidence.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 14–15</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 5A. Resume at #loocv. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 14–15.
+:::
+
+## Leave one observation out {#loocv data-source="15-17" data-topic="R04"}
+
+Setting $K=n$ gives LOOCV:
+
+$$
+\widehat E_{\rm LOO}
+=\frac1n\sum_i\{y_i-\hat f^{(-i)}(x_i)\}^2.
+$$
+
+Every fit uses $n-1$ observations. Ordinary implementation requires n fits per candidate.
+
+A fixed least-squares feature map admits a shortcut.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 15–17</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 5B: LOOCV, leverage, and classification error.
+- Objectives: Derive the least-squares deleted-residual identity under its assumptions. Compare Auto partition variability and compute classification loss for unequal folds.
+- Discussion: When can a leverage formula replace explicit refitting, and when must the complete learning procedure be repeated?
+- Recall: [5A](../teaching-map.qmd#block-5a), [3A](../teaching-map.qmd#block-3a).
+
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 15–17.
+:::
+
+## Leverage adjusts the residual {.equation-slide #loo-shortcut data-source="16-17" data-topic="R04"}
+
+$$
+H=X(X^TX)^{-1}X^T,\qquad h_i=H_{ii}
+$$
+
+$$
+y_i-\hat y_i^{(-i)}=\frac{y_i-\hat y_i}{1-h_i}
+$$
+
+$$
+\widehat E_{\rm LOO}
+=\frac1n\sum_i\left(\frac{y_i-\hat y_i}{1-h_i}\right)^2
+$$
+
+Require a fixed full-rank design and $h_i<1$.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 16–17</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 16–17.
+:::
+
+## Derive the deleted residual {#loo-proof data-source="16-17" data-topic="R04"}
+
+Write $A=X^TX$, $e_i=y_i-x_i^T\hat\beta$, and $h_i=x_i^TA^{-1}x_i$.
+
+Rank-one deletion gives
+
+$$
+\hat\beta^{(-i)}
+=\hat\beta-\frac{A^{-1}x_i e_i}{1-h_i}.
+$$
+
+Therefore
+
+$$
+y_i-x_i^T\hat\beta^{(-i)}
+=e_i+\frac{h_i e_i}{1-h_i}=\frac{e_i}{1-h_i}.
+$$
+
+Selecting predictors using all outcomes already violates the intended omission.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 16–17</p>
+
+::: {.notes}
+**Notes**
+
+- Ask which part of the learning procedure must remain fixed for this deletion identity.
+
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 16–17.
+:::
+
+## Auto: leave-one-out and ten-fold CV {.plot #auto-cv-source data-source="18" data-topic="R04 R05" data-figure-kind="source" data-original-figure="auto-cv"}
+
+![Original Auto results: LOOCV at left and several ten-fold partitions at right; the data and degree range match the validation example.](../assets/slides/source/auto-cv.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 18</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 18.
+- Original exhibit retained from Ch5_Resampling_Methods.pdf, physical PDF page 18. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Comparing CV estimates {.plot #cv-comparison data-source="18-19" data-topic="R04 R05" data-evidence="data/resampling/cv-methods/cv-comparison.csv"}
+
+![New synthetic experiment: training, five-fold, ten-fold, and leave-one-out MSE](../assets/slides/cv-methods.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 18–19</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 18–19.
+- New synthetic calculation: [data/resampling/cv-methods/cv-comparison.csv](../data/resampling/cv-methods/cv-comparison.csv).
+:::
+
+## True and estimated prediction error {.plot #known-test-error-source data-source="19" data-topic="R04 R05" data-figure-kind="source" data-original-figure="cv-known-target"}
+
+![Original simulation: blue gives true test MSE, dashed black gives LOOCV, and orange gives ten-fold CV. The preferred flexibility depends on the signal.](../assets/slides/source/cv-known-target.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 19</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 19.
+- Original exhibit retained from Ch5_Resampling_Methods.pdf, physical PDF page 19. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+- Curve-color key verified against ISLR, Figure 5.6: https://www.statlearning.com/s/ISLRSeventhPrinting.pdf. The exhibit itself comes from the supplied chapter PDF.
+:::
+
+## Choosing K {#choosing-k data-source="20-22" data-topic="R05"}
+
+- Training sets contain approximately $n(K-1)/K$ rows
+- Large K reduces the gap to full-data training size
+- Overlapping training sets make fold errors dependent
+- Five or ten folds often provide a useful compromise
+
+LOOCV does not universally have smaller variance or smaller realized error than every K-fold estimate.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 20–22</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 20–22.
+- Bengio and Grandvalet, No unbiased estimator of the variance of K-fold cross-validation (2004): https://www.jmlr.org/papers/v5/grandvalet04a.html.
+:::
+
+## Classification CV {#classification data-source="23-24" data-topic="R06"}
+
+$$
+\operatorname{Err}_k=\frac1{n_k}\sum_{i\in C_k}
+I(y_i\ne\hat y_i^{(-k)}),\qquad
+\widehat E_{\rm CV}=\sum_k\frac{n_k}{n}\operatorname{Err}_k
+$$
+
+The source's fold-based variability estimate is
+
+$$
+\widehat{\rm SE}
+=\sqrt{\frac1{K(K-1)}
+\sum_k(\operatorname{Err}_k-\overline{\operatorname{Err}})^2}.
+$$
+
+Fold dependence makes this a heuristic rather than a calibrated sampling SE.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 23–24</p>
+
+::: {.notes}
+**Notes**
+
+- Ask why stratifying class proportions does not make overlapping training fits independent.
+
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 23–24.
+- Bengio and Grandvalet, No unbiased estimator of the variance of K-fold cross-validation (2004): https://www.jmlr.org/papers/v5/grandvalet04a.html.
+:::
+
+## A numerical weighting check {#classification-counts data-source="23-24" data-topic="R06"}
+
+| Held-out rows | Mistakes | Error rate |
+|---:|---:|---:|
+| 31 | 7 | 0.2258 |
+| 31 | 13 | 0.4194 |
+| 31 | 11 | 0.3548 |
+| 30 | 9 | 0.3000 |
+| 30 | 6 | 0.2000 |
+
+Synthetic hand-calculation example: $46/153=0.30065$.
+The unweighted mean fold rate is 0.3000.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 23–24</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 5B. Resume at #selection-leakage. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 23–24.
+:::
+
+## Outcome-based selection is training {#selection-leakage data-source="25-30" data-topic="R07"}
+
+The original example has **50 observations and 5,000 predictors**.
+
+1. Select the 100 predictors most correlated with all labels
+2. Cross-validate only the classifier on those columns
+
+Validation labels already influenced the selected columns.
+
+For balanced no-signal data, true error can be 50% while reused-label CV appears extremely accurate.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 25–30</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 5C: Validate the complete selection procedure.
+- Objectives: Draw the boundary around all outcome-dependent selection. Separate model choice from final performance assessment.
+- Discussion: Why can completely uninformative predictors appear predictive after full-data screening?
+- Recall: [5A](../teaching-map.qmd#block-5a).
+
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 25–30.
+:::
+
+## Rebuild selection within each fold {#selection-within-folds data-source="30-32" data-topic="R07"}
+
+| Operation | Eligible observations |
+|---|---|
+| Rank predictors against outcomes | Training folds |
+| Choose retained predictors | Training folds |
+| Fit transformations and classifier | Training folds |
+| Score predictions | Held-out fold |
+
+Different folds can select different columns. This variation belongs to the learning procedure.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 30–32</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 30–32.
+:::
+
+## Where feature selection belongs {.plot #selection-boundary-picture data-source="25-32" data-topic="R07" data-figure-kind="schematic"}
+
+![The training boundary includes selection, preprocessing, tuning, and fitting. Only the final scoring operation uses the omitted fold.](../assets/slides/selection-boundaries.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 25–32</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 25–32.
+:::
+
+## Selection and final assessment {#selection-assessment data-source="6 12 25-32" data-topic="R01 R07"}
+
+Choose the procedure and tuning using development evidence.
+
+Refit using all development observations.
+
+Freeze the choice, then evaluate on reserved observations, or use an outer validation loop.
+
+The minimum among noisy CV scores is selection evidence. It does not become an independent final error estimate.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 6; 12; 25–32</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 5C. Resume at #bootstrap. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 6; 12; 25–32.
+:::
+
+## Bootstrap uncertainty {.divider #bootstrap data-source="33-34" data-topic="R08"}
+
+Approximate sampling variation by resampling observed units
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 33–34</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 5D: Bootstrap uncertainty and overlap.
+- Objectives: Derive the paired-return allocation statistic and distinguish sampling SE from Monte Carlo error. Construct paired resamples and explain bootstrap training/OOB overlap.
+- Discussion: What improves when B increases, and what remains limited by the original sample?
+- Recall: [3B](../teaching-map.qmd#block-3b), [5A](../teaching-map.qmd#block-5a).
+
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 33–34.
+:::
+
+## Why the name “bootstrap”? {#bootstrap-name data-source="34" data-topic="R08"}
+
+The source uses the metaphor of **pulling oneself up by one's bootstraps**, illustrated by a Münchhausen anecdote.
+
+Statistics approximates the population with the observed empirical distribution, then samples from that approximation.
+
+Computer bootstrapping uses a related metaphor for a different procedure.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 34</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 34.
+:::
+
+## The allocation problem {#allocation data-source="35-36" data-topic="R08"}
+
+Invest $\alpha$ in return X and $1-\alpha$ in return Y.
+
+$$
+V(\alpha)=\alpha^2\sigma_X^2
++(1-\alpha)^2\sigma_Y^2
++2\alpha(1-\alpha)\sigma_{XY}.
+$$
+
+Choose $\alpha$ to minimize variance.
+
+The first calculation allows any real $\alpha$. A separate no-short-selling restriction requires $\alpha\in[0,1]$.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 35–36</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 35–36.
+:::
+
+## Derive the allocation {#allocation-derivation data-source="35-37" data-topic="R08"}
+
+$$
+V'(\alpha)=2\alpha(\sigma_X^2+\sigma_Y^2-2\sigma_{XY})
++2(\sigma_{XY}-\sigma_Y^2).
+$$
+
+For a positive denominator,
+
+$$
+\alpha^*=\frac{\sigma_Y^2-\sigma_{XY}}
+{\sigma_X^2+\sigma_Y^2-2\sigma_{XY}}.
+$$
+
+The plug-in estimate is
+
+$$
+\hat\alpha=\frac{\hat\sigma_Y^2-\hat\sigma_{XY}}
+{\hat\sigma_X^2+\hat\sigma_Y^2-2\hat\sigma_{XY}}.
+$$
+
+Under a [0,1] constraint, clip an out-of-range optimum.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 35–37</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 35–37.
+:::
+
+## The original allocation simulation {#allocation-source-results data-source="38-41" data-topic="R08 R09"}
+
+The source uses 100 paired returns per sample and 1,000 population samples.
+
+$$
+\sigma_X^2=1,\quad \sigma_Y^2=1.25,\quad
+\sigma_{XY}=0.5,\quad \alpha^*=0.6.
+$$
+
+Reported mean estimate: **0.5996**.
+
+Reported repeated-sampling SD: **0.083**.
+
+The generating population is known in this simulation.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 38–41</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 38–41.
+:::
+
+## Samples change the allocation estimate {.plot #allocation-samples-picture data-source="35-41" data-topic="R08 R09" data-figure-kind="synthetic" data-evidence="data/slide-figure-revisions/portfolio-samples.csv"}
+
+![Four new samples of 100 paired returns from the stated covariance model; each allocation estimate is computed from that sample.](../assets/slides/allocation-samples.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 35–41</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 35–41.
+- New synthetic calculation: [data/slide-figure-revisions/portfolio-samples.csv](../data/slide-figure-revisions/portfolio-samples.csv).
+:::
+
+## Replace the unknown population {#empirical-distribution data-source="42 45" data-topic="R08"}
+
+$$
+\hat P_n=\frac1n\sum_i\delta_{z_i}.
+$$
+
+Draw n observations with replacement from $\hat P_n$ for each bootstrap sample.
+
+| World | Sampling source | Result |
+|---|---|---|
+| Population sampling | Unknown P | New sample |
+| Bootstrap sampling | Empirical $\hat P_n$ | Resampled observed units |
+
+More computer resamples do not increase the number of original observations.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 42; 45</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 42; 45.
+:::
+
+## Preserve paired observations {#three-row-bootstrap data-source="43" data-topic="R08"}
+
+The original three-row illustration:
+
+| Row | X | Y |
+|---|---:|---:|
+| 1 | 4.3 | 2.4 |
+| 2 | 2.1 | 1.1 |
+| 3 | 5.3 | 2.8 |
+
+Indices $(3,1,3)$ copy whole rows 3, 1, and 3.
+
+Row 3 repeats and row 2 is omitted. Unrelated resampling of X and Y destroys their pairing.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 43</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 43.
+:::
+
+## Resample whole paired rows {.plot #paired-row-picture data-source="43" data-topic="R08" data-figure-kind="schematic"}
+
+![The original three observations, with one explicit (3, 1, 3) resample; identical colors identify copies of the same row.](../assets/slides/bootstrap-paired-rows.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 43</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 43.
+:::
+
+## Bootstrap standard error {.equation-slide #bootstrap-se data-source="44" data-topic="R09"}
+
+For $\hat\theta^{*1},\ldots,\hat\theta^{*B}$,
+
+$$
+\bar\theta^*=\frac1B\sum_b\hat\theta^{*b},
+$$
+
+$$
+\widehat{\operatorname{SE}}_{\rm boot}(\hat\theta)
+=\sqrt{\frac1{B-1}\sum_b
+(\hat\theta^{*b}-\bar\theta^*)^2}.
+$$
+
+The source reports bootstrap SE **0.087** for its allocation sample.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 44</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 44.
+:::
+
+## Sampling SE and Monte Carlo error {#bootstrap-monte-carlo data-source="39-45" data-topic="R09"}
+
+**Sampling SE:** spread across new samples.
+
+**Bootstrap approximation:** spread across resamples of one sample.
+
+**Monte Carlo error:** finite-B error in a computed bootstrap summary.
+
+Dividing bootstrap SD by $\sqrt B$ estimates simulation error for a bootstrap mean, rather than the original estimator's sampling SE.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 39–45</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 39–45.
+:::
+
+## Population sampling and empirical resampling {.plot #bootstrap-worlds-picture data-source="39-45" data-topic="R08 R09" data-figure-kind="schematic"}
+
+![The empirical distribution is fixed by one observed dataset. Bootstrap repetition approximates conditional sampling variation.](../assets/slides/bootstrap-worlds.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 39–45</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 39–45.
+:::
+
+## Two distributions, two centers {.plot #bootstrap-distributions data-source="38-45" data-topic="R08 R09" data-evidence="data/resampling/bootstrap-methods/bootstrap-alpha.csv"}
+
+![New simulation: orange marks the true allocation 0.600; the dashed line marks this observed sample’s estimate 0.546.](../assets/slides/allocation-distributions.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 38–45</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 38–45.
+- New synthetic calculation: [data/resampling/bootstrap-methods/bootstrap-alpha.csv](../data/resampling/bootstrap-methods/bootstrap-alpha.csv).
+:::
+
+## Bootstrap bias and intervals {#bootstrap-intervals data-source="1-3 48-50" data-topic="R09"}
+
+An estimated bootstrap bias is $\bar\theta^*-\hat\theta$.
+
+A percentile interval uses bootstrap quantiles:
+
+$$
+[\hat q_{\alpha/2},\hat q_{1-\alpha/2}].
+$$
+
+The source's 5th and 95th percentiles give **[0.43, 0.72]**, an approximate 90% interval for its allocation parameter.
+
+Coverage depends on the sampling model, statistic, and bootstrap approximation.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 1–3; 48–50</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 1–3; 48–50.
+:::
+
+## Regression coefficients {#regression-bootstrap data-source="33 46-50" data-topic="R10"}
+
+The original lab uses Auto regressions and resamples observations to study coefficient uncertainty.
+
+For independent pairs $(x_i,y_i)$:
+
+1. Resample whole pairs with replacement
+2. Refit the regression
+3. Record intercepts and slopes
+4. Summarize their SDs and quantiles
+
+Pairs and fixed-design residual bootstraps make different assumptions.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 33; 46–50</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 33; 46–50.
+:::
+
+## A coefficient distribution {.plot #regression-bootstrap-plot data-source="33 46-50" data-topic="R10" data-evidence="data/resampling/bootstrap-methods/bootstrap-coefficients.csv"}
+
+![New synthetic pairs-bootstrap distribution for a slope](../assets/slides/bootstrap-slope.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 33; 46–50</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 33; 46–50.
+- New synthetic calculation: [data/resampling/bootstrap-methods/bootstrap-coefficients.csv](../data/resampling/bootstrap-methods/bootstrap-coefficients.csv).
+:::
+
+## Dependence changes the sampling unit {#block-bootstrap data-source="46-47" data-topic="R09"}
+
+Ordinary row resampling assumes independent units.
+
+For time series, contiguous blocks preserve some local dependence:
+
+$$
+B_1=(z_1,\ldots,z_\ell),\quad
+B_2=(z_2,\ldots,z_{\ell+1}),\ldots
+$$
+
+Sample blocks and concatenate them. Block length and boundary treatment require choices.
+
+For clustered observations, consider the independent clusters as sampling units.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 46–47</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 46–47.
+:::
+
+## Bootstrap overlap {#bootstrap-overlap data-source="51-57" data-topic="R11"}
+
+A specified row is absent from one draw with probability $1-1/n$.
+
+After n draws,
+
+$$
+P(\text{omitted})=(1-1/n)^n\longrightarrow e^{-1}.
+$$
+
+The represented fraction tends to $1-e^{-1}\approx0.632$.
+
+Evaluating a bootstrap fit on all original rows partly reuses its fitting observations.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 51–57</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 51–57.
+:::
+
+## Omitted rows remove direct reuse {#oob data-source="58" data-topic="R11"}
+
+For each bootstrap fit, score only original rows absent from its resample.
+
+The fit still uses repeated rows and fewer distinct inputs than the original sample.
+
+Mean per-fit squared loss differs from squared loss after averaging predictions.
+
+The source recommends CV as a simpler general route for prediction-error estimation.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 58</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 58.
+:::
+
+## Training and omitted-row losses {.plot #oob-plot data-source="51-58" data-topic="R11" data-evidence="data/resampling/bootstrap-methods/bootstrap-overlap.csv"}
+
+![New synthetic bootstrap training and omitted-row MSE distributions](../assets/slides/bootstrap-errors.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 51–58</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 5D. Resume at #prevalidation. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 51–58.
+- New synthetic calculation: [data/resampling/bootstrap-methods/bootstrap-overlap.csv](../data/resampling/bootstrap-methods/bootstrap-overlap.csv).
+:::
+
+## Pre-validation {.divider #prevalidation data-source="59-60" data-topic="R12"}
+
+Construct an adaptive predictor without using each omitted outcome
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 59–60</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 5E: Pre-validation and the second stage.
+- Objectives: Construct one omitted-fold adaptive score per observation. Distinguish prediction evaluation from testing added predictor value.
+- Discussion: Does withholding each observation’s own outcome automatically justify an ordinary second-stage p-value?
+- Recall: [5C](../teaching-map.qmd#block-5c), [4A](../teaching-map.qmd#block-4a).
+
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 59–60.
+:::
+
+## The original genomic example {#genomic-example data-source="61" data-topic="R12"}
+
+The source describes van't Veer et al. (2002):
+
+- 78 cases, with 44 good and 34 poor prognoses
+- 4,918 genes
+- Select 70 genes by absolute correlation with all labels
+- Fit a nearest-centroid classifier on those genes
+
+Applying it to the same cases produces a predictor that already used their outcomes.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 61</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 61.
+:::
+
+## Pre-validation produces a vector {#prevalidation-vector data-source="59-65" data-topic="R12" data-supplements="prevalidation:4-5"}
+
+Let $A$ include **feature selection, model fitting, and tuning**.
+
+$$
+\mathcal D_{-i}=\{(x_j,y_j):j\ne i\},\qquad
+\widetilde y_i=A(\mathcal D_{-i})(x_i).
+$$
+
+Repeat for every i to obtain
+
+$$
+\widetilde y=(\widetilde y_1,\ldots,\widetilde y_n)^T.
+$$
+
+Each score omits its own outcome. Any outcome-based tuning must also stay inside the eligible training data.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 59–65 · Najman, Pre-validation, pp. 4–5</p>
+
+::: {.notes}
+**Notes**
+
+- The supplemental LOO construction includes tuning inside the omitted-case boundary. The original chapter's 13-fold nearest-centroid example and this logistic variant are distinct pipelines.
+
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 59–65.
+- Laurent Najman, Pre-Validation in High-Dimensional Statistical Learning, physical PDF pages 4–5.
+- Höfling and Tibshirani, A study of pre-validation (2008): https://arxiv.org/abs/0807.4105.
+:::
+
+## A logistic variant of the gene score {#prevalidation-logistic data-source="59-65" data-topic="R12" data-supplements="prevalidation:2-3 6"}
+
+Inside each omitted-case training sample:
+
+1. Compute gene–outcome correlations
+2. Select the top k genes using those training outcomes
+3. Fit a logistic regression on the selected columns
+4. Predict a risk score for the omitted patient
+
+The supplemental construction uses **top-k selection and logistic regression**. The clinical example uses a **correlation threshold and nearest centroid**.
+
+The omission rule applies to either complete pipeline. High-dimensional separation can require a specified penalty.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 59–65 · Najman, Pre-validation, pp. 2–3; 6</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 59–65.
+- Laurent Najman, Pre-Validation in High-Dimensional Statistical Learning, physical PDF pages 2–3; 6.
+:::
+
+## LOOCV and pre-validation use different summaries {#prevalidation-purpose data-source="59-65" data-topic="R12" data-supplements="prevalidation:7-10"}
+
+| Use | Output retained | Next step |
+|---|---|---|
+| Estimate prediction error | Average held-out loss | Compare prediction procedures |
+| Construct a pre-validated predictor | One omitted-fold score per row | Use scores in a second-stage model |
+
+For example, the second stage can compare the score with clinical predictors.
+
+**No own-outcome use does not automatically calibrate second-stage p-values.** Scores share training data; the inferential null and reference distribution still need justification.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 59–65 · Najman, Pre-validation, pp. 7–10</p>
+
+::: {.notes}
+**Notes**
+
+- The supplement's automatic-validity claim needs qualification: no own-outcome use alone does not calibrate second-stage p-values. Retain that distinction in discussion.
+
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 59–65.
+- Laurent Najman, Pre-Validation in High-Dimensional Statistical Learning, physical PDF pages 7–10.
+- Höfling and Tibshirani, A study of pre-validation (2008): https://arxiv.org/abs/0807.4105.
+:::
+
+## From omitted-fold scores to a predictor {.plot #prevalidation-flow-picture data-source="59-65" data-topic="R12" data-figure-kind="schematic" data-supplements="prevalidation:4-10"}
+
+![A full training procedure produces one omitted-fold score per row; the second-stage model combines those scores with clinical predictors.](../assets/slides/prevalidation-flow.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 59–65 · Najman, Pre-validation, pp. 4–10</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 59–65.
+- Laurent Najman, Pre-Validation in High-Dimensional Statistical Learning, physical PDF pages 4–10.
+:::
+
+## Reused predictor: reported results {.historical #clinical-reuse data-source="62" data-topic="R12"}
+
+| Predictor | Coefficient | SE | Z | Reported p |
+|---|---:|---:|---:|---:|
+| microarray | 4.096 | 1.092 | 3.753 | 0.000 |
+| angio | 1.208 | 0.816 | 1.482 | 0.069 |
+| er | −0.554 | 1.044 | −0.530 | 0.298 |
+| grade | −0.697 | 1.003 | −0.695 | 0.243 |
+| pr | 1.214 | 1.057 | 1.149 | 0.125 |
+| age | −1.593 | 0.911 | −1.748 | 0.040 |
+| size | 1.483 | 0.732 | 2.026 | 0.021 |
+
+Historical values as reported. The printed 0.000 is rounded.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 62</p>
+
+::: {.notes}
+**Notes**
+
+- Keep the table's reported p-values distinct from newly calibrated inference. The historical table uses its reported tail conventions and rounding.
+
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 62.
+:::
+
+## Pre-validated: reported results {.historical #clinical-prevalidated data-source="62" data-topic="R12"}
+
+| Predictor | Coefficient | SE | Z | Reported p |
+|---|---:|---:|---:|---:|
+| microarray | 1.549 | 0.675 | 2.296 | 0.011 |
+| angio | 1.589 | 0.682 | 2.329 | 0.010 |
+| er | −0.617 | 0.894 | −0.690 | 0.245 |
+| grade | 0.719 | 0.720 | 0.999 | 0.159 |
+| pr | 0.537 | 0.863 | 0.622 | 0.267 |
+| age | −1.471 | 0.701 | −2.099 | 0.018 |
+| size | 0.998 | 0.594 | 1.681 | 0.046 |
+
+Historical analytical p-values. Omitted-fold construction alone does not establish their calibration.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 62</p>
+
+::: {.notes}
+**Notes**
+
+- Ask whether omission of each case's own outcome is sufficient to justify an ordinary second-stage null distribution.
+
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 62.
+- Höfling and Tibshirani, A study of pre-validation (2008): https://arxiv.org/abs/0807.4105.
+:::
+
+## Reconstruct the complete predictor {#prevalidation-steps data-source="63-65" data-topic="R12" data-supplements="prevalidation:9-10"}
+
+The original construction uses **13 folds of 6 cases**:
+
+1. Omit one fold
+2. On the other 72 cases, retain genes with absolute label correlation at least 0.3
+3. Fit a nearest-centroid rule
+4. Predict the omitted cases
+5. Repeat for every fold
+
+The fold-specific threshold differs from fixing the full-data top-70 list.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 63–65 · Najman, Pre-validation, pp. 9–10</p>
+
+::: {.notes}
+**Notes**
+
+- Compare the full-data top-70 rule with the fold-specific absolute-correlation threshold in the original construction.
+
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 63–65.
+- Laurent Najman, Pre-Validation in High-Dimensional Statistical Learning, physical PDF pages 9–10.
+:::
+
+## Comparison with clinical predictors {#second-stage data-source="63-65" data-topic="R12"}
+
+The source's second stage fits
+
+$$
+\operatorname{logit}P(Y_i=1)
+=\beta_0+\gamma\tilde z_i+\delta^Tc_i,
+$$
+
+where $\tilde z_i$ is the pre-validated score and $c_i$ contains six clinical predictors.
+
+The score omits its own label. Scores still share training data, so ordinary second-stage tests need separate justification.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 63–65</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 63–65.
+:::
+
+## Prediction and added-value inference {#prevalidation-qualification data-source="59-65" data-topic="R12" data-supplements="prevalidation:7-8"}
+
+**Prediction:** an outer split evaluates the whole procedure, including construction of training-stage scores.
+
+**Inference:** specify the added-value null and a calibrated statistic.
+
+Global outcome permutations generally destroy existing clinical associations. They do not automatically test added genomic value conditional on clinical variables.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 59–65 · Najman, Pre-validation, pp. 7–8</p>
+
+::: {.notes}
+**Notes**
+
+- Separate prediction of a complete two-stage procedure from a conditional clinical added-value hypothesis.
+- Suggested stopping point after block 5E. Resume at #permutation. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 59–65.
+- Laurent Najman, Pre-Validation in High-Dimensional Statistical Learning, physical PDF pages 7–8.
+- Höfling and Tibshirani, A study of pre-validation (2008): https://arxiv.org/abs/0807.4105.
+:::
+
+## Permutation tests {.divider #permutation data-source="66" data-topic="R13"}
+
+Generate a reference distribution compatible with the null
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 66</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 5F: Permutation references and multiplicity.
+- Objectives: Specify a null, exchangeable unit, statistic, and Monte Carlo tail rule. Distinguish a sampling distribution from a null reference and recognize multiplicity.
+- Discussion: Which parts of an adaptive statistic must be repeated after labels are permuted?
+- Recall: [5D](../teaching-map.qmd#block-5d), [5E](../teaching-map.qmd#block-5e).
+
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 66.
+:::
+
+## Specify the rearrangement {#permutation-null data-source="66" data-topic="R13"}
+
+For two independent groups under a common-distribution null:
+
+1. Keep responses fixed
+2. Rearrange exchangeable group labels
+3. Recalculate a prespecified statistic
+
+For example, $T=|\bar y_A-\bar y_B|$.
+
+Pairing, clustering, time dependence, or adjustment can change the allowed rearrangements.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 66</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 66.
+:::
+
+## Monte Carlo tail probabilities {#permutation-pvalue data-source="66" data-topic="R13"}
+
+With B random permutations and r statistics at least as extreme,
+
+$$
+\hat p=\frac{r+1}{B+1}.
+$$
+
+The new synthetic group example gives
+
+$$
+r=503,\quad B=4999,\quad\hat p=0.1008.
+$$
+
+The absolute statistic already defines the two-direction comparison.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 66</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 66.
+:::
+
+## A simulated null distribution {.plot #permutation-plot data-source="66" data-topic="R13" data-evidence="data/resampling/prevalidation-permutation/group-permutation-null.csv"}
+
+![New synthetic permutation distribution and observed absolute mean difference](../assets/slides/permutation-null.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 66</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 66.
+- New synthetic calculation: [data/resampling/prevalidation-permutation/group-permutation-null.csv](../data/resampling/prevalidation-permutation/group-permutation-null.csv).
+:::
+
+## Bootstrap and permutation questions {#bootstrap-vs-permutation data-source="66" data-topic="R13"}
+
+| Goal | Reference mechanism |
+|---|---|
+| Sampling uncertainty | Appropriate bootstrap approximation |
+| Exchangeable null test | Allowed permutations |
+| Interval-inversion test | Calibrated confidence interval |
+| Null bootstrap | Impose the null in sampling or simulation |
+
+The observed-data bootstrap is usually centered near the estimate, not automatically at a null parameter.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 66</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 66.
+:::
+
+## Many tests need multiplicity control {#fdr data-source="66" data-topic="R13"}
+
+Permutation methods can supply gene-level null distributions and p-values.
+
+$$
+\operatorname{FDR}
+=\mathbb E\left[\frac{V}{\max(R,1)}\right],
+$$
+
+where V counts false rejections and R counts all rejections.
+
+A family of permutation p-values still needs an appropriate multiple-testing procedure and assumptions.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 66</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 66.
+:::
+
+## Activities and chapter review {#activities data-source="1-3 12 33 59 66" data-topic="R01 R08 R12 R13"}
+
+- **Activity A:** CV, explicit LOOCV, and leverage
+- **Activity B:** allocation, coefficient bootstrap, and overlap
+- **Activity C:** pre-validated scores and permutation tests
+
+For each result, identify the target, eligible observations, repeated fitting steps, and uncertainty.
+
+[Open the Chapter 5 activities](../resampling/labs.qmd)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 5, PDF pp. 1–3; 12; 33; 59; 66</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 5F. Continue with the next chapter or review. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 5, Resampling Methods, physical PDF pages 1–3; 12; 33; 59; 66.
+:::
+

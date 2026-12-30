@@ -1,0 +1,167 @@
+---
+title: Feature maps and kernels
+---
+
+Use the same training inner products to calculate linear, polynomial, and radial decisions.
+
+## Feature expansion and support-vector scores {#topic-s03}
+
+### A straight line can miss the class structure {#svm-linear-limits}
+
+![Original oblique linear fit crossing the blue and mauve clusters.](../assets/slides/source/svm-linear-boundary.svg){fig-alt="Original oblique linear fit crossing the blue and mauve clusters."}
+
+Changing regularization can rotate the line or widen its margin. Extra features change the shapes the classifier can express.
+
+[Open the retained figure at full size](../assets/slides/source/svm-linear-boundary.svg)
+
+Original teaching deck, physical PDF pages 12.
+
+### Lift the inputs into a larger feature space {#svm-quadratic-basis}
+
+Products and powers such as $x_1^2$, $x_1^3$, $x_1x_2$ and $x_1x_2^2$ enlarge the input space from $p$ to $M>p$ features.
+
+For two inputs, use $(x_1,x_2,x_1^2,x_2^2,x_1x_2)$. A linear support vector classifier in these five coordinates has the boundary
+$$
+\beta_0+\beta_1 x_1+\beta_2 x_2+\beta_3x_1^2+\beta_4x_2^2+\beta_5x_1x_2=0.
+$$
+The quadratic boundary can be a conic section in the original plane.
+
+Original teaching deck, physical PDF pages 13-14.
+
+### A plane above the bowl becomes a circle {#svm-circle-lift}
+
+![Exact geometric illustration of two rings separated by a circular boundary and by a horizontal plane in lifted coordinates.](../assets/svm/svm-lift.svg){fig-alt="Exact geometric illustration of two rings separated by a circular boundary and by a horizontal plane in lifted coordinates."}
+
+For $\phi(x_1,x_2)=(x_1,x_2,r^2)$ with $r^2=x_1^2+x_2^2$, the plane $r^2=t$ pulls back to a circle of radius $\sqrt t$. Inner and outer rings separate along the third coordinate.
+
+Original teaching deck, physical PDF pages 12-14 17.
+
+### A cubic fit uses nine nonconstant features {#svm-cubic-boundary-fit}
+
+![Original fitted cubic boundary with dashed margin contours and two classes.](../assets/slides/source/svm-cubic-boundary.svg){fig-alt="Original fitted cubic boundary with dashed margin contours and two classes."}
+
+In the plotted fit, a plane in nine features becomes a curved boundary in the input plane.
+
+[Open the retained figure at full size](../assets/slides/source/svm-cubic-boundary.svg)
+
+Original teaching deck, physical PDF pages 15-16.
+
+### Write the cubic boundary in input coordinates {#svm-cubic-equation}
+
+$$
+\begin{aligned}
+0={}&\beta_0+\beta_1x_1+\beta_2x_2+\beta_3x_1^2+\beta_4x_2^2+\beta_5x_1x_2\\
+  &+\beta_6x_1^3+\beta_7x_2^3+\beta_8x_1x_2^2+\beta_9x_1^2x_2.
+\end{aligned}
+$$
+Two linear, three quadratic, and four cubic terms give nine features plus the intercept. High-degree terms can create unstable behavior. Kernel methods compute inner products in a chosen feature representation.
+
+Original teaching deck, physical PDF pages 15-17.
+
+### An inner product determines the linear score {#svm-inner-products}
+
+$$
+\langle x_i,x_{i'}\rangle=\sum_{j=1}^p x_{ij}x_{i'j},
+\qquad
+f(x)=b+\sum_{i=1}^n \alpha_i\langle x,x_i\rangle.
+$$
+The slope $w=\sum_i a_i y_i x_i$ lies in the span of the training observations. Here $a_i\ge0$ is a dual multiplier and $\alpha_i=a_i y_i$ is signed.
+
+The Gram matrix has $\binom n2$ unique off-diagonal products and $n$ self-products. These supply the inner products needed in fitting.
+
+Original teaching deck, physical PDF pages 18-21.
+
+### Only support vectors contribute to a prediction {#svm-support-score}
+
+$$
+f(x)=b+\sum_{i\in S}\alpha_i\langle x,x_i\rangle,
+\qquad S=\{i:a_i>0\}=\{i:\alpha_i\ne0\}.
+$$
+A point strictly beyond its correct margin has $a_i=0$. Active support vectors can lie on the margin, inside it, or on the wrong side of the boundary.
+
+Some points on a margin can have zero multiplier in a degenerate fit. The score uses the nonzero coefficients from the fitted solution.
+
+Original teaching deck, physical PDF pages 20-21.
+
+## Kernel functions and Gram matrices {#topic-s04}
+
+### A kernel evaluates an inner product directly {#svm-kernel-trick}
+
+$$
+K(x,x')=\langle\phi(x),\phi(x')\rangle,\qquad
+f(x)=b+\sum_{i\in S}\alpha_iK(x,x_i).
+$$
+Fit with the training inner products $K(x_i,x_j)$. Predict with the inner products between the new row and the support vectors.
+
+The linear kernel $K(x,x')=x^\top x'$ uses the original features. Polynomial and radial kernels give access to richer representations without storing their coordinates.
+
+Original teaching deck, physical PDF pages 22-25.
+
+### The dual depends on the Gram matrix {#svm-kernel-dual}
+
+For the soft-margin penalty, maximize
+$$
+\sum_i a_i-\tfrac12\sum_{i,j} a_i a_j y_i y_j K(x_i,x_j),
+\qquad 0\le a_i\le C_{\mathrm{pen}},\quad \sum_i a_i y_i=0.
+$$
+The quadratic term equals $\|\sum_i a_i y_i\phi(x_i)\|^2$ before multiplication by $-\tfrac12$. With a valid kernel the objective is concave in $a$, so this is a convex optimization problem.
+
+Original teaching deck, physical PDF pages 18-25.
+
+### Which similarities are valid kernels? {#svm-kernel-psd}
+
+For every finite set of inputs, the Gram matrix $G_{ij}=K(x_i,x_j)$ must be symmetric and positive semidefinite.
+$$
+c^\top Gc = \left\|\sum_i c_i\phi(x_i)\right\|^2\ge0
+\quad\text{for every }c\in\mathbb R^n.
+$$
+Conversely, this condition guarantees an inner-product representation in a Hilbert space, which may be infinite-dimensional. Mercer’s spectral expansion is a version with additional analytic conditions.
+
+Original teaching deck, physical PDF pages 22-25.
+
+### Polynomial features have specific weights {#svm-poly-kernel}
+
+$$
+K(x,x')=\left(1+\sum_{j=1}^p x_jx'_j\right)^d
+$$
+For integer $d\ge1$, the feature map contains weighted monomials through total degree $d$. There are $\binom{p+d}{d}$ terms including the constant.
+
+For $p=2$ and $d=2$, use
+$$
+\phi(x)=\bigl(1,\sqrt2 x_1,\sqrt2 x_2,x_1^2,\sqrt2 x_1x_2,x_2^2\bigr).
+$$
+Take the dot product of two such vectors and expand the square to verify the weights.
+
+Original teaching deck, physical PDF pages 23-25.
+
+### Radial similarity decays with distance {#svm-rbf-kernel}
+
+$$
+K(x,x')=\exp\!\left(-\gamma\sum_{j=1}^p (x_j-x'_j)^2\right),
+\qquad\gamma>0.
+$$
+At distance $r$ from a support vector its contribution is proportional to $\exp(-\gamma r^2)$. Equal-similarity contours are circles in two dimensions. Larger $\gamma$ concentrates a contribution nearer its support vector.
+
+The feature space can be infinite-dimensional. Expanding $\exp(2\gamma x^\top x')$ leaves factorial weights by degree, with factors $\exp(-\gamma\|x\|^2)\exp(-\gamma\|x'\|^2)$.
+
+Original teaching deck, physical PDF pages 26.
+
+### Read a radial Gram matrix {#svm-gram-image}
+
+![Calculated Gram matrix for five equally spaced points. Diagonal entries are one and off-diagonal entries decay with distance.](../assets/svm/svm-gram.svg){fig-alt="Calculated Gram matrix for five equally spaced points. Diagonal entries are one and off-diagonal entries decay with distance."}
+
+A bright diagonal records self-similarity $K(x_i,x_i)=1$. Symmetry reflects the same pair in reverse order. Check positive semidefiniteness using the quadratic form or eigenvalues, since symmetry alone is insufficient.
+
+Original teaching deck, physical PDF pages 22-26.
+
+### A radial kernel gives a local boundary {#svm-radial-fit}
+
+![Original radial SVM fitted around the mauve cluster with isolated blue points nearby.](../assets/slides/source/svm-radial-boundary.svg){fig-alt="Original radial SVM fitted around the mauve cluster with isolated blue points nearby."}
+
+The boundary solves $b+\sum_{i\in S}\alpha_iK(x,x_i)=0$. Each support vector’s signed contribution decays as the input moves away. Regularization controls the fitted score in this feature space.
+
+[Open the retained figure at full size](../assets/slides/source/svm-radial-boundary.svg)
+
+Original teaching deck, physical PDF pages 26.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter9.qmd)

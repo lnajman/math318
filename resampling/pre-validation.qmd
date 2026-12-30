@@ -1,0 +1,78 @@
+---
+title: Pre-validation
+subtitle: Construct the adaptive predictor without using its own omitted responses.
+---
+
+<p class="eyebrow">Reading block 3 / A predictor is itself a fitted object</p>
+
+Suppose a new predictor was developed from many candidate measurements, while existing predictors were specified independently of this dataset. Comparing them on the same observations that selected and fitted the new predictor can strongly favor the adaptive one.
+
+Pre-validation addresses this reuse by constructing out-of-fold versions of the adaptive predictor. The purpose in the original slides is a fairer comparison with established clinical predictors, rather than merely computing another training error.
+
+## Preserve the motivating example
+
+The original slide example has **78 cases and 4,918 candidate gene measurements**. Selecting genes and constructing a classifier on all outcomes yields a derived predictor that has already adapted to those outcomes. Adding that reused predictor to a regression with clinical variables does not remove the adaptation.
+
+Keep that original example and the reused/prevalidated comparison in the lecture sequence. The companion's downloadable example uses 78 **synthetic** rows, 200 invented predictors, and a quantitative response so the construction can be inspected without clinical data or the original classifier implementation.
+
+The motivation and original proposal are described by Tibshirani and Efron in [Pre-validation and inference in microarrays](https://pubmed.ncbi.nlm.nih.gov/16646777/).
+
+## Construct one out-of-fold score per row {#construction}
+
+Let $\mathcal A$ denote the complete adaptive procedure. For $i$ in omitted fold $V_k$, construct
+
+$$
+\widetilde s_i=\mathcal A(D_{-k})(x_i).
+$$
+
+Here $D_{-k}$ excludes all rows of $V_k$. The operations inside $\mathcal A$ include any learned preprocessing, feature selection, model fitting, and tuning. If settings are tuned, the tuning must itself use only eligible training data.
+
+1. Divide the observations into folds.
+2. On the training folds, repeat the complete adaptive construction.
+3. Apply that fitted construction to the omitted fold.
+4. Collect the scores in their original row order.
+5. Repeat until every observation has exactly one omitted-fold score.
+
+The original example uses 13 folds of six cases. Leave-one-out is another possible construction. Our small numerical example uses six folds of 13 rows; the principle is the same. The numbers of folds are illustration choices, not new course rules.
+
+For each row, its outcome did not contribute to the fit that produced its own score. That is a precise information-use statement. It does not say that a useful score is statistically unrelated to its outcome, or that scores across different rows are independent.
+
+## How this relates to ordinary CV
+
+| Use of the out-of-fold predictions | What is retained? | Main purpose |
+|---|---|---|
+| Prediction-error CV | Predictions or residuals aggregated through a loss | Estimate error for a specified procedure; possibly help choose a setting |
+| Pre-validation | The row-level derived predictor itself | Compare or study an adaptive predictor alongside other predictors |
+
+The prediction vector and an error summary can both be computed from the same out-of-fold construction. The distinction is their role in the analysis, not a rule that CV can only return a single number or cannot supply row-level predictions.
+
+## A second-stage model needs an inferential argument {#inference}
+
+A common next step relates the response to $\widetilde s_i$ and existing covariates $z_i$. For a continuous response, a schematic model is
+
+$$
+y_i=\gamma_0+\gamma_s\widetilde s_i+z_i^\top\gamma_z+u_i.
+$$
+
+The analogous original binary-response example uses logistic regression. This describes a second-stage analysis; writing the model does not establish the distribution of its test statistics.
+
+**Omitting each row's outcome from its own score construction is not enough to guarantee valid ordinary second-stage p-values.** The derived scores share training data and depend on other outcomes. Höfling and Tibshirani show that a straightforward analytical test can be biased and study permutation calibration. Their result qualifies an automatic “out-of-fold therefore valid inference” interpretation. See [A study of pre-validation](https://arxiv.org/abs/0807.4105).
+
+When the question is added value beyond clinical covariates, the null hypothesis and resampling mechanism must preserve the appropriate relationships under that conditional question. A generic shuffle of the response need not do so. The [permutation page](permutation.qmd#adaptive-procedure) separates our simpler global-null illustration from that clinical comparison.
+
+## Inspect the synthetic construction
+
+Activity C standardizes, selects 12 predictors, and fits ridge separately in each training fold. Its settings are fixed beforehand. Each row receives one score; assertions check assignment counts and that fold indices do not overlap.
+
+{{< include ../_includes/resampling-prevalidation.qmd >}}
+
+The difference between reused and out-of-fold MSE illustrates reuse optimism for this simulation. It is not a clinical finding, and its first-stage OOF error does not evaluate a later combined clinical/derived-predictor model.
+
+If you fit such a second stage and want to assess its predictive performance, the **whole combined construction** needs an outer evaluation. The prevalidated scores used to train that second stage must themselves be constructed within the outer training observations. Do not describe an in-sample second-stage fit as independent test performance.
+
+## What must your explanation identify?
+
+State which predictor was adaptive, which operations generated it, which observations were omitted at each step, and whether the final target is prediction error, an association, or a conditional added-value test. Those targets require different evidence.
+
+**Practice:** attempt [question 10](practice.qmd). Continue with [bootstrap versus permutation](permutation.qmd).
+

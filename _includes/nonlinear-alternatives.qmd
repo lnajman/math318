@@ -1,0 +1,18 @@
+::: {.table-scroll tabindex="0" role="region" aria-label="Reference results"}
+
+| Method | Interior knots / span | 5-fold CV MSE |
+| --- | --- | --- |
+| linear | 2.0000 | 0.0828 |
+| linear | 4.0000 | 0.0717 |
+| linear | 6.0000 | 0.0630 |
+| cubic | 2.0000 | 0.0633 |
+| cubic | 4.0000 | 0.0607 |
+| cubic | 6.0000 | 0.0619 |
+| natural | 2.0000 | 0.0594 |
+| natural | 4.0000 | 0.0640 |
+| natural | 6.0000 | 0.0609 |
+| local | 0.2000 | 0.0616 |
+| local | 0.5000 | 0.0796 |
+| local | 0.8000 | 0.1822 |
+
+:::

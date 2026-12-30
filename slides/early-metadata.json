@@ -1,0 +1,38 @@
+{
+  "1": {
+    "title": "Introduction to Statistical Learning",
+    "pages": 41,
+    "prefix": "I",
+    "topics": 8,
+    "source_file": "Intro-statisticalLearning.pdf",
+    "slug": "introduction",
+    "slide_count": 29
+  },
+  "2": {
+    "title": "Statistical Learning",
+    "pages": 37,
+    "prefix": "S",
+    "topics": 10,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "slug": "statistical-learning",
+    "slide_count": 34
+  },
+  "3": {
+    "title": "Linear Regression",
+    "pages": 64,
+    "prefix": "L",
+    "topics": 10,
+    "source_file": "Ch3_Linear_Regression.pdf",
+    "slug": "linear-regression",
+    "slide_count": 38
+  },
+  "4": {
+    "title": "Classification and Generalized Linear Models",
+    "pages": 101,
+    "prefix": "C",
+    "topics": 12,
+    "source_file": "Ch4_Classification.pdf",
+    "slug": "classification",
+    "slide_count": 56
+  }
+}

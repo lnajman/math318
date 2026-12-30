@@ -1,0 +1,27 @@
+---
+title: "Chapter 1 practice"
+---
+
+Use these questions to explain the method and its assumptions. They are practice prompts, with no new grading or submission requirement.
+
+## 1. Compatible rules {#question-1}
+
+Give two rules that fit the five initial number labels but predict different labels for 7. What changes after observing (2,1)?
+
+## 2. Apartment errors {#question-2}
+
+Recompute both threshold accuracies. Which cells change when the altitude threshold falls from 73 m to 28 m?
+
+## 3. The task and its response {#question-3}
+
+Classify sold-item counts and hacked-account labels as regression or classification tasks. Explain why integer-valued responses need not be classes.
+
+## 4. Model choice {#question-4}
+
+Describe a fair comparison between the USD 150000 and USD 200000 predictions. Include fitting, preprocessing, model selection, and final assessment.
+
+## 5. Low training error {#question-5}
+
+Construct one setting where low training error is reassuring and one where it is misleading. State what additional evidence distinguishes them.
+
+[Chapter route](index.qmd) · [Learning map](../teaching-map.qmd)

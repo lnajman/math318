@@ -1,0 +1,215 @@
+---
+title: 15-week teaching plan
+subtitle: MATH 318 · From the official syllabus to the weekly meetings
+toc-depth: 2
+---
+
+The official syllabus sets the weekly topics, assessment windows, and two 75-minute lectures per week. The two meeting outlines below propose how to use that time. The dates are copied as printed in the tentative teaching plan. The instructor confirms the meeting order, assessment timing, and presentation roster. [Official syllabus](syllabus.qmd#syllabus-page-5)
+
+The links identify teaching blocks and activity checkpoints. Use the complete chapter decks to continue a topic across meetings. [Learning map](teaching-map.qmd) · [Lecture slides](lecture-slides.qmd)
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Weekly plan overview"}
+
+| Week | Dates as printed | Focus |
+|---|---|---|
+| [Week 1](#week-1) | Jan 12 – 16 | Introduce statistical learning and install the course software |
+| [Week 2](#week-2) | Jan 19 – 23 | Fit and interpret linear regression |
+| [Week 3](#week-3) | Jan 26 – 30 | Extend linear regression |
+| [Week 4](#week-4) | Feb 2 – 6 | Start classification and launch the project |
+| [Week 5](#week-5) | Feb 9 – 13 | Compare classifiers and decision rules |
+| [Week 6](#week-6) | Feb 16 – 20 | Estimate prediction error and sampling uncertainty |
+| [Week 7](#week-7) | Feb 23 – 27 | Select and shrink linear models |
+| [Week 8](#week-8) | Mar 1 – 5 | Reduce dimension and sit the semester examination |
+| [Week 9](#week-9) | Mar 8 – 12 | Fit nonlinear relationships |
+| [Week 10](#week-10) | Mar 15 – 19 | Grow and prune decision trees |
+| [Week 11](#week-11) | Mar 22 – 26 | Combine trees into ensembles |
+| [Week 12](#week-12) | Apr 5 – 9 | Support vector machines and margins |
+| [Week 13](#week-13) | Apr 12 – 16 | Extend SVMs and connect to logistic regression |
+| [Week 14](#week-14) | Apr 19 – 23 | Start unsupervised learning and submit the project |
+| [Week 15](#week-15) | Apr 26 – 30 | Wrap up unsupervised learning and present projects |
+
+:::
+
+A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 minutes for explanation and worked examples, 25 minutes for the selected activity or discussion, and 5 minutes for a check of understanding. Quiz meetings use the time available after the quiz. In Week 15, the wrap-up and 25-minute presentations share the available meetings according to the confirmed group roster.
+
+## Week 1 · Introduce statistical learning and install the course software {#week-1}
+
+**Jan 12 – 16**
+
+**Preparation.** Set up Python and run the [first notebook](foundations/labs.qmd#chapter-1).
+
+**Meeting 1 · 75 minutes.** Use the number and apartment examples to contrast prediction and grouping. Compare two city thresholds. [1A](teaching-map.qmd#block-1a), [1B](teaching-map.qmd#block-1b)
+
+**Meeting 2 · 75 minutes.** Define features and responses, compare model families, and split data for fitting, choosing, and testing. [1C](teaching-map.qmd#block-1c), [1D](teaching-map.qmd#block-1d), [1E](teaching-map.qmd#block-1e)
+
+**Follow-up.** Read the regression-function and local-learning background. [2A](teaching-map.qmd#block-2a), [2B](teaching-map.qmd#block-2b), [2C](teaching-map.qmd#block-2c), [2D](teaching-map.qmd#block-2d), [2E](teaching-map.qmd#block-2e), [2F](teaching-map.qmd#block-2f)
+
+## Week 2 · Fit and interpret linear regression {#week-2}
+
+**Jan 19 – 23**
+
+**Preparation.** Review the conditional mean and the [Advertising example](statistical-learning/prediction.qmd#advertising).
+
+**Meeting 1 · 75 minutes.** Derive the simple least-squares line and check the three-point RSS example. [3A](teaching-map.qmd#block-3a)
+
+**Meeting 2 · 75 minutes.** Interpret standard errors and fit, then compare marginal and conditional slopes in multiple regression. [3B](teaching-map.qmd#block-3b), [3C](teaching-map.qmd#block-3c)
+
+**Follow-up.** Run the design and residual checks in [Foundations 3](foundations/labs.qmd#chapter-3).
+
+## Week 3 · Extend linear regression {#week-3}
+
+**Jan 26 – 30**
+
+**Preparation.** Review the reference level in a two-group comparison.
+
+**Meeting 1 · 75 minutes.** Build indicator columns and interpret group means and interactions. [3D](teaching-map.qmd#block-3d), [3E](teaching-map.qmd#block-3e)
+
+**Meeting 2 · 75 minutes.** Fit a quadratic feature and read residual and leverage plots. Rehearse interpreting a conditional slope. [3F](teaching-map.qmd#block-3f)
+
+**Follow-up.** Use [Chapter 3 practice](linear-regression/practice.qmd) to prepare for Quiz 1.
+
+## Week 4 · Start classification and launch the project {#week-4}
+
+**Feb 2 – 6**
+
+**Preparation.** Review odds, 0–1 loss, and the [linear regression practice](linear-regression/practice.qmd).
+
+**Meeting 1 · 75 minutes.** Allow time for **Quiz 1 on linear regression**. Use the remaining time to introduce binary classification and fit a logistic probability model. [4A](teaching-map.qmd#block-4a)
+
+**Meeting 2 · 75 minutes.** Introduce Bayes classification and the shared-covariance idea in LDA. Allow time to **assign the group project** and explain the requirements in the syllabus. [4D](teaching-map.qmd#block-4d)
+
+**Follow-up.** Complete the Default comparisons and read the case-control correction. [4B](teaching-map.qmd#block-4b), [4C](teaching-map.qmd#block-4c)
+
+## Week 5 · Compare classifiers and decision rules {#week-5}
+
+**Feb 9 – 13**
+
+**Preparation.** Revisit the LDA score and the distinction between probability and class prediction. [4D](teaching-map.qmd#block-4d)
+
+**Meeting 1 · 75 minutes.** Finish LDA and compare thresholds with the Default confusion matrix and ROC curve. [4D](teaching-map.qmd#block-4d), [4E](teaching-map.qmd#block-4e)
+
+**Meeting 2 · 75 minutes.** Compare QDA, naïve Bayes, KNN, and multinomial logistic regression through their assumptions. [4F](teaching-map.qmd#block-4f)
+
+**Follow-up.** Use the [classification activity](foundations/labs.qmd#chapter-4) and read the Poisson and GLM extension. [4G](teaching-map.qmd#block-4g)
+
+## Week 6 · Estimate prediction error and sampling uncertainty {#week-6}
+
+**Feb 16 – 20**
+
+**Preparation.** Recall the three data roles and read the [validation split](resampling/cross-validation.qmd#one-validation-split).
+
+**Meeting 1 · 75 minutes.** Work a weighted K-fold example, explain the LOOCV shortcut, and locate feature-selection leakage. [5A](teaching-map.qmd#block-5a), [5B](teaching-map.qmd#block-5b), [5C](teaching-map.qmd#block-5c)
+
+**Meeting 2 · 75 minutes.** Resample paired rows, compute a bootstrap SE, and identify the observations omitted from a tree fit. [5D](teaching-map.qmd#block-5d)
+
+**Follow-up.** Use [Activities A–B](resampling/labs.qmd) and read the pre-validation and permutation sections. [5E](teaching-map.qmd#block-5e), [5F](teaching-map.qmd#block-5f)
+
+## Week 7 · Select and shrink linear models {#week-7}
+
+**Feb 23 – 27**
+
+**Preparation.** Recall residual orthogonality and the intercept convention. [6A](teaching-map.qmd#block-6a)
+
+**Meeting 1 · 75 minutes.** Compare best-subset and stepwise paths, then choose size using a criterion or CV. [6B](teaching-map.qmd#block-6b), [6C](teaching-map.qmd#block-6c)
+
+**Meeting 2 · 75 minutes.** Compare ridge and lasso geometry, then tune and refit using the full development procedure. [6D](teaching-map.qmd#block-6d), [6E](teaching-map.qmd#block-6e), [6F](teaching-map.qmd#block-6f)
+
+**Follow-up.** Inspect the paired CV/penalty plots in [Activity E](model-selection/labs.qmd#activity-e).
+
+## Week 8 · Reduce dimension and sit the semester examination {#week-8}
+
+**Mar 1 – 5**
+
+**Preparation.** Review the [PCA coordinate comparison](model-selection/dimension-reduction.qmd) and prepare for the examination.
+
+**Meeting 1 · 75 minutes.** Compare centered and standardized PCA, then distinguish PCR from response-aware PLS. [6G](teaching-map.qmd#block-6g), [6H](teaching-map.qmd#block-6h)
+
+**Meeting 2 · 75 minutes.** Reserve the meeting for the **Semester Examination**. The instructor confirms which meeting is used and can swap the two meeting outlines.
+
+**Follow-up.** Revisit the low-variance signal example in [Activity F](model-selection/labs.qmd#activity-f).
+
+## Week 9 · Fit nonlinear relationships {#week-9}
+
+**Mar 8 – 12**
+
+**Preparation.** Recall polynomial terms and indicator coding. Use the step-function and polynomial examples as preparation. [7A](teaching-map.qmd#block-7a), [7B](teaching-map.qmd#block-7b)
+
+**Meeting 1 · 75 minutes.** Build a spline from a hinge, count its degrees of freedom, and compare ordinary and natural boundary conditions. [7C](teaching-map.qmd#block-7c)
+
+**Meeting 2 · 75 minutes.** Use the smoothing penalty and effective degrees of freedom, then connect local fits and additive models. [7D](teaching-map.qmd#block-7d), [7E](teaching-map.qmd#block-7e), [7F](teaching-map.qmd#block-7f)
+
+**Follow-up.** Read the logistic GAM application and use the selected checkpoints from [Activities G–I](nonlinearity/labs.qmd). [7G](teaching-map.qmd#block-7g)
+
+## Week 10 · Grow and prune decision trees {#week-10}
+
+**Mar 15 – 19**
+
+**Preparation.** Recall the apartment tree and review the Hitters example. [1B](teaching-map.qmd#block-1b) · [Hitters](trees/trees.qmd#hitters-tree)
+
+**Meeting 1 · 75 minutes.** Trace a Hitters prediction, compute the RSS reduction for a candidate split, and draw the resulting regions. [8A](teaching-map.qmd#block-8a)
+
+**Meeting 2 · 75 minutes.** Use cost-complexity pruning and compare Gini, entropy, and classification error on a node. [8B](teaching-map.qmd#block-8b) · [8C](teaching-map.qmd#block-8c)
+
+**Follow-up.** Complete Questions 1–4 and the pruning/classification checkpoint. [Chapter 8 practice](trees/practice.qmd) · [Activity J](trees/labs.qmd#activity-j)
+
+## Week 11 · Combine trees into ensembles {#week-11}
+
+**Mar 22 – 26**
+
+**Preparation.** Refresh the bootstrap and identify omitted observations. [5D](teaching-map.qmd#block-5d)
+
+**Meeting 1 · 75 minutes.** Compare bagging with random forests and construct an out-of-bag prediction from eligible trees. [8D](teaching-map.qmd#block-8d)
+
+**Meeting 2 · 75 minutes.** Calculate a boosting residual update and compare the tuning roles of learning rate, tree count, and tree size. Read the Heart importance plot. [8E](teaching-map.qmd#block-8e)
+
+**Follow-up.** Inspect the staged boosting curve. Read the full BART development as Chapter 8 follow-up. [Activity J](trees/labs.qmd#activity-j) · [8F](teaching-map.qmd#block-8f)
+
+## Week 12 · Support vector machines and margins {#week-12}
+
+**Apr 5 – 9**
+
+**Preparation.** Review linear decision boundaries and open the [Chapter 9 route](svm/index.qmd).
+
+**Meeting 1 · 75 minutes.** Describe a separating hyperplane, calculate geometric distance, and derive the maximal-margin choice. [9A](teaching-map.qmd#block-9a)
+
+**Meeting 2 · 75 minutes.** Read a soft-margin plot, calculate slack, and compare the regularization settings used in the lecture and software. [9B](teaching-map.qmd#block-9b)
+
+**Follow-up.** Work Questions 1–3 and compare fitted margins in Activity K. [Chapter 9 practice](svm/practice.qmd) · [Margin checkpoint](svm/labs.qmd#margin-checkpoint)
+
+## Week 13 · Extend SVMs and connect to logistic regression {#week-13}
+
+**Apr 12 – 16**
+
+**Preparation.** Review logistic scores and the circular feature lift. [4A](teaching-map.qmd#block-4a) · [Feature lift](svm/kernels.qmd#svm-circle-lift)
+
+**Meeting 1 · 75 minutes.** Use feature expansions, inner products, and polynomial and radial kernels to explain a nonlinear boundary. Check a polynomial kernel by hand. [9C](teaching-map.qmd#block-9c) · [9D](teaching-map.qmd#block-9d)
+
+**Meeting 2 · 75 minutes.** Compare training and test ROC, then compare multiclass constructions and hinge versus logistic loss. [9E](teaching-map.qmd#block-9e) · [9F](teaching-map.qmd#block-9f)
+
+**Follow-up.** Inspect the held-out scores in Activity K and rehearse the model comparison for Quiz 2. [Tuning checkpoint](svm/labs.qmd#tuning-checkpoint) · [Chapter 9 practice](svm/practice.qmd)
+
+## Week 14 · Start unsupervised learning and submit the project {#week-14}
+
+**Apr 19 – 23**
+
+**Preparation.** Recall the PCA geometry and open the [Chapter 12 route](unsupervised/index.qmd). [6G](teaching-map.qmd#block-6g)
+
+**Meeting 1 · 75 minutes.** Allow time for **Quiz 2 on support vector machines**. Use the remaining time to read scores, loadings, and the USArrests variance plot. [12A](teaching-map.qmd#block-12a) · [12B](teaching-map.qmd#block-12b) · [12C](teaching-map.qmd#block-12c)
+
+**Meeting 2 · 75 minutes.** Run a K-means update and introduce the agglomerative merge rule. **Hand in the group project report and code** during the week using the instructor’s announced submission arrangement. [12D](teaching-map.qmd#block-12d) · [12E](teaching-map.qmd#block-12e)
+
+**Follow-up.** Compare scale and linkage choices in Activity L. Prepare the group presentation using the syllabus requirements. [PCA checkpoint](unsupervised/labs.qmd#pca-checkpoint) · [Clustering checkpoint](unsupervised/labs.qmd#clustering-checkpoint)
+
+## Week 15 · Wrap up unsupervised learning and present projects {#week-15}
+
+**Apr 26 – 30**
+
+**Preparation.** Prepare the group presentation and revisit the clustering comparison.
+
+**Meeting 1 · 75 minutes.** Wrap up clustering and introduce the observed-entry loss for matrix completion. Use the remaining time for scheduled group presentations. [12E](teaching-map.qmd#block-12e) · [12F](teaching-map.qmd#block-12f)
+
+**Meeting 2 · 75 minutes.** Continue **group project presentations**. Reserve 25 minutes per group as specified in the syllabus and confirm the order and available slots with the instructor.
+
+**Follow-up.** Work through the matrix-completion algorithm and masked rank validation in the complete block. Connect the project conclusions to the evidence, including the method’s assumptions and limits. [Completion checkpoint](unsupervised/labs.qmd#completion-checkpoint) · [Chapter 12 practice](unsupervised/practice.qmd)
+
+The syllabus lists the final examination date as TBA. Consult the syllabus for assessment weights, project requirements, and the tentative schedule. [Assessment and policies](syllabus.qmd#syllabus-page-2)

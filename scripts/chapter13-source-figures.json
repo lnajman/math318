@@ -1,0 +1,79 @@
+[
+  {
+    "chapter": 13,
+    "page": 19,
+    "id": "testing-normal-reference",
+    "box": [
+      311,
+      486,
+      1148,
+      904
+    ]
+  },
+  {
+    "chapter": 13,
+    "page": 50,
+    "id": "testing-familywise-growth",
+    "box": [
+      351,
+      602,
+      1075,
+      1078
+    ]
+  },
+  {
+    "chapter": 13,
+    "page": 68,
+    "id": "testing-holm-one-extra",
+    "box": [
+      222,
+      178,
+      1166,
+      553
+    ]
+  },
+  {
+    "chapter": 13,
+    "page": 69,
+    "id": "testing-holm-five-extra",
+    "box": [
+      222,
+      248,
+      1166,
+      622
+    ]
+  },
+  {
+    "chapter": 13,
+    "page": 96,
+    "id": "testing-bh-bonferroni",
+    "box": [
+      60,
+      208,
+      668,
+      1064
+    ]
+  },
+  {
+    "chapter": 13,
+    "page": 115,
+    "id": "testing-gene-11",
+    "box": [
+      119,
+      252,
+      1313,
+      814
+    ]
+  },
+  {
+    "chapter": 13,
+    "page": 116,
+    "id": "testing-gene-877",
+    "box": [
+      119,
+      252,
+      1313,
+      814
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "9": {
+    "title": "Support Vector Machines",
+    "pages": 34,
+    "prefix": "S",
+    "topics": 6,
+    "source_file": "Ch9_Support_Vector_Machines.pdf",
+    "slug": "svm",
+    "slide_count": 39
+  }
+}

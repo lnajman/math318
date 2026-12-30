@@ -1,0 +1,4688 @@
+{
+  "1": [
+    {
+      "id": "intro-route",
+      "source": "1-4",
+      "topics": "I01",
+      "sha256": "39a8853f8690218272697709b2fe2d59037fb162c98f2171bc549b20e74a817c",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "number-rules",
+      "source": "5-6",
+      "topics": "I02",
+      "sha256": "22bb4021f3ccf705785b58801ba85f4b2e1cc45f5fa07a6cf636b803d6aa104a",
+      "math": [
+        "$x$",
+        "$y$",
+        "$x>10$",
+        "$(2,1)$"
+      ],
+      "table_values": [
+        "Number $x$",
+        "4",
+        "13",
+        "6",
+        "11",
+        "8",
+        "---",
+        "---:",
+        "---:",
+        "---:",
+        "---:",
+        "---:",
+        "Label $y$",
+        "0",
+        "1",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "fruit-data",
+      "source": "7",
+      "topics": "I02",
+      "sha256": "4da14a004374823ca93ce30f58d00e54b3f1dbc5a17d76621c9e72a8ee37ff25",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "fruit-groups",
+      "source": "8-9",
+      "topics": "I02",
+      "sha256": "fc48c515bd79080b663f794860df39bcac8b62fdbf763991eba24435c26e3a39",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "learning-types",
+      "source": "4 10",
+      "topics": "I02",
+      "sha256": "bad363284619cf512a6771474d305d0acf67cec4411dfbad4c113e4002a9dcdc",
+      "math": [
+        "$X$",
+        "$Y$",
+        "$X$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "apartments-data",
+      "source": "11-12",
+      "topics": "I03",
+      "sha256": "b7bd4d3144ce0f3b07723d05c1ec2ba22bb515840584412acddeeec207ef7846",
+      "math": [],
+      "table_values": [
+        "Altitude (m)",
+        "Year",
+        "Rooms",
+        "Area (m\u00b2)",
+        "Price",
+        "Price/m\u00b2",
+        "City",
+        "---",
+        "---",
+        "---",
+        "---",
+        "---",
+        "---",
+        "---",
+        "1E+1",
+        "2005",
+        "2",
+        "5E+1",
+        "500,000",
+        "10,000",
+        "NY",
+        "125",
+        "1998",
+        "1",
+        "45",
+        "600,000",
+        "13,000",
+        "SF"
+      ]
+    },
+    {
+      "id": "altitude-rule",
+      "source": "13",
+      "topics": "I03",
+      "sha256": "c5156dd414fcfd912e85fd1818ac60e5afba7d7abc4986014fad0658131a94ef",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "city-thresholds",
+      "source": "14-15",
+      "topics": "I03",
+      "sha256": "7a51801fdbd88813fe28ff2c0759d39f3d49df49f53b4118b774075856426969",
+      "math": [
+        "$158/250=63.2\\%$",
+        "$204/250=81.6\\%$"
+      ],
+      "table_values": [
+        "Rule",
+        "Predicted city",
+        "Actual NY",
+        "Actual SF",
+        "---",
+        "---",
+        "---:",
+        "---:",
+        "73 m",
+        "SF",
+        "0",
+        "47",
+        "73 m",
+        "NY",
+        "111",
+        "92",
+        "28 m",
+        "SF",
+        "6",
+        "99",
+        "28 m",
+        "NY",
+        "105",
+        "4E+1"
+      ]
+    },
+    {
+      "id": "city-features",
+      "source": "16",
+      "topics": "I03",
+      "sha256": "72758a1cd3d5ecbc3bdd42088a9b248bc58c79d7449324e32933af1225134fde",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "city-shallow-tree",
+      "source": "17",
+      "topics": "I03",
+      "sha256": "a4dee38348fc209fb17ce51ce5bd77d3bcf359922b373f78f38b625c64bbc42f",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "city-deep-tree",
+      "source": "18",
+      "topics": "I03",
+      "sha256": "19bd9f190ce911be0df9fc0ca1ad88ee9d3cdc21431b1573f0ba615e9e98d62f",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "city-generalization",
+      "source": "19-20",
+      "topics": "I03",
+      "sha256": "46a1c3e6585b29af1063a8e640ec34618ef0ff1d8f2298f12efd35acd58d47a6",
+      "math": [
+        "$$\\operatorname{accuracy}=\\frac{217}{242}\\approx89.7\\%.$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "data-table",
+      "source": "21-23",
+      "topics": "I04",
+      "sha256": "51cab79a7222e41c1d94cf9bf1b64a16a61c04d5089d0ccebc3a7d578defa770",
+      "math": [],
+      "table_values": [
+        "Size (ft\u00b2)",
+        "Bedrooms",
+        "Floors",
+        "Age",
+        "Price (USD 1000)",
+        "---",
+        "---",
+        "---",
+        "---",
+        "---",
+        "2104",
+        "5",
+        "1",
+        "45",
+        "4.6E+2",
+        "1416",
+        "3",
+        "2",
+        "4E+1",
+        "232",
+        "1534",
+        "3",
+        "2",
+        "3E+1",
+        "315",
+        "852",
+        "2",
+        "1",
+        "36",
+        "178"
+      ]
+    },
+    {
+      "id": "model-parameters",
+      "source": "24-25",
+      "topics": "I04",
+      "sha256": "80f6c25d9abf8d43c47d2f73a2565e39a9c317eb6d70d3ca33a936dd59251355",
+      "math": [
+        "$$f_\\theta:\\mathbb R^Q\\longrightarrow\\mathbb R.$$",
+        "$\\theta$",
+        "$N$",
+        "$(x_i,y_i)$",
+        "$\\hat\\theta$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "response-types",
+      "source": "26-27",
+      "topics": "I05",
+      "sha256": "c881687eb69920057558a38bb28eb27e2e56a73bc65360882c88bc5ae149ca11",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "algorithm-map",
+      "source": "28",
+      "topics": "I05",
+      "sha256": "eeff778cc8db1aa47b40caaff9514c9c8638c7b7d703672a3ccc6b34c69c53e7",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "house-question",
+      "source": "29-31",
+      "topics": "I06",
+      "sha256": "35e1bc0880176f8aabacb8fb8dff774fb283376b23dce81498b0a3b2f230e2ed",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "house-models",
+      "source": "30-31",
+      "topics": "I06",
+      "sha256": "671dd34a20fd9e79556a5cf461468ce73b8f1287fd0288db669c9a0dbbe28b2e",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "model-families",
+      "source": "32",
+      "topics": "I06",
+      "sha256": "ee26f07ca89cc8eeb3305b4bbb4287357a795cbdfb32b72c8677e12f271ad772",
+      "math": [
+        "$$f_\\theta(x)=\\theta_0+\\theta_1x+\\theta_2x^2,$$",
+        "$$f_\\theta(x)=\\theta_0+\\theta_1x+\\theta_2x^2+\\theta_3x^3,$$",
+        "$$f_\\theta(x)=\\theta_0+\\theta_1\\sqrt{x},\\qquad x\\geq0.$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "shape-illustrations",
+      "source": "32",
+      "topics": "I06",
+      "sha256": "468f96842555bfbccca433bd1a19a554a283e491a8e28eecf54a6f7553163438",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "under-overfit",
+      "source": "33-34",
+      "topics": "I06",
+      "sha256": "1cb9d146622c409ab4729f2894532fd81f4db06eaf07e1bab9fd0f360769cf27",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "fit-discussion",
+      "source": "35",
+      "topics": "I06",
+      "sha256": "4fe0032471462565a1699d5e6c9f3cf346a145b36051d26987a174ce47241e03",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "training-loss",
+      "source": "36-37",
+      "topics": "I07",
+      "sha256": "8edbd601a811b1055043ba6e409cffecd241e0191824c811535a9fdb66ef0f68",
+      "math": [
+        "$c$",
+        "$$J_{\\mathrm{train}}(\\theta)=\\frac1{N_{\\mathrm{train}}}\\sum_{i\\in\\mathrm{train}}c(f_\\theta(x_i),y_i).$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "three-splits",
+      "source": "38",
+      "topics": "I07",
+      "sha256": "a00b18dc71eac6982780627759db8ed6952b67d2a9d7909d2aa578240599d9e8",
+      "math": [
+        "$$J_S=\\frac1{N_S}\\sum_{i\\in S}c(f_{\\hat\\theta}(x_i),y_i),\\quad S\\in\\{\\mathrm{train,val,test}\\}.$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "split-records",
+      "source": "38",
+      "topics": "I07",
+      "sha256": "e44b8c29d355e54966277be15dc9617192fd6bd60ca698f9a48c6135f64bb9ac",
+      "math": [],
+      "table_values": [
+        "Size (ft\u00b2)",
+        "Price (USD 1000)",
+        "Size (ft\u00b2)",
+        "Price (USD 1000)",
+        "---",
+        "---",
+        "---",
+        "---",
+        "2104",
+        "4E+2",
+        "3E+3",
+        "5.4E+2",
+        "1.6E+3",
+        "3.3E+2",
+        "1985",
+        "3E+2",
+        "2.4E+3",
+        "369",
+        "1534",
+        "315",
+        "1416",
+        "232",
+        "1427",
+        "199"
+      ]
+    },
+    {
+      "id": "validation-curves",
+      "source": "39",
+      "topics": "I07",
+      "sha256": "1f45322b7109fcc68fcf0190f7a47aa6d755e34d1c72e820933914f1bb67fba4",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "low-error-question",
+      "source": "40",
+      "topics": "I07",
+      "sha256": "b6ab059f49b25342d2e3067131a4c1350d6bcc05c982e42c7b70b7e7187184cd",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "learning-system",
+      "source": "21 41",
+      "topics": "I08",
+      "sha256": "58b3cb93fa1ccdfc3e1563ddc7b8df3eb3fef161e4aa979c8587ea1672232134",
+      "math": [],
+      "table_values": []
+    }
+  ],
+  "2": [
+    {
+      "id": "advertising",
+      "source": "1",
+      "topics": "S01",
+      "sha256": "e94673faef1ed8124e6e7dca009c90b17d3a06f444b0ad215e5e2361219565c8",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "statistical-model",
+      "source": "2-3",
+      "topics": "S01",
+      "sha256": "3a6f39f030f9c22e877d729b21aa136519d433bc6ace750872c67202f0acf8dd",
+      "math": [
+        "$X=(X_1,\\ldots,X_p)$",
+        "$$Y=f(X)+\\varepsilon,\\qquad E(\\varepsilon\\mid X)=0.$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "conditional-mean",
+      "source": "4",
+      "topics": "S02",
+      "sha256": "37ebae1a0f61c49c8229a29db95e98321a3e19b3df124e5dedea52bcecb84150",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "regression-function",
+      "source": "5-8",
+      "topics": "S02",
+      "sha256": "cc4c5453650a8bc82c93c7e3c5bf5783916348186b4f713b9c9ca7df345d35ad",
+      "math": [
+        "$$f(x)=E(Y\\mid X=x).$$",
+        "$g(x)$",
+        "$X=x$",
+        "$$E[(Y-g(x))^2\\mid x]=\\operatorname{Var}(Y\\mid x)+(f(x)-g(x))^2.$$",
+        "$g(x)=f(x)$",
+        "$\\sigma^2$",
+        "$x$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "neighborhood-mean",
+      "source": "9-11",
+      "topics": "S03",
+      "sha256": "0708aee82e27047bfa786d26ce2cc65aa70b3e1fa45ea4cde9b85f4189c70258",
+      "math": [
+        "$x$",
+        "$\\mathcal N(x)$",
+        "$$\\hat f(x)=\\operatorname{Ave}\\{y_i:x_i\\in\\mathcal N(x)\\}.$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "neighborhood-figure",
+      "source": "9",
+      "topics": "S03",
+      "sha256": "5a7fa8b00315e341f7cbf5b1c15cde5f982898b625a8dd89df446fed463014b3",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "dimensionality",
+      "source": "10-12",
+      "topics": "S03",
+      "sha256": "a9ab37140a4fe8cb3a94fa3403be07a2a4c413b09d0b03ca83d90b0308bfe9a0",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "curse-explanation",
+      "source": "10-12",
+      "topics": "S03",
+      "sha256": "d300803bd780438d526592857ff75d18838abe02df4a4e9f792544e98bc2e1c3",
+      "math": [
+        "$\\ell$",
+        "$\\ell^p$",
+        "$v$",
+        "$v^{1/p}$",
+        "$p$",
+        "$p\\leq4$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "parametric-linear",
+      "source": "13-14",
+      "topics": "S04",
+      "sha256": "f458c3ff6ae66a4b2e690ad069954ba0f51cae650eddd0e5f41599859b44a0bc",
+      "math": [
+        "$$f_L(x)=\\beta_0+\\beta_1x_1+\\cdots+\\beta_px_p.$$",
+        "$p+1$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "linear-fit",
+      "source": "14",
+      "topics": "S04",
+      "sha256": "7c3268f00b7f984f1fc860666fdc2a7686632d964cda92cafe2927bfb7a7f88d",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "quadratic-fit",
+      "source": "14",
+      "topics": "S04",
+      "sha256": "d8c00949a6b9dc8660b141d4b646a7da780697dafa96286e330cd0abff5e25e9",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "income-truth",
+      "source": "15",
+      "topics": "S04",
+      "sha256": "9333bd9a3b5901eacb17f61a72c5ee09f36980eaff2ccfbf19aa581f1bf32803",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "income-linear",
+      "source": "16",
+      "topics": "S04",
+      "sha256": "250369abc15e09690a0a8e69d7d0c3380589dc10417c17f48b75a3a6f6e5e3d6",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "income-smooth",
+      "source": "17",
+      "topics": "S04",
+      "sha256": "cd01d7b5edffb69ae473e93b37c99bc58779e75028ca1e3de525bd0657977507",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "income-interpolating",
+      "source": "18",
+      "topics": "S04",
+      "sha256": "9901e652b4acd7e9351ea2ffb98b6d5edab630114311f7543bf106051d1fb5cf",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "flexibility-choices",
+      "source": "19-21",
+      "topics": "S05",
+      "sha256": "87eb600b882d67c20dd53563589e78f5effa86c6a8144f7975b78107fec01f69",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "interpretability",
+      "source": "22",
+      "topics": "S05",
+      "sha256": "4bb405ee21f60edc2c1b0f3e25b49f8b46eee5296698e222a9811892686bb113",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "train-test-mse",
+      "source": "23",
+      "topics": "S06",
+      "sha256": "b932e7986440bf66ed18c8a5f95e91525ff210bbb3651cd52457ab4ae6b00c74",
+      "math": [
+        "$\\hat f$",
+        "$$\\mathrm{MSE}_{\\rm train}=\\frac1n\\sum_{i=1}^n(y_i-\\hat f(x_i))^2.$$",
+        "$m$",
+        "$$\\mathrm{MSE}_{\\rm test}=\\frac1m\\sum_{i=1}^m(y_i^{\\rm test}-\\hat f(x_i^{\\rm test}))^2.$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "risk-curved",
+      "source": "24",
+      "topics": "S06",
+      "sha256": "73e44c1b81d0c3d291e1b8e082bdb3d4238c60011edb49ac972f9fe06d3a346f",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "risk-linear",
+      "source": "25",
+      "topics": "S06",
+      "sha256": "f6bd5ee5852086be6c3eb95fb30d338ca67cfb674376b7e0578e473d1c0684e0",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "risk-wiggly",
+      "source": "26",
+      "topics": "S06",
+      "sha256": "84cd78d0fad568f906c4239827c857099bf3a81f7ab3ecc362967efbe99f6bd5",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "bias-variance",
+      "source": "27",
+      "topics": "S07",
+      "sha256": "d5d62b9f276961e9e439d5255837465bc5e4b9fe093a6a0d803f52cc8067af93",
+      "math": [
+        "$x_0$",
+        "$Y_0$",
+        "$$\\begin{aligned}E[(Y_0-\\hat f(x_0))^2]&=\\operatorname{Var}_{\\rm train}(\\hat f(x_0))\\\\&\\quad+[E_{\\rm train}\\hat f(x_0)-f(x_0)]^2+\\sigma^2(x_0).\\end{aligned}$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "bias-variance-cases",
+      "source": "28",
+      "topics": "S07",
+      "sha256": "425dc2932a89b2ff429badab4a5889e49e77644c1b0f11e3009ab78391d86cf1",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "class-probabilities",
+      "source": "29-30",
+      "topics": "S08",
+      "sha256": "d27d0a8ca29fecfa769e6d60145c0b74b1609a78767b461475fed6b7fcb103bd",
+      "math": [
+        "$Y\\in\\mathcal C=\\{1,\\ldots,K\\}$",
+        "$$p_k(x)=P(Y=k\\mid X=x),\\qquad\\sum_{k=1}^Kp_k(x)=1.$$",
+        "$p_k(x)$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "bayes-probability",
+      "source": "30",
+      "topics": "S08",
+      "sha256": "91a823d36766c7f0d16e6e3f945bf47e7bec6406eb2bcd2cb17f73c6b8380343",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "classification-error",
+      "source": "32-33",
+      "topics": "S08",
+      "sha256": "cf4c34500d4b2b39824a4cb2af1bc7bc8b14e98a41a5034f049f94c78ffdb2ba",
+      "math": [
+        "$k$",
+        "$x$",
+        "$1-p_k(x)$",
+        "$$\\operatorname{error}_{\\rm train}=\\frac1n\\sum_{i=1}^n I\\{y_i\\ne\\hat y_i\\}.$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "knn-rule",
+      "source": "31 35-37",
+      "topics": "S09",
+      "sha256": "c466281716ca3afb18b6ed4ba541969d18ddd457bf6da643073a0ba58aedcd36",
+      "math": [
+        "$K$",
+        "$\\mathcal N_K(x)$",
+        "$$\\hat p_j(x)=\\frac1K\\sum_{i\\in\\mathcal N_K(x)}I(y_i=j).$$",
+        "$K$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "knn-probability",
+      "source": "31",
+      "topics": "S09",
+      "sha256": "aefe8bb00cfcc31957b24530bb7015c87a9e8ef9489397543f435cfeace24e32",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "bayes-boundary",
+      "source": "34",
+      "topics": "S09",
+      "sha256": "157c61556d964646bbbac4979ad80541b762f988506c0161037a2497dd603214",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "knn-ten",
+      "source": "35",
+      "topics": "S09",
+      "sha256": "501df7820b013bd056d53ea772b73459f0212659d356c01e417c2db048e925bc",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "knn-extremes",
+      "source": "36",
+      "topics": "S09",
+      "sha256": "a01e9a093443ac9ae271029c811feafc996034c317b11d3144dc3058e1281671",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "knn-errors",
+      "source": "37",
+      "topics": "S09",
+      "sha256": "47e738f4a119e4a6ac5cef658c9368427a550f40b7a934df52269a39aaa62758",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "computing-foundations",
+      "source": "1-37",
+      "topics": "S10",
+      "sha256": "4424e23cb78ae68ab6d48ccd0c96124ed6b1445a2b65ae7e605f05fd4f829843",
+      "math": [],
+      "table_values": []
+    }
+  ],
+  "3": [
+    {
+      "id": "linear-route",
+      "source": "1-4",
+      "topics": "L01",
+      "sha256": "4e9158cde0118d570ca2239a40a16705c9738dd02190cb0ff38501bbb15eacf3",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "linear-approximation",
+      "source": "3",
+      "topics": "L01",
+      "sha256": "395095c47c785bca316927e804a1767b2f46f4410be06cdbe10b03aa590bccc1",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "regression-advertising",
+      "source": "5",
+      "topics": "L01",
+      "sha256": "415eca5183aeead4b17da144093fb3827d32b2615c86f8cd6c686aa472db5f6a",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "simple-model",
+      "source": "6",
+      "topics": "L02",
+      "sha256": "a1ded9775b97ba2407ac83031e7071f076361d23d488eac951486beb7235415f",
+      "math": [
+        "$$Y=\\beta_0+\\beta_1X+\\varepsilon,\\qquad E(\\varepsilon\\mid X)=0.$$",
+        "$\\hat y=\\hat\\beta_0+\\hat\\beta_1x$",
+        "$x=0$",
+        "$x$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "least-squares",
+      "source": "7-9",
+      "topics": "L02",
+      "sha256": "885e5f908e3962f1a41211fb5c7d3f02fdb18cd84b28e84e1f2cfc82f0f8717e",
+      "math": [
+        "$e_i=y_i-\\hat\\beta_0-\\hat\\beta_1x_i$",
+        "$$\\operatorname{RSS}=\\sum_{i=1}^ne_i^2.$$",
+        "$S_{xx}=\\sum_i(x_i-\\bar x)^2>0$",
+        "$$\\hat\\beta_1=\\frac{\\sum_i(x_i-\\bar x)(y_i-\\bar y)}{S_{xx}},\\qquad\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x.$$",
+        "$(\\bar x,\\bar y)$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "simple-residuals",
+      "source": "10",
+      "topics": "L02",
+      "sha256": "65d29d18cf0a698fa1033313ca3b3cdf871910c63f429269ff477d02486724a3",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "normal-equations",
+      "source": "7-9 30",
+      "topics": "L02",
+      "sha256": "9a8fbf6bfdbd17466be699692ba4c95975b1eceb590a89917cd3c25df0eaa878",
+      "math": [
+        "$X$",
+        "$$\\operatorname{RSS}(b)=(y-Xb)^T(y-Xb),$$",
+        "$$\\nabla_b\\operatorname{RSS}=-2X^T(y-Xb)=0.$$",
+        "$X$",
+        "$$\\hat\\beta=(X^TX)^{-1}X^Ty,\\quad \\hat y=H y,\\quad H=X(X^TX)^{-1}X^T.$$",
+        "$X^T(y-\\hat y)=0$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "rss-example",
+      "source": "7-9",
+      "topics": "L02",
+      "sha256": "3b058264e7a2a33ff2ec000500218c3600b6825adaafc094712ed766c26f82d1",
+      "math": [
+        "$x=(1,2,3)$",
+        "$y=(1,2,2.5)$",
+        "$$\\hat\\beta_0=\\frac13,\\qquad\\hat\\beta_1=\\frac34,$$",
+        "$$\\hat y=\\left(\\frac{13}{12},\\frac{11}{6},\\frac{31}{12}\\right),\\quad e=\\left(-\\frac1{12},\\frac16,-\\frac1{12}\\right).$$",
+        "$\\sum e_i=\\sum x_ie_i=0$",
+        "$\\operatorname{RSS}=1/24$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "standard-errors",
+      "source": "11-12",
+      "topics": "L03",
+      "sha256": "ba8e8d4f64f72bb81d100ed5ea4c904c3f1a90973ae4c2c9d66ad5d47fded3e8",
+      "math": [
+        "$x_i$",
+        "$\\sigma^2$",
+        "$$\\operatorname{Var}(\\hat\\beta_1)=\\frac{\\sigma^2}{S_{xx}},\\qquad\\operatorname{Var}(\\hat\\beta_0)=\\sigma^2\\left(\\frac1n+\\frac{\\bar x^2}{S_{xx}}\\right).$$",
+        "$\\sigma^2$",
+        "$s^2=\\operatorname{RSS}/(n-2)$",
+        "$t$",
+        "$\\operatorname{Cov}(\\hat\\beta\\mid X)=\\sigma^2(X^TX)^{-1}$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "confidence-intervals",
+      "source": "13-14",
+      "topics": "L03",
+      "sha256": "cd595cbb823b1934b57d4e338218bdae6f43a72423ed5a92f1a59d9a44f33a62",
+      "math": [
+        "$\\hat\\beta_j\\pm2\\operatorname{SE}(\\hat\\beta_j)$",
+        "$$\\hat\\beta_j\\pm t_{n-2,\\,0.975}\\operatorname{SE}(\\hat\\beta_j).$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "slope-test",
+      "source": "15-17",
+      "topics": "L03",
+      "sha256": "6a4b27249ebd79e7d501b169d527b49b1392a7b4df7d9c4f395fbae2291a375e",
+      "math": [
+        "$H_0:\\beta_1=0$",
+        "$H_A:\\beta_1\\ne0$",
+        "$$t=\\frac{\\hat\\beta_1}{\\operatorname{SE}(\\hat\\beta_1)}.$$",
+        "$t_{n-2}$",
+        "$2P(t_{n-2}\\geq|t_{\\rm obs}|)$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "tv-table",
+      "source": "18",
+      "topics": "L03",
+      "sha256": "75b523f7748be95af204aea1eac9b39e39a9e12b66acdc8be2b29fe374a467be",
+      "math": [],
+      "table_values": [
+        "Term",
+        "Estimate",
+        "SE",
+        "t",
+        "p",
+        "---",
+        "---",
+        "---",
+        "---",
+        "---",
+        "Intercept",
+        "7.0325",
+        "0.4578",
+        "15.36",
+        "<0.0001",
+        "TV",
+        "0.0475",
+        "0.0027",
+        "17.67",
+        "<0.0001"
+      ]
+    },
+    {
+      "id": "rse-rsquared",
+      "source": "19-21",
+      "topics": "L04",
+      "sha256": "741eb856f51c941433a2a76bfc5d0cdca92a86ae06daaf32a8398ceb31713be0",
+      "math": [
+        "$$\\operatorname{RSE}=\\sqrt{\\frac{\\operatorname{RSS}}{n-2}},\\quad\\operatorname{TSS}=\\sum_i(y_i-\\bar y)^2,$$",
+        "$$R^2=1-\\frac{\\operatorname{RSS}}{\\operatorname{TSS}}.$$",
+        "$R^2$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "correlation",
+      "source": "21-22",
+      "topics": "L04",
+      "sha256": "b46ea23634513f3e2467f681a71b44f567b4dea0b44d6318ab88ce82b2ad426b",
+      "math": [
+        "$$r=\\frac{\\sum_i(x_i-\\bar x)(y_i-\\bar y)}{\\sqrt{\\sum_i(x_i-\\bar x)^2\\sum_i(y_i-\\bar y)^2}}.$$",
+        "$R^2=r^2$",
+        "$R^2=0.612$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "multiple-model",
+      "source": "23-24 30",
+      "topics": "L05",
+      "sha256": "042a3f999719af003aa63505038bbb430628ec7cd7a3fecbab1443dabea3e7a6",
+      "math": [
+        "$$Y=\\beta_0+\\sum_{j=1}^p\\beta_jX_j+\\varepsilon.$$",
+        "$\\sum_i(y_i-\\beta_0-\\sum_j\\beta_jx_{ij})^2$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "conditional-examples",
+      "source": "25-29",
+      "topics": "L05",
+      "sha256": "aa5561a4fe12e91b0ad006ec024166971924da54d7c0a5aeca385f3244190b72",
+      "math": [
+        "$W$",
+        "$H$",
+        "$$\\hat Y=b_0+0.50W-0.10H.$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "regression-plane",
+      "source": "31",
+      "topics": "L05",
+      "sha256": "b89a3ab321f40a855c047d5406fc45ca75b810aad457ba092677c6fe875368d5",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "multiple-table",
+      "source": "32",
+      "topics": "L05",
+      "sha256": "308704caabb11e02f781120ac63b825757ed3f34b053976af5d7d9a7b4ba68b7",
+      "math": [],
+      "table_values": [
+        "Term",
+        "Estimate",
+        "SE",
+        "t",
+        "p",
+        "---",
+        "---",
+        "---",
+        "---",
+        "---",
+        "Intercept",
+        "2.939",
+        "0.3119",
+        "9.42",
+        "<0.0001",
+        "TV",
+        "0.046",
+        "0.0014",
+        "32.81",
+        "<0.0001",
+        "radio",
+        "0.189",
+        "0.0086",
+        "21.89",
+        "<0.0001",
+        "newspaper",
+        "-0.001",
+        "0.0059",
+        "-0.18",
+        "0.8599"
+      ]
+    },
+    {
+      "id": "advertising-correlations",
+      "source": "32",
+      "topics": "L05",
+      "sha256": "e650bf87c4883978a977b0915a895a763c998182bde4daaa98ec0813a9837374",
+      "math": [],
+      "table_values": [
+        "",
+        "TV",
+        "radio",
+        "newspaper",
+        "sales",
+        "---",
+        "---",
+        "---",
+        "---",
+        "---",
+        "TV",
+        "1",
+        "0.0548",
+        "0.0567",
+        "0.7822",
+        "radio",
+        "0.0548",
+        "1",
+        "0.3541",
+        "0.5762",
+        "newspaper",
+        "0.0567",
+        "0.3541",
+        "1",
+        "0.2283",
+        "sales",
+        "0.7822",
+        "0.5762",
+        "0.2283",
+        "1"
+      ]
+    },
+    {
+      "id": "four-questions",
+      "source": "33-36",
+      "topics": "L06",
+      "sha256": "014763fa1bfa0b1ffc89d4ab928908d561c78c623b6dfa36e52f02de2c86e1d2",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "global-f",
+      "source": "37",
+      "topics": "L06",
+      "sha256": "3b8572ee266d170ebd91466cdb5b99ab069c9b39b6eae5fe6e100b18fac01df4",
+      "math": [
+        "$H_0:\\beta_1=\\cdots=\\beta_p=0$",
+        "$$F=\\frac{(\\operatorname{TSS}-\\operatorname{RSS})/p}{\\operatorname{RSS}/(n-p-1)}.$$",
+        "$F_{p,n-p-1}$",
+        "$R^2=0.897$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "model-selection-preview",
+      "source": "38-42",
+      "topics": "L06",
+      "sha256": "9fa5cff4d7903c0ef39431d41d72959e79ec2b322ce23bf8d0bbe5e2bb376df2",
+      "math": [
+        "$2^p$",
+        "$p=40$",
+        "$R^2$",
+        "$C_p$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "qualitative-variables",
+      "source": "43-45",
+      "topics": "L07",
+      "sha256": "41859b2cb9e79aa0be24f030193aaa1ce884c72f0ebd4d1489b1c6336e78b6d6",
+      "math": [
+        "$D=1$",
+        "$D=0$",
+        "$$Y=\\beta_0+\\beta_1D+\\varepsilon.$$",
+        "$\\beta_0$",
+        "$\\beta_0+\\beta_1$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "credit-matrix",
+      "source": "44",
+      "topics": "L07",
+      "sha256": "ca26fe04943890b8c77a8dfc34cd536b3426ffe9cc21ec269e4267ec11c41f17",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "credit-gender",
+      "source": "46",
+      "topics": "L07",
+      "sha256": "a3b83c5bcbe2503a459236ae3fe91c51da0011a983bd6f20109546544d2d8ef9",
+      "math": [],
+      "table_values": [
+        "Term",
+        "Estimate",
+        "SE",
+        "t",
+        "p",
+        "---",
+        "---",
+        "---",
+        "---",
+        "---",
+        "Intercept",
+        "509.8",
+        "33.13",
+        "15.389",
+        "<0.0001",
+        "genderFemale",
+        "19.73",
+        "46.05",
+        "0.429",
+        "0.669"
+      ]
+    },
+    {
+      "id": "three-levels",
+      "source": "47-49",
+      "topics": "L07",
+      "sha256": "5cb4223d1c0823c2cc3d64d0a3af5905e9499ed333c7b047d519dcebe729d793",
+      "math": [
+        "$D_A=1$",
+        "$D_C=1$",
+        "$$Y=\\beta_0+\\beta_AD_A+\\beta_CD_C+\\varepsilon.$$"
+      ],
+      "table_values": [
+        "Term",
+        "Estimate",
+        "SE",
+        "t",
+        "p",
+        "---",
+        "---:",
+        "---:",
+        "---:",
+        "---:",
+        "Intercept",
+        "531",
+        "46.32",
+        "11.464",
+        "<0.0001",
+        "Asian",
+        "-18.69",
+        "65.02",
+        "-0.287",
+        "0.774",
+        "Caucasian",
+        "-12.5",
+        "56.68",
+        "-0.221",
+        "0.826"
+      ]
+    },
+    {
+      "id": "interaction-model",
+      "source": "50-53",
+      "topics": "L08",
+      "sha256": "30927cca7bd612ef9bc3081e63c839df9fbbdbe774b4f4f5365ac827be5c15da",
+      "math": [
+        "$T$",
+        "$R$",
+        "$$Y=\\beta_0+\\beta_1T+\\beta_2R+\\beta_3TR+\\varepsilon.$$",
+        "$R$",
+        "$\\beta_1+\\beta_3R$",
+        "$T$",
+        "$\\beta_2+\\beta_3T$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "advertising-interaction",
+      "source": "52",
+      "topics": "L08",
+      "sha256": "e6ba42e7b256913227876b6def721b414a243df3c57ad3854c0b21554cc1bdc1",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "interaction-table",
+      "source": "53-55",
+      "topics": "L08",
+      "sha256": "2c170490578d5625125fad2b43589f1d1c88e784f0b8d32a26ad39067161c1b7",
+      "math": [
+        "$R^2$",
+        "$(.968-.897)/(1-.897)\\approx69\\%$"
+      ],
+      "table_values": [
+        "Term",
+        "Estimate",
+        "SE",
+        "t",
+        "p",
+        "---",
+        "---",
+        "---",
+        "---",
+        "---",
+        "Intercept",
+        "6.7502",
+        "0.248",
+        "27.23",
+        "<0.0001",
+        "TV",
+        "0.0191",
+        "0.002",
+        "12.7",
+        "<0.0001",
+        "radio",
+        "0.0289",
+        "0.009",
+        "3.24",
+        "0.0014",
+        "TV \u00d7 radio",
+        "0.0011",
+        "0",
+        "20.73",
+        "<0.0001"
+      ]
+    },
+    {
+      "id": "interaction-interpretation",
+      "source": "54-57",
+      "topics": "L08",
+      "sha256": "d212fada00f73ffa501ba4d32cb883c85fd08ab47c1e84410aa04f5eceea7a99",
+      "math": [
+        "$19+1.1R$",
+        "$29+1.1T$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "indicator-interaction",
+      "source": "58-59",
+      "topics": "L08",
+      "sha256": "bf0031205abb09bcddb666827c9c0a2d37da35437eae523f8fe3dfc29ace2a12",
+      "math": [
+        "$S$",
+        "$I$",
+        "$$E(Y\\mid I,S)=\\beta_0+\\beta_1I+\\beta_2S.$$",
+        "$$E(Y\\mid I,S)=\\beta_0+\\beta_1I+\\beta_2S+\\beta_3IS.$$",
+        "$\\beta_2$",
+        "$\\beta_2+\\beta_3I$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "credit-interaction",
+      "source": "60",
+      "topics": "L08",
+      "sha256": "cea858fef187ddc07b035ff3ea61453951ab3211e67422d177291f2ff886467b",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "auto-polynomial",
+      "source": "61",
+      "topics": "L09",
+      "sha256": "fd06a1dd88427fb13e03e9bd47a52cdd7520b7273450489269fe32eb54e8d3e6",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "quadratic-auto",
+      "source": "62",
+      "topics": "L09",
+      "sha256": "662d443d3e5ed267568420183ed8160b1cac381d8e1a3b786e63d69c10230dd6",
+      "math": [
+        "$$\\operatorname{mpg}=\\beta_0+\\beta_1h+\\beta_2h^2+\\varepsilon.$$",
+        "$\\beta_1+2\\beta_2h$"
+      ],
+      "table_values": [
+        "Term",
+        "Estimate",
+        "SE",
+        "t",
+        "p",
+        "---",
+        "---:",
+        "---:",
+        "---:",
+        "---:",
+        "Intercept",
+        "56.9001",
+        "1.8004",
+        "31.6",
+        "<0.0001",
+        "horsepower",
+        "-0.4662",
+        "0.0311",
+        "-15",
+        "<0.0001",
+        "horsepower\u00b2",
+        "0.0012",
+        "0.0001",
+        "10.1",
+        "<0.0001"
+      ]
+    },
+    {
+      "id": "regression-diagnostics",
+      "source": "63",
+      "topics": "L09",
+      "sha256": "98dd89e0b121691875afb596feb7253f64d51fd8034016454e356195a9c68663",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "regression-lab",
+      "source": "64",
+      "topics": "L10",
+      "sha256": "d98c2b346e5e9196c8a2882e799e5a0998257fb85bc4a64d739f4bc300dcffea",
+      "math": [
+        "$X$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "linear-next",
+      "source": "64",
+      "topics": "L10",
+      "sha256": "ad41044c2fc715c1b759401dc807af0ed771d446cd83951e8bb85aa81fb93825",
+      "math": [],
+      "table_values": []
+    }
+  ],
+  "4": [
+    {
+      "id": "classification-route",
+      "source": "1-2",
+      "topics": "C01",
+      "sha256": "ea7126dfdbed684b12d203db369374dc62e84aeb787e22a27cf49ae1226345a8",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "default-case",
+      "source": "3",
+      "topics": "C01",
+      "sha256": "ead4fe039e434ff642a98dad993db019177eb0bab3de1ada27b30384f10fc2e3",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "binary-ols",
+      "source": "4-6",
+      "topics": "C01",
+      "sha256": "213a0a05812e53fca215e3a4a215ea9b063ce88ab3b849fd696909c91bb11f6b",
+      "math": [
+        "$Y\\in\\{0,1\\}$",
+        "$E(Y\\mid X=x)=P(Y=1\\mid X=x)$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "linear-logistic",
+      "source": "7 12",
+      "topics": "C01",
+      "sha256": "48488c2536d73304ba3d369f20c70728566fd2b6a4126482998eba1b6d1b5fcc",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "unordered-labels",
+      "source": "8-9",
+      "topics": "C01",
+      "sha256": "7a37de11d28e38be36ee9131a01e4ec873ba2e8b672c989e366ad6c577c0744d",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "logistic-link",
+      "source": "10-11",
+      "topics": "C02",
+      "sha256": "97e18b33992f28a8e48f51639d9457b870a8e8f34adb8c487de77327319139b9",
+      "math": [
+        "$p(x)=P(Y=1\\mid X=x)$",
+        "$\\eta=\\beta_0+\\beta_1x$",
+        "$$p(x)=\\frac{e^\\eta}{1+e^\\eta},\\qquad\\frac{p(x)}{1-p(x)}=e^\\eta,$$",
+        "$$\\log\\frac{p(x)}{1-p(x)}=\\eta.$$",
+        "$x$",
+        "$e^{\\beta_1}$",
+        "$p$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "logistic-likelihood",
+      "source": "13-14",
+      "topics": "C02",
+      "sha256": "860c94853208a4eed5440c97ca1035a12e7679f9ea416caf9ad68a20878c8ecf",
+      "math": [
+        "$$L(\\beta)=\\prod_i p_i^{y_i}(1-p_i)^{1-y_i},$$",
+        "$$\\ell(\\beta)=\\sum_i[y_i\\eta_i-\\log(1+e^{\\eta_i})].$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "default-logit",
+      "source": "14-16",
+      "topics": "C02",
+      "sha256": "00876c5be86dbc8761cacea20673b231f817c663d1b0f9af888d47cb467f8a53",
+      "math": [],
+      "table_values": [
+        "Term",
+        "Estimate",
+        "SE",
+        "z",
+        "p",
+        "---",
+        "---",
+        "---",
+        "---",
+        "---",
+        "Intercept",
+        "-10.6513",
+        "0.3612",
+        "-29.5",
+        "<0.0001",
+        "balance",
+        "0.0055",
+        "0.0002",
+        "24.9",
+        "<0.0001"
+      ]
+    },
+    {
+      "id": "student-logit",
+      "source": "17-18",
+      "topics": "C03",
+      "sha256": "b02767aa2f1a9c3e35afa53211f29356b9b03ba4d77ef1c76094bf9bc678fc4a",
+      "math": [],
+      "table_values": [
+        "Term",
+        "Estimate",
+        "SE",
+        "z",
+        "p",
+        "---",
+        "---",
+        "---",
+        "---",
+        "---",
+        "Intercept",
+        "-3.5041",
+        "0.0707",
+        "-49.55",
+        "<0.0001",
+        "studentYes",
+        "0.4049",
+        "0.115",
+        "3.52",
+        "0.0004"
+      ]
+    },
+    {
+      "id": "multiple-logit",
+      "source": "19",
+      "topics": "C03",
+      "sha256": "af5691dbd05e5885d4e660c51cc450d5f09e8cedfc98c5fac7118aa433bc3bfc",
+      "math": [
+        "$$\\log\\frac{p(x)}{1-p(x)}=\\beta_0+\\beta_1\\,\\mathrm{balance}+\\beta_2\\,\\mathrm{income}+\\beta_3\\,\\mathrm{studentYes}.$$"
+      ],
+      "table_values": [
+        "Term",
+        "Estimate",
+        "SE",
+        "z",
+        "p",
+        "---",
+        "---:",
+        "---:",
+        "---:",
+        "---:",
+        "Intercept",
+        "-10.869",
+        "0.4923",
+        "-22.08",
+        "<0.0001",
+        "balance",
+        "0.0057",
+        "0.0002",
+        "24.74",
+        "<0.0001",
+        "income",
+        "0.003",
+        "0.0082",
+        "0.37",
+        "0.7115",
+        "studentYes",
+        "-0.6468",
+        "0.2362",
+        "-2.74",
+        "0.0062"
+      ]
+    },
+    {
+      "id": "confounding",
+      "source": "20",
+      "topics": "C03",
+      "sha256": "700ab71170d1a44e59b3f26e30e67e09b7b6e645a108984823bc0ffa611884cc",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "confounding-meaning",
+      "source": "20",
+      "topics": "C03",
+      "sha256": "ac2981df73238d83b5ec71b921afcefb1967be0b400ac9a45947b75909d6531b",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "heart-design",
+      "source": "21",
+      "topics": "C04",
+      "sha256": "21ea564349361e039fb6478a1e2b48e99d84b55114f2f7e9938a0737ff3c258a",
+      "math": [
+        "$160/462\\approx34.6\\%$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "heart-matrix",
+      "source": "22",
+      "topics": "C04",
+      "sha256": "413b7ece065074d20442814f629305198b3c6a42a550a162de35f92c31cb528d",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "heart-coefficients",
+      "source": "23",
+      "topics": "C04",
+      "sha256": "4444f76f69b59aafea0c8e675a9e6e475ded549a1529507cd3490314b4ee2223",
+      "math": [],
+      "table_values": [
+        "Term",
+        "Estimate",
+        "SE",
+        "z",
+        "p",
+        "---",
+        "---",
+        "---",
+        "---",
+        "---",
+        "Intercept",
+        "-4.1295997",
+        "0.9641558",
+        "-4.283",
+        "0.0000184",
+        "sbp",
+        "0.0057607",
+        "0.0056326",
+        "1.023",
+        "0.30643",
+        "tobacco",
+        "0.0795256",
+        "0.026215",
+        "3.034",
+        "0.00242",
+        "ldl",
+        "0.1847793",
+        "0.0574115",
+        "3.219",
+        "0.00129",
+        "famhistPresent",
+        "0.9391855",
+        "0.2248691",
+        "4.177",
+        "0.0000296",
+        "obesity",
+        "-0.0345434",
+        "0.0291053",
+        "-1.187",
+        "0.23529",
+        "alcohol",
+        "0.0006065",
+        "0.004455",
+        "0.136",
+        "0.89171",
+        "age",
+        "0.0425412",
+        "0.0101749",
+        "4.181",
+        "0.000029"
+      ]
+    },
+    {
+      "id": "case-control-odds",
+      "source": "24",
+      "topics": "C04",
+      "sha256": "997e07947f9d46aa2accb9435f2a3b9d98af8ddb5dfcaf9b46acadeaa196ed30",
+      "math": [
+        "$S$",
+        "$P(S=1\\mid X,Y)=s_Y$",
+        "$$\\frac{P(Y=1\\mid x,S=1)}{P(Y=0\\mid x,S=1)}=\\frac{s_1}{s_0}\\frac{P(Y=1\\mid x)}{P(Y=0\\mid x)}.$$",
+        "$\\log(s_1/s_0)$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "case-control-correction",
+      "source": "24",
+      "topics": "C04",
+      "sha256": "ee81bd51b8e3873007987e590d1a27c979e026a26dc5ab28adbedf171c89be8e",
+      "math": [
+        "$\\pi$",
+        "$\\tilde\\pi$",
+        "$$\\beta_{0,\\rm pop}=\\beta_{0,\\rm sample}+\\operatorname{logit}(\\pi)-\\operatorname{logit}(\\tilde\\pi).$$",
+        "$\\pi\\approx0.05$",
+        "$\\tilde\\pi\\approx0.35$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "control-ratio",
+      "source": "25",
+      "topics": "C04",
+      "sha256": "6931479839cd1a068b215bb5da954646192c9b4bc418cb9abaa05bca8798c903",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "generative-bayes",
+      "source": "26-31",
+      "topics": "C05",
+      "sha256": "3b4fa00802e78c0cc822b2b672ce86483420a3fa3c652144888fd064757a98a1",
+      "math": [
+        "$\\pi_k=P(Y=k)$",
+        "$f_k(x)$",
+        "$$p_k(x)=\\frac{\\pi_k f_k(x)}{\\sum_{\\ell=1}^K\\pi_\\ell f_\\ell(x)}.$$",
+        "$f_k(x)$",
+        "$x$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "prior-boundary",
+      "source": "32-33",
+      "topics": "C05",
+      "sha256": "8410f042b30035dca9a2b71fc8b73d70ddca7b8eb75e4f3aab847f7fbf5779d2",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "lda-univariate",
+      "source": "34-38",
+      "topics": "C06",
+      "sha256": "b79da82da6882d4f66ec3eac12d55838a929d96719b56ec20de951400eaa9898",
+      "math": [
+        "$$f_k(x)=\\frac1{\\sqrt{2\\pi\\sigma^2}}\\exp\\left[-\\frac{(x-\\mu_k)^2}{2\\sigma^2}\\right].$$",
+        "$$\\delta_k(x)=\\frac{x\\mu_k}{\\sigma^2}-\\frac{\\mu_k^2}{2\\sigma^2}+\\log\\pi_k.$$",
+        "$(\\mu_1+\\mu_2)/2$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "gaussian-estimation",
+      "source": "39-40",
+      "topics": "C06",
+      "sha256": "49d65cc847d8483785c437c582fc9919817be7de6de8bf49ee4743187967f396",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "lda-estimates",
+      "source": "41",
+      "topics": "C06",
+      "sha256": "e376b0f01dcfe61da2345d0ffb40edacbb6ebdd1859bfad738a5373a79e0e7ae",
+      "math": [
+        "$n_k$",
+        "$k$",
+        "$$\\hat\\pi_k=\\frac{n_k}{n},\\quad\\hat\\mu_k=\\frac1{n_k}\\sum_{i:y_i=k}x_i,$$",
+        "$$\\hat\\sigma^2=\\frac1{n-K}\\sum_{k=1}^K\\sum_{i:y_i=k}(x_i-\\hat\\mu_k)^2.$$",
+        "$n-K$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "gaussian-surfaces",
+      "source": "42-44",
+      "topics": "C06",
+      "sha256": "e2eb692c8b9c82ddc11381642fd40ac352c0894d7168084cd04cb7446d9fa51c",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "lda-multivariate",
+      "source": "42-44",
+      "topics": "C06",
+      "sha256": "d3cdf27858f7fc0026e36c8a8b46b5c0129629aa23a057a17a4a29a13e5bc538",
+      "math": [
+        "$p$",
+        "$\\Sigma$",
+        "$$f_k(x)=\\frac{\\exp[-\\tfrac12(x-\\mu_k)^T\\Sigma^{-1}(x-\\mu_k)]}{(2\\pi)^{p/2}|\\Sigma|^{1/2}},$$",
+        "$$\\delta_k(x)=x^T\\Sigma^{-1}\\mu_k-\\tfrac12\\mu_k^T\\Sigma^{-1}\\mu_k+\\log\\pi_k.$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "three-class-lda",
+      "source": "45",
+      "topics": "C06",
+      "sha256": "207f886543d8127cf41cb5fe184a81d2a36b199838713ae684714ea952aa2e13",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "iris-data",
+      "source": "46",
+      "topics": "C06",
+      "sha256": "2f42320dff96c4293f9538996ea557950ce4e85bb5d24d373c5c7f492b1c321e",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "discriminant-dimension",
+      "source": "47-49",
+      "topics": "C06",
+      "sha256": "7d4bea8a9e3bf25b26ea97bde0f8c9fac49ff898b4737a1bbadc6baf5d4ddcd9",
+      "math": [
+        "$K$",
+        "$K-1$",
+        "$\\min(p,K-1)$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "iris-discriminants",
+      "source": "49",
+      "topics": "C06",
+      "sha256": "fb30814645e148cf1c0c04361942eaee2f52ca49717eae38c55d693e236574c2",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "lda-posteriors",
+      "source": "50-51",
+      "topics": "C06",
+      "sha256": "e1d253c21a74e582c13c19b94d147074c06ff35c08b8773345d367aa2acbc75e",
+      "math": [
+        "$$\\hat p_k(x)=\\frac{\\exp\\hat\\delta_k(x)}{\\sum_\\ell\\exp\\hat\\delta_\\ell(x)}.$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "default-confusion",
+      "source": "52-55",
+      "topics": "C07",
+      "sha256": "cc5a2c617bbdf39aaf44e1a9b21248ee7f3811108387942262e728c202f023c7",
+      "math": [
+        "$275/10000=2.75\\%$",
+        "$=23/9667\\approx0.24\\%$",
+        "$=252/333\\approx75.7\\%$"
+      ],
+      "table_values": [
+        "Prediction",
+        "Actual no",
+        "Actual yes",
+        "Total",
+        "---",
+        "---:",
+        "---:",
+        "---:",
+        "No",
+        "9644",
+        "252",
+        "9896",
+        "Yes",
+        "23",
+        "81",
+        "104",
+        "Total",
+        "9667",
+        "333",
+        "1E+4"
+      ]
+    },
+    {
+      "id": "error-costs",
+      "source": "56",
+      "topics": "C07",
+      "sha256": "6626f7200f3a491b986ea612770918a7c5ab4ae8b865bbb848a10c7875514758",
+      "math": [
+        "$$p(x)>\\frac{C_{\\rm FP}}{C_{\\rm FP}+C_{\\rm FN}}.$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "threshold-curves",
+      "source": "57",
+      "topics": "C07",
+      "sha256": "2f939fbae85595cf988614ef789d2ad41a46cd77a0a974024fc125b944a87a80",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "roc-curve",
+      "source": "58-59",
+      "topics": "C07",
+      "sha256": "2ecd475e7a7d549969db4dabbf1a213ce1bd228e24f08a14c2817e6137a1f8c6",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "roc-interpretation",
+      "source": "58-59",
+      "topics": "C07",
+      "sha256": "713f3d00700b160858a1fca226d57a0e3e73400d8eb3863bc451e897f34f0cca",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "generative-alternatives",
+      "source": "60-62",
+      "topics": "C08",
+      "sha256": "b2c6740eda4cd4241f9465fa0d1040aba17a6dab900c64e000f98aa445741ff1",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "qda-score",
+      "source": "63",
+      "topics": "C08",
+      "sha256": "cfe9e0d43e4da101e675ac322fa3fdb0754fe46521fdd1c314ee3b95f891f865",
+      "math": [
+        "$\\Sigma_k$",
+        "$$\\delta_k(x)=-\\tfrac12(x-\\mu_k)^T\\Sigma_k^{-1}(x-\\mu_k)-\\tfrac12\\log|\\Sigma_k|+\\log\\pi_k.$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "qda-boundaries",
+      "source": "63",
+      "topics": "C08",
+      "sha256": "dba137eb6e8c152818c91d93ca9489d6bcef8827ab40fc09f826ae74df03db48",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "gaussian-naive-bayes",
+      "source": "64",
+      "topics": "C08",
+      "sha256": "fce5f9cfc9f047f6e430c2deed9f6c4cc56d7e5b53824986eed91c607e5317e4",
+      "math": [
+        "$f_k(x)=\\prod_{j=1}^pf_{kj}(x_j)$",
+        "$\\sigma_{kj}^2$",
+        "$$\\delta_k(x)=\\log\\pi_k-\\frac12\\sum_j\\left[\\log\\sigma_{kj}^2+\\frac{(x_j-\\mu_{kj})^2}{\\sigma_{kj}^2}\\right].$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "logit-versus-lda",
+      "source": "65-70 76-77",
+      "topics": "C08",
+      "sha256": "8befab4d3cf4c329dbc66139937ec2eea50f42f2324df3231b1f54a2f9d92cbc",
+      "math": [
+        "$P(Y\\mid X)$",
+        "$P(X\\mid Y)$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "multinomial-logit",
+      "source": "26-28 71-75",
+      "topics": "C09",
+      "sha256": "da9f52452d24f2e806f8389492a999dc3ad78b48057276fd58148da415998e98",
+      "math": [
+        "$\\eta_k(x)=\\beta_{k0}+x^T\\beta_k$",
+        "$$p_k(x)=\\frac{e^{\\eta_k(x)}}{\\sum_{\\ell=1}^Ke^{\\eta_\\ell(x)}}.$$",
+        "$K-1$",
+        "$\\sum_i\\log p_{y_i}(x_i)$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "mixed-naive-bayes",
+      "source": "78-88",
+      "topics": "C10",
+      "sha256": "0bb39bf89c64a855cc1d670ec0c4e21740fcb4def6e16a7ddf800c1ea10651cb",
+      "math": [
+        "$$P(Y=k\\mid x)\\propto\\pi_k\\prod_jf_{kj}(x_j).$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "naive-bayes-toy",
+      "source": "89",
+      "topics": "C10",
+      "sha256": "ed93eed0bcd4ed94ef0ac88b16d7ac94c825bc75537b4fe9f33a4976d76e8667",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "naive-bayes-normalization",
+      "source": "89-90",
+      "topics": "C10",
+      "sha256": "b6e335bc5e8bf5579e4d0b1c9eab85f428768d44d0d598ed0253da202e91dc75",
+      "math": [
+        "$$a_1=.5(.368)(.484)(.226),\\quad a_2=.5(.030)(.130)(.616).$$",
+        "$p_1=a_1/(a_1+a_2)\\approx.944$",
+        "$p_2\\approx.056$",
+        "$$\\log\\frac{p_k(x)}{p_K(x)}=\\log\\frac{\\pi_k}{\\pi_K}+\\sum_j\\log\\frac{f_{kj}(x_j)}{f_{Kj}(x_j)}.$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "glm-response",
+      "source": "91",
+      "topics": "C11",
+      "sha256": "965a6d0fb1fdfeb55e72dae465fda8d0363e7ab178f12f23e27b0a6ebdc02bdb",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "bike-gaussian-table",
+      "source": "92",
+      "topics": "C11",
+      "sha256": "6f355385699884ea93698a489ac42655cdebf671104d375a78201762f87fbcc8",
+      "math": [],
+      "table_values": [
+        "Term",
+        "Estimate",
+        "SE",
+        "t",
+        "p",
+        "---",
+        "---",
+        "---",
+        "---",
+        "---",
+        "Intercept",
+        "73.6",
+        "5.13",
+        "14.34",
+        "0",
+        "workingday",
+        "1.27",
+        "1.78",
+        "0.71",
+        "0.48",
+        "temp",
+        "157.21",
+        "10.26",
+        "15.32",
+        "0",
+        "cloudy/misty",
+        "-12.89",
+        "1.96",
+        "-6.56",
+        "0",
+        "light rain/snow",
+        "-66.49",
+        "2.97",
+        "-22.43",
+        "0",
+        "heavy rain/snow",
+        "-109.75",
+        "76.67",
+        "-1.43",
+        "0.15"
+      ]
+    },
+    {
+      "id": "bike-linear-effects",
+      "source": "92",
+      "topics": "C11",
+      "sha256": "dba2d0f0654b775030b12f484b59e9946fd14f27f0e0392295c6f162130c9fbb",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "count-problems",
+      "source": "93-95",
+      "topics": "C11",
+      "sha256": "3eb7ed0ebbd2b0b1905ba0372e631c6d9b97583843b4e72ac0da7bb34d397789",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "bike-variance",
+      "source": "93-95",
+      "topics": "C11",
+      "sha256": "b298cea0a607d63f9d66eb41e6f719b705edc08183f6fba0589567c7f4595461",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "poisson-model",
+      "source": "96-98",
+      "topics": "C11",
+      "sha256": "281af4b8060a6df082ab9f96985e8b921b09b35e07d013056f90816ca082c2c3",
+      "math": [
+        "$Y\\mid X=x\\sim\\operatorname{Poisson}(\\lambda(x))$",
+        "$$P(Y=k\\mid x)=\\frac{e^{-\\lambda(x)}\\lambda(x)^k}{k!},\\quad k=0,1,\\ldots,$$",
+        "$$E(Y\\mid x)=\\operatorname{Var}(Y\\mid x)=\\lambda(x).$$",
+        "$\\log\\lambda(x)=\\beta_0+x^T\\beta$",
+        "$\\lambda(x)=e^{\\beta_0+x^T\\beta}>0$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "poisson-table",
+      "source": "99-100",
+      "topics": "C11",
+      "sha256": "71d384fdd2f949344138d66859bf86d20f05d62c130ac4ccacf12c665caaa14a",
+      "math": [],
+      "table_values": [
+        "Term",
+        "Estimate",
+        "SE",
+        "z",
+        "p",
+        "---",
+        "---",
+        "---",
+        "---",
+        "---",
+        "Intercept",
+        "4.12",
+        "0.01",
+        "683.96",
+        "0",
+        "workingday",
+        "0.01",
+        "0",
+        "7.5",
+        "0",
+        "temp",
+        "0.79",
+        "0.01",
+        "68.43",
+        "0",
+        "cloudy/misty",
+        "-0.08",
+        "0",
+        "-34.53",
+        "0",
+        "light rain/snow",
+        "-0.58",
+        "0",
+        "-141.91",
+        "0",
+        "heavy rain/snow",
+        "-0.93",
+        "0.17",
+        "-5.55",
+        "0"
+      ]
+    },
+    {
+      "id": "bike-poisson-effects",
+      "source": "100",
+      "topics": "C11",
+      "sha256": "6e4c83eaab3085d24c7641179c5aa53a51c7d5e5a70c9922cd72d29b539030d7",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "glm-family",
+      "source": "101",
+      "topics": "C11",
+      "sha256": "ca7b3227d152bb6c7f6d0b8e6a8bb0a0fa5cfd8c03647384e88ae3035906f882",
+      "math": [
+        "$\\mu=\\eta$",
+        "$\\sigma^2$",
+        "$\\log[\\mu/(1-\\mu)]=\\eta$",
+        "$\\mu(1-\\mu)$",
+        "$\\log\\mu=\\eta$",
+        "$\\mu$",
+        "$\\eta=\\beta_0+x^T\\beta$"
+      ],
+      "table_values": [
+        "Response family",
+        "Mean link",
+        "Conditional variance",
+        "---",
+        "---",
+        "---",
+        "Gaussian",
+        "$\\mu=\\eta$",
+        "$\\sigma^2$",
+        "Bernoulli / binomial proportion",
+        "$\\log[\\mu/(1-\\mu)]=\\eta$",
+        "$\\mu(1-\\mu)$ for one trial",
+        "Poisson",
+        "$\\log\\mu=\\eta$",
+        "$\\mu$"
+      ]
+    },
+    {
+      "id": "classification-lab",
+      "source": "70 101",
+      "topics": "C12",
+      "sha256": "b3fbd4402c9d9aa5112c953772cf12f5935b44c49f2e63e7e7438541bf739b9e",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "classification-review",
+      "source": "101",
+      "topics": "C12",
+      "sha256": "a4c3dda7f7eeede656e940fd6ae9c442807b747dd27ab9a68ba893754d9623f3",
+      "math": [],
+      "table_values": []
+    }
+  ],
+  "5": [
+    {
+      "id": "chapter-route",
+      "source": "1-3",
+      "topics": "R01",
+      "sha256": "26657047217aa9c605d68333a47ba12e6ae3771e6488ea50553b1edb51ee4843",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "prediction-error",
+      "source": "4-6",
+      "topics": "R01",
+      "sha256": "83bd2a0a0642abad4f1a162fe845cb29807fc612acdf862d9f1c9f10f5f9941f",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "training-test",
+      "source": "4-5",
+      "topics": "R01",
+      "sha256": "d442e28ea74460b98428ce7b124ebb99ba5bb48fcdd285f127f94f2a129096f8",
+      "math": [
+        "$$\n\\widehat E_{\\rm train}=\\frac1n\\sum_i L\\{y_i,\\hat f(x_i)\\}\n$$",
+        "$$\nE_{\\rm test}=\\mathbb E_{X_0,Y_0}\n[L\\{Y_0,\\hat f(X_0)\\}\\mid\\mathcal D]\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "complexity",
+      "source": "5-6",
+      "topics": "R01",
+      "sha256": "fcde319e5dfa6b3c33c914a245d8f3c8df528ab1990dbd1abb0a44aaee870459",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "error-tradeoff-picture",
+      "source": "5-6",
+      "topics": "R01",
+      "sha256": "a0b008be0a600428b825b93221d46bc4e1a708cc85b23689545351d4560a64e7",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "validation-split",
+      "source": "7-8",
+      "topics": "R02",
+      "sha256": "18e144fb30425e4efb863a322455ea568702190a08484a07356537b17834e316",
+      "math": [],
+      "table_values": [
+        "Operation",
+        "Fitting portion",
+        "Validation portion",
+        "---",
+        "---",
+        "---",
+        "Learn preprocessing",
+        "Yes",
+        "Apply training transformation",
+        "Fit coefficients",
+        "Yes",
+        "Predict only",
+        "Calculate held-out loss",
+        "",
+        "Yes"
+      ]
+    },
+    {
+      "id": "validation-partition-picture",
+      "source": "7-8",
+      "topics": "R02",
+      "sha256": "6a563f08e1ff6ff189ce72e33d045e7bbb1e8f87efc4d147771bd0ff205d0e6b",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "auto-example",
+      "source": "9",
+      "topics": "R02",
+      "sha256": "c077d0973ab5aee03bd7ad1e87593b94eaeacb9b016dab20c2331d2f4476c023",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "auto-validation-source",
+      "source": "9",
+      "topics": "R02",
+      "sha256": "4de10d012be68ac37964eef1f42b2275f557d3cbca7132009599be8e483a4d05",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "validation-drawbacks",
+      "source": "10-11",
+      "topics": "R02",
+      "sha256": "78fecc8de2e9fe166a45a3ebc89ca74935241057d506146dc606b4af706f5b3d",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "kfold-algorithm",
+      "source": "12-13",
+      "topics": "R03",
+      "sha256": "e3a7a22a0e420232c31442b62375c089af5d5bd5b3233349107552a514053ad5",
+      "math": [
+        "$C_1,\\ldots,C_K$",
+        "$C_k$",
+        "$C_k$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "fold-diagram",
+      "source": "13",
+      "topics": "R03",
+      "sha256": "0f89e9af159e615dc4ff1486f3aeee542d6dd95dd5203e8e2a9ec8b351778f70",
+      "math": [],
+      "table_values": [
+        "Fit",
+        "Fold 1",
+        "Fold 2",
+        "Fold 3",
+        "Fold 4",
+        "Fold 5",
+        "---",
+        "---",
+        "---",
+        "---",
+        "---",
+        "---",
+        "1",
+        "**Validate**",
+        "Train",
+        "Train",
+        "Train",
+        "Train",
+        "2",
+        "Train",
+        "**Validate**",
+        "Train",
+        "Train",
+        "Train",
+        "3",
+        "Train",
+        "Train",
+        "**Validate**",
+        "Train",
+        "Train",
+        "4",
+        "Train",
+        "Train",
+        "Train",
+        "**Validate**",
+        "Train",
+        "5",
+        "Train",
+        "Train",
+        "Train",
+        "Train",
+        "**Validate**"
+      ]
+    },
+    {
+      "id": "weighted-cv",
+      "source": "14-15",
+      "topics": "R03",
+      "sha256": "f875e54fe943335992d735f210d6ee3d911fd1880dfaa55602bf9924ea3a1454",
+      "math": [
+        "$n_k=|C_k|$",
+        "$\\hat f^{(-k)}$",
+        "$$\nE_k=\\frac1{n_k}\\sum_{i\\in C_k}\n\\{y_i-\\hat f^{(-k)}(x_i)\\}^2\n$$",
+        "$$\n\\widehat E_{\\rm CV}\n=\\sum_k\\frac{n_k}{n}E_k\n=\\frac1n\\sum_i(y_i-\\hat y_i^{\\rm OOF})^2\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "loocv",
+      "source": "15-17",
+      "topics": "R04",
+      "sha256": "e139fd970fdb62eee0a3b317b3f60a349b2a3f99f9905b12c2c4526f3d776080",
+      "math": [
+        "$K=n$",
+        "$$\n\\widehat E_{\\rm LOO}\n=\\frac1n\\sum_i\\{y_i-\\hat f^{(-i)}(x_i)\\}^2.\n$$",
+        "$n-1$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "loo-shortcut",
+      "source": "16-17",
+      "topics": "R04",
+      "sha256": "46c0fb39dd334fdbef9f67691874d3af8b2c27e6f9ff824c3b5a7974da6679bf",
+      "math": [
+        "$$\nH=X(X^TX)^{-1}X^T,\\qquad h_i=H_{ii}\n$$",
+        "$$\ny_i-\\hat y_i^{(-i)}=\\frac{y_i-\\hat y_i}{1-h_i}\n$$",
+        "$$\n\\widehat E_{\\rm LOO}\n=\\frac1n\\sum_i\\left(\\frac{y_i-\\hat y_i}{1-h_i}\\right)^2\n$$",
+        "$h_i<1$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "loo-proof",
+      "source": "16-17",
+      "topics": "R04",
+      "sha256": "a373de9f44c88db69614b5da1e25f3dca940996783f931f45218e79395f88d42",
+      "math": [
+        "$A=X^TX$",
+        "$e_i=y_i-x_i^T\\hat\\beta$",
+        "$h_i=x_i^TA^{-1}x_i$",
+        "$$\n\\hat\\beta^{(-i)}\n=\\hat\\beta-\\frac{A^{-1}x_i e_i}{1-h_i}.\n$$",
+        "$$\ny_i-x_i^T\\hat\\beta^{(-i)}\n=e_i+\\frac{h_i e_i}{1-h_i}=\\frac{e_i}{1-h_i}.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "auto-cv-source",
+      "source": "18",
+      "topics": "R04 R05",
+      "sha256": "19b7978ba72efef1ad7b5288e14be416e6a2c8eba96a71e633941a216fa35818",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "cv-comparison",
+      "source": "18-19",
+      "topics": "R04 R05",
+      "sha256": "9cd3f5fd900a5b8e139ab579bf02af672ec38e8b97dacad189c278d333f4971b",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "known-test-error-source",
+      "source": "19",
+      "topics": "R04 R05",
+      "sha256": "6610af4b6822e444b9a31eb3ccce69aba61b6efbab94bc9942432ff9cfe81443",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "choosing-k",
+      "source": "20-22",
+      "topics": "R05",
+      "sha256": "d1e611df52fe71c1882914fbc958c494eaed0ea17ad5e59269145ef60c242b4a",
+      "math": [
+        "$n(K-1)/K$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "classification",
+      "source": "23-24",
+      "topics": "R06",
+      "sha256": "5a2541aaaa9cbaf0e61ea45f843d0772da29e511f33f7095dd5825a9531381f7",
+      "math": [
+        "$$\n\\operatorname{Err}_k=\\frac1{n_k}\\sum_{i\\in C_k}\nI(y_i\\ne\\hat y_i^{(-k)}),\\qquad\n\\widehat E_{\\rm CV}=\\sum_k\\frac{n_k}{n}\\operatorname{Err}_k\n$$",
+        "$$\n\\widehat{\\rm SE}\n=\\sqrt{\\frac1{K(K-1)}\n\\sum_k(\\operatorname{Err}_k-\\overline{\\operatorname{Err}})^2}.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "classification-counts",
+      "source": "23-24",
+      "topics": "R06",
+      "sha256": "5a32a682eceb0528eafe523281d846d830806f0e80c8e0397e95d0fcdc23e032",
+      "math": [
+        "$46/153=0.30065$"
+      ],
+      "table_values": [
+        "Held-out rows",
+        "Mistakes",
+        "Error rate",
+        "---:",
+        "---:",
+        "---:",
+        "31",
+        "7",
+        "0.2258",
+        "31",
+        "13",
+        "0.4194",
+        "31",
+        "11",
+        "0.3548",
+        "3E+1",
+        "9",
+        "0.3",
+        "3E+1",
+        "6",
+        "0.2"
+      ]
+    },
+    {
+      "id": "selection-leakage",
+      "source": "25-30",
+      "topics": "R07",
+      "sha256": "48d65a5fbf8d2093b860362c8ab3ad41703538dd693a874b1341b52e122e6ca9",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "selection-within-folds",
+      "source": "30-32",
+      "topics": "R07",
+      "sha256": "8ebad656a93726fa324d9dc36116cffcad29e88e44e55b6beaa6469fac80f407",
+      "math": [],
+      "table_values": [
+        "Operation",
+        "Eligible observations",
+        "---",
+        "---",
+        "Rank predictors against outcomes",
+        "Training folds",
+        "Choose retained predictors",
+        "Training folds",
+        "Fit transformations and classifier",
+        "Training folds",
+        "Score predictions",
+        "Held-out fold"
+      ]
+    },
+    {
+      "id": "selection-boundary-picture",
+      "source": "25-32",
+      "topics": "R07",
+      "sha256": "ad59e103c98cc2ad4748ecfa58fd0ea865548bad12aa7f15278bc15a01c22f09",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "selection-assessment",
+      "source": "6 12 25-32",
+      "topics": "R01 R07",
+      "sha256": "f88fd5126f2ec943d028be50fd8a7795533cf2de2c988f352d9dd04796cf879a",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "bootstrap",
+      "source": "33-34",
+      "topics": "R08",
+      "sha256": "4995ea95ff1aa0b68e63e3a1e566984143b906c5e7fad130eec0b9f2955eff73",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "bootstrap-name",
+      "source": "34",
+      "topics": "R08",
+      "sha256": "46ea04b0fa4c93dd5e59f4a1de24f12f708ff185efae8edc60f034ee86d41024",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "allocation",
+      "source": "35-36",
+      "topics": "R08",
+      "sha256": "7761f9df9a6d6a0f234be3ca04b402cb63cc4865c5ab7864ee86ea6c550820a9",
+      "math": [
+        "$\\alpha$",
+        "$1-\\alpha$",
+        "$$\nV(\\alpha)=\\alpha^2\\sigma_X^2\n+(1-\\alpha)^2\\sigma_Y^2\n+2\\alpha(1-\\alpha)\\sigma_{XY}.\n$$",
+        "$\\alpha$",
+        "$\\alpha$",
+        "$\\alpha\\in[0,1]$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "allocation-derivation",
+      "source": "35-37",
+      "topics": "R08",
+      "sha256": "abb7d98d091f5a27dc53c795e982b9c64c57751dff133aa208bdcc53569b6dbe",
+      "math": [
+        "$$\nV'(\\alpha)=2\\alpha(\\sigma_X^2+\\sigma_Y^2-2\\sigma_{XY})\n+2(\\sigma_{XY}-\\sigma_Y^2).\n$$",
+        "$$\n\\alpha^*=\\frac{\\sigma_Y^2-\\sigma_{XY}}\n{\\sigma_X^2+\\sigma_Y^2-2\\sigma_{XY}}.\n$$",
+        "$$\n\\hat\\alpha=\\frac{\\hat\\sigma_Y^2-\\hat\\sigma_{XY}}\n{\\hat\\sigma_X^2+\\hat\\sigma_Y^2-2\\hat\\sigma_{XY}}.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "allocation-source-results",
+      "source": "38-41",
+      "topics": "R08 R09",
+      "sha256": "fd3b74d19d16fb9fa32c9bfb06bc74b68c8185ffae53ff12d0aef9d0a8cdfcee",
+      "math": [
+        "$$\n\\sigma_X^2=1,\\quad \\sigma_Y^2=1.25,\\quad\n\\sigma_{XY}=0.5,\\quad \\alpha^*=0.6.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "allocation-samples-picture",
+      "source": "35-41",
+      "topics": "R08 R09",
+      "sha256": "4b70ce97f3a26789bff14e4ba65197ba08d74ffc4dd946c249b861a30bbb4981",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "empirical-distribution",
+      "source": "42 45",
+      "topics": "R08",
+      "sha256": "ec7fc0bc40de2a1ecc481053c2dede766975f35c334342a402f26e7738fa7ed9",
+      "math": [
+        "$$\n\\hat P_n=\\frac1n\\sum_i\\delta_{z_i}.\n$$",
+        "$\\hat P_n$",
+        "$\\hat P_n$"
+      ],
+      "table_values": [
+        "World",
+        "Sampling source",
+        "Result",
+        "---",
+        "---",
+        "---",
+        "Population sampling",
+        "Unknown P",
+        "New sample",
+        "Bootstrap sampling",
+        "Empirical $\\hat P_n$",
+        "Resampled observed units"
+      ]
+    },
+    {
+      "id": "three-row-bootstrap",
+      "source": "43",
+      "topics": "R08",
+      "sha256": "f34b787ebe8afb76e3ab261ac22d1516e8852db7feefa5baf06811f468f2d75d",
+      "math": [
+        "$(3,1,3)$"
+      ],
+      "table_values": [
+        "Row",
+        "X",
+        "Y",
+        "---",
+        "---:",
+        "---:",
+        "1",
+        "4.3",
+        "2.4",
+        "2",
+        "2.1",
+        "1.1",
+        "3",
+        "5.3",
+        "2.8"
+      ]
+    },
+    {
+      "id": "paired-row-picture",
+      "source": "43",
+      "topics": "R08",
+      "sha256": "0a8f601bab86a670c0096d4c4e18a8a720f9f4656a3b11253f6a7e77d65a638e",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "bootstrap-se",
+      "source": "44",
+      "topics": "R09",
+      "sha256": "1097dad23aeee1fd0588c6eaf166b2dc9b7817bc3af651de4cc44dafdae31a71",
+      "math": [
+        "$\\hat\\theta^{*1},\\ldots,\\hat\\theta^{*B}$",
+        "$$\n\\bar\\theta^*=\\frac1B\\sum_b\\hat\\theta^{*b},\n$$",
+        "$$\n\\widehat{\\operatorname{SE}}_{\\rm boot}(\\hat\\theta)\n=\\sqrt{\\frac1{B-1}\\sum_b\n(\\hat\\theta^{*b}-\\bar\\theta^*)^2}.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "bootstrap-monte-carlo",
+      "source": "39-45",
+      "topics": "R09",
+      "sha256": "b6f4a3bbcc6c57c397cd1e0907e7b969d70a2c5941f195747c446707665be21f",
+      "math": [
+        "$\\sqrt B$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "bootstrap-worlds-picture",
+      "source": "39-45",
+      "topics": "R08 R09",
+      "sha256": "e741ce927e203f85041a26887876bb0f0469d764c89d0d287d247b6850830a9a",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "bootstrap-distributions",
+      "source": "38-45",
+      "topics": "R08 R09",
+      "sha256": "5a2381bb41351c09ac5662215cd0f0d22fab9d5a0c71bb204522ed57460883a7",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "bootstrap-intervals",
+      "source": "1-3 48-50",
+      "topics": "R09",
+      "sha256": "977118eeda9f24518d0d8f5be2fcf1983cf1f00a51f99e21d26ad0807b9e2e90",
+      "math": [
+        "$\\bar\\theta^*-\\hat\\theta$",
+        "$$\n[\\hat q_{\\alpha/2},\\hat q_{1-\\alpha/2}].\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "regression-bootstrap",
+      "source": "33 46-50",
+      "topics": "R10",
+      "sha256": "ae578a51a915206f43c5d80203a6daa00c9b78d6dcb3825c0107be7f66893fc4",
+      "math": [
+        "$(x_i,y_i)$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "regression-bootstrap-plot",
+      "source": "33 46-50",
+      "topics": "R10",
+      "sha256": "a7fa3501da123e68948ddfd2725c3bc76b41cf860d0616573b12e5a6d534b166",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "block-bootstrap",
+      "source": "46-47",
+      "topics": "R09",
+      "sha256": "be2df396f44c1770f1cc441b747f60ce64f0f1ee96f5936d70b79d9f8ac66313",
+      "math": [
+        "$$\nB_1=(z_1,\\ldots,z_\\ell),\\quad\nB_2=(z_2,\\ldots,z_{\\ell+1}),\\ldots\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "bootstrap-overlap",
+      "source": "51-57",
+      "topics": "R11",
+      "sha256": "ec6c1dc6d83a7f661fdb09d42b9bdd3b1442bcdccd29bc0f083e31f95df27492",
+      "math": [
+        "$1-1/n$",
+        "$$\nP(\\text{omitted})=(1-1/n)^n\\longrightarrow e^{-1}.\n$$",
+        "$1-e^{-1}\\approx0.632$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "oob",
+      "source": "58",
+      "topics": "R11",
+      "sha256": "a9926230d87c14ed8cee579a31e76deb9af7117c102f66d1d55808f6a8ca8010",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "oob-plot",
+      "source": "51-58",
+      "topics": "R11",
+      "sha256": "adafcb5c48bccb01b0724e2914ac806b3709ac3ac21b6fa377495903fa418c80",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "prevalidation",
+      "source": "59-60",
+      "topics": "R12",
+      "sha256": "02c1d24662eb9b0184e9d9a155f7aa141a6f1430e5cdf46f665eaabf31a88a99",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "genomic-example",
+      "source": "61",
+      "topics": "R12",
+      "sha256": "483cb2e7c667f2ef5d26a9ad8b63673fc33f8617b4ab2daddcbc7dfbfd6ed8b7",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "prevalidation-vector",
+      "source": "59-65",
+      "topics": "R12",
+      "sha256": "52a9c8e28f656ce9fab4abd842e9e5e21e4ec2930fe9f78bb58451eee0efdfd1",
+      "math": [
+        "$A$",
+        "$$\n\\mathcal D_{-i}=\\{(x_j,y_j):j\\ne i\\},\\qquad\n\\widetilde y_i=A(\\mathcal D_{-i})(x_i).\n$$",
+        "$$\n\\widetilde y=(\\widetilde y_1,\\ldots,\\widetilde y_n)^T.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "prevalidation-logistic",
+      "source": "59-65",
+      "topics": "R12",
+      "sha256": "6d2491f3cee775ee3e3b7f0fdee78dc47ccb8cd6b0e12b8808eb5938347149b5",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "prevalidation-purpose",
+      "source": "59-65",
+      "topics": "R12",
+      "sha256": "2a59a69806ff667d6bf89c8fcd54f9b43841ac74c4f9d6a993cedb276825d27d",
+      "math": [],
+      "table_values": [
+        "Use",
+        "Output retained",
+        "Next step",
+        "---",
+        "---",
+        "---",
+        "Estimate prediction error",
+        "Average held-out loss",
+        "Compare prediction procedures",
+        "Construct a pre-validated predictor",
+        "One omitted-fold score per row",
+        "Use scores in a second-stage model"
+      ]
+    },
+    {
+      "id": "prevalidation-flow-picture",
+      "source": "59-65",
+      "topics": "R12",
+      "sha256": "1f29323dec5e319e74350a4b8f234838992353bd5755b767deb12c782c6893d3",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "clinical-reuse",
+      "source": "62",
+      "topics": "R12",
+      "sha256": "3302863ee53a5dacc0fac02ff1eabb38f9670d27120be89b3f6407088410e15d",
+      "math": [],
+      "table_values": [
+        "Predictor",
+        "Coefficient",
+        "SE",
+        "Z",
+        "Reported p",
+        "---",
+        "---:",
+        "---:",
+        "---:",
+        "---:",
+        "microarray",
+        "4.096",
+        "1.092",
+        "3.753",
+        "0",
+        "angio",
+        "1.208",
+        "0.816",
+        "1.482",
+        "0.069",
+        "er",
+        "-0.554",
+        "1.044",
+        "-0.53",
+        "0.298",
+        "grade",
+        "-0.697",
+        "1.003",
+        "-0.695",
+        "0.243",
+        "pr",
+        "1.214",
+        "1.057",
+        "1.149",
+        "0.125",
+        "age",
+        "-1.593",
+        "0.911",
+        "-1.748",
+        "0.04",
+        "size",
+        "1.483",
+        "0.732",
+        "2.026",
+        "0.021"
+      ]
+    },
+    {
+      "id": "clinical-prevalidated",
+      "source": "62",
+      "topics": "R12",
+      "sha256": "cec31beea3a3173144a893241fbc5728387034f809ff1142d64eaeae1ebb36ef",
+      "math": [],
+      "table_values": [
+        "Predictor",
+        "Coefficient",
+        "SE",
+        "Z",
+        "Reported p",
+        "---",
+        "---:",
+        "---:",
+        "---:",
+        "---:",
+        "microarray",
+        "1.549",
+        "0.675",
+        "2.296",
+        "0.011",
+        "angio",
+        "1.589",
+        "0.682",
+        "2.329",
+        "0.01",
+        "er",
+        "-0.617",
+        "0.894",
+        "-0.69",
+        "0.245",
+        "grade",
+        "0.719",
+        "0.72",
+        "0.999",
+        "0.159",
+        "pr",
+        "0.537",
+        "0.863",
+        "0.622",
+        "0.267",
+        "age",
+        "-1.471",
+        "0.701",
+        "-2.099",
+        "0.018",
+        "size",
+        "0.998",
+        "0.594",
+        "1.681",
+        "0.046"
+      ]
+    },
+    {
+      "id": "prevalidation-steps",
+      "source": "63-65",
+      "topics": "R12",
+      "sha256": "26f7d759cea6ce6a5fe25f6c4e109c3921721819b5441f7dcb971db4ca529cf6",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "second-stage",
+      "source": "63-65",
+      "topics": "R12",
+      "sha256": "8a123e410ea67d41b95304f918e83101e9a1a97cda0498b06af935ae2cd22818",
+      "math": [
+        "$$\n\\operatorname{logit}P(Y_i=1)\n=\\beta_0+\\gamma\\tilde z_i+\\delta^Tc_i,\n$$",
+        "$\\tilde z_i$",
+        "$c_i$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "prevalidation-qualification",
+      "source": "59-65",
+      "topics": "R12",
+      "sha256": "c921e357bcf04af4e983a3c85d65a8e7b4fd9cbea15ce07c37fd9e94df9dec47",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "permutation",
+      "source": "66",
+      "topics": "R13",
+      "sha256": "b736141559b0ed7b94a632c8061d6bcf053ef971c6e6a866f9aa40457f29baa5",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "permutation-null",
+      "source": "66",
+      "topics": "R13",
+      "sha256": "6d1f893b79548106ff88d3877eed41b591b889321ac129152040ad1c7beb4d21",
+      "math": [
+        "$T=|\\bar y_A-\\bar y_B|$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "permutation-pvalue",
+      "source": "66",
+      "topics": "R13",
+      "sha256": "1d8e29e529ad02d141d927396b8b209ec9fb461ffa4bfe01a5e56cbe50838f6e",
+      "math": [
+        "$$\n\\hat p=\\frac{r+1}{B+1}.\n$$",
+        "$$\nr=503,\\quad B=4999,\\quad\\hat p=0.1008.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "permutation-plot",
+      "source": "66",
+      "topics": "R13",
+      "sha256": "bc9ac95e5d0823d0a1a9fed57c2985afd01dbc987a0d58b27474008f3750f3ae",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "bootstrap-vs-permutation",
+      "source": "66",
+      "topics": "R13",
+      "sha256": "2489413dc1175fded80ca27bd94d7c70e91af6bedf7f07ae007faa099b552e19",
+      "math": [],
+      "table_values": [
+        "Goal",
+        "Reference mechanism",
+        "---",
+        "---",
+        "Sampling uncertainty",
+        "Appropriate bootstrap approximation",
+        "Exchangeable null test",
+        "Allowed permutations",
+        "Interval-inversion test",
+        "Calibrated confidence interval",
+        "Null bootstrap",
+        "Impose the null in sampling or simulation"
+      ]
+    },
+    {
+      "id": "fdr",
+      "source": "66",
+      "topics": "R13",
+      "sha256": "184d6e0118c821c3b832a96d84ef8789b76e10ae91ff2e2f3032398c60b41a56",
+      "math": [
+        "$$\n\\operatorname{FDR}\n=\\mathbb E\\left[\\frac{V}{\\max(R,1)}\\right],\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "activities",
+      "source": "1-3 12 33 59 66",
+      "topics": "R01 R08 R12 R13",
+      "sha256": "09eb8d62a4649cfea62b85547ef0e1ebbfa249ab09865935f0ad22e96eb66d67",
+      "math": [],
+      "table_values": []
+    }
+  ],
+  "6": [
+    {
+      "id": "motivation",
+      "source": "1-4",
+      "topics": "M01",
+      "sha256": "685c4ce0a544a1d01b3b9a7e070ef989031a636644a0df3b55d113e9915bb350",
+      "math": [
+        "$$\nY=\\beta_0+\\sum_{j=1}^p\\beta_jX_j+\\varepsilon\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "three-approaches",
+      "source": "3-4",
+      "topics": "M01",
+      "sha256": "f135b47058c8d3e6a5677f0c2e3bfd6d078621d3325be21995603d85ded04155",
+      "math": [],
+      "table_values": [
+        "Approach",
+        "Restriction",
+        "---",
+        "---",
+        "Subset selection",
+        "Set selected slopes to zero",
+        "Shrinkage",
+        "Penalize coefficient size",
+        "Dimension reduction",
+        "Fit slopes in a smaller span"
+      ]
+    },
+    {
+      "id": "parameter-counts",
+      "source": "5 20-22",
+      "topics": "M02 M04",
+      "sha256": "efed0ee5087a45921117825906cbbcafb35058f2fa71fe14a6bf2e4e9e425bb0",
+      "math": [
+        "$d=k+1$",
+        "$q=d+1$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "rss-purpose",
+      "source": "1-6",
+      "topics": "M01 M02",
+      "sha256": "cb928711f03d1e89522d7e42cc76b78a22371a203ceb7fbdad6dbd068654e2ff",
+      "math": [
+        "$$\n\\operatorname{RSS}(\\beta)=\\sum_i(y_i-x_i^T\\beta)^2\n=(y-X\\beta)^T(y-X\\beta).\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "rss-coordinate",
+      "source": "1-6",
+      "topics": "M01 M02",
+      "sha256": "7c8b769a14779dca254f3d359aecfdf208d63027e58675cdacd4d36c9edacb4d",
+      "math": [
+        "$\\beta_0,\\beta_2$",
+        "$a_i=y_i-\\beta_0-\\beta_2x_{i2}$",
+        "$$\nf(\\beta_1)=\\sum_i(a_i-\\beta_1x_{i1})^2,\n\\qquad\nf'(\\beta_1)=-2\\sum_i x_{i1}(a_i-\\beta_1x_{i1}).\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "rss-normal-equations",
+      "source": "1-6",
+      "topics": "M01 M02",
+      "sha256": "21ad89cbefa49571306194740028fa07e1834a0fd2950c8fe793cd1774c0ed48",
+      "math": [
+        "$$\n\\operatorname{RSS}(\\beta)=y^Ty-2\\beta^TX^Ty+\\beta^TX^TX\\beta.\n$$",
+        "$$\n\\nabla_\\beta\\operatorname{RSS}=-2X^Ty+2X^TX\\beta.\n$$",
+        "$$\nX^TX\\widehat\\beta=X^Ty,\\qquad X^T(y-X\\widehat\\beta)=0.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "rss-solution",
+      "source": "1-6 28-29",
+      "topics": "M01 M02 M06",
+      "sha256": "368040f6a8d869382a6e7b44f319d5e48b9edea3a377aeb0bc1820b86b798a1a",
+      "math": [
+        "$$\n\\widehat\\beta=(X^TX)^{-1}X^Ty,\\qquad\n\\widehat y=X\\widehat\\beta.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "rss-simple-regression",
+      "source": "1-6",
+      "topics": "M01 M02",
+      "sha256": "2647b956a5d00904e569551857d371898f2f7c9c3816bb3a4e2625e083e1fb75",
+      "math": [
+        "$y_i=\\beta_0+\\beta_1x_i+\\varepsilon_i$",
+        "$$\n\\widehat\\beta_1=\n\\frac{\\sum_i(x_i-\\overline x)(y_i-\\overline y)}\n{\\sum_i(x_i-\\overline x)^2},\n\\qquad\n\\widehat\\beta_0=\\overline y-\\widehat\\beta_1\\overline x.\n$$",
+        "$(\\overline x,\\overline y)$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "rss-properties",
+      "source": "1-4 20-22",
+      "topics": "M01 M04",
+      "sha256": "84618d9068e9f42fe4fb37a5f7c3ce1e85c7d86d70c8fab485c050e5d92c224b",
+      "math": [
+        "$E(\\varepsilon\\mid X)=0$",
+        "$\\operatorname{Cov}(\\varepsilon\\mid X)=\\sigma^2I$",
+        "$$\nE(\\widehat\\beta\\mid X)=\\beta,\\qquad\n\\operatorname{Cov}(\\widehat\\beta\\mid X)=\\sigma^2(X^TX)^{-1}.\n$$",
+        "$n>d$",
+        "$$\n\\widehat\\sigma^2=\\frac{\\operatorname{RSS}}{n-d}.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "rss-numeric",
+      "source": "1-6",
+      "topics": "M01 M02",
+      "sha256": "8d22c429f53e1dcf419cddff077c4d001a6083bc1c82c9862b205fc2bbb64559",
+      "math": [
+        "$$\n\\widehat\\beta_0=\\frac13,\\qquad\n\\widehat\\beta_1=\\frac34,\\qquad\n\\operatorname{RSS}=\\frac1{24}\\approx0.04167.\n$$"
+      ],
+      "table_values": [
+        "x",
+        "y",
+        "Fitted y",
+        "---:",
+        "---:",
+        "---:",
+        "1",
+        "1",
+        "1.0833",
+        "2",
+        "2",
+        "1.8333",
+        "3",
+        "2.5",
+        "2.5833"
+      ]
+    },
+    {
+      "id": "subsets",
+      "source": "5-8",
+      "topics": "M02",
+      "sha256": "bc4630699dcf0cc558c45379bc0622c95e5a614422df8f4f1d5fbdcd09e24b8f",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "best-subset",
+      "source": "5-6",
+      "topics": "M02",
+      "sha256": "412a0ceb953a6bb14c24221f79f5eae3626b957fe7820e4f98f1e46a2ca8976b",
+      "math": [
+        "$$\n\\operatorname{RSS}(S)=\\min_{\\beta_0,\\beta_S}\n\\sum_i\\left(y_i-\\beta_0-\\sum_{j\\in S}x_{ij}\\beta_j\\right)^2.\n$$",
+        "$\\binom pk$",
+        "$\\bar y$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "subset-cost",
+      "source": "5-8",
+      "topics": "M02",
+      "sha256": "e2e3a1ff2f632c8b4574c875f261f89057990fe6082781f979503454ff10bd49",
+      "math": [
+        "$$\n\\sum_{k=0}^p\\binom pk=2^p.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "subset-frontier",
+      "source": "6 12",
+      "topics": "M02 M03",
+      "sha256": "5a2ac5c48f18d1ac58f4b091aa1f48c16a721ccfac22f055c9e863366281f0ed",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "forward",
+      "source": "8-11",
+      "topics": "M03",
+      "sha256": "33cb4bf9883d3b8d312d959473a80fe9d62c9399a1b96c016a3c55a4bff0d6a9",
+      "math": [
+        "$p-k$",
+        "$$\n1+p+(p-1)+\\cdots+1=1+\\frac{p(p+1)}2\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "credit-paths",
+      "source": "11-12",
+      "topics": "M03",
+      "sha256": "c8f288ee3daa1de2ffa849fcd9efe4a51bb02ceb28cb8e3d5f6e76cfb6ca725d",
+      "math": [],
+      "table_values": [
+        "k",
+        "Best subset",
+        "Forward stepwise",
+        "---:",
+        "---",
+        "---",
+        "1",
+        "rating",
+        "rating",
+        "2",
+        "rating, income",
+        "rating, income",
+        "3",
+        "rating, income, student",
+        "rating, income, student",
+        "4",
+        "cards, income, student, limit",
+        "rating, income, student, limit"
+      ]
+    },
+    {
+      "id": "backward",
+      "source": "13-15",
+      "topics": "M03",
+      "sha256": "0e766c24aba698c75484af200590d5e2d1e22dcace233783dcbc565e46ea4637",
+      "math": [
+        "$1+p(p+1)/2$",
+        "$\\operatorname{rank}[1,X]=p+1$",
+        "$n>p+1$",
+        "$p>n$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "columns",
+      "source": "6-7",
+      "topics": "M02",
+      "sha256": "5d024430c9a6ecef204a2aa0db890df6a03f8bf13033507de8bce93122e09c3d",
+      "math": [
+        "$L-1$",
+        "$$\nD=-2\\max_\\beta\\log L(\\beta)\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "l0",
+      "source": "5-8",
+      "topics": "M02",
+      "sha256": "693016ffe963bfcc5e33e949195750bde7a0909de082779ca7065de8db98d464",
+      "math": [
+        "$$\n\\min_{\\beta_0,\\beta}\n\\{\\operatorname{RSS}+\\tau\\|\\beta\\|_0\\}.\n$$",
+        "$\\operatorname{RSS}(\\mathcal M_k)+\\tau k$",
+        "$\\tau$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "model-size",
+      "source": "16-19",
+      "topics": "M04 M05",
+      "sha256": "ba5831b2d49e532187902beecaca12aa19cedb71d3a6a031291fe2496bdc65be",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "cp-bic",
+      "source": "18-21",
+      "topics": "M04",
+      "sha256": "a9f8e021fea50947e822c58a717299bd19ad64a18e04d3fdad1a8d50c07a0e3f",
+      "math": [
+        "$$\nC_p=\\frac{\\operatorname{RSS}+2d\\hat\\sigma^2}{n},\n\\qquad\n\\operatorname{BIC}_{\\rm error}\n=\\frac{\\operatorname{RSS}+\\log(n)d\\hat\\sigma^2}{n}.\n$$",
+        "$n\\ge8$",
+        "$\\log n>2$",
+        "$\\hat\\sigma^2=\\operatorname{RSS}_{\\rm full}/(n-p-1)$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "likelihood-criteria",
+      "source": "20-21",
+      "topics": "M04",
+      "sha256": "16e8595f00ac995f08cff053a30d3e10f54f5db4752b88bd0197379858cb31db",
+      "math": [
+        "$$\n\\operatorname{AIC}=-2\\max\\log L+2q,\n$$",
+        "$$\n\\operatorname{BIC}=-2\\max\\log L+\\log(n)q.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "aic-proof",
+      "source": "20",
+      "topics": "M04",
+      "sha256": "bcf8588eefb095eb700e7f8cf020e8d0a0915dd2903279dd5f679607aed461c1",
+      "math": [
+        "$$\n-2\\log L(\\hat\\beta)\n=n\\log(2\\pi\\sigma^2)+\\frac{\\operatorname{RSS}}{\\sigma^2}.\n$$",
+        "$q=d$",
+        "$$\n\\operatorname{AIC}\n=C+\\frac{\\operatorname{RSS}}{\\sigma^2}+2d.\n$$",
+        "$\\sigma^2/n$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "profiled-aic",
+      "source": "20-21",
+      "topics": "M04",
+      "sha256": "39fa5d60f4bb7230a2768163d673adda232e177249d89d5469c6bfacc86e50b5",
+      "math": [
+        "$$\n\\hat\\sigma^2_{\\rm ML}=\\operatorname{RSS}/n,\\qquad q=d+1.\n$$",
+        "$$\n\\operatorname{AIC}_{\\rm prof}\n=n\\log(\\operatorname{RSS}/n)+2(d+1),\n$$",
+        "$$\n\\operatorname{BIC}_{\\rm prof}\n=n\\log(\\operatorname{RSS}/n)+\\log(n)(d+1).\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "adjusted-r2",
+      "source": "22",
+      "topics": "M04",
+      "sha256": "1e4d33c0386a1162cdad126eb1594a8524950e9c3aef3907391e5c6b06aab0da",
+      "math": [
+        "$$\nR^2=1-\\frac{\\operatorname{RSS}}{\\operatorname{TSS}},\n$$",
+        "$$\nR^2_{\\rm adj}\n=1-\\frac{\\operatorname{RSS}/(n-k-1)}\n{\\operatorname{TSS}/(n-1)}.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "credit-criteria-source",
+      "source": "19",
+      "topics": "M04",
+      "sha256": "86c7b9179424fc15afe2445fb64a54410f6e88c9a2c673a0599cc0c55d7a2ee8",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "criterion-plot",
+      "source": "19-22",
+      "topics": "M04",
+      "sha256": "49fac415502c69939dddae57ef53da87dc8e4d1979a0c40f877ad3d9144e2306",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "r2-plot",
+      "source": "19-22",
+      "topics": "M04",
+      "sha256": "abdad338166a0267d21e1fa6768a175bff44aa4c0e61f6a5334369144feb4898",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "subset-validation",
+      "source": "23-26",
+      "topics": "M05",
+      "sha256": "308fe7a3c45926c2014f3a76059fbe7b1d54de1803bbca7f4feea5a8383a4fe1",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "credit-validation",
+      "source": "25-26",
+      "topics": "M05",
+      "sha256": "361d459014f23d1c1ec7c0b674f330087d9f4a8ef8e06cb715ece8433c5b0784",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "credit-validation-source",
+      "source": "25",
+      "topics": "M05",
+      "sha256": "dc92eaac4fa0d0195e81c80a86944a264ebaef5b2bfcf6be3ef122959b996a0e",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "one-se",
+      "source": "26",
+      "topics": "M05",
+      "sha256": "252b475b1ac1b55a31cca828e18a80568df8ff53543de8a5d06d81c103feef48",
+      "math": [
+        "$k_*$",
+        "$$\n\\widehat{\\rm SE}(k_*)=\n\\frac{s\\{E_1(k_*),\\ldots,E_K(k_*)\\}}{\\sqrt K}.\n$$",
+        "$$\n\\widehat E(k)\\le\n\\widehat E(k_*)+\\widehat{\\rm SE}(k_*).\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "subset-cv-plot",
+      "source": "23-26",
+      "topics": "M05",
+      "sha256": "f8c7aee2ff8428fe1c72c39e9f0f97c1429b78f2fe25b5b7add0f5593ef7b109",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "shrinkage",
+      "source": "27-29",
+      "topics": "M06",
+      "sha256": "b5d696a9b12b60b21f72333cffef34f560649bb8b76bada980b10d5b9d158277",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "ridge-objective",
+      "source": "28-29",
+      "topics": "M06",
+      "sha256": "5dffeea2cfe161ceaf28b9ab1aef29b08e90ed83e99ddd018c4f4d14acc9340f",
+      "math": [
+        "$$\n\\min_{\\beta_0,\\beta}\n\\left[\n\\sum_i\\left(y_i-\\beta_0-\\sum_jx_{ij}\\beta_j\\right)^2\n+\\lambda\\sum_j\\beta_j^2\n\\right].\n$$",
+        "$\\lambda=0$",
+        "$\\lambda\\to\\infty$",
+        "$\\lambda$",
+        "$p>n$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "ridge-scaling",
+      "source": "32",
+      "topics": "M06",
+      "sha256": "77f085f168cf4116e7b42868eaca096ddfde5ca242a2c7b8ee282a5cac253221",
+      "math": [
+        "$$\nz_{ij}=\\frac{x_{ij}-\\mu_j}{s_j},\\qquad\ns_j^2=\\frac1n\\sum_i(x_{ij}-\\mu_j)^2.\n$$",
+        "$$\n\\beta_j=b_j/s_j,\\qquad\n\\beta_0=\\bar y-\\sum_j\\mu_j\\beta_j.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "ridge-solution",
+      "source": "28-33",
+      "topics": "M06",
+      "sha256": "68df1847889a8fb451dc8db41ad7f04898321c87c6cfb9ece6a3ae74cb02cdc4",
+      "math": [
+        "$y_c$",
+        "$$\n\\hat b_\\lambda=(Z^TZ+\\lambda I)^{-1}Z^Ty_c.\n$$",
+        "$Z=UDV^T$",
+        "$$\n\\hat y_c=\nU\\operatorname{diag}\n\\left(\\frac{d_\\ell^2}{d_\\ell^2+\\lambda}\\right)U^Ty_c.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "ridge-path",
+      "source": "30-31",
+      "topics": "M06",
+      "sha256": "21dd710123941e932017285950122983c671f036701835d51273f5d62b99e830",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "ridge-norm",
+      "source": "30-31",
+      "topics": "M06",
+      "sha256": "4be8fb8bce312c293dfd025c2aac81dc1c67fa8839b820a790df45a9a74a98de",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "credit-ridge-source",
+      "source": "30",
+      "topics": "M06",
+      "sha256": "a19b852ab10a53dada7293c1291ec857db56a6d45b6205e5099f10d914023e96",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "ridge-norm-meaning",
+      "source": "31-33",
+      "topics": "M06",
+      "sha256": "5ce98e712255c7d70c783d0be09fc2fa165d09fbe75915bf6ff67075b4a6bae0",
+      "math": [
+        "$$\n\\|b\\|_2=\\sqrt{\\sum_jb_j^2},\\qquad\n\\frac{\\|\\hat b_\\lambda\\|_2}{\\|\\hat b_{\\rm OLS}\\|_2}.\n$$",
+        "$\\lambda$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "bias-variance",
+      "source": "33",
+      "topics": "M06 M08",
+      "sha256": "e44661f18984e74d79f318fbef518181b6615668ee684e4ba3f636973ddea619",
+      "math": [
+        "$$\n\\mathbb E[(Y_0-\\hat f(x_0))^2]\n=\\operatorname{Bias}(\\hat f)^2\n+\\operatorname{Var}(\\hat f)+\\sigma^2.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "ridge-risk",
+      "source": "33",
+      "topics": "M06",
+      "sha256": "3b8cff1854872349b192f11494dd6acd41b5e5b475fa70bf4e215efa2b714c60",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "ridge-risk-norm",
+      "source": "33",
+      "topics": "M06",
+      "sha256": "682194cb5b7248ec022f54347b85bacc54831bcd195bcdc9173e1a872c50b8b1",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "lasso-objective",
+      "source": "34-35",
+      "topics": "M07",
+      "sha256": "c9fd6302eb16e060fb7c28054e4d6cae278e90799b395b9f7bae1be002345b09",
+      "math": [
+        "$$\n\\min_{\\beta_0,\\beta}\n\\left[\n\\sum_i\\left(y_i-\\beta_0-\\sum_jz_{ij}\\beta_j\\right)^2\n+\\lambda\\sum_j|\\beta_j|\n\\right].\n$$",
+        "$\\lambda$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "constraints",
+      "source": "37-39",
+      "topics": "M07",
+      "sha256": "df38ee05e040c88208b69834a02d272b0bdbd532033fa7652a67d65c07c67d63",
+      "math": [
+        "$\\lambda$",
+        "$$\n\\text{Ridge: }\\min\\operatorname{RSS}\n\\quad\\text{subject to }\\sum_j b_j^2\\le s\n$$",
+        "$$\n\\text{Lasso: }\\min\\operatorname{RSS}\n\\quad\\text{subject to }\\sum_j|b_j|\\le s\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "ridge-geometry",
+      "source": "37-39",
+      "topics": "M07",
+      "sha256": "f7948711a98aaa7a17fec662ff62998bf3536319594cd748f1688d71c7329391",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "lasso-geometry",
+      "source": "37-39",
+      "topics": "M07",
+      "sha256": "69bd818f0069ce53cea72023d4c036f0ce384d38346391325a91291ed84fd942",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "lasso-kkt",
+      "source": "34-39",
+      "topics": "M07",
+      "sha256": "f5f4ead9cb1c5c65df40e6f46098b87465cf21ff57273eb1ac8a9bfaf4c6a158",
+      "math": [
+        "$$\n2Z^T(y_c-Z\\hat b)=\\lambda s,\n$$",
+        "$$\ns_j=\\operatorname{sign}(\\hat b_j)\\ \\text{if }\\hat b_j\\ne0,\n\\qquad s_j\\in[-1,1]\\ \\text{if }\\hat b_j=0.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "soft-threshold",
+      "source": "34-39",
+      "topics": "M07",
+      "sha256": "3c54331c58d3ad03ae94fc4d58feb8c3b98e3a5fc7feee3ad1e119c84689194f",
+      "math": [
+        "$Z^TZ=I$",
+        "$$\n\\hat b_j^{\\rm ridge}\n=\\frac{\\hat b_j^{\\rm OLS}}{1+\\lambda},\n$$",
+        "$$\n\\hat b_j^{\\rm lasso}\n=\\operatorname{sign}(\\hat b_j^{\\rm OLS})\n\\left(|\\hat b_j^{\\rm OLS}|-\\frac{\\lambda}{2}\\right)_+.\n$$",
+        "$\\lambda/2$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "lasso-path",
+      "source": "36",
+      "topics": "M07",
+      "sha256": "d64a6cb17c3e7ad3f177ab9c58fd739ae99709101578c87776e44573e27b1fdd",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "lasso-norm",
+      "source": "36",
+      "topics": "M07",
+      "sha256": "0bb04a72f2c61fb02dd5e31730a852e53e6119d1bc7e9e879e53283ea46ef764",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "credit-lasso-source",
+      "source": "36",
+      "topics": "M07",
+      "sha256": "227f5d87829971a5eebddbe29c858642dd92cdc22aba9941f1ec8e28928c2dde",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "ridge-lasso",
+      "source": "40-42",
+      "topics": "M08",
+      "sha256": "195da27437b5d8508bc12a8969d17fe26ccbeeaa9a03b847571c580e0889580f",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "dense-lasso-risk",
+      "source": "40",
+      "topics": "M08",
+      "sha256": "10075369a22030277908869d9ab6a5e9cf8e44539fe10962ddc66f152005ebb5",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "sparse-lasso-risk",
+      "source": "41",
+      "topics": "M08",
+      "sha256": "4b32476e1451eeae83938d8f26d84073360dbac3a13dbcdc45cedb6d253bd76e",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "dense-common-fit",
+      "source": "40",
+      "topics": "M08",
+      "sha256": "3670eecf96e43ada429c666564c64967ed8928ae452e32272bdc5279c7d4f538",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "sparse-common-fit",
+      "source": "41-42",
+      "topics": "M08",
+      "sha256": "01175e7783a07497703e0e77091a07341a182ef403d5d494e7991cb25a80faf8",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "tuning",
+      "source": "43-45",
+      "topics": "M09",
+      "sha256": "2e83cf7182075be25627d9db200754465f1771b69f385fc02973c46963e6edcb",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "credit-ridge-tuning-source",
+      "source": "44",
+      "topics": "M09",
+      "sha256": "7b0e8dbe199e9a1c7b842a6e5887dde560628b14d02d4a53d5bd4c15aae6c393",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "ridge-cv",
+      "source": "43-44",
+      "topics": "M09",
+      "sha256": "702290233d9619ac0d3633f3ce2946b3424716527ee23d4fc598e23dc084685b",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "lasso-cv",
+      "source": "43-45",
+      "topics": "M09",
+      "sha256": "ebd082c7f6b2b955d2a0f736c6ecd16d6c5cdf0f50365cef684a638056a3e239",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "lasso-cv-norm",
+      "source": "45",
+      "topics": "M09",
+      "sha256": "4a6b009307fd55d09c4dc1befa69110401c323ac8c73a24c012f1f3cb8b935f4",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "lasso-linked-selection",
+      "source": "43-45",
+      "topics": "M09",
+      "sha256": "bd665ee03d270b040bf95a0173aa3f77f9a3d273422f003bac01e333830f4269",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "software-penalty",
+      "source": "28-29 34-35 43",
+      "topics": "M09",
+      "sha256": "639b9894ac2b0db06bd1ac9e085a4a1817a7270c272ca17ecf6ec85df9a346f6",
+      "math": [
+        "$\\mathrm{RSS}+\\alpha\\|b\\|_2^2$",
+        "$\\alpha=\\lambda$",
+        "$\\mathrm{RSS}/(2n_{\\rm train})+\\alpha\\|b\\|_1$",
+        "$\\alpha=\\lambda/(2n_{\\rm train})$",
+        "$\\lambda$"
+      ],
+      "table_values": [
+        "Estimator",
+        "Objective",
+        "Chapter convention",
+        "---",
+        "---",
+        "---",
+        "Ridge",
+        "$\\mathrm{RSS}+\\alpha\\",
+        "b\\",
+        "_2^2$",
+        "$\\alpha=\\lambda$",
+        "Lasso",
+        "$\\mathrm{RSS}/(2n_{\\rm train})+\\alpha\\",
+        "b\\",
+        "_1$",
+        "$\\alpha=\\lambda/(2n_{\\rm train})$"
+      ]
+    },
+    {
+      "id": "hitters-lab",
+      "source": "5 27 43 55",
+      "topics": "M02 M09 M11",
+      "sha256": "d6c91734bfe4a9a1dacbe42b7d730551a0577f55a13cffbcd6808114d5af764b",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "dimension-reduction",
+      "source": "46-48",
+      "topics": "M10",
+      "sha256": "bf41e7b5b1414ab21b60f90e2dd84d5decf463997cfb95f0186006cc4e27bce0",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "linear-combinations",
+      "source": "47-48",
+      "topics": "M10",
+      "sha256": "4012fb209212e0796f9333a9b070d5a6aaf4b36a66dac02fbf0265202cf0d546",
+      "math": [
+        "$$\nZ_m=\\sum_j\\phi_{jm}X_j,\\qquad\nY=\\theta_0+\\sum_{m=1}^M\\theta_mZ_m+\\varepsilon.\n$$",
+        "$$\n\\beta_j=\\sum_{m=1}^M\\phi_{jm}\\theta_m,\\qquad\n\\beta=\\Phi_M\\theta.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "pca-eigen-reminder",
+      "source": "49",
+      "topics": "M11",
+      "sha256": "2995fee5d6f70d5cc16127c653803d75248ecd03502a84600088ea43b985a687",
+      "math": [
+        "$$\nCv=\\lambda v,\\qquad v\\ne0.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "pca-rayleigh",
+      "source": "49-51",
+      "topics": "M11",
+      "sha256": "198d8091e08f44ba36a99afc56fb50eec47e23b60fbb4eb6c7a907bf47da602f",
+      "math": [
+        "$C=A^TA/(n-1)$",
+        "$$\n\\operatorname{Var}_{\\rm sample}(A\\phi)=\\phi^TC\\phi.\n$$",
+        "$\\phi^TC\\phi-\\lambda(\\phi^T\\phi-1)$",
+        "$$\nC\\phi=\\lambda\\phi.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "pca-eigen-variance",
+      "source": "49 54-55",
+      "topics": "M11",
+      "sha256": "1a312c5ae7e7723b484c0ca351d312cc9a6e1aab628a69db7bec27640471b5e4",
+      "math": [
+        "$v_j$",
+        "$\\lambda_j\\ge0$",
+        "$$\n\\operatorname{Var}_{\\rm sample}(Av_j)=\\lambda_j,\\qquad\n\\text{variance fraction}_j=\\frac{\\lambda_j}{\\sum_\\ell\\lambda_\\ell}.\n$$",
+        "$A=UDV^T$",
+        "$$\nC=V\\frac{D^2}{n-1}V^T.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "pca-scaling-matrices",
+      "source": "49-51",
+      "topics": "M11",
+      "sha256": "105f88faa729f88bcc647c3ece72075ed2e6425aef8c3dc5781e6ad3ac9d1042",
+      "math": [
+        "$D_s=\\operatorname{diag}(s_1,\\ldots,s_p)$",
+        "$s_j^2=C_{jj}>0$",
+        "$$\nZ=AD_s^{-1},\\qquad\nR=\\frac{Z^TZ}{n-1}=D_s^{-1}CD_s^{-1}.\n$$",
+        "$C_n=A^TA/n$",
+        "$C=\\frac{n}{n-1}C_n$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "pca-same-directions",
+      "source": "49-51",
+      "topics": "M11",
+      "sha256": "dfd828f8c362209db83462b392016130af22e5b088a1849051e6898352a48e61",
+      "math": [
+        "$C=R$",
+        "$$\nR=C/s^2,\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "pca-units-question",
+      "source": "49-51",
+      "topics": "M11",
+      "sha256": "87c23a92cdf7867ad5883153cc294691a8b569d4983f7e680887f12e8548d566",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "pca",
+      "source": "49",
+      "topics": "M11",
+      "sha256": "5db122387b02e880e6c8164bdca1cc30f0cb1d6e6a83b29ab8bdb48fdad7ebc8",
+      "math": [
+        "$$\n\\phi_1=\\arg\\max_{\\|\\phi\\|_2=1}\n\\frac{\\|A\\phi\\|^2}{n-1}.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "pca-picture",
+      "source": "50-51",
+      "topics": "M11",
+      "sha256": "dc328c1e15d87685be75953a1958269d31f0344763f7fca1ef3feb96db6e15fe",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "pca-projection-rotation",
+      "source": "50-51",
+      "topics": "M11",
+      "sha256": "9e71af8e8708cb57a57bc6b09108963d43e4ccb433bbcef513828f658dae1689",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "pca-reconstruction",
+      "source": "50-51",
+      "topics": "M11",
+      "sha256": "a7e1ac93401dd5896367e7986e7b62410c95646255d59c25bbb5fa7a1380281c",
+      "math": [
+        "$$\n\\|A-A\\phi\\phi^T\\|_F^2\n=\\|A\\|_F^2-\\|A\\phi\\|^2.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "pca-score-one",
+      "source": "52",
+      "topics": "M11",
+      "sha256": "5eccec3f49efe54666e7de3134a2165b6387ae63f95ab578fcb7f3ace1764854",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "pca-score-two",
+      "source": "53",
+      "topics": "M11",
+      "sha256": "652ac700436ff9c31ee00290d977cc0f62cbf0b4a8423c5395eac80a6e02635c",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "pcr",
+      "source": "49 54-55",
+      "topics": "M11",
+      "sha256": "41c47c63c67aad2291b2bd65d062e79830fc1fce1fafd20f342187c11d73e8c0",
+      "math": [
+        "$A=UDV^T$",
+        "$U_MD_M$",
+        "$$\n\\hat\\beta_{\\rm PCR,M}\n=V_MD_M^{-1}U_M^Ty_c.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "pcr-dense",
+      "source": "54",
+      "topics": "M11",
+      "sha256": "c0aeac96762d22b5703721b0cc1aa1c1fe9b848f6c113a34041ea0c261b1f6f1",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "pcr-sparse",
+      "source": "54",
+      "topics": "M11",
+      "sha256": "78f6e1dce4bfef7d996a15a08c1ebfdad23b4677394c19daf45f3eab80c4c68f",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "pcr-paths",
+      "source": "55",
+      "topics": "M11",
+      "sha256": "fed249f4155d5be99864b2bb86a797662f3589f0a59ea6791d2012d966a49eed",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "credit-pcr-source",
+      "source": "55",
+      "topics": "M11",
+      "sha256": "8ec6ff917e156cb4749a583dffb121a884c7929626707e77c44141b9304b4cab",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "pca-response",
+      "source": "56",
+      "topics": "M11 M12",
+      "sha256": "6d8ce69f07c82ea1e5211395dfd8b63f932fe85ca823a9042c33d417a026ccc0",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "pca-response-meaning",
+      "source": "56",
+      "topics": "M11 M12",
+      "sha256": "e6a59260b9ec9f98407314ead492907223e12c12d57c2598542942f2bd33e0da",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "pls",
+      "source": "56-58",
+      "topics": "M12",
+      "sha256": "9076cc1be5096650917d74265ad1fa35c37a4552d619c504f061a5500521c310",
+      "math": [
+        "$$\nw_1\\propto A^Ty_c.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "pls-deflation",
+      "source": "58",
+      "topics": "M12",
+      "sha256": "f7b27849df8527982cac5f87634aaa59edc6b646d79388dc6969a8ce89109c48",
+      "math": [
+        "$E=A$",
+        "$f=y_c$",
+        "$$\nw=\\frac{E^Tf}{\\|E^Tf\\|},\\quad t=Ew,\n\\quad p=\\frac{E^Tt}{t^Tt},\\quad q=\\frac{f^Tt}{t^Tt}.\n$$",
+        "$$\nE\\leftarrow E-tp^T,\\qquad f\\leftarrow f-tq.\n$$",
+        "$\\hat\\beta=W(P^TW)^{-1}q$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "component-cv",
+      "source": "55-58",
+      "topics": "M11 M12",
+      "sha256": "52bb7c8730a9670ec806065cd272cd4d51736ce40bb2ed96312515014ccd1e7a",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "pls-paths",
+      "source": "57-58",
+      "topics": "M12",
+      "sha256": "ac3665935ced3958eeed620c27375e3f07329c709f98e5f62efbd311f9b07515",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "review",
+      "source": "59",
+      "topics": "M01 M09 M12",
+      "sha256": "c6b90e89b8ca5390a7e9133b09735a4c76ddb96597e28a16034175aab30094af",
+      "math": [],
+      "table_values": []
+    }
+  ],
+  "7": [
+    {
+      "id": "motivation",
+      "source": "1-4",
+      "topics": "N01",
+      "sha256": "829e34059d16512c3ba9b797baaecc55d69e05f4ec3d76ce02cb7147b984c42c",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "wage-case",
+      "source": "5 10-13 42 48",
+      "topics": "N01 N03 N11 N13",
+      "sha256": "4bb4dcd7919d26413093fdf7e9333f08f88072d693cf986db434db6465e8e746",
+      "math": [
+        "$P(\\mathrm{Wage}>250\\mid X)$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "polynomials",
+      "source": "5-9",
+      "topics": "N02",
+      "sha256": "d501502db0b3b6f0eaba7da831ef9a60e7be3044d03f2ab58aa5154c8b41c033",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "polynomial-space",
+      "source": "5-9",
+      "topics": "N02",
+      "sha256": "75c301fd255fa1fde6842b771d641cc96c059981cfc9b7cff9ffc8714d83a497",
+      "math": [
+        "$$\ny_i=\\beta_0+\\beta_1x_i+\\beta_2x_i^2+\\cdots+\\beta_dx_i^d+\\varepsilon_i.\n$$",
+        "$b(x)=(1,x,\\ldots,x^d)^T$",
+        "$$\n\\hat f(x_0)=b(x_0)^T\\hat\\beta.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "polynomial-transform",
+      "source": "6-9",
+      "topics": "N02",
+      "sha256": "cc7bb75d20a79e5d17de84481bc67d6f3f6b971bb88b3cdc49126c90e53f9f4a",
+      "math": [
+        "$V=QR$",
+        "$$\nq(x)^T=v(x)^TR^{-1}.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "wage-polynomial-source",
+      "source": "5",
+      "topics": "N02 N03",
+      "sha256": "32dfdbb03082e71b47327d213086fb12382928107d0109d6063a1614e3162988",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "mean-uncertainty",
+      "source": "8-9",
+      "topics": "N02",
+      "sha256": "bb274a525b9dd33fc0819bcbb31c493f1a58c9b0525d8009aecd9857920fb458",
+      "math": [
+        "$$\n\\widehat{\\operatorname{Cov}}(\\hat\\beta)\n=\\hat\\sigma^2(B^TB)^{-1},\\qquad\n\\hat\\sigma^2=\\frac{\\operatorname{RSS}}{n-d-1}.\n$$",
+        "$$\ns_f(x)^2=b(x)^T\n\\widehat{\\operatorname{Cov}}(\\hat\\beta)b(x).\n$$",
+        "$\\hat f(x)\\pm2s_f(x)$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "prediction-uncertainty",
+      "source": "8-9",
+      "topics": "N02",
+      "sha256": "fee4ea87d2512c27e7e5a12019ca3f85628ff481dfaaecdccf1ba1f067997584",
+      "math": [
+        "$$\ns_{\\rm pred}(x)=\\sqrt{s_f(x)^2+\\hat\\sigma^2}.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "interval-plot",
+      "source": "5 8-9",
+      "topics": "N02",
+      "sha256": "712370d73c6ef21d812242b4270dd8fabafbb05d240651a1f90edc5b10cf987b",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "nested-f",
+      "source": "9",
+      "topics": "N02",
+      "sha256": "838955644614a7f6967edb828d4b2981ece02f03a64c74725868ff5f2b8e9664",
+      "math": [
+        "$r_0<r_1$",
+        "$$\nF=\\frac{(\\operatorname{RSS}_0-\\operatorname{RSS}_1)/(r_1-r_0)}\n{\\operatorname{RSS}_1/(n-r_1)}.\n$$",
+        "$F\\sim F_{r_1-r_0,n-r_1}$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "wage-degree-tests",
+      "source": "9",
+      "topics": "N02",
+      "sha256": "bb15cef9bd79176584a9db5c297895cb442131342f3cc7a9dabb03a965cbcf1d",
+      "math": [],
+      "table_values": [
+        "Comparison",
+        "Original reported evidence",
+        "---",
+        "---",
+        "Linear versus quadratic",
+        "Very small p-value",
+        "Quadratic versus cubic",
+        "p \u2248 0.0017",
+        "Cubic versus degree four",
+        "p near 0.05",
+        "Degree four versus five",
+        "p \u2248 0.37"
+      ]
+    },
+    {
+      "id": "f-t",
+      "source": "9",
+      "topics": "N02",
+      "sha256": "80a98e98dc608a55caf2e67488859138931ac46f062d53c592029b67f9b7fe54",
+      "math": [
+        "$$\nF=t^2.\n$$",
+        "$(-11.983)^2\\approx143.5923$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "degree-selection",
+      "source": "9 12 27-28",
+      "topics": "N02 N07",
+      "sha256": "f2079d2396a4e912af113ee8bb656586f63fa0471276a148420d460f75c284b1",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "polynomial-logistic",
+      "source": "10-12",
+      "topics": "N03",
+      "sha256": "99e80bd58a9a51d1f1109fd1a346f5dfa084ad896642f7639780b146d92035ec",
+      "math": [
+        "$Z=I(\\mathrm{Wage}>250)$",
+        "$$\n\\eta(x)=\\beta_0+\\beta_1x+\\cdots+\\beta_dx^d,\n$$",
+        "$$\np(x)=\\frac{\\exp\\{\\eta(x)\\}}{1+\\exp\\{\\eta(x)\\}}.\n$$",
+        "$E(Y\\mid X)=P(Y=1\\mid X)$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "logistic-interval",
+      "source": "10-12",
+      "topics": "N03",
+      "sha256": "c819804a0bb7eb3d0bb4450a684ebbc95a9ca649629f62cb40addab0d9664338",
+      "math": [
+        "$$\n\\widehat{\\operatorname{Cov}}(\\hat\\beta)\n\\approx(B^TWB)^{-1},\n\\quad W_{ii}=\\hat p_i(1-\\hat p_i).\n$$",
+        "$s_\\eta(x)$",
+        "$$\n\\left[\n\\operatorname{expit}\\{\\hat\\eta-1.96s_\\eta\\},\n\\operatorname{expit}\\{\\hat\\eta+1.96s_\\eta\\}\n\\right].\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "logistic-plot",
+      "source": "5 10-12",
+      "topics": "N03",
+      "sha256": "3701b35a768be3bbe0b0fca02b1511a5f6ac70fecd077a73c5cf3b173cb395ed",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "question-polynomial",
+      "source": "5-12",
+      "topics": "N01 N02",
+      "sha256": "b881bde06d41964bee62c885dc6f595414f426f1947a41f31fe90d806fc16771",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "steps",
+      "source": "13-17",
+      "topics": "N04",
+      "sha256": "5c5797ca1efa09ae209e14e92ea84006b64c28b4de8d19848359f4cb2da3c878",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "step-basis",
+      "source": "13-14",
+      "topics": "N04",
+      "sha256": "b463b1227849903a764c09a9cbe393b3c55519acc48717d2b9c155bf9fd19dbb",
+      "math": [
+        "$$\n\\begin{aligned}\nC_1(x)&=I(x<35),&\nC_2(x)&=I(35\\le x<50),\\\\\nC_3(x)&=I(50\\le x<65),&\nC_4(x)&=I(x\\ge65).\n\\end{aligned}\n$$",
+        "$f(x)=\\sum_{j=1}^4\\mu_jC_j(x)$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "step-coding",
+      "source": "14-17",
+      "topics": "N04",
+      "sha256": "17bc6a4b7f2b9d694bc8408da26eb0080770112fd8ae5f3ffb96eb8bb3faa3e2",
+      "math": [
+        "$$\nf(x)=\\beta_0+\\sum_{j=2}^4\\beta_jC_j(x),\n$$",
+        "$$\n\\beta_0=\\mu_1,\\qquad \\beta_j=\\mu_j-\\mu_1.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "wage-steps-source",
+      "source": "13",
+      "topics": "N04",
+      "sha256": "9b23e0e6ea76b8777dda0b2547ea9073d2e3ac2e5fb0eef2f18f7d925e306690",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "step-plot",
+      "source": "13-17",
+      "topics": "N04",
+      "sha256": "58c6e18d4f4789ef28cc49511ee905138d06316cfc850c6e72a7a1d0fc59d8fd",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "step-cutpoints",
+      "source": "16-17",
+      "topics": "N04",
+      "sha256": "cad84a60b95a6496d65cd70f8774d4784f4e39d9f7910bedaa48e1a6832c8bbe",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "step-interactions",
+      "source": "15-17",
+      "topics": "N04",
+      "sha256": "e1c2fd821033db2af438e03ec6a185f7166a46a5fc32ce5f41cdbaa83ff26e3c",
+      "math": [
+        "$$\n\\begin{aligned}\nf(a,t)=\\beta_0+\\delta I(t\\ge2005)\n&+\\gamma_1aI(t<2005)\\\\\n&+\\gamma_2aI(t\\ge2005).\n\\end{aligned}\n$$",
+        "$\\beta_0+\\gamma_1a$",
+        "$\\beta_0+\\delta+\\gamma_2a$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "question-steps",
+      "source": "13-19",
+      "topics": "N04 N05",
+      "sha256": "d9fdfc36c4a925dca03a4d5e2a3d2e8c503314e14d912eaad1f6c6104dfcc09d",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "regression-splines",
+      "source": "18-19",
+      "topics": "N05",
+      "sha256": "7948c4b1b069420465960732b5acf1450ea7ef2bde9cd5f8534850fb20f1a9ce",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "piecewise-counts",
+      "source": "18-19",
+      "topics": "N05",
+      "sha256": "c5e55d2fd8b048b4cadf284998e2c4dfeb38a32d3651de90ade10f3f60fc6d33",
+      "math": [
+        "$$\n4(m+1)\\quad\\text{unrestricted cubic coefficients}.\n$$",
+        "$$\n4(m+1)-3m=m+4.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "continuity-plot",
+      "source": "18-19",
+      "topics": "N05",
+      "sha256": "dcb95c1336966c4614a25d0411ce004c9657619f5355a65e3ae577900298514e",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "linear-spline",
+      "source": "20-22",
+      "topics": "N06",
+      "sha256": "cecb311c0c5382c4ec532187cea434b5b8cd13f14efe03f64ac161bf75ecd021",
+      "math": [
+        "$$\nf(x)=\\beta_0+\\beta_1x+\n\\sum_{k=1}^m\\gamma_k(x-\\xi_k)_+,\n$$",
+        "$(u)_+=\\max(u,0)$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "linear-hinge-build",
+      "source": "20-22",
+      "topics": "N06",
+      "sha256": "c7b84ec305d0032bfbedbb066fdc2c4b8c3d9b32c45574ce99b294e1a6ad1496",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "linear-basis-plot",
+      "source": "20-22",
+      "topics": "N06",
+      "sha256": "cb1fc8f7423ff53da48f775cc035816ac554f4f845e87515339fd0e10d87df3c",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "cubic-spline",
+      "source": "23-24",
+      "topics": "N06",
+      "sha256": "4e514bb56245bcc9f0d0b27882982a648cc15ad077426f3720c82924a15615e3",
+      "math": [
+        "$$\nf(x)=\\beta_0+\\beta_1x+\\beta_2x^2+\\beta_3x^3\n+\\sum_k\\gamma_k(x-\\xi_k)_+^3.\n$$",
+        "$6\\gamma_k$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "cubic-hinge-build",
+      "source": "23-24",
+      "topics": "N06",
+      "sha256": "45cf175ae89635bad0eb5bcb863bb8115637016a91919b837ea715794028e83c",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "cubic-basis-plot",
+      "source": "23-24",
+      "topics": "N06",
+      "sha256": "1bc2a46c4e5c143ba77a9374b6347cdcb2c44e2d7a4248a95d376e40e7432286",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "bsplines",
+      "source": "26",
+      "topics": "N06",
+      "sha256": "20792bdd72c411ced751c18fdd2c449121e07f9c6ffff6c64ba63dccb83c1fb9",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "natural-spline",
+      "source": "25-26",
+      "topics": "N07",
+      "sha256": "443dba37f33703b39be2fd665eeaf0b57b98a5a87052e8d4202d9ee6ad72ace4",
+      "math": [
+        "$[a,b]$",
+        "$$\n\\underbrace{m+4}_{\\text{ordinary cubic}}\n-\\underbrace{2}_{\\text{endpoint conditions}}\n=m+2.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "natural-df",
+      "source": "25 27-28",
+      "topics": "N07",
+      "sha256": "a8b30611d875e5e1bd67d7fe691638bbd27e34f92e9a6fc056e226179c093602",
+      "math": [
+        "$K=m+2$",
+        "$$\nK+4-4=K.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "natural-plot",
+      "source": "25-26",
+      "topics": "N07",
+      "sha256": "696e56efc0248914a8d99af6920552b59d257bf47449de3ad4a00b40bee2f156",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "wage-natural-source",
+      "source": "26",
+      "topics": "N03 N07",
+      "sha256": "e0cbb8503e3c33a207dcf99cf772208c852d5aba516ec1b48fe1b56a3b4ae801",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "knot-placement",
+      "source": "27-28",
+      "topics": "N07",
+      "sha256": "304a952293ed499c8e59ca6a544c1470509e049c3b6cdaa5d09d9b51ced61767",
+      "math": [
+        "$$\nm+2=15\\quad\\Longrightarrow\\quad m=13.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "wage-equal-df-source",
+      "source": "28",
+      "topics": "N07",
+      "sha256": "b404597e1ae7292eeb1474ffdcf0cc468b925e79cc324483439786a56c8ffe23",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "equal-dimension",
+      "source": "27-28",
+      "topics": "N07",
+      "sha256": "ac3499534b84063e5a68baca3c2349a01b85b04e5f860f81eed54eaf5f3ee7e6",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "equal-dimension-extrapolation",
+      "source": "27-28",
+      "topics": "N07",
+      "sha256": "daed4188d2371ea4f3ec949f7bc6c7562f499517709a21f0a1af3a6ab62de9d1",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "smoothing",
+      "source": "29-33",
+      "topics": "N08",
+      "sha256": "cea2bca5da7e152cd9f5b32207dbe1765801f96f1fd55f3a4745ece3b61babcb",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "smoothing-criterion",
+      "source": "29-33",
+      "topics": "N08",
+      "sha256": "e476559ee7c9dc5f69b1e6f28ba5426462355c28e6fb12befc4affee90b5a642",
+      "math": [
+        "$$\n\\min_g\\left[\n\\sum_i\\{y_i-g(x_i)\\}^2+\n\\lambda\\int\\{g''(t)\\}^2\\,dt\n\\right].\n$$",
+        "$\\lambda$",
+        "$\\lambda$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "smoothing-solution",
+      "source": "32-36",
+      "topics": "N08",
+      "sha256": "038425013989fdb261231c2e97e0eab57043170968c255bfff64d120a612a682",
+      "math": [
+        "$\\lambda$",
+        "$\\lambda\\downarrow0$",
+        "$\\lambda\\to\\infty$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "smoothing-matrix",
+      "source": "37",
+      "topics": "N09",
+      "sha256": "3736fec96fd31c8a5014237b7ee7b780cb20d0a9bb5b3a0e14bc9670d69a9fa0",
+      "math": [
+        "$$\n\\hat g_\\lambda=S_\\lambda y,\n\\qquad {\\rm df}_\\lambda=\\operatorname{tr}(S_\\lambda).\n$$",
+        "$\\Omega$",
+        "$$\nS_\\lambda=(I+\\lambda\\Omega)^{-1}.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "effective-df-plot",
+      "source": "37-38",
+      "topics": "N09",
+      "sha256": "47b1f90bb7e1087f0b27a683e5a59fec3f0648df30ff2bf74541ee2afb59f9ea",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "smoothing-loo",
+      "source": "38-39",
+      "topics": "N09",
+      "sha256": "4e3e2d20ebc9ea9d54d0903e0887a9edfc8dd0ea0394aeac2e33dd025f5bdd06",
+      "math": [
+        "$\\lambda$",
+        "$$\n\\operatorname{RSS}_{\\rm LOO}(\\lambda)\n=\\sum_i\\{y_i-\\hat g_\\lambda^{(-i)}(x_i)\\}^2\n$$",
+        "$$\n=\\sum_i\n\\left[\\frac{y_i-\\hat g_\\lambda(x_i)}\n{1-(S_\\lambda)_{ii}}\\right]^2.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "smoothing-cv",
+      "source": "39-40",
+      "topics": "N09",
+      "sha256": "1e3a1f92fbd264deff9c744678ab3a8c2f86309d654d7149c87735a1af260955",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "smoothing-software",
+      "source": "38-40",
+      "topics": "N08 N09",
+      "sha256": "1ad5b7a655380788d066d5113239d2396a493f77deb1f3203db9877d0beb3c3a",
+      "math": [
+        "$10^{-2}$",
+        "$10^6$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "wage-smoothing-source",
+      "source": "40",
+      "topics": "N08 N09",
+      "sha256": "9d86bfe523f4c4d1337e0736ad0c031bcc742fe58932d342c0956e4ec5f4c5f7",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "smoothing-implementations",
+      "source": "34-40",
+      "topics": "N08 N09",
+      "sha256": "b1276b1725232df75977ccda00b9496b2e87a691c310315cb242df18fb92b341",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "smoothing-fit-plot",
+      "source": "29-40",
+      "topics": "N08 N09",
+      "sha256": "11a6accd20f6306186f9e1564236698a626793a4c3e33dc0443b3b216e21e3ef",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "question-splines",
+      "source": "18-40",
+      "topics": "N05 N06 N07 N08 N09",
+      "sha256": "f69943635ebb4e88394c7a7d9c3a0f1bc9cfb2d0af994cc6e058b10c66ae424e",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "local",
+      "source": "41",
+      "topics": "N10",
+      "sha256": "cb973e2b7b5174af000fa48b58dbe9d5da5d4bb26a5b692c9d048eed9378a7a3",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "local-objective",
+      "source": "41",
+      "topics": "N10",
+      "sha256": "ff24b779c7dbd3d1b73a209d27cd254c90198b34b4ef852f9fb7c191cba6ebb4",
+      "math": [
+        "$x_0$",
+        "$$\n(\\hat a,\\hat b)=\n\\arg\\min_{a,b}\\sum_i w_i(x_0)\n[y_i-a-b(x_i-x_0)]^2.\n$$",
+        "$\\hat f(x_0)=\\hat a$",
+        "$$\nw_i(x_0)=\n\\left[1-\\left|\\frac{x_i-x_0}{h}\\right|^3\\right]_+^3.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "local-first-window",
+      "source": "41",
+      "topics": "N10",
+      "sha256": "c8e7ab662eb54ff2422791bb5361b054188e972639686e6a6e3488695caa86cc",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "local-second-window",
+      "source": "41",
+      "topics": "N10",
+      "sha256": "4992628e3c0f8118985a387f1cb0e4f4704d58575e978f7ed73bc3d6b3130834",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "local-span-plot",
+      "source": "41",
+      "topics": "N10",
+      "sha256": "4ec209bbdd2b20637e8afda9fee1f373739814e009219a15c092a322d2e23a40",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "robust-lowess",
+      "source": "41",
+      "topics": "N10",
+      "sha256": "66acd4dee445efb88c0d35b0bcff5d323f3c2cddbdb57bf7421722d6390d233e",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "question-local-gam",
+      "source": "41-47",
+      "topics": "N10 N11 N12",
+      "sha256": "cbb6b5aab236291c29650d42b994c78b5acb44e86a72fc9c5505df48a0150487",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "gams",
+      "source": "42-43",
+      "topics": "N11",
+      "sha256": "1a8bef68fdf601bccc7973a6246fc090f2124e5a7385a509954cbe1f0e769207",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "gam-model",
+      "source": "42-46",
+      "topics": "N11",
+      "sha256": "700ff69257545c861d47d1504046ed42627066a807156b189889ba73c582c564",
+      "math": [
+        "$$\ny_i=\\beta_0+f_1(x_{i1})+\\cdots+f_p(x_{ip})+\\varepsilon_i.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "wage-gam-source",
+      "source": "42",
+      "topics": "N11",
+      "sha256": "80c4336afebd587f3be7c70a28216fa1c4bb63e0f40cb32197ef4b032fcb0038",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "conditional-effects",
+      "source": "42-47",
+      "topics": "N11 N12",
+      "sha256": "9a24ba2b0d063ccfc17d4886910595ff3dc86b0a76df996b8c8241e27ffb96ad",
+      "math": [
+        "$$\nf_j(b)-f_j(a).\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "gam-centering",
+      "source": "44-46",
+      "topics": "N11",
+      "sha256": "afd5efba5ec8f80fef7f8f5948e6f5866fcf105b55159f22d25d12c0d033d85b",
+      "math": [
+        "$$\n\\sum_{i\\in{\\rm train}}f_j(x_{ij})=0.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "gam-age",
+      "source": "42-46",
+      "topics": "N11",
+      "sha256": "9d98b000a0085c0a5cd773474ed44d08fde720f96f405881d8782751530a0f14",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "gam-year",
+      "source": "42-46",
+      "topics": "N11",
+      "sha256": "78a657f3cfecdfc03fc0bbce4067e407962c57fbef053bec86d9992f42bf7797",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "gam-education",
+      "source": "42-46",
+      "topics": "N11",
+      "sha256": "887f31e51d8c8ba4d63bb2a5735d75bde0650175d9ed46ed6f297a294971d0d3",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "gam-uncertainty",
+      "source": "44-46",
+      "topics": "N11",
+      "sha256": "8f7be5e8e02729450ee98f9e616866af741c70093eaa51e1069aab28bdecbf94",
+      "math": [
+        "$$\n\\hat f_j(x)=c_j(x)^T\\hat\\beta,\n$$",
+        "$$\n\\widehat{\\operatorname{Var}}\\{\\hat f_j(x)\\}\n=c_j(x)^T\\widehat{\\operatorname{Cov}}(\\hat\\beta)c_j(x).\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "penalized-gam",
+      "source": "46",
+      "topics": "N11",
+      "sha256": "9685dbf6c3dbe1a5a479d6abcd7bded73556965713257df06e7e92cce021ac58",
+      "math": [
+        "$$\n\\hat\\beta=(A^TA+P)^{-1}A^Ty,\n$$",
+        "$$\nS=A(A^TA+P)^{-1}A^T,\\qquad {\\rm df}=\\operatorname{tr}(S).\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "gam-tests",
+      "source": "45-46",
+      "topics": "N11",
+      "sha256": "96cf96c6f1db6dcbc98b8f0d8f8a308cc8a65721ca095f296d9b0a487fd7c8dc",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "gam-test-qualification",
+      "source": "45-46",
+      "topics": "N11",
+      "sha256": "77fc7eab554318f4837ec4b366f5d7eafa0ceb4c7f2d8c02cf9c877a8484b856",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "gam-interactions",
+      "source": "46-47",
+      "topics": "N12",
+      "sha256": "2e0fbdc1226620a5fe423b0adcec617c98a13aea3ee934eae2b059402b683938",
+      "math": [
+        "$$\nf_{jk}(x_j,x_k)\n=\\sum_{r,s}\\gamma_{rs}b_{jr}(x_j)b_{ks}(x_k).\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "logistic-gam",
+      "source": "48",
+      "topics": "N13",
+      "sha256": "0e997201ecbd69bf101626f2dc361ea027bfeb28cfdae6d32a0c9fccbb13d161",
+      "math": [
+        "$$\n\\log\\frac{p(X)}{1-p(X)}\n=\\beta_0+\\sum_j f_j(X_j).\n$$",
+        "$$\n\\sum_i[\\log(1+e^{\\eta_i})-z_i\\eta_i]\n+\\frac12\\sum_j\\lambda_j\\theta_j^T\\Omega_j\\theta_j.\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "case-control-shift",
+      "source": "48",
+      "topics": "N13",
+      "sha256": "d8b6cee6b3427ef4c22badb8cdd35e286e5a9c4e3590fe66cdbf055b39930f54",
+      "math": [
+        "$P(S=1\\mid Y=y,X)=c_y>0$",
+        "$$\n\\frac{P(Y=1\\mid X,S=1)}{P(Y=0\\mid X,S=1)}\n=\\frac{c_1}{c_0}\\frac{P(Y=1\\mid X)}{P(Y=0\\mid X)}.\n$$",
+        "$\\log(c_1/c_0)$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "case-control-picture",
+      "source": "48",
+      "topics": "N13",
+      "sha256": "851ff845148ca581197590937c91b2c8c5b22c95b405f19a669103135e0cbe68",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "case-control-correction",
+      "source": "48",
+      "topics": "N13",
+      "sha256": "8ede4e2016618e6a5a8e721da3a60a7736d8fc5926eebd271e6f12e63207a5c0",
+      "math": [
+        "$\\pi=P(Y=1)$",
+        "$\\pi_s=P(Y=1\\mid S=1)$",
+        "$$\n\\log\\frac{c_1}{c_0}\n=\\operatorname{logit}(\\pi_s)-\\operatorname{logit}(\\pi).\n$$",
+        "$$\n\\widehat\\beta_{0,\\rm pop}\n=\\widehat\\beta_{0,s}\n+\\operatorname{logit}(\\pi)-\\operatorname{logit}(\\pi_s).\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "case-control-identification",
+      "source": "48",
+      "topics": "N13",
+      "sha256": "f58c3725c6af3f4088a7786c11c59a125389ceaafb2744f02e3542b8019bf4b0",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "logistic-gam-age",
+      "source": "48",
+      "topics": "N13",
+      "sha256": "fa4da7f00401a2c2ab701b054e26adea16f0e2987aedd35d2a18dd6bfae81ab9",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "logistic-gam-year",
+      "source": "48",
+      "topics": "N13",
+      "sha256": "b7850bd83b32c78de73b24d1c18ad1a95bb32d17c7269ea2220cea9e310637fc",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "logistic-gam-education",
+      "source": "48",
+      "topics": "N13",
+      "sha256": "274dafb2f5211f95033d0ae7b0b9e44cb91d58671c82726cf9410796db095f79",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "separation",
+      "source": "48",
+      "topics": "N13",
+      "sha256": "e3b17f8cbdf6c995a4eeb42fa5b1cf822103b87e5a5a79cdbd3f78bce5286b7b",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "wage-logistic-gam-source",
+      "source": "48",
+      "topics": "N13",
+      "sha256": "f466fd568b4f7adcbed910d475b3bc869761b902905f95f36b9f5308297696c9",
+      "math": [],
+      "table_values": []
+    },
+    {
+      "id": "probability-evaluation",
+      "source": "48",
+      "topics": "N13",
+      "sha256": "0030f0b3cc71926ee4696335e9688219ca2a2625355f74700dbe65c7d66df7d2",
+      "math": [
+        "$$\n\\mathbb E[\\operatorname{expit}(\\eta)]\n\\ne \\operatorname{expit}\\{\\mathbb E(\\eta)\\}\n$$"
+      ],
+      "table_values": []
+    },
+    {
+      "id": "review",
+      "source": "4 26 40-48",
+      "topics": "N01 N07 N09 N11 N13",
+      "sha256": "214bb23d6c3dd5a30eee961083ad83ad9584dd806dd483764110549764e53346",
+      "math": [],
+      "table_values": []
+    }
+  ]
+}

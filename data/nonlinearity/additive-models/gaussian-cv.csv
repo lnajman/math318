@@ -1,0 +1,14 @@
+specification,kind,age_form,year_form,m_age,m_year,lam,cv_mse
+0,fixed,linear,none,3,3,0.0,1041.102645432629
+1,fixed,linear,linear,3,3,0.0,958.0528928135465
+2,fixed,linear,natural,3,3,0.0,977.3771248870192
+3,fixed,natural,none,3,3,0.0,704.9826343711965
+4,fixed,natural,linear,3,3,0.0,636.9871817651281
+5,fixed,natural,natural,3,3,0.0,649.2370263917347
+6,penalized,natural,natural,7,3,1e-05,655.3829496186362
+7,penalized,natural,natural,7,3,0.0001,652.4532093264986
+8,penalized,natural,natural,7,3,0.001,644.6652224795388
+9,penalized,natural,natural,7,3,0.01,636.1680643927382
+10,penalized,natural,natural,7,3,0.1,654.0543777849566
+11,penalized,natural,natural,7,3,1.0,835.3961349747768
+12,penalized,natural,natural,7,3,10.0,941.3865453268771

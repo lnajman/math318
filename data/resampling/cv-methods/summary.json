@@ -1,0 +1,9 @@
+{
+  "n_regression": 80,
+  "n_classification": 153,
+  "loo_max_difference": 2.3314683517128287e-14,
+  "classification_error": 0.3006535947712418,
+  "classification_baseline_error": 0.4117647058823529,
+  "partition_mse_min": 0.3994218265156929,
+  "partition_mse_max": 0.4484049879693364
+}

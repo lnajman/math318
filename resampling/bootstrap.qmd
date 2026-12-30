@@ -1,0 +1,133 @@
+---
+title: The bootstrap
+subtitle: Estimate uncertainty by repeating the statistic on resampled observations.
+---
+
+<p class="eyebrow">Reading block 2 / From one sample to a sampling approximation</p>
+
+Cross-validation studied error on withheld observations. The bootstrap now addresses a different question: **how variable would an estimated quantity be if we could repeat the sampling process?** The quantity might be an allocation statistic, a regression coefficient, or another estimator.
+
+## Start with the allocation example {#allocation}
+
+In the original slides, two random returns $A$ and $B$ are combined as $\alpha A+(1-\alpha)B$. Its variance is
+
+$$
+v(\alpha)=\alpha^2\sigma_A^2+(1-\alpha)^2\sigma_B^2
++2\alpha(1-\alpha)\sigma_{AB}.
+$$
+
+Differentiating the quadratic and setting its derivative to zero gives
+
+$$
+\alpha=\frac{\sigma_B^2-\sigma_{AB}}
+{\sigma_A^2+\sigma_B^2-2\sigma_{AB}}.
+$$
+
+The denominator is $\operatorname{Var}(A-B)$ and must be positive for this expression to identify a unique unconstrained minimum. If a problem separately requires $0\le\alpha\le1$, that constraint changes boundary handling; the textbook calculation here uses the unconstrained statistic.
+
+The covariance parameters in the slide simulation are $\sigma_A^2=1$, $\sigma_B^2=1.25$, and $\sigma_{AB}=0.5$, giving $\alpha=0.6$. In observed data, substitute the sample variances and covariance to obtain $\widehat\alpha$.
+
+### If we knew the population
+
+We could generate many independent samples of 100 paired observations, calculate $\widehat\alpha$ from each, and inspect the sampling distribution. Its SD estimates the standard error of this statistic for that population and sample size.
+
+Activity B starts with 1,000 such samples. This is possible because its population is simulated. It then sets those extra samples aside and bootstraps **one** observed sample. In a real study we ordinarily have only that observed sample, not a generator for the unknown population.
+
+## Resample rows with replacement
+
+Suppose the observed independent rows are $z_1,\ldots,z_n$. The empirical distribution places mass $1/n$ at each observed row. One ordinary nonparametric bootstrap resample makes $n$ independent draws from this empirical distribution.
+
+1. Draw $n$ row indices with replacement.
+2. Construct the resampled dataset using those indices.
+3. Recalculate the statistic, giving $\widehat\theta^{*b}$.
+4. Repeat for $b=1,\ldots,B$.
+
+The resample has $n$ draw positions, but usually fewer than $n$ distinct original rows. For a toy dataset with row identifiers 1, 2, 3, the draw `(3, 3, 1)` repeats row 3 and omits row 2. It does not create a fourth independent observation.
+
+For the allocation example, a row contains **both returns**. Resample their indices jointly. Independently resampling the two columns would change the observed dependence that the allocation statistic uses.
+
+```python
+indices = rng.integers(0, len(observed_pairs), size=len(observed_pairs))
+resample = observed_pairs[indices]
+estimate = allocation(resample)
+```
+
+The [original Portfolio lab](labs.qmd#activity-b) is the named course reference. Our replacement computation uses fresh paired synthetic observations with the same covariance parameters as the slide simulation, rather than the book's observed rows.
+
+## Standard error is the spread of the estimates {#standard-error}
+
+Let $\overline\theta^*$ be the mean of the $B$ bootstrap estimates. The bootstrap estimate of standard error is
+
+$$
+\widehat{\operatorname{SE}}_{\mathrm{boot}}
+=\sqrt{\frac{1}{B-1}\sum_{b=1}^B
+\left(\widehat\theta^{*b}-\overline\theta^*\right)^2}.
+$$
+
+This is the sample SD of the bootstrap statistics. It approximates the sampling SD of the original estimator under the bootstrap approximation. It is **not** divided by $\sqrt B$ for that purpose.
+
+Increasing $B$ makes the Monte Carlo calculation more stable. It does not turn $n$ original observations into $nB$ independent observations or remove deficiencies in the original sample. Estimating the Monte Carlo error of a bootstrap calculation is a separate question.
+
+The new fixed simulation gives:
+
+{{< include ../_includes/resampling-allocation.qmd >}}
+
+![A repeated-sampling distribution and a bootstrap distribution for the allocation statistic, with the population value marked.](../assets/resampling/bootstrap-allocation.svg){fig-alt="The bootstrap distribution is based on one sample and has a different center from the repeated-sampling distribution; the population allocation is 0.6."}
+
+Here the two estimated spreads are close. That agreement is an observation from this example, not a guarantee that every bootstrap distribution reproduces the unknown sampling distribution accurately.
+
+## Approximate percentile intervals {#intervals}
+
+For a simple nominal 90% percentile interval, take the 5th and 95th percentiles of the bootstrap statistic:
+
+$$
+\left[q^*_{0.05},\ q^*_{0.95}\right].
+$$
+
+This approximates uncertainty in the population quantity estimated by $\widehat\theta$. Under conditions where the method is appropriate, its confidence interpretation concerns the long-run fraction of intervals covering the fixed population quantity across repeated original samples. It does not assign a 90% posterior probability to that fixed quantity after observing this interval.
+
+The approximation can be poor with small samples, bias, skewness, boundary statistics, or an unsuitable resampling scheme. The simple interval preserves the original slide illustration; it is not a universal default. Basic and bias-corrected/accelerated intervals are other methods, described in the [SciPy bootstrap reference](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html). They are not additional required derivations here.
+
+## Regression coefficients: resample the pairs {#regression}
+
+The original lab also bootstraps a regression estimator. For a random-design regression example, each observed row is $(x_i,y_i)$. Resample rows with replacement, refit the same model, and collect each coefficient estimate.
+
+Activity B uses a new linear simulation with 96 independent rows. It reports the fitted coefficients, the SDs of their 2,500 bootstrap estimates, and percentile intervals. It also reports the familiar least-squares coefficient SE under the simulated linear, homoscedastic model as a reference. These two finite-sample calculations need not be identical.
+
+{{< include ../_includes/resampling-coefficients.qmd >}}
+
+![The pairs-bootstrap distribution of the regression slope, with its observed estimate and percentile endpoints.](../assets/resampling/bootstrap-regression.svg){fig-alt="A histogram shows resampled slope estimates; vertical lines mark the fitted slope and the two endpoints of a nominal 90% percentile interval."}
+
+Coefficient uncertainty is not the same as prediction error for a new response. Predictive uncertainty may also include new-observation noise and a different target. State what your resampled statistic estimates before interpreting its spread.
+
+Pairs resampling treats rows as independent draws. A fixed-design regression analysis may instead call for a different bootstrap construction. The sampling model and inferential target determine the appropriate method; the software loop alone cannot choose them.
+
+## Why bootstrap training error reuses observations {#overlap}
+
+A tempting prediction-error estimate fits a bootstrap sample and evaluates it on the original sample. Many original rows were used to fit that model, so the evaluation is partly on training observations.
+
+For a specified original row, the probability of being omitted from all $n$ draws is
+
+$$
+P(\text{omitted})=\left(1-\frac1n\right)^n
+\ \longrightarrow\ e^{-1}\approx0.368.
+$$
+
+Consequently, about 63.2% of original rows are represented at least once in a large resample. Drawing $n$ positions does not make the fitting and original evaluation sets disjoint.
+
+One improvement is to evaluate each bootstrap fit only on its omitted, or **out-of-bag**, observations. Those responses did not fit that particular model. However, the model was trained with duplicates and fewer distinct observations than a full-sample fit. Aggregation and the prediction target still require care; this is not automatically an unbiased estimate for the final full-sample model.
+
+{{< include ../_includes/resampling-overlap.qmd >}}
+
+![Counts of original rows omitted from each regression bootstrap resample and their theoretical expected count.](../assets/resampling/bootstrap-overlap.svg){fig-alt="Omitted-row counts vary across 2,500 bootstrap samples; a line marks the theoretical expected count for 96 draws."}
+
+The activity averages each bootstrap model's omitted-row MSE. It does not average predictions first to evaluate a bagged predictor; that would be a different calculation. The original slides' conclusion remains useful: CV provides a simpler direct route to prediction-error estimation in this setting.
+
+## Match resampling to the observation unit
+
+Ordinary row bootstrap assumes rows can stand in for independent draws. Repeated measurements, country panels, or time series may require resampling groups or blocks rather than isolated rows. Otherwise the resamples can destroy the dependence relevant to the target.
+
+Similarly, an interval for an adaptively selected model may require accounting for selection, not merely bootstrapping coefficients after treating the selected model as fixed. Specify the entire statistic or procedure being repeated.
+
+**Practice:** attempt [questions 6–9](practice.qmd). Continue with [pre-validation](pre-validation.qmd), which returns to an adaptive predictor constructed from outcomes.
+

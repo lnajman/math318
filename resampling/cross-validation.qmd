@@ -1,0 +1,156 @@
+---
+title: Cross-validation
+subtitle: What was held out, what was fitted, and what does the error estimate mean?
+---
+
+<p class="eyebrow">Reading block 1 / Original resampling slides</p>
+
+The original slides begin by separating training fit from future prediction. A model can lower its residual error by adapting to the observations used to fit it. To study prediction, withhold observations from **every learned operation** that contributes to their predictions.
+
+## Fitting, choosing, and evaluating
+
+| Job | What is learned or measured? | Data role |
+|---|---|---|
+| Fit | Coefficients and other learned quantities | Training observations |
+| Choose | Degree, predictors, penalty, or another procedure setting | Validation or CV within development data |
+| Evaluate | Error of the chosen fitted model | Separate test observations excluded from those choices |
+
+For a fitted predictor $\widehat f$ and an evaluation set $S$ of size $m$,
+
+$$
+\operatorname{MSE}_S=\frac{1}{m}\sum_{i\in S}
+\left(y_i-\widehat f(x_i)\right)^2.
+$$
+
+The formula is the same on training and evaluation data, but the evidence differs because training data helped optimize the fit. A designated test sample is useful when available. Once used to change the procedure, it becomes part of development rather than an untouched final check.
+
+For nested polynomial least-squares models on the same observations, adding a term cannot increase the minimized training RSS: the larger model includes the smaller one by setting the new coefficient to zero. That argument does not order errors on withheld observations. The [original pilot experiment](../pilot/lab.qmd) makes this distinction visible with a degree slider and a reserved final test sample.
+
+## One validation split
+
+Split development observations into a fitting subset and a validation subset. Fit each candidate only on fitting rows, predict the same validation rows, and compare their losses. A baseline, such as the training response mean, must also learn its value from the fitting subset.
+
+In the original **Auto** example, the task is predicting fuel economy (mpg) using horsepower while comparing polynomial relationships. A linear relationship can miss curvature; extra terms can also fit noise. Keep that named example and its figures in the lecture sequence. The supplied new activities use invented observations to examine the same evaluation logic, rather than reproducing the book dataset or its numerical results.
+
+One split has two limitations. Its result can depend strongly on which observations enter validation, and fitting on only a subset means evaluating a model trained with fewer observations than a later full-development fit. A validation error need not equal the error of that later fit.
+
+## K-fold cross-validation {#k-fold}
+
+Partition $n$ development rows into disjoint sets $V_1,\ldots,V_K$, with sizes $n_1,\ldots,n_K$. For a fixed candidate procedure, fit on all rows except $V_k$ and predict $V_k$.
+
+For a row $i\in V_k$, define its out-of-fold residual by
+
+$$
+r_i=y_i-\widehat f^{(-k)}(x_i).
+$$
+
+The fold loss and pooled loss are
+
+$$
+E_k=\frac{1}{n_k}\sum_{i\in V_k}r_i^2,
+$$
+
+$$
+\operatorname{CV}_K=\sum_{k=1}^K\frac{n_k}{n}E_k
+=\frac{1}{n}\sum_{i=1}^n r_i^2.
+$$
+
+Thus the original weighted-fold formula and the pilot's pooled-residual formula are the same calculation. Equal fold sizes permit a simple average of fold MSEs; unequal sizes require weights for pooled per-observation loss.
+
+For a given candidate, each row supplies one held-out prediction. It may be used in fitting other folds, but never the fit that supplies its own validation prediction. Use the same folds for different candidates to control one source of comparison variability.
+
+## Leave-one-out cross-validation {#loocv}
+
+Set $K=n$. Each fit omits one observation, trains on $n-1$, and predicts the omitted response. LOOCV uses nearly the full sample for each fit and has no random partition once the rows are fixed. A generic implementation needs $n$ fits per candidate, which can be expensive.
+
+For ordinary least squares with a **fixed, full-column-rank design matrix** $Z$, there is a shortcut. Include the intercept as a column if the model has one. Write
+
+$$
+\widehat y=Hy,\qquad H=Z(Z^\top Z)^{-1}Z^\top,
+$$
+
+and let $h_i=H_{ii}$ and $e_i=y_i-\widehat y_i$. Provided $h_i<1$,
+
+$$
+e_i^{(-i)}=\frac{e_i}{1-h_i},
+$$
+
+$$
+\operatorname{CV}_{\mathrm{LOO}}
+=\frac{1}{n}\sum_{i=1}^n\left(\frac{e_i}{1-h_i}\right)^2.
+$$
+
+The leverage correction matters: a fitted residual can be artificially small when the same observation has strong influence on its fitted value. High leverage makes $1-h_i$ small and can make a deleted prediction sensitive. Rank loss or $h_i=1$ requires care; do not divide by zero or apply the formula blindly.
+
+<details>
+<summary>Derive the deleted-residual identity</summary>
+
+Let $z_i$ be the column vector corresponding to row $i$ of $Z$. Removing that row changes both normal-equation terms. The rank-one inverse update gives
+
+$$
+\widehat\beta^{(-i)}
+=\widehat\beta-
+\frac{(Z^\top Z)^{-1}z_i e_i}{1-h_i}.
+$$
+
+Premultiply by $z_i^\top$ and use $z_i^\top(Z^\top Z)^{-1}z_i=h_i$. The deleted fitted value is $\widehat y_i-h_i e_i/(1-h_i)$. Subtracting it from $y_i$ gives $e_i+h_i e_i/(1-h_i)=e_i/(1-h_i)$.
+
+This identity concerns a fixed least-squares feature map. If predictors are selected using responses, that selection must be repeated within validation; a shortcut for the final fit does not validate the preceding adaptive choices.
+
+</details>
+
+### Verify rather than memorize
+
+[Activity A](labs.qmd#activity-a) computes deleted residuals both ways for five polynomial degrees. It also checks that the sum of leverage values equals the number of design columns.
+
+{{< include ../_includes/resampling-cv.qmd >}}
+
+![Training, five-fold, ten-fold and leave-one-out MSE for five polynomial degrees in the synthetic example.](../assets/resampling/cv-comparison.svg){fig-alt="All CV methods show a large improvement from degree one to degree two; training MSE continues to decrease with degree."}
+
+These are results for one simulated dataset. The activity illustrates estimation and comparison; its minimum is not presented as an independently tested final winner.
+
+## Choosing K and interpreting variability
+
+| Approach | Training rows per fit | Practical consideration |
+|---|---|---|
+| One validation split | The chosen fitting fraction | Simple, but one partition can be influential |
+| K-fold CV | About $n(K-1)/K$ | Reuses observations efficiently; depends on the partition |
+| LOOCV | $n-1$ | Small training-size difference from full fitting; potentially expensive without a shortcut |
+
+When expected prediction error decreases with more training data, CV based on smaller training sets tends to estimate a larger risk than full-sample fitting. This is the training-size bias discussed in the slides, rather than a guarantee that every observed CV score exceeds every test score.
+
+LOOCV reduces that training-size discrepancy, but closely related training sets also produce dependent errors. Five- or ten-fold CV is a common compromise among training size, computation, and stability. No single variance ranking is guaranteed for all procedures and distributions.
+
+Repeated partitions of the **same** observations describe partition sensitivity, not independent population sampling. Activity A repeats five-fold CV for a fixed candidate over 20 seeds. Selecting the most favorable seed would add another selection step.
+
+## Classification changes the loss {#classification}
+
+For class labels, replace squared residuals by an appropriate classification loss. With the misclassification loss from the original slides,
+
+$$
+E_k=\frac{1}{n_k}\sum_{i\in V_k}
+\mathbf{1}\{y_i\ne\widehat y_i^{(-k)}\},
+$$
+
+and again aggregate using $\sum_k(n_k/n)E_k$. Other losses answer different questions; accuracy alone can hide poor performance on a minority class. The activity fixes the model settings and classification rule rather than tuning them using validation labels.
+
+Activity A uses stratified folds as a practical way to retain both classes, then compares a logistic model with a fold-fitted majority rule. Its 153 observations deliberately give unequal fold sizes.
+
+{{< include ../_includes/resampling-classification.qmd >}}
+
+### The fold-error uncertainty qualification
+
+The slides display a fold-based standard-error estimate while noting its limitation. If $s_E$ is the sample SD of the $K$ fold errors, the familiar heuristic is $s_E/\sqrt K$. Shared training observations make the fold errors dependent, so this is not automatically a calibrated standard error or confidence interval. Bengio and Grandvalet's [study of CV variance](https://www.jmlr.org/papers/v5/grandvalet04a.html) explains why ignoring the correlations can seriously misstate uncertainty. Use fold spread descriptively here.
+
+## Cross-validation: right and wrong {#right-and-wrong}
+
+The original high-dimensional example selects predictors with large correlations to all class labels, then cross-validates a classifier. That is wrong because a later held-out label has already influenced the predictor list. It must be held out from selection as well as coefficient fitting.
+
+The correct unit of validation is the **whole learned procedure**: imputation, scaling, feature selection, tuning when applicable, and fitting. Each learned step receives only eligible training rows. Fixed transformations, such as evaluating specified powers of a predictor, are different from choosing those powers using outcomes.
+
+The [existing AI audit](../pilot/ai-review.qmd) provides new activity framing for this original statistical lesson. Its main failure is supervised selection before CV; it is not evidence that merely changing software or adding the word “AI” supplies a valid evaluation.
+
+Once CV has selected a setting, the winning CV score has participated in that selection. A reserved test set, or a properly nested outer evaluation, addresses the further performance question. Grouped observations and future-time prediction also require splits that match what will be new.
+
+**Practice:** attempt [questions 1–5](practice.qmd). Continue with [the bootstrap](bootstrap.qmd), where the target changes from prediction loss to uncertainty in an estimator.
+

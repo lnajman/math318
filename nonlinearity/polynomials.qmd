@@ -1,0 +1,90 @@
+---
+title: Polynomial regression and uncertainty
+subtitle: Nonlinear in the input, linear in the coefficients.
+---
+
+<p class="eyebrow">Chapter 7 / Reading block 1</p>
+
+## Powers become columns {#polynomial-space}
+
+For one input, a degree-$d$ model is
+
+$$
+y_i=\beta_0+\beta_1x_i+\beta_2x_i^2+\cdots+\beta_dx_i^d+\varepsilon_i.
+$$
+
+Construct $b(x)=(1,x,\ldots,x^d)^T$ and the design $B$ with rows $b(x_i)^T$. This is multiple linear regression on transformed columns, so ordinary least squares fits its coefficients. At a new input,
+$\hat f(x_0)=b(x_0)^T\hat\beta$. Interpretation focuses on this function rather than one power's coefficient in isolation.
+
+Raw powers can be numerically ill conditioned. Centering/scaling and orthogonal polynomials change coefficient coordinates while spanning the same degree-$d$ space. Activity G uses a training QR factorization $V=QR$ and transforms new rows by $v(x)^TR^{-1}$. Recompute its training means, scales, and $R$ in each CV fold; do not construct a different orthogonal basis independently on the prediction grid. The original lab's `poly()`/transformer distinction serves the same purpose.
+
+## Pointwise uncertainty is about a specified quantity {#pointwise}
+
+Under a correctly specified homoscedastic Gaussian model with full-rank fixed design,
+
+$$
+\widehat{\operatorname{Cov}}(\hat\beta)=\hat\sigma^2(B^TB)^{-1},\quad
+\hat\sigma^2=\frac{\operatorname{RSS}}{n-d-1},\quad
+\widehat{\operatorname{Var}}\{\hat f(x_0)\}
+=b(x_0)^T\widehat{\operatorname{Cov}}(\hat\beta)b(x_0).
+$$
+
+A pointwise mean-response interval is
+$\hat f(x_0)\pm t_{n-d-1,.975}\operatorname{SE}\{\hat f(x_0)\}$.
+The slide's $\pm2\operatorname{SE}$ is a large-sample approximation. A new independent response also contains irreducible noise; its prediction SE is
+
+$$
+\sqrt{\widehat{\operatorname{Var}}\{\hat f(x_0)\}+\hat\sigma^2}.
+$$
+
+![Degree-four synthetic fit with a narrower pointwise mean interval and wider prediction interval.](../assets/nonlinearity/polynomial-intervals.svg){fig-alt="Degree-four synthetic fit with a narrower pointwise mean interval and wider prediction interval."}
+
+An interval at each grid point is not a simultaneous band for the whole curve. These formulas also do not account automatically for choosing the degree using the same responses. Misspecification, heterogeneous errors, dependence, and sparse tails can invalidate the working-model interpretation. The formulas apply to other fixed regression bases too, with their actual column count replacing $d+1$.
+
+## Choose degree by nested tests or predictive validation {#nested-tests}
+
+For prespecified nested Gaussian models with ranks $r_0<r_1$, fitted to the same observations,
+
+$$
+F=\frac{(\operatorname{RSS}_0-\operatorname{RSS}_1)/(r_1-r_0)}
+{\operatorname{RSS}_1/(n-r_1)}\sim F_{r_1-r_0,n-r_1}
+$$
+
+under the null and the usual assumptions. The null says the additional directions are unnecessary **conditional on the retained columns**. When adding one coefficient and using the same larger model's variance estimate, $F=t^2$. The original lab also keeps education in both models while changing polynomial degree: nestedness concerns the complete design spaces, not just the age columns.
+
+An orthogonal basis makes a sequential RSS reduction equal the squared corresponding orthogonal coefficient. If a multi-model ANOVA uses one variance estimate from its largest model, compare its F statistics with t statistics using **that same** variance. Pairwise tests using different larger-model residual variances need not have identical intermediate p-values. Activity G exports both denominator conventions.
+
+{{< include ../_includes/nonlinear-polynomial-tests.qmd >}}
+
+This is a new sample; it need not reproduce the original Wage p-values or preferred degree. A nonsignificant extra term does not prove the simpler model true. Repeated testing and selecting among tests require care. Alternatively, choose $d$ by development-only CV of the entire fitting procedure. A predictive score and a fixed-model p-value answer different questions.
+
+## Polynomial logistic regression {#logistic}
+
+For the original binary response $Z=I(\mathrm{Wage}>250)$, let
+
+$$
+\eta(x)=\beta_0+\beta_1x+\cdots+\beta_dx^d,
+\qquad p(x)=\frac{e^{\eta(x)}}{1+e^{\eta(x)}}.
+$$
+
+Maximize the Bernoulli log likelihood using the same transformed columns. With fitted probabilities $p_i$, $W=\operatorname{diag}\{p_i(1-p_i)\}$, and a regular identifiable finite fit, the usual large-sample covariance estimate is $(B^TWB)^{-1}$. Thus
+
+$$
+s_\eta(x)^2=b(x)^T(B^TWB)^{-1}b(x),\qquad
+[\operatorname{expit}\{\hat\eta(x)-1.96s_\eta(x)\},
+\operatorname{expit}\{\hat\eta(x)+1.96s_\eta(x)\}]
+$$
+
+is the pointwise Wald interval obtained by transforming **logit-scale endpoints**. It stays within $[0,1]$ and is generally asymmetric on the probability scale. It is an interval for a conditional probability, not a prediction interval for an individual binary observation. Separation and very sparse events can defeat the ordinary approximation.
+
+![Synthetic high-response probability with a pointwise interval obtained by transforming logit endpoints; rugs identify the two outcome classes.](../assets/nonlinearity/polynomial-logistic.svg){fig-alt="Synthetic high-response probability with a pointwise interval obtained by transforming logit endpoints; rugs identify the two outcome classes."}
+
+## Fit and extrapolation {#degree-selection}
+
+Polynomials are global: changing one coefficient can alter the entire curve. High-degree fits can be unstable in the tails and especially outside the observed range. A small training RSS does not justify extrapolation. The original chapter compares a degree-14 polynomial with a natural spline at the same total dimension; [Activity H](splines.qmd#equal-dimension) retains that comparison.
+
+{{< include ../_includes/nonlinear-polynomial-cv.qmd >}}
+
+![Development CV compares polynomial degrees and quantile-bin counts; the two horizontal complexity measures belong to different model families.](../assets/nonlinearity/polynomial-step-cv.svg){fig-alt="Development CV compares polynomial degrees and quantile-bin counts; the two horizontal complexity measures belong to different model families."}
+
+Activity G chooses a family and complexity by pooled CV MSE, refits on development rows, and freezes before the reserved evaluation. Continue to [Steps and bases](steps-bases.qmd).

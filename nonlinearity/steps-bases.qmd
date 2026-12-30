@@ -1,0 +1,56 @@
+---
+title: Step functions and regression bases
+subtitle: Model regions explicitly, then connect indicators to smoother alternatives.
+---
+
+<p class="eyebrow">Chapter 7 / Reading block 2</p>
+
+## Indicators divide the input range {#bins}
+
+For cutpoints $c_1<\cdots<c_m$, use $m+1$ disjoint regions. The original age example uses boundaries 35, 50, and 65:
+
+$$
+C_1(x)=I(x<35),\ C_2(x)=I(35\le x<50),\
+C_3(x)=I(50\le x<65),\ C_4(x)=I(x\ge65).
+$$
+
+Fit $f(x)=\sum_{j=1}^{m+1}\mu_j C_j(x)$ **without a separate intercept**. Least squares minimizes each bin's RSS separately, so $\hat\mu_j$ is its sample response mean, provided the bin is nonempty. The function can jump at cutpoints.
+
+Equivalently use an intercept and omit one indicator:
+
+$$
+f(x)=\beta_0+\sum_{j=2}^{m+1}\beta_j C_j(x),\quad
+\beta_0=\mu_1,\quad\beta_j=\mu_j-\mu_1.
+$$
+
+The two codings give identical fitted values. An intercept plus **all** indicators is redundant since their sum is one. A package can silently handle that rank deficiency, but the individual coefficients then lack the intended unique interpretation.
+
+![Synthetic step fit at fixed age cutpoints 35, 50, and 65.](../assets/nonlinearity/step-functions.svg){fig-alt="Synthetic step fit at fixed age cutpoints 35, 50, and 65."}
+
+{{< include ../_includes/nonlinear-bins.qmd >}}
+
+For logistic regression the same indicator design models a bin-specific probability through the logit link. An unpenalized independent-bin fit gives the observed event proportion where both classes occur; a bin containing only one class has its likelihood optimum at an infinite logit. The [GAM page](additive-models.qmd#separation) returns to this issue.
+
+## Fixed cutpoints, quantiles, and boundary rules {#cutpoints}
+
+The original lab uses `qcut(age, 4)` to make roughly equal-count bins; specified cutpoints use `cut`. Quantiles are learned from inputs, so learn them within each CV training fold and retain them when predicting held-out observations. Select the number or placement of cuts using development evidence. Duplicate quantiles or empty bins require an explicit rule.
+
+The lab also compares degree-zero B-splines with quantile bins. They span piecewise constants, but predictions can differ at **exact cutpoints** if one implementation uses right-closed intervals and another uses left-closed intervals. State membership conventions. Activity G uses $[c_j,c_{j+1})$ internally, so an exact cutpoint goes to the bin on its right, and verifies the two coefficient codings on that common partition.
+
+## Indicators create interpretable interactions {#interactions}
+
+The source includes $I(\mathrm{year}<2005)\,\mathrm{age}$ and
+$I(\mathrm{year}\ge2005)\,\mathrm{age}$. These allow different **age slopes in year-defined groups**. To allow their intercepts to differ too, one possible design is
+
+$$
+f(a,t)=\beta_0+\delta I(t\ge2005)
++\gamma_1aI(t<2005)+\gamma_2aI(t\ge2005).
+$$
+
+The early-year line has intercept $\beta_0$, the later line $\beta_0+\delta$. Without the group indicator, the two lines share an intercept at age zero. Identify what each design permits rather than relying on a generic “interaction” label.
+
+## The basis-function view {#basis}
+
+Write $f(x)=\beta_0+\sum_{j=1}^q\beta_jb_j(x)$. Polynomials use powers, steps use indicators, and splines use piecewise polynomial bases. Once the basis is specified, fitting remains a regression on transformed columns; uncertainty and validation must include any learned transformations. Smooth alternatives address the jump discontinuities of steps without giving up this framework.
+
+Continue to [Regression splines](splines.qmd).

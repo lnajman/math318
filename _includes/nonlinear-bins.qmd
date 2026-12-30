@@ -1,0 +1,10 @@
+::: {.table-scroll tabindex="0" role="region" aria-label="Reference results"}
+
+| Bin | Rows | Mean |
+| --- | --- | --- |
+| 1 | 46 | 202.1770 |
+| 2 | 42 | 223.1737 |
+| 3 | 38 | 231.0276 |
+| 4 | 54 | 239.4510 |
+
+:::

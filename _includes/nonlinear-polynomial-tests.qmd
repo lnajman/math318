@@ -1,0 +1,14 @@
+::: {.table-scroll tabindex="0" role="region" aria-label="Reference results"}
+
+| Education controlled? | Larger degree | Pairwise F | p-value |
+| --- | --- | --- | --- |
+| False | 2 | 2.6126 | 0.108 |
+| False | 3 | 0.0005 | 0.983 |
+| False | 4 | 1.0090 | 0.317 |
+| False | 5 | 0.0041 | 0.949 |
+| True | 2 | 3.3227 | 0.07 |
+| True | 3 | 0.2209 | 0.639 |
+| True | 4 | 0.3145 | 0.576 |
+| True | 5 | 0.0733 | 0.787 |
+
+:::

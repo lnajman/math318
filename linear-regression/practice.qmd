@@ -1,0 +1,31 @@
+---
+title: "Chapter 3 practice"
+---
+
+Use these questions to explain the method and its assumptions. They are practice prompts, with no new grading or submission requirement.
+
+## 1. RSS and geometry {#question-1}
+
+For the three-point example, verify both normal equations and RSS = 1/24. What changes if the design matrix is rank deficient?
+
+## 2. Uncertainty {#question-2}
+
+State the assumptions behind the simple-regression SE formulas and the exact t reference. Distinguish a confidence interval for a mean from a prediction interval.
+
+## 3. Conditional interpretation {#question-3}
+
+Use the original Advertising coefficient and correlation tables to explain why a newspaper-only slope and a joint newspaper slope answer different questions.
+
+## 4. Model choice {#question-4}
+
+Derive the numerator and denominator degrees of freedom of the global F statistic. Explain why minimizing training RSS over subsets is insufficient.
+
+## 5. Coding and interaction {#question-5}
+
+Write fitted group means for the three-level Credit coding. Then derive the two income slopes in the student interaction model and explain the role of main effects.
+
+## 6. Curvature and diagnostics {#question-6}
+
+Calculate the slope of the quadratic Auto model at two horsepower values. Explain why that does not justify unrestricted extrapolation. Distinguish an outlier, leverage, and influence.
+
+[Chapter route](index.qmd) · [Learning map](../teaching-map.qmd)

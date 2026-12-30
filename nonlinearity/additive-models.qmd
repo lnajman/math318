@@ -1,0 +1,104 @@
+---
+title: Generalized additive models
+subtitle: Combine flexible component functions while keeping an interpretable sum.
+---
+
+<p class="eyebrow">Chapter 7 / Reading block 5</p>
+
+## Gaussian additive regression {#gaussian}
+
+The original model is
+
+$$
+y_i=\beta_0+f_1(x_{i1})+\cdots+f_p(x_{ip})+\varepsilon_i.
+$$
+
+The Wage example uses year, age, and education. Smooth terms describe continuous predictors; education is a categorical effect. Some functions can remain linear while others are nonlinear. Each term is estimated while accounting for the other terms; fitting separate univariate regressions and simply adding their curves generally does not fit the additive model.
+
+The original manual Python fit stacks natural-spline columns for age and year with the education indicator matrix. Its all-level indicators already span a constant, so a separate intercept is redundant. A fixed regression-basis GAM is therefore one large linear model, even though its component functions curve in their inputs.
+
+## Identify and display the component functions {#centering}
+
+Without constraints a constant can be moved between any component and the intercept. Activity I uses
+$\sum_{i\in\mathrm{training}} f_j(x_{ij})=0$ for every component. The intercept then equals the training mean in the unpenalized Gaussian fit. Training centering constants must also be used when evaluating new rows.
+
+![Centered age, year, and education effects from a fixed natural-spline additive model on new synthetic data, with pointwise model-based intervals.](../assets/nonlinearity/additive-components.svg){fig-alt="Centered age, year, and education effects from a fixed natural-spline additive model on new synthetic data, with pointwise model-based intervals."}
+
+The source lab constructs partial plots by holding other design columns at their means. For a Gaussian additive model, averaging predictions over the training distribution of other predictors gives the varying term plus a constant. Centering isolates that term. It describes an adjusted model association, not a causal effect.
+
+If a displayed function is a centered coefficient contrast $c(x)^T\hat\beta$, its variance is
+$c(x)^T\widehat{\operatorname{Cov}}(\hat\beta)c(x)$. To account for subtracting an estimated centering quantity, center the **contrast**, not just the previously calculated interval endpoints. Activity I uses centered contrasts and the full coefficient covariance. Its display model is prespecified; the intervals are pointwise and depend on its Gaussian assumptions.
+
+## Penalized components and effective df {#penalized}
+
+With $f_j(x)=B_j(x)^T\theta_j$, combine their columns in A and penalize each term's curvature:
+
+$$
+\min_\beta\left\{\|y-A\beta\|^2+\sum_j\lambda_j\theta_j^T\Omega_j\theta_j\right\}.
+$$
+
+The intercept and, in this activity, categorical effects are unpenalized. A block penalty P gives
+$\hat\beta=(A^TA+P)^{-1}A^Ty$ and
+$S=A(A^TA+P)^{-1}A^T$ for fixed design and penalties. Its total effective df is $\operatorname{tr}(S)$, not simply the number of spline columns. Component df conventions can also include or exclude constants; overlapping predictors mean marginal smoother dfs cannot always be added as if estimated independently.
+
+![Increasing a shared curvature penalty smooths the synthetic GAM age effect and reduces total effective degrees of freedom.](../assets/nonlinearity/additive-smoothing.svg){fig-alt="Increasing a shared curvature penalty smooths the synthetic GAM age effect and reduces total effective degrees of freedom."}
+
+The original lab demonstrates both default penalties and penalties found to approximately achieve chosen smooth dfs. Activity H shows the df-to-penalty calculation directly; Activity I varies a shared penalty and reports total df. Its CV grid deliberately sets the same numeric penalty for age and year on their stated scales. A two-parameter grid would define a larger search.
+
+Simultaneous matrix fitting and converged component-wise backfitting agree for the fixed Gaussian model: repeatedly regress partial residuals on each centered component while retaining the others. Activity I verifies that agreement. This is an added computational explanation of the source's jointly adjusted fitting step.
+
+## Test absent, linear, and nonlinear terms {#term-tests}
+
+The original lab compares a GAM omitting year, one with linear year, and one with a flexible year term; it repeats the exercise for age. Fixed unpenalized nested bases permit the Gaussian F calculation from the [polynomial page](polynomials.qmd#nested-tests), using actual rank differences. “Linear versus nonlinear” tests the additional curved directions conditional on a linear term and the other predictors; it is different from testing whether the predictor has any association at all.
+
+{{< include ../_includes/nonlinear-additive-tests.qmd >}}
+
+These are synthetic fixed-basis comparisons, not the original Wage results. Penalized-smoother ANOVA and tests after choosing smoothness require extra approximations. Treating estimated smoothing parameters as known can make p-values too optimistic; the [pyGAM guidance](https://pygam.readthedocs.io/en/latest/notebooks/quick_start.html) warns about this. Activity I reports exact-form fixed-basis tests under their assumptions and selects its prediction procedure separately by fold-specific CV.
+
+## Add interactions deliberately {#interactions}
+
+An additive sum assumes the shape of one term does not change with another predictor. The original slides allow low-order departures: a bivariate smoother $f_{jk}(x_j,x_k)$ or products of basis columns,
+
+$$
+\sum_{r,s}\gamma_{rs}b_{jr}(x_j)b_{ks}(x_k).
+$$
+
+The original `ns(age):ns(year)` interaction is such a tensor-product design. One can also use the simpler group-specific slopes on the [step-function page](steps-bases.qmd#interactions). Include the relevant main effects and constraints to avoid duplicate constant/linear directions; an interaction expands complexity and must be evaluated as part of the fitted procedure. Smoothing splines and local-regression operators are alternative component choices in implementations that support them.
+
+## Logistic GAMs {#logistic}
+
+For $Z=I(\mathrm{Wage}>250)$, replace the Gaussian mean with a logit:
+
+$$
+\log\frac{p(X)}{1-p(X)}=\beta_0+\sum_j f_j(X_j),\qquad
+p(X)=\operatorname{expit}\!\left(\beta_0+\sum_jf_j(X_j)\right).
+$$
+
+The additive structure is on the **log-odds** scale. Activity I fits a penalized Bernoulli likelihood,
+
+$$
+\sum_i[\log(1+e^{\eta_i})-z_i\eta_i]
++\tfrac12\sum_j\lambda_j\theta_j^T\Omega_j\theta_j,
+$$
+
+using a numerically stable implementation of the first term. The factor $1/2$ is stated so the Hessian penalty is $\lambda_j\Omega_j$. Its Gaussian and binary losses are different; their numeric tuning values and test scores need not be comparable.
+
+![Fixed-model synthetic logistic GAM components with pointwise Wald intervals; the vertical scale is centered log odds.](../assets/nonlinearity/logistic-additive-components.svg){fig-alt="Fixed-model synthetic logistic GAM components with pointwise Wald intervals; the vertical scale is centered log odds."}
+
+The display uses a fixed, low-dimensional unpenalized logistic model for conventional Wald intervals. The separately tuned penalized prediction model is evaluated with held-out log loss, refitting knots, centers, and coefficients inside each fold. A component effect alone is not a probability: combine it with the intercept and specified other terms before inverting the link.
+
+Because expit is nonlinear, transforming an average logit usually differs from averaging transformed probabilities. Thus probability-scale partial dependence requires averaging the predictions themselves if that is the quantity intended.
+
+![Inverse link applied after averaging logits compared with the average of inverse-link predictions on a synthetic training reference distribution.](../assets/nonlinearity/logistic-probability-averages.svg){fig-alt="Inverse link applied after averaging logits compared with the average of inverse-link predictions on a synthetic training reference distribution."}
+
+## Sparse categories and separation {#separation}
+
+The original lab finds no high earners in one education level, then excludes that category and recodes the remaining levels. An unpenalized indicator effect for an all-zero event category can diverge toward minus infinity. Large standard errors and flat-looking plots can signal an unstable fit, rather than evidence of no effect.
+
+{{< include ../_includes/nonlinear-event-cells.qmd >}}
+
+The final column is an explicitly **separate constructed example**: Activity I sets one category's events to zero to expose the problem. Its primary synthetic data retain both outcomes in each training category. The notebook demonstrates a finite penalized fit retaining the separated observations, stating an additional ridge penalty on slopes. Alternatives depend on the analysis purpose; they do not create information absent from the sample.
+
+Dropping a category changes the target population and does not establish that the original model now works for that excluded group. The historical label recoding in the original package workflow is an implementation detail to check against the installed version, not a reason to remove observations. The new code uses declared categories and explicit design matrices.
+
+Continue to [Activities G–I](labs.qmd) and [practice](practice.qmd).

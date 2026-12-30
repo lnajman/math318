@@ -1,0 +1,12 @@
+{
+  "n_development": 75,
+  "n_test": 25,
+  "selected_lambda": 0.0005623413251903491,
+  "selected_edf": 7.491104575125936,
+  "selected_loocv_mse": 0.0551550474791647,
+  "test_mse": 0.035239523171892786,
+  "lambda_for_df6": 0.0016118164998667546,
+  "loo_max_difference": 4.992450897134404e-12,
+  "scipy_max_difference": 2.2357671269901402e-12,
+  "bspline_span_max_difference": 2.90878432451791e-14
+}

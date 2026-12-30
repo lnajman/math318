@@ -1,0 +1,86 @@
+---
+title: Model-selection practice
+subtitle: Search, penalties, subspaces, and the evidence used to choose them.
+---
+
+<p class="eyebrow">Chapter 6 / A practice bank alongside the original slides</p>
+
+Questions follow the five reading blocks. Attempt calculations before opening hints. The instructor selects class and follow-up work; availability here creates no submission requirement. Worked guidance is kept separately from the student site.
+
+## 1. Why restrict least squares? {#question-1}
+
+Compare a full-rank n=500, p=5 design with an n=40, p=80 design and an n=80, p=70 design with strongly correlated columns. Discuss identifiability, variance, interpretability, and why a biased fit can predict better. Identify the chapter's three approaches.
+
+## 2. Count the candidate fits {#question-2}
+
+For p=10 predictor columns, calculate the number of best-subset candidates, the number at k=3, and the candidate count for a complete forward or backward path including its starting model. Explain why neither greedy algorithm guarantees the best subset at every size. State what changes if a three-level categorical predictor is counted as one variable rather than two columns.
+
+## 3. Nested paths and search constraints {#question-3}
+
+The best one-column model uses x3; the best two-column model uses x1 and x2. Can this happen? Can those two models both occur on one forward path? Why can backward selection require an unavailable initial fit when p>n, while forward selection can start? What eventual rank restriction still applies to forward selection? How does logistic deviance replace RSS in an analogous search?
+
+## 4. Four size criteria {#question-4}
+
+Let n=100, TSS=1000, and the common variance estimate be 4. Candidate A has k=2 slopes and RSS=400; B has k=4 and RSS=380. Calculate Cp, slide-scale BIC, training R², and adjusted R² for both. State whether each criterion is minimized or maximized. Count the intercept explicitly.
+
+## 5. Prove the Cp–AIC relationship {#question-5}
+
+Write the Gaussian log likelihood with a common fixed variance. Derive AIC and show its ranking equivalence to the slide Cp. Then maximize variance separately in each model and derive the profiled AIC. Which equivalence no longer holds exactly? How many parameters are counted in each convention? Why must the observations be common to the comparison?
+
+## 6. Read the one-SE rule {#question-6}
+
+For k=0,1,2,3,4 the CV MSEs are 9, 5, 4.2, 4.0, 4.1. The heuristic SE at the minimizing k is 0.3. State the minimum-CV size and the one-SE size. Explain why the allowance comes from the minimizing model and why the interval is not a calibrated confidence interval.
+
+## 7. Validate the whole search {#question-7}
+
+An analyst selects the best five predictors using all development responses and then performs CV on least-squares fits using that fixed list. Explain the leakage and write the corrected sequence. Distinguish selecting a search method and size, rebuilding on all development rows, and final reserved evaluation. Why is selecting the smallest observed CV error not an independent performance assessment?
+
+## 8. Derive and interpret ridge {#question-8}
+
+Differentiate the centered ridge objective and obtain its matrix solution. Give its SVD shrinkage factors. Explain uniqueness for λ>0 when p>n, the λ=0 and λ→∞ limits, and why correlated individual coefficients need not shrink monotonically. Why is the intercept unpenalized?
+
+## 9. Scale and back-transform {#question-9}
+
+The training means are (10,100), scales (2,20), and mean response 5. A fit on centered standardized inputs has slopes (4,−2). Find the original-unit slopes and intercept and verify the prediction at (12,120) both ways. Explain which quantities must be learned inside each CV fold.
+
+## 10. Ridge, lasso, and corners {#question-10}
+
+Draw the L2-squared≤s and L1≤s regions in two coefficient dimensions. Use RSS contours to explain a possible lasso zero. For orthonormal centered columns and OLS slopes (3,−1,0.2), compute ridge and lasso slopes at λ=2 using the chapter's RSS convention. State the lasso subgradient conditions and verify them for a zero coordinate.
+
+<details><summary>Hint</summary>
+
+For orthonormal columns, ridge divides by 1+λ. Lasso subtracts λ/2 from the absolute value and truncates at zero; preserve the sign of a surviving coordinate.
+
+</details>
+
+## 11. Translate the penalty {#question-11}
+
+A desired mathematical penalty is λ=12. Find Ridge.alpha and Lasso.alpha for a full training sample of 120 and a CV training fold of 96. Explain what changes if software alpha, rather than the RSS-scale λ, is held fixed. Why is a scaler outside LassoCV's internal folds different from refitting a complete pipeline inside those folds? Why can mean fold R² and pooled MSE rank settings differently?
+
+## 12. Compare dense and sparse signals {#question-12}
+
+Using the saved bias–variance tables, find a penalty illustrating a variance reduction that outweighs an increase in squared bias. Verify MSE=bias²+variance+1 for that row. Explain the fixed-design repetitions and the known noise term. Discuss why dense/sparse comparisons do not prove a universal ranking and why training R² is an index rather than a selection criterion.
+
+## 13. Expand a component regression {#question-13}
+
+Let $Z_1=(X_1+X_2)/\sqrt2$ and $Z_2=(X_1-X_2)/\sqrt2$. A model uses $Y=1+2Z_1-Z_2+\varepsilon$. Express it in X coordinates. If only Z1 is retained, what constraint must the two original slopes satisfy? Why is this still a linear model?
+
+## 14. PCA geometry and normalization {#question-14}
+
+Write the first-loading maximum-variance problem and explain the unit-norm constraint. Derive the equality between lost reconstruction energy and total energy minus captured energy. Explain why successive score columns are uncorrelated on the training design, why scaling changes the solution, and why a component sign flip does not change the fitted PCR predictions.
+
+## 15. PCR and low-variance signal {#question-15}
+
+Derive the PCR slope formula from a centered design's SVD and show full-component OLS equivalence under full column rank. Compare hard truncation with ridge shrinkage. In Activity F, identify a component that has little X variance but strong y association. What does `explained_variance_ratio_` measure? Why can an X-variance threshold lose predictive information?
+
+## 16. Construct a PLS direction {#question-16}
+
+Explain why the first one-response PLS weight vector is proportional to Xᵀy for centered standardized columns, and its relation to separate simple-regression slopes. Describe a deflation step for X and y. What does PLS use that PCA does not, why can it overfit, and why does a loading sign have no intrinsic meaning?
+
+## 17. Choose components without leakage {#question-17}
+
+For PCR and PLS, specify all operations refitted within a CV fold. Explain the M=0 baseline, minimum-CV versus one-SE choice, final refit, and final evaluation. Must unsupervised PCA be fitted within each fold too? Compare the implied original-variable slopes as M changes.
+
+## 18. Audit the original lab {#question-18}
+
+Return to its Hitters analysis. Identify missing Salary handling, complete-case selection, categorical coding, the count of predictor columns, stepwise scoring/stopping, the L0 penalty-path index, fast versus generic penalty search, PCR variance interpretation, and PLS component-count tuning. Write a brief report distinguishing the original statistical workflow from the new examples' packaging. State the dataset, candidate family, criterion/objective, fitted preprocessing, selection rule, refit, evaluation evidence, and limits. Avoid comparing test scores from different synthetic activities as if they used one common dataset.

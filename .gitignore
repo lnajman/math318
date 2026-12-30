@@ -1,0 +1,16 @@
+.venv/
+.quarto/
+_site/
+output/
+outputs/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.DS_Store
+tmp/
+instructor/
+
+
+
+/.quarto/
+**/*.quarto_ipynb

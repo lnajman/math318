@@ -1,0 +1,1 @@
+Reused-data MSE: **0.5261**; out-of-fold MSE: **1.1230**. The optional global-null pipeline test uses 199 permutations and gives **p = 0.0050**. This is not a test of added value conditional on clinical covariates.

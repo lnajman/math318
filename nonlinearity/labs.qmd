@@ -1,0 +1,88 @@
+---
+title: Nonlinearity labs
+subtitle: Three reproducible activities alongside the original Chapter 7 lab.
+---
+
+<p class="eyebrow">Chapter 7 / Fit the function, explain the evidence</p>
+
+Use selected checkpoints in class or as follow-up. The activities use different synthetic samples and are not automatically three additional assignments. Each notebook and matching script runs without a data download. See the [software setup](../resources.qmd#software), restart the kernel, and run cells in order.
+
+## Activity G · Polynomials and steps {#activity-g}
+
+[Download Activity G notebook](../notebooks/polynomial-steps.ipynb){download="polynomial-steps.ipynb" .button-link}
+[Matching script](../code/polynomial_steps.py){download="polynomial_steps.py"}
+
+| Section | Checkpoint |
+|---|---|
+| 1. Stable polynomial coordinates | Show that QR changes coordinates, not the function space. Distinguish mean-response and prediction intervals. |
+| 2. Nested degrees | Compare F with t² using the same variance estimate; retain education controls in both models when requested. |
+| 3. Logistic polynomial | Identify the binary event; transform interval endpoints from logit to probability. |
+| 4. Bins and coding | Verify bin means, reference-level increments, and exact-cutpoint membership. |
+| 5. CV and freeze | Relearn QR coordinates and quantile cuts within folds; freeze the family/complexity before the reserved result. |
+| 6. Save and interpret | Explain which statements are conditional on a specified model and which concern prediction. |
+
+**Exit check:** State why a narrower mean-response interval does not describe the spread of future individual wages. Explain how a t²/F comparison can fail if its variance denominators differ.
+
+<details><summary>Reference result — open after freezing the choice</summary>
+
+{{< include ../_includes/nonlinear-polynomial-steps-test.qmd >}}
+
+</details>
+
+Evidence: [synthetic observations](../data/nonlinearity/polynomial-steps/observations.csv), [CV](../data/nonlinearity/polynomial-steps/cv.csv), [nested tests](../data/nonlinearity/polynomial-steps/nested-tests.csv), [intervals](../data/nonlinearity/polynomial-steps/intervals.csv), [logistic predictions](../data/nonlinearity/polynomial-steps/logistic.csv), [bins](../data/nonlinearity/polynomial-steps/bins.csv).
+
+## Activity H · Splines and local fits {#activity-h}
+
+[Download Activity H notebook](../notebooks/splines-local.ipynb){download="splines-local.ipynb" .button-link}
+[Matching script](../code/splines_local.py){download="splines_local.py"}
+
+| Section | Checkpoint |
+|---|---|
+| 1. Truncated-power bases | Explain continuity at a hinge and the cubic hinge's first/second derivatives. |
+| 2. Regression splines | Compare B-spline and truncated-power fitted values; verify natural linear tails and the equal-15-parameter example. |
+| 3. Smoothing matrix | Identify the two affine null directions; compare the exact smoother with SciPy and explicit deleted fits. |
+| 4. Roughness and df | Distinguish LOO RSS, LOO MSE, and GCV; solve for total df=6; freeze the LOO-selected procedure. |
+| 5. Local fits | Inspect sliding weights and lines; compare spans .2/.5 and robust reweighting. |
+| 6. Development comparisons | Keep the supplementary five-fold comparisons separate from the prespecified primary smoothing-spline selection. |
+
+The curvature-matrix implementation is added mathematical detail, not a requirement to type a new spline library during class. Inspecting supplied matrices and outputs can be the selected checkpoint. The primary test result concerns the LOO-selected classical smoothing spline, not a winner chosen afterward from every displayed graph.
+
+**Exit check:** Count a natural spline's parameters for three interior knots. Explain why a smoother can have a noninteger effective df even when its basis has one function per input.
+
+<details><summary>Reference result — open after freezing the choice</summary>
+
+{{< include ../_includes/nonlinear-splines-local-test.qmd >}}
+
+</details>
+
+Evidence: [observations and known mean](../data/nonlinearity/splines-local/observations.csv), [smoothing grid](../data/nonlinearity/splines-local/smoothing-selection.csv), [other CV comparisons](../data/nonlinearity/splines-local/alternatives-cv.csv), [local weights](../data/nonlinearity/splines-local/local-weights.csv).
+
+## Activity I · Gaussian and logistic GAMs {#activity-i}
+
+[Download Activity I notebook](../notebooks/additive-models.ipynb){download="additive-models.ipynb" .button-link}
+[Matching script](../code/additive_models.py){download="additive_models.py"}
+
+| Section | Checkpoint |
+|---|---|
+| 1. Centered components | Find the training-only knots/centers and factor coding. Identify the constraints making term effects interpretable. |
+| 2. Term tests | Separate absent-versus-linear from linear-versus-nonlinear tests, conditional on other terms. |
+| 3. Gaussian CV | Compare fixed mixed terms with penalized components; freeze the selected specification. |
+| 4. Effects and backfitting | Explain centered contrasts and pointwise intervals; compare simultaneous and component-wise fitting. |
+| 5. Logistic CV | Use a logit additive predictor, fold-specific fitting, and log loss; freeze this separate binary procedure. |
+| 6. Sparse cells and averaging | Diagnose an intentionally constructed all-zero event category; distinguish probability averages from transformed average logits. |
+
+**Exit check:** Explain why deleting the no-event education category changes the target population, and why a logistic component curve is labelled log odds rather than probability.
+
+<details><summary>Reference results — open after freezing both choices</summary>
+
+{{< include ../_includes/nonlinear-additive-models-test.qmd >}}
+
+{{< include ../_includes/nonlinear-additive-binary-test.qmd >}}
+
+</details>
+
+Evidence: [observations](../data/nonlinearity/additive-models/observations.csv), [Gaussian CV](../data/nonlinearity/additive-models/gaussian-cv.csv), [term tests](../data/nonlinearity/additive-models/nested-tests.csv), [components](../data/nonlinearity/additive-models/components.csv), [binary CV](../data/nonlinearity/additive-models/binary-cv.csv), [event cells](../data/nonlinearity/additive-models/event-cells.csv), [probability averages](../data/nonlinearity/additive-models/probability-averages.csv).
+
+## Return to the original Wage lab
+
+Identify its polynomial transformer, ANOVA variance convention, bin boundaries, B-spline intercept convention, natural-spline df, penalized GAM basis, smoothness-search objective, component centering, categorical coding, logistic event, and restricted-population fit. The original R slide functions and Python package calls remain identifiable examples; the new NumPy/SciPy calculations expose the same statistical operations and distinguish classical smoothing from finite-basis approximations.

@@ -1,0 +1,57 @@
+---
+title: Foundations activities
+subtitle: Python experiments for Chapters 1–4
+---
+
+Every new calculation on this page uses **synthetic data**. Original empirical figures and reported tables remain in the chapter readings and slides. The activities preserve the original lab skills without presenting simulated results as replications of the original cases.
+
+Install the [tested packages](../requirements.txt) using the [resource instructions](../resources.qmd#software). Run each notebook from top to bottom; scripts write results in a local `outputs/` folder.
+
+## Chapter 1: Observations, Python, and model choice {#chapter-1}
+
+Distinguish fitting, validation choice, and final assessment. Inspect Python arrays, Boolean indexing, pandas labels/positions, CSV import, summaries, and subplots.
+
+[Executed notebook](../notebooks/foundations-basics.ipynb) · [Matching Python script](../code/foundations_basics.py) · [Recorded results](../data/foundations/foundations-basics/summary.json)
+
+![Synthetic activity results: Observations, Python, and model choice.](../assets/foundations/learning-procedure.svg){fig-alt="Synthetic activity results: Observations, Python, and model choice."}
+
+**Pause and explain:** Distinguish fitting, validation choice, and final assessment. Inspect Python arrays, Boolean indexing, pandas labels/positions, CSV import, summaries, and subplots.
+
+The notebook contains the calculation, its assumptions, and discussion checkpoints. Its saved results are reproducible outputs rather than conclusions about the original lecture datasets.
+
+## Chapter 2: Conditional means, bias/variance, and KNN {#chapter-2}
+
+Check the bias–variance identity at a known synthetic truth, then choose K using stratified CV with scaling fitted inside each fold.
+
+[Executed notebook](../notebooks/foundations-learning.ipynb) · [Matching Python script](../code/foundations_learning.py) · [Recorded results](../data/foundations/foundations-learning/summary.json)
+
+![Synthetic activity results: Conditional means, bias/variance, and KNN.](../assets/foundations/bias-knn.svg){fig-alt="Synthetic activity results: Conditional means, bias/variance, and KNN."}
+
+**Pause and explain:** Check the bias–variance identity at a known synthetic truth, then choose K using stratified CV with scaling fitted inside each fold.
+
+The notebook contains the calculation, its assumptions, and discussion checkpoints. Its saved results are reproducible outputs rather than conclusions about the original lecture datasets.
+
+## Chapter 3: Least squares, uncertainty, and design matrices {#chapter-3}
+
+Inspect simple and multiple fits, contrasts, an interaction, a quadratic feature, exact-model t/F references, leverage, and residual plots.
+
+[Executed notebook](../notebooks/foundations-regression.ipynb) · [Matching Python script](../code/foundations_regression.py) · [Recorded results](../data/foundations/foundations-regression/summary.json)
+
+![Synthetic activity results: Least squares, uncertainty, and design matrices.](../assets/foundations/regression-diagnostics.svg){fig-alt="Synthetic activity results: Least squares, uncertainty, and design matrices."}
+
+**Pause and explain:** Inspect simple and multiple fits, contrasts, an interaction, a quadratic feature, exact-model t/F references, leverage, and residual plots.
+
+The notebook contains the calculation, its assumptions, and discussion checkpoints. Its saved results are reproducible outputs rather than conclusions about the original lecture datasets.
+
+## Chapter 4: Probabilities, decisions, and count models {#chapter-4}
+
+Compare logistic/LDA/QDA/Gaussian-NB/KNN procedures, inspect rare-class errors, use a chronological split, and fit multinomial and Poisson models.
+
+[Executed notebook](../notebooks/foundations-classification.ipynb) · [Matching Python script](../code/foundations_classification.py) · [Recorded results](../data/foundations/foundations-classification/summary.json)
+
+![Synthetic activity results: Probabilities, decisions, and count models.](../assets/foundations/classification-counts.svg){fig-alt="Synthetic activity results: Probabilities, decisions, and count models."}
+
+**Pause and explain:** Compare logistic/LDA/QDA/Gaussian-NB/KNN procedures, inspect rare-class errors, use a chronological split, and fit multinomial and Poisson models.
+
+The notebook contains the calculation, its assumptions, and discussion checkpoints. Its saved results are reproducible outputs rather than conclusions about the original lecture datasets.
+

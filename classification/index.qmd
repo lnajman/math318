@@ -1,0 +1,25 @@
+---
+title: "Chapter 4: Classification and Generalized Linear Models"
+---
+
+Develop logistic regression, case-control correction, LDA, QDA, and naïve Bayes, then retain the original extended material on multinomial models, mixed-feature Bayes, and count-response GLMs. Reported Default, heart, Iris, and Bikeshare cases remain identifiable.
+
+[Lecture slides](../slides/chapter4.qmd) · [PDF](../downloads/chapter4-slides.pdf) · [Learning map](../teaching-map.qmd#chapter-4) · [Notation](../notation.qmd)
+
+## Reading blocks
+
+- [Logistic regression and sampling](logistic.qmd)
+- [Discriminant analysis and assessment](discriminant.qmd)
+- [Multiclass models, naïve Bayes, and GLMs](multiclass-counts.qmd)
+
+## Learning objectives
+
+- Fit and interpret logistic and multinomial probability models.
+- Derive the outcome-only case-control intercept correction and state its conditions.
+- Connect Bayes’ rule to LDA, QDA, and mixed-feature naïve Bayes.
+- Interpret confusion matrices, thresholds, ROC/AUC, and rare-class performance.
+- Use Poisson means and GLM links while checking variance assumptions.
+
+[Practice](practice.qmd) · [Activities](../foundations/labs.qmd#chapter-4)
+
+The retained source figures show the original cases. New activity calculations are labeled synthetic. Source-page notes identify the original development, including overlays.

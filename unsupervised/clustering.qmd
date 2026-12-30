@@ -1,0 +1,229 @@
+---
+title: K-means and hierarchical clustering
+---
+
+Choose a dissimilarity before grouping observations. Compare partitions from multiple starts and cuts of a common dendrogram.
+
+## K-means objectives, iterations, and starting points {#topic-u04}
+
+### Clustering defines similarity before grouping {#unsup-clustering-goal}
+
+Decide what similar observations mean in the application. For market segmentation, features might include income, occupation, and distance from an urban area. Similarity depends on how those features are represented and weighted.
+
+PCA gives coordinates for each observation. Clustering groups observations. K-means starts with a chosen $K$. Agglomerative clustering builds a tree that can be cut at different heights.
+
+Original teaching deck, physical PDF pages 25-28.
+
+### Different values of K give different partitions {#unsup-cluster-count}
+
+![Original K-means partitions of 150 simulated observations at K equal to 2, 3, and 4.](../assets/slides/source/kmeans-cluster-count.svg){fig-alt="Original K-means partitions of 150 simulated observations at K equal to 2, 3, and 4."}
+
+Each point receives one cluster. Colors are arbitrary identifiers assigned after fitting. Match groups by their memberships or centroids when comparing different runs.
+
+[Open the retained figure at full size](../assets/slides/source/kmeans-cluster-count.svg)
+
+Original teaching deck, physical PDF pages 29.
+
+### Minimize within-cluster variation {#unsup-kmeans-objective}
+
+A partition has $\bigcup_{k=1}^K C_k=\{1,\ldots,n\}$ and $C_k\cap C_\ell=\varnothing$ for $k\ne\ell$. Require every $C_k$ to contain at least one observation.
+
+Write $|C_k|$ for its size. In the original objective, the pair sum counts ordered pairs.
+$$
+\min_{\{C_1,\ldots,C_K\}}\sum_{k=1}^K
+\underbrace{\frac1{|C_k|}\sum_{\substack{i,i'\in C_k}}\sum_{j=1}^p
+(x_{ij}-x_{i'j})^2}_{\operatorname{WCV}(C_k)}.
+$$
+
+Original teaching deck, physical PDF pages 30-32.
+
+### The pairwise sum equals twice the centroid loss {#unsup-kmeans-identity}
+
+Set $\bar x_k=|C_k|^{-1}\sum_{i\in C_k}x_i$. Subtract the mean from both vectors in each pair.
+$$
+\frac{1}{|C_k|}\sum_{i,i'\in C_k}\|x_i-x_{i'}\|^2
+=2\sum_{i\in C_k}\|x_i-\bar x_k\|^2.
+$$
+The cross term vanishes because the deviations sum to zero. For an arbitrary center $\mu$, the right-hand sum before doubling increases by $|C_k|\|\mu-\bar x_k\|^2$.
+
+The centroid sum is the usual software inertia. It selects the same partition.
+
+Original teaching deck, physical PDF pages 32-35.
+
+### Alternate centroid updates and assignments {#unsup-kmeans-algorithm}
+
+1. Begin with a random assignment into $K$ groups, ensuring each group has a point.
+2. Compute each group’s mean vector.
+3. Assign every row to its nearest centroid in Euclidean distance. Repeat until the assignments stabilize.
+
+For fixed groups the means minimize squared distance. With fixed means, the nearest-centroid assignment minimizes each row’s contribution. The objective is nonincreasing with consistent handling of ties and empty groups.
+
+Original teaching deck, physical PDF pages 33-35.
+
+### Follow the centroid updates {#unsup-kmeans-steps}
+
+![Six original panels showing random assignments, centroids and changes during ten iterations of K-means.](../assets/slides/source/kmeans-iterations.svg){fig-alt="Six original panels showing random assignments, centroids and changes during ten iterations of K-means."}
+
+Read left to right across each row. The starting centroids nearly overlap after random assignments. Reassigning to the nearest centroid moves the groups, and recomputing their means moves the centroids.
+
+[Open the retained figure at full size](../assets/slides/source/kmeans-iterations.svg)
+
+Original teaching deck, physical PDF pages 36-37.
+
+### Different starts can reach different local optima {#unsup-kmeans-starts}
+
+![Six original K-means runs on the same data with their reported objective values.](../assets/slides/source/kmeans-starts.svg){fig-alt="Six original K-means runs on the same data with their reported objective values."}
+
+The lecture reports three distinct objective values, 320.9, 310.9 and 235.8. Four of the six runs reach 235.8. Compare multiple starts at the same K and keep the lowest objective found.
+
+[Open the retained figure at full size](../assets/slides/source/kmeans-starts.svg)
+
+Original teaching deck, physical PDF pages 38-39.
+
+### Cluster count needs its own criterion {#unsup-kmeans-choice}
+
+Even a stable run can stop at a local solution. Multiple starts help search a fixed $K$.
+
+The best within-cluster sum of squares decreases as more clusters are allowed. An elbow, stability under perturbations, or the interpretability of a partition can guide the choice.
+
+Retain the features and units used to define distances when reporting a clustering.
+
+Original teaching deck, physical PDF pages 28-29 34-39 54.
+
+## Hierarchical clustering, linkage, and gene expression {#topic-u05}
+
+### Agglomeration builds a tree from the leaves {#unsup-hierarchy-start}
+
+1. Give each observation its own singleton cluster.
+2. Merge the closest two clusters according to the linkage rule.
+3. Update the dissimilarities involving the merged cluster.
+4. Repeat until all observations belong to one cluster.
+
+The dendrogram records the merge history. Choose the number of groups by cutting the tree after fitting.
+
+Original teaching deck, physical PDF pages 40-47.
+
+### Trace the merges in the five-point example {#unsup-hierarchy-five}
+
+![Original five observations with nested outlines around AC, DE, ABC, and the full group.](../assets/slides/source/hierarchy-five-overlay.svg){fig-alt="Original five observations with nested outlines around AC, DE, ABC, and the full group."}
+
+Starting with A, B, C, D and E alone, the source first joins A and C, then D and E. B joins AC. The final merge joins ABC with DE.
+
+[Open the retained figure at full size](../assets/slides/source/hierarchy-five-overlay.svg)
+
+Original teaching deck, physical PDF pages 41-45.
+
+### Read merge distances on the vertical axis {#unsup-hierarchy-tree}
+
+![Original spatial nesting paired with a dendrogram whose leaves run D, E, B, A, C.](../assets/slides/source/hierarchy-five-tree.svg){fig-alt="Original spatial nesting paired with a dendrogram whose leaves run D, E, B, A, C."}
+
+The vertical axis shows the dissimilarity at which each pair of branches joins. Rotating a branch changes leaf order and preserves the merges and heights.
+
+[Open the retained figure at full size](../assets/slides/source/hierarchy-five-tree.svg)
+
+Original teaching deck, physical PDF pages 46-47.
+
+### Use the labels to interpret the fitted tree {#unsup-hierarchy-points}
+
+![Original two-dimensional sample of 45 observations in three generating classes.](../assets/slides/source/hierarchy-45-points.svg){fig-alt="Original two-dimensional sample of 45 observations in three generating classes."}
+
+For fitting, use only the two coordinates. The original colors identify the hidden generating classes and let us compare them with the fitted groups afterward.
+
+[Open the retained figure at full size](../assets/slides/source/hierarchy-45-points.svg)
+
+Original teaching deck, physical PDF pages 48.
+
+### Cut the same dendrogram at two heights {#unsup-hierarchy-cuts}
+
+![Three original dendrogram panels for complete linkage, a cut at height 9, and a cut at height 5.](../assets/slides/source/hierarchy-cut-levels.svg){fig-alt="Three original dendrogram panels for complete linkage, a cut at height 9, and a cut at height 5."}
+
+With Euclidean distance and complete linkage, a cut at height 9 in the center panel yields two clusters. A cut at height 5 in the right panel yields three. Colors mark groups after the cut.
+
+[Open the retained figure at full size](../assets/slides/source/hierarchy-cut-levels.svg)
+
+Original teaching deck, physical PDF pages 49-50.
+
+### Linkage measures distance between groups {#unsup-linkage-definitions}
+
+For two nonempty groups $A$ and $B$, let $d_{ij}=d(x_i,x_j)$ for each cross-group pair.
+$$
+\begin{aligned}
+d_{\rm complete}(A,B)&=\max_{i\in A,j\in B}d_{ij},\\
+d_{\rm single}(A,B)&=\min_{i\in A,j\in B}d_{ij},\\
+d_{\rm average}(A,B)&=\frac{1}{|A||B|}\sum_{i\in A,j\in B}d_{ij},\\
+d_{\rm centroid}(A,B)&=d(\bar x_A,\bar x_B).
+\end{aligned}
+$$
+The centroid is the vector of feature means in the group. Centroid linkage can give a lower height at a later merge.
+
+Original teaching deck, physical PDF pages 51-52.
+
+### Check how a centroid inversion occurs {#unsup-linkage-inversion}
+
+Take $A=(0,0)$, $B=(2,0)$ and $C=(1,1.8)$. Under Euclidean distance, $d(A,B)=2$ and both distances to $C$ are $\sqrt{4.24}\approx2.06$.
+
+Centroid linkage first joins $A$ and $B$ at height 2. Their centroid is $(1,0)$, at distance 1.8 from $C$. The next merge has a lower height.
+
+This is an inversion. It complicates interpreting the groups by a simple horizontal cut.
+
+Original teaching deck, physical PDF pages 51.
+
+### Correlate profiles across measurements {#unsup-profile-dissimilarity}
+
+![Original three measurement profiles showing similar shape at different vertical levels.](../assets/slides/source/clustering-profile-distance.svg){fig-alt="Original three measurement profiles showing similar shape at different vertical levels."}
+
+Use $d(i,i^\prime)=1-\operatorname{cor}(x_i,x_{i^\prime})$ for nonconstant profiles. Correlate across the features of two rows. Similar profiles can lie far apart in Euclidean distance if their levels differ. In the figure, profiles 1 and 2 have similar shapes at very different levels.
+
+[Open the retained figure at full size](../assets/slides/source/clustering-profile-distance.svg)
+
+Original teaching deck, physical PDF pages 53.
+
+### Scaling and linkage define the grouping question {#unsup-clustering-practice}
+
+Choose features with a reason for grouping on them. Standardizing feature columns balances scale. Centering or scaling individual observation profiles changes the question to one about shape.
+
+For hierarchical clustering, compare dissimilarity and linkage rules. For both methods, examine plausible group counts and the stability and meaning of the result.
+
+Use the clustering to explore variation or to construct features for a later predictive task.
+
+Original teaching deck, physical PDF pages 53-54 58.
+
+### Tumor profiles illustrate the role of feature choice {#unsup-tumor-method}
+
+The original lecture describes measurements on about 8,000 genes for 88 patients, and clustering with average linkage and a correlation dissimilarity.
+
+The intrinsic-gene idea favors genes that vary little across repeat samples of the same tumor and vary across patients. The comparison uses samples taken around treatment.
+
+The published Norway/Stanford figure uses 122 tissue samples and 534 intrinsic genes. Of these, 500 correspond to distinct UniGene clusters. [Sørlie et al., 2003](https://www.pnas.org/doi/10.1073/pnas.0932692100)
+
+Original teaching deck, physical PDF pages 55-56.
+
+### Read the tumor dendrogram with the heatmap {#unsup-tumor-exhibit}
+
+![Original Norway and Stanford dendrogram and expression heatmap with enlarged gene blocks.](../assets/slides/source/clustering-tumor-heatmap.svg){fig-alt="Original Norway and Stanford dendrogram and expression heatmap with enlarged gene blocks."}
+
+Columns are tissue samples and rows are genes. The dendrogram groups sample profiles. The enlarged gene blocks show which expression patterns characterize the groups.
+
+[Open the retained figure at full size](../assets/slides/source/clustering-tumor-heatmap.svg)
+
+Original teaching deck, physical PDF pages 55-56.
+
+### Compare survival after identifying the groups {#unsup-tumor-survival}
+
+![Original Norway and Stanford Kaplan–Meier panel of overall survival across tumor groups, labeled p less than 0.01.](../assets/slides/source/clustering-tumor-survival.svg){fig-alt="Original Norway and Stanford Kaplan–Meier panel of overall survival across tumor groups, labeled p less than 0.01."}
+
+The original panel tracks overall survival for 72 patients in the Norway cohort. Expression measurements supplied the group structure. Survival was compared afterward. [Sørlie et al., Figure 5B](https://pmc.ncbi.nlm.nih.gov/articles/PMC166244/)
+
+[Open the retained figure at full size](../assets/slides/source/clustering-tumor-survival.svg)
+
+Original teaching deck, physical PDF pages 57.
+
+### Interpret an unsupervised result in context {#unsup-clustering-conclusion}
+
+Without outcome labels there is usually no single test accuracy or gold-standard partition. Explain the units, features, and objective behind a PCA display or clustering.
+
+Other approaches include self-organizing maps, independent component analysis, and spectral clustering. The original lecture points to Chapters 13 and 14 of *The Elements of Statistical Learning* for clustering and related methods.
+
+Original teaching deck, physical PDF pages 54 58.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter12.qmd)

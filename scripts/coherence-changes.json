@@ -1,0 +1,37 @@
+[
+  {
+    "chapter": 1,
+    "id": "model-families",
+    "before_sha256": "ee26f07ca89cc8eeb3305b4bbb4287357a795cbdfb32b72c8677e12f271ad772",
+    "after_sha256": "e575bf7b68bdda987030e91a2fcac76699f68136ccf995bb40826a971ea54919",
+    "reason": "Restore the original three-feature square-root family on physical source page 32."
+  },
+  {
+    "chapter": 3,
+    "id": "credit-gender",
+    "before_sha256": "a3b83c5bcbe2503a459236ae3fe91c51da0011a983bd6f20109546544d2d8ef9",
+    "after_sha256": "1aaec2dfb5b754f8b33d7799c03cf048fa77e839a4f00290b3d012a99d3ddd6b",
+    "reason": "Restore the original reported display precision; numeric values and mathematical expressions are unchanged."
+  },
+  {
+    "chapter": 4,
+    "id": "student-logit",
+    "before_sha256": "b02767aa2f1a9c3e35afa53211f29356b9b03ba4d77ef1c76094bf9bc678fc4a",
+    "after_sha256": "af8af9e0fbc527e6c9c25ee786167fb80e6fd7543a77a31ea2500f7a1ed5dbad",
+    "reason": "Restore the original reported display precision; numeric values and mathematical expressions are unchanged."
+  },
+  {
+    "chapter": 4,
+    "id": "bike-gaussian-table",
+    "before_sha256": "6f355385699884ea93698a489ac42655cdebf671104d375a78201762f87fbcc8",
+    "after_sha256": "b5ac09e4e1aa51efdf18a28f68b2263948bdbc2415468b5cdc75d77aab255f55",
+    "reason": "Restore the original reported display precision; numeric values and mathematical expressions are unchanged."
+  },
+  {
+    "chapter": 4,
+    "id": "poisson-table",
+    "before_sha256": "71d384fdd2f949344138d66859bf86d20f05d62c130ac4ccacf12c665caaa14a",
+    "after_sha256": "170ec41e1765d7e3b5830c3695a0fc9491b8c80d49850015328c88482ec6e2d0",
+    "reason": "Restore the original reported display precision; numeric values and mathematical expressions are unchanged."
+  }
+]

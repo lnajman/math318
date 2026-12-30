@@ -1,0 +1,70 @@
+---
+title: Resampling methods
+subtitle: A complete topic companion to the original Chapter 5 slides.
+---
+
+[Present Chapter 5 slides](../slides/chapter5.qmd){.button-link}
+[Download slide PDF](../downloads/chapter5-slides.pdf){download="math318-chapter5-slides.pdf"}
+
+
+<p class="eyebrow">Chapter 5 / Predictive error and uncertainty</p>
+
+**What can we learn about a procedure by repeatedly changing the observations it is allowed to use?**
+
+This unit follows the original slide sequence: validation and cross-validation, the bootstrap, pre-validation, and the distinction between bootstrap and permutation methods. The supplied slides remain the lecture reference. Use the explanations, simulated experiments, and practice here alongside the full chapter.
+
+## Follow the original sequence
+
+| Reading block | Original slide headings | Companion and activity |
+|---|---|---|
+| **1. Estimate prediction error** | Training/test error; validation-set approach; K-fold CV; LOOCV; classification; right and wrong CV | [Cross-validation](cross-validation.qmd), then Activity A |
+| **2. Estimate uncertainty** | The bootstrap; allocation example; standard errors and intervals; prediction-error overlap | [Bootstrap](bootstrap.qmd), then Activity B |
+| **3. Construct a fairer predictor** | Pre-validation; adaptive predictor versus clinical predictors | [Pre-validation](pre-validation.qmd), then Activity C sections 2–3 |
+| **4. Specify a null distribution** | Bootstrap versus permutation tests | [Permutation](permutation.qmd), then Activity C section 1 |
+
+The [lab route](labs.qmd) identifies the exact notebook sections. The [practice page](practice.qmd) follows the same order and includes both hand calculations and interpretation.
+
+## What is preserved
+
+The companion retains the chapter's prediction-error logic, weighted CV formulas, leave-one-out shortcut, classification loss, feature-selection leakage example, allocation statistic, bootstrap coefficient uncertainty, omitted-observation discussion, pre-validation motivation, and bootstrap/permutation distinction.
+
+The original automobile and investment examples remain identifiable in the slide route. The downloadable experiments use **new synthetic observations**. The allocation simulation uses the slide example's covariance parameters; its random sample and numerical outputs are new. No original textbook dataset, slide deck, clinical record, or assessment solution is redistributed here.
+
+One point receives an explicit qualification: pre-validation constructs scores without fitting on their own omitted outcomes, but that property alone does not validate ordinary p-values in a second-stage model. The [pre-validation page](pre-validation.qmd#inference) explains the distinction and points to the methodological study.
+
+## Learning goals
+
+By the end of the chapter, explain and apply the following:
+
+1. Separate coefficient fitting, procedure selection, and final performance evaluation.
+2. Calculate validation, K-fold, and classification CV error with the appropriate loss and weights.
+3. Derive and verify the least-squares LOOCV shortcut, stating its assumptions.
+4. Describe how training-set size, partitioning, and dependent fold errors affect interpretation.
+5. Resample paired observations to estimate a statistic's or regression coefficient's uncertainty.
+6. Distinguish bootstrap standard error from Monte Carlo error and interpret an approximate percentile interval.
+7. Explain why in-resample bootstrap prediction error reuses training observations and what omitted rows change.
+8. Construct prevalidated scores using the entire adaptive procedure within each training fold.
+9. Specify the null, exchangeable units, statistic, and repeated operations in a permutation test.
+
+## How to use the material
+
+<span class="label">Concepts</span> All four reading blocks preserve original chapter topics. Their inclusion does not change the official assessment scope.
+
+<span class="label label-guided">Guided computation</span> The instructor selects notebook checkpoints for class or follow-up. Students should explain the supplied code and outputs; they need not type every cell from scratch or finish every question merely because it is available.
+
+<span class="label label-extension">Added extension</span> Activity C's full-pipeline permutation experiment is additional computational depth. It is labelled separately from the original pre-validation construction and the basic permutation comparison.
+
+Use [practice questions 1–11](practice.qmd) alongside their corresponding reading blocks; the instructor selects which to attempt in class. Questions 12–13 support synthesis and further work. This is a practice bank, not a new submission or grading scheme.
+
+## Time and prerequisites
+
+You need least-squares regression, residuals, basic sampling concepts, and enough Python to read loops and array indexing. The leverage argument also uses elementary matrix algebra; a step-by-step derivation is supplied.
+
+The full chapter is **not assigned a two-session limit**. The earlier [focused pilot](../pilot/index.qmd) retains its proposed two 75-minute routes, but it covers only a subset. The instructor should place the four blocks within the existing course allocation and select live computational demonstrations accordingly. Actual learner and teaching times remain to be measured.
+
+## Begin here
+
+Start with [Cross-validation: what was held out?](cross-validation.qmd). For software and downloads, use the [three-activity lab page](labs.qmd) and the [setup guide](../resources.qmd#software).
+
+
+[Notation and conventions](../notation.qmd) · [Learning map](../teaching-map.qmd)

@@ -1,0 +1,583 @@
+---
+title: Multiple Hypothesis Testing
+subtitle: Chapter 13
+author: Laurent Najman
+include-after-body: navigation.html
+format:
+  revealjs:
+    theme: [default, theme.scss]
+    width: 1280
+    height: 720
+    margin: 0.08
+    center: false
+    slide-number: c/t
+    transition: none
+    auto-stretch: false
+    pdf-max-pages-per-slide: 1
+    pdf-separate-fragments: false
+    show-notes: false
+    html-math-method:
+      method: katex
+      url: ../assets/vendor/katex/
+---
+
+## From one null hypothesis to a family {#testing-route data-source="1-11" data-topic="H01"}
+
+A single hypothesis asks whether two groups have the same expected blood pressure, or whether a regression coefficient is zero. Use a null $H_0$ and an alternative $H_a$.
+
+In a family $H_{01},\ldots,H_{0m}$, each hypothesis may test a separate group difference. A small per-test error rate can still yield several false rejections across the family.
+
+Define the hypotheses, construct the statistics, compute the p-values, and choose a decision rule suited to the family.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 1–11</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 13A: One test and its possible errors.
+- Objectives: Specify the null, alternative, statistic, and reference distribution. Distinguish Type I error, Type II error, and power.
+- Discussion: What random quantity is in the tail probability defining a p-value?
+- Recall: [3B](../teaching-map.qmd#block-3b).
+- [Notation and conventions](../notation.qmd) reconcile symbols, parameter counts, data roles, and uncertainty targets across chapters.
+
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 1–11.
+:::
+
+## Standardize the observed difference {#testing-two-means data-source="10-14" data-topic="H01"}
+
+For the blood-pressure comparison, use $H_0:\mu_t=\mu_c$ and $H_a:\mu_t\ne\mu_c$. The original pooled statistic is
+$$
+T=\frac{\bar X_t-\bar X_c}{s_p\sqrt{1/n_t+1/n_c}},
+\qquad
+s_p^2=\frac{(n_t-1)s_t^2+(n_c-1)s_c^2}{n_t+n_c-2}.
+$$
+Under independent normal samples with a common variance, the null reference is $t_{n_t+n_c-2}$. With large degrees of freedom, a standard normal reference can approximate it.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 10–14</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 10–14.
+:::
+
+## Read a two-sided probability under the null {#testing-pvalue-tail data-source="15-23" data-topic="H01" data-original-figure="testing-normal-reference"}
+
+![Original standard normal curve with the observed value 2.33 marked.](../assets/slides/source/testing-normal-reference.svg){height=335px fig-alt="Original standard normal curve with the observed value 2.33 marked."}
+
+For the lecture’s normal approximation, compare $|T|$ to $2.33$. Adding both tail areas gives $2[1-\Phi(2.33)]\approx0.020$. The blue line marks the positive cutoff.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 15–23</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 15–23.
+- Original exhibit retained from Ch13_Multiple_Testing.pdf, physical PDF page 19. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Decisions and errors for one test {#testing-single-errors data-source="20-31" data-topic="H01"}
+
+| Decision | Null holds | Alternative holds |
+|---|---|---|
+| Reject $H_0$ | Type I error | Correct rejection |
+| Do not reject $H_0$ | Correct decision | Type II error |
+
+A valid null p-value satisfies $\Pr(P\le a)\le a$. Choosing a cutoff $\alpha$ therefore bounds the Type I error probability by $\alpha$.
+
+At a specified alternative, power is the probability of rejection and equals one minus the Type II error probability. The p-value measures tail extremeness under the null.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 20–31</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 13A. Resume at #testing-fair-coins. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 20–31.
+:::
+
+## Many fair coins produce extreme sequences {#testing-fair-coins data-source="32-40" data-topic="H02"}
+
+Flip each of 1,024 fair coins ten times. For one coin,
+$$
+\Pr(0\ \text{heads})=2^{-10},\qquad
+\Pr(0\ \text{or}\ 10\ \text{heads})=2\cdot 2^{-10}.
+$$
+Expect one all-tail sequence across the experiment. Such a sequence has a two-sided p-value of approximately 0.00195 when considered as one test.
+
+If the coins are independent, the chance of finding at least one all-tail sequence is $1-(1-2^{-10})^{1024}\approx0.632$.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 32–40</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 13B: From marginal error to family-wise error.
+- Objectives: Distinguish the expected false-rejection count from the chance of any false rejection. Derive Bonferroni from the union bound.
+- Discussion: How can the expected number of false rejections stay the same when dependence changes?
+- Recall: [13A](../teaching-map.qmd#block-13a).
+
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 32–40.
+:::
+
+## Count expected false rejections {#testing-expected-v data-source="41-45" data-topic="H02"}
+
+Test $m=10{,}000$ true nulls using $p\le0.01$. With exactly uniform null p-values the expected number of false rejections is $0.01m=100$. Linearity of expectation gives this result even when tests are dependent.
+
+A single low p-value can occur in a large search. The original lecture illustrates the selection problem with [xkcd’s jelly-bean example](https://xkcd.com/882/).
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 41–45</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 41–45.
+:::
+
+## The family-wise error rate counts any false rejection {#testing-fwer-definition data-source="46-49" data-topic="H02"}
+
+| Decision | True nulls | False nulls | Total |
+|---|---:|---:|---:|
+| Reject | $V$ | $S$ | $R$ |
+| Do not reject | $U$ | $W$ | $m-R$ |
+| Total | $m_0$ | $m-m_0$ | $m$ |
+
+$V$ counts false rejections. The family-wise error rate is $\Pr(V\ge1)$, the probability that at least one false rejection occurs in a run of the procedure.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 46–49</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 46–49.
+:::
+
+## Independent tests multiply the chance of no errors {#testing-fwer-growth data-source="48-50" data-topic="H02" data-original-figure="testing-familywise-growth"}
+
+![Original curves of family-wise error versus number of independent true-null tests at three cutoffs.](../assets/slides/source/testing-familywise-growth.svg){height=352px fig-alt="Original curves of family-wise error versus number of independent true-null tests at three cutoffs."}
+
+If all $m$ nulls are true and tests are independent, each has rejection probability $\alpha$. Then $\Pr(V\ge1)=1-(1-\alpha)^m$. At $\alpha=0.05$ and $m=20$, this is about 0.642.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 48–50</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 48–50.
+- Original exhibit retained from Ch13_Multiple_Testing.pdf, physical PDF page 50. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Bonferroni divides the family error budget {#testing-bonferroni data-source="51-52" data-topic="H02"}
+
+For each hypothesis, let $A_j$ be the event of a false rejection. Reject $H_{0j}$ when $p_j\le\alpha/m$. The union bound gives
+$$
+\Pr(V\ge1)=\Pr\!\left(\bigcup_{j=1}^{m}A_j\right)
+\le\sum_{j=1}^m\Pr(A_j)
+\le m_0\frac{\alpha}{m}\le\alpha .
+$$
+A false null contributes zero to this sum. The bound accommodates dependence and any configuration of the true nulls, provided their marginal p-values are valid.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 51–52</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 13B. Resume at #testing-fund-table. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 51–52.
+:::
+
+## Five managers give one family of tests {.compact #testing-fund-table data-source="53-58 65-67 97-101" data-topic="H03"}
+
+Each $H_{0j}$ says the manager’s expected excess return equals zero. Values are as reported in the source.
+
+| Manager | Mean | $s$ | $t$ statistic | p-value |
+|---|---:|---:|---:|---:|
+| One | 3.0 | 7.4 | 2.86 | 0.006 |
+| Two | −0.1 | 6.9 | −0.10 | 0.918 |
+| Three | 2.8 | 7.5 | 2.62 | 0.012 |
+| Four | 0.5 | 6.7 | 0.53 | 0.601 |
+| Five | 0.3 | 6.8 | 0.31 | 0.756 |
+
+At 0.05 per test, reject for One and Three. Bonferroni uses $0.05/5=0.01$ and rejects only for One.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 53–58; 65–67; 97–101</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 13C: Holm and structured comparisons.
+- Objectives: Apply Holm in increasing p-value order and check the first failed rank. Explain the relation between general and structured simultaneous procedures.
+- Discussion: What happens to the remaining hypotheses after the first failed Holm comparison?
+- Recall: [13B](../teaching-map.qmd#block-13b).
+
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 53–58; 65–67; 97–101.
+:::
+
+## Holm stops at the first failed comparison {#testing-holm-rule data-source="59-64" data-topic="H03"}
+
+Order $p_{(1)}\le\cdots\le p_{(m)}$ and keep the original labels. Starting at rank 1, compare each p-value with $\alpha/(m+1-j)$.
+
+$$
+L=\min\!\left\{j:p_{(j)}>\frac{\alpha}{m+1-j}\right\}.
+$$
+
+Reject ranks strictly before $L$. If every comparison passes, set $L=m+1$ and reject all. Holm controls FWER at $\alpha$ under arbitrary dependence among valid p-values.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 59–64</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 59–64.
+:::
+
+## Why Holm bounds the first false rejection {#testing-holm-proof data-source="59-64 70" data-topic="H03"}
+
+If Holm rejects a true null, consider the first true null in the ordered list. Its rank $j$ leaves at least $m_0$ hypotheses, so $m+1-j\ge m_0$.
+
+Its p-value must be at most $\alpha/(m+1-j)\le\alpha/m_0$. By the union bound, the chance that any of the $m_0$ true-null p-values meets that tighter cutoff is at most $\alpha$.
+
+All p-values satisfying the Bonferroni cutoff pass the initial Holm thresholds. Holm can continue to reject additional hypotheses.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 59–64; 70</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 59–64; 70.
+:::
+
+## The fund example passes two Holm steps {.compact #testing-holm-fund data-source="65-67" data-topic="H03"}
+
+| Rank | Manager | Reported p-value | Holm cutoff |
+|---:|---|---:|---:|
+| 1 | One | 0.006 | 0.0100 |
+| 2 | Three | 0.012 | 0.0125 |
+| 3 | Four | 0.601 | 0.0167 |
+| 4 | Five | 0.756 | 0.0250 |
+| 5 | Two | 0.918 | 0.0500 |
+
+The first failure occurs at rank 3. Reject for One and Three and stop before testing the remaining ranks against their thresholds.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 65–67</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 65–67.
+:::
+
+## Holm can add a rejection at the same error target {#testing-holm-one data-source="68" data-topic="H03" data-original-figure="testing-holm-one-extra"}
+
+![Original ordered p-values with fixed Bonferroni cutoff, increasing Holm cutoffs, and one red point.](../assets/slides/source/testing-holm-one-extra.svg){height=308px fig-alt="Original ordered p-values with fixed Bonferroni cutoff, increasing Holm cutoffs, and one red point."}
+
+The red point passes its Holm cutoff after the earlier ranks pass. It lies above the Bonferroni threshold. Both procedures target a family-wise error rate of 0.05.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 68</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 68.
+- Original exhibit retained from Ch13_Multiple_Testing.pdf, physical PDF page 68. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## The second example adds five Holm rejections {#testing-holm-five data-source="69-70" data-topic="H03" data-original-figure="testing-holm-five-extra"}
+
+![Original comparison in which five red ordered p-values pass Holm after the preceding ranks pass.](../assets/slides/source/testing-holm-five-extra.svg){height=308px fig-alt="Original comparison in which five red ordered p-values pass Holm after the preceding ranks pass."}
+
+Inspect the ordered points up to the first failed Holm comparison. Here the rank-dependent cutoffs let Holm reject five hypotheses beyond those rejected by Bonferroni.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 69–70</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 69–70.
+- Original exhibit retained from Ch13_Multiple_Testing.pdf, physical PDF page 69. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Use specialized procedures for structured families {#testing-structured-families data-source="71-74" data-topic="H03"}
+
+Tukey’s method compares all pairs of means under the relevant group model. Scheffé’s method controls simultaneous error across all linear contrasts of the means, such as
+$$
+H_0:\quad \frac{\mu_1+\mu_3}{2}=\frac{\mu_2+\mu_4+\mu_5}{3}.
+$$
+Their guarantees use model assumptions. Bonferroni and Holm can be used with a general family of valid marginal p-values.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 71–74</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 13C. Resume at #testing-fdr-definition. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 71–74.
+:::
+
+## The false discovery rate averages a proportion {#testing-fdr-definition data-source="75-85" data-topic="H04"}
+
+If $R$ is the number of rejections and $V$ are false rejections, define
+$$
+\mathrm{FDP}=\frac{V}{\max(R,1)},\qquad
+\mathrm{FDR}=\mathbb E[\mathrm{FDP}].
+$$
+A run with no rejections has FDP zero. For the original example of screening 20,000 candidates for follow-up, this target permits some false discoveries while bounding their expected share.
+
+Since $\mathrm{FDP}\le 1\{V\ge1\}$, FDR is at most FWER for a given decision rule. Under the global null the two are equal.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 75–85</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 13D: False discovery rate and step-up testing.
+- Objectives: Compute false discovery proportions, including runs with zero rejections. Apply BH and state the dependence conditions of its guarantee.
+- Discussion: Can a p-value above its own BH cutoff still be in the rejected set?
+- Recall: [13B](../teaching-map.qmd#block-13b), [13C](../teaching-map.qmd#block-13c).
+
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 75–85.
+:::
+
+## Benjamini–Hochberg uses the last passing rank {#testing-bh-rule data-source="86-92" data-topic="H04"}
+
+Order the $m$ p-values and specify the target FDR $q$. Find
+$$
+k=\max\{j:p_{(j)}\le qj/m\}.
+$$
+Reject every hypothesis at ranks 1 through $k$. Reject none if the set is empty.
+
+The procedure is step-up. An early point above its own line can be rejected if a later rank meets its cutoff.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 86–92</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 86–92.
+:::
+
+## The BH guarantee depends on the null p-values {.compact #testing-bh-conditions data-source="86-92" data-topic="H04"}
+
+With valid p-values under independence, BH controls FDR at most $q\,m_0/m$. The bound also holds under positive regression dependence on the true nulls.
+
+Under arbitrary dependence, the Benjamini–Yekutieli adjustment divides the BH level by $\sum_{j=1}^m 1/j$. Marginal validity and the joint dependence structure are separate requirements.
+
+[Benjamini and Yekutieli, 2001](https://doi.org/10.1214/aos/1013699998)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 86–92</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 86–92.
+:::
+
+## Compare the original 2,000 ordered p-values {#testing-bh-figure data-source="93-96" data-topic="H04" data-original-figure="testing-bh-bonferroni"}
+
+![Original 2,000 ordered p-values on log axes with green Bonferroni and orange BH boundaries and blue BH rejections.](../assets/slides/source/testing-bh-bonferroni.svg){height=385px fig-alt="Original 2,000 ordered p-values on log axes with green Bonferroni and orange BH boundaries and blue BH rejections."}
+
+At target 0.1, the green Bonferroni line is $0.1/2000$. No points cross it. The BH procedure uses the increasing orange cutoffs and includes the points shown in blue.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 93–96</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 93–96.
+- Original exhibit retained from Ch13_Multiple_Testing.pdf, physical PDF page 96. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## The same five p-values yield different decisions {.compact #testing-fund-decisions data-source="97-101" data-topic="H04"}
+
+At 0.05, the two smallest p-values are 0.006 and 0.012. The BH cutoffs at those ranks are 0.010 and 0.020. The remaining p-values exceed their BH cutoffs.
+
+| Rule | Error target | Rejected managers |
+|---|---|---|
+| Bonferroni | FWER at most 0.05 | One |
+| Holm | FWER at most 0.05 | One and Three |
+| Benjamini–Hochberg | FDR at most 0.05 under its conditions | One and Three |
+
+The last two decisions agree in this sample and promise different error rates across repetitions.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 97–101</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 13D. Resume at #testing-null-reference. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 97–101.
+:::
+
+## Choose a null distribution for the statistic {#testing-null-reference data-source="102-107" data-topic="H05"}
+
+The reference distribution specifies how $T$ would vary under $H_0$. The original two-sample test compares $H_0:\mathbb E X=\mathbb E Y$ with a two-sided alternative and uses
+$$
+T=\frac{\bar X-\bar Y}{s_p\sqrt{1/n_X+1/n_Y}} .
+$$
+A parametric reference uses distribution and variance assumptions. A permutation reference uses a valid relabeling scheme. Both require a justification for the stated null.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 102–107</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 13E: Permutation references and selection.
+- Objectives: Construct an exchangeable two-sample shuffle and count the two-sided tail. Distinguish a global reshuffle from a conditional added-value null.
+- Discussion: Which steps need to be rerun when screening uses the labels?
+- Recall: [5F](../teaching-map.qmd#block-5f), [13D](../teaching-map.qmd#block-13d).
+
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 102–107.
+:::
+
+## Permute group labels with fixed group sizes {#testing-permute-pool data-source="104-114" data-topic="H05"}
+
+1. Compute the observed statistic $T_{\mathrm{obs}}$.
+2. Pool the rows, randomly assign $n_X$ of them to group X, and place the rest in group Y.
+3. Recompute the same statistic, including its standard error. Repeat $B$ times. The original lecture suggests $B=1{,}000$.
+4. Compare $|T_{\mathrm{obs}}|$ with the shuffled absolute statistics.
+
+Use the randomization design or an exchangeable common-distribution null. Equality of means alone can hold even when the groups have different distributions.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 104–114</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 104–114.
+:::
+
+## Count ties in the permutation tail {#testing-permute-pvalue data-source="108-114" data-topic="H05"}
+
+Let $b_{\ge}=\sum_{b=1}^{B}1\{|T_b^*|\ge |T_{\mathrm{obs}}|\}$. The source reports the shuffled tail fraction $b_{\ge}/B$.
+
+For Monte Carlo inference based on $B$ random valid relabelings, retain the observed arrangement in the comparison and use
+$$
+\widehat p=\frac{1+b_{\ge}}{B+1}.
+$$
+If enumerating the entire set of distinct equally likely assignments, use the exact fraction of that set including the observed arrangement. The two conventions have different denominators.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 108–114</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 108–114.
+:::
+
+## Gene 11 gives similar p-values in both references {#testing-gene-eleven data-source="115" data-topic="H05" data-original-figure="testing-gene-11"}
+
+![Original gene 11 histogram and reference curve with observed t statistic marked at minus 2.0936.](../assets/slides/source/testing-gene-11.svg){height=323px fig-alt="Original gene 11 histogram and reference curve with observed t statistic marked at minus 2.0936."}
+
+The lecture reports a theoretical p-value of 0.041 and a resampling p-value of 0.042. The original histogram and reference curve have similar shapes in this example.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 115</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 115.
+- Original exhibit retained from Ch13_Multiple_Testing.pdf, physical PDF page 115. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Gene 877 shows how the reference can matter {#testing-gene-eight data-source="116" data-topic="H05" data-original-figure="testing-gene-877"}
+
+![Original gene 877 histogram and reference curve with observed t statistic marked at minus 0.5696.](../assets/slides/source/testing-gene-877.svg){height=323px fig-alt="Original gene 877 histogram and reference curve with observed t statistic marked at minus 0.5696."}
+
+The lecture reports a theoretical p-value of 0.571 and a resampling p-value of 0.673. These are both far above 0.05. The reference distribution changes the tail area even when the decision at that threshold agrees.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 116</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 116.
+- Original exhibit retained from Ch13_Multiple_Testing.pdf, physical PDF page 116. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Repeat a selection pipeline under its null {.compact #testing-selection-link data-source="117-120" data-topic="H05" data-supplements="prevalidation:3-7"}
+
+The source extends the idea of generating a null distribution to other statistics and to multiple testing. A valid resampled p-value can enter a multiple-testing procedure whose conditions hold for the family.
+
+The pre-validation question about gene selection illustrates a different target. If labels drive feature selection and model fitting, a global-null permutation needs to repeat those steps inside each shuffle.
+
+Shuffling labels globally breaks the relationship with clinical predictors too. Testing conditional added value requires a calibration that preserves the relationships allowed under that null.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 117–120 · Najman, Pre-validation, pp. 3–7</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 117–120.
+- Laurent Najman, Pre-Validation in High-Dimensional Statistical Learning, physical PDF pages 3–7.
+:::
+
+## Specify the family and the error target {#testing-wrap data-source="117-120" data-topic="H05"}
+
+State which hypotheses form the family and what null each p-value tests.
+
+Choose the error rate according to the decision. Holm controls the chance of any false rejection. BH controls the expected false share under its assumptions.
+
+Check that the reference distribution, possible selection steps, and dependence assumptions support the reported error guarantee.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 13, PDF pp. 117–120</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 13E. Continue with the next chapter or review. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 13, Multiple Hypothesis Testing, physical PDF pages 117–120.
+:::
+

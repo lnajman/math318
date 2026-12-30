@@ -1,0 +1,189 @@
+---
+title: Indicators, interactions, and nonlinear features
+---
+
+Preserve the original Credit and Auto cases while making their design matrices explicit.
+
+## Qualitative predictors {#topic-l07}
+
+### A category needs a representation {#qualitative-variables}
+
+The original Credit case has seven quantitative predictors and qualitative variables including gender, student status, and ethnicity.
+
+For a two-level predictor, use $D=1$ for one level and $D=0$ for the reference:
+
+$$Y=\beta_0+\beta_1D+\varepsilon.$$
+
+The fitted means are $\beta_0$ and $\beta_0+\beta_1$. The indicator coefficient is their difference under the chosen coding.
+
+Original teaching deck, physical PDF pages 43-45.
+
+### Inspect the original quantitative relationships {#credit-matrix}
+
+![Original Credit scatterplot matrix: balance, age, cards, education, income, limit, and rating.](../assets/slides/source/regression-credit-matrix.svg){fig-alt="Original Credit scatterplot matrix: balance, age, cards, education, income, limit, and rating."}
+
+[Open the retained figure at full size](../assets/slides/source/regression-credit-matrix.svg)
+
+Original teaching deck, physical PDF pages 44.
+
+### A reported difference also has uncertainty {#credit-gender}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Term | Estimate | SE | t | p |
+|---|---|---|---|---|
+| Intercept | 509.80 | 33.13 | 15.389 | <0.0001 |
+| genderFemale | 19.73 | 46.05 | 0.429 | 0.6690 |
+
+:::
+
+Original Credit coding and reported table. The reference mean is 509.80 and the fitted difference is 19.73. These observational associations do not establish a causal group effect.
+
+Original teaching deck, physical PDF pages 46.
+
+### Use two contrasts for three levels {#three-levels}
+
+With the original African-American reference category, let $D_A=1$ for Asian and $D_C=1$ for Caucasian:
+
+$$Y=\beta_0+\beta_AD_A+\beta_CD_C+\varepsilon.$$
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Term | Estimate | SE | t | p |
+|---|---:|---:|---:|---:|
+| Intercept | 531.00 | 46.32 | 11.464 | <0.0001 |
+| Asian | −18.69 | 65.02 | −0.287 | 0.7740 |
+| Caucasian | −12.50 | 56.68 | −0.221 | 0.8260 |
+
+:::
+
+The original labels identify the historical coding. Changing the reference changes coefficients while preserving fitted group means.
+
+Original teaching deck, physical PDF pages 47-49.
+
+## Interactions {#topic-l08}
+
+### An interaction allows one slope to depend on another {#interaction-model}
+
+For TV $T$ and radio $R$,
+
+$$Y=\beta_0+\beta_1T+\beta_2R+\beta_3TR+\varepsilon.$$
+
+The fitted TV slope at radio level $R$ is $\beta_1+\beta_3R$; the radio slope at TV level $T$ is $\beta_2+\beta_3T$.
+
+Additivity assumes the same TV slope at every radio level. The product term relaxes that assumption.
+
+Original teaching deck, physical PDF pages 50-53.
+
+### The original case motivates a joint effect {#advertising-interaction}
+
+![Original Advertising surface and residual illustration, motivating a departure from an additive plane.](../assets/slides/source/regression-advertising-interaction.svg){fig-alt="Original Advertising surface and residual illustration, motivating a departure from an additive plane."}
+
+[Open the retained figure at full size](../assets/slides/source/regression-advertising-interaction.svg)
+
+Original teaching deck, physical PDF pages 52.
+
+### The original interaction fit {#interaction-table}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Term | Estimate | SE | t | p |
+|---|---|---|---|---|
+| Intercept | 6.7502 | 0.248 | 27.23 | <0.0001 |
+| TV | 0.0191 | 0.002 | 12.7 | <0.0001 |
+| radio | 0.0289 | 0.009 | 3.24 | 0.0014 |
+| TV × radio | 0.0011 | 0.000 | 20.73 | <0.0001 |
+
+:::
+
+SE 0.000 is the source’s rounded display, not zero uncertainty. $R^2$ increases from 0.897 to 0.968, recovering $(.968-.897)/(1-.897)\approx69\%$ of the previously unexplained training variation.
+
+Original teaching deck, physical PDF pages 53-55.
+
+### Report the slope at a stated context {#interaction-interpretation}
+
+In the original units, an additional USD 1000 of TV spending changes fitted sales by approximately **$19+1.1R$ units**; an additional USD 1000 of radio spending by **$29+1.1T$ units**.
+
+The hierarchy principle retains main effects when a product term is included. This supports interpretation and invariance to shifting the predictors’ origins. It is a modeling convention with useful properties, not an algebraic necessity for every possible model.
+
+Original teaching deck, physical PDF pages 54-57.
+
+### Indicators can change an intercept or a slope {#indicator-interaction}
+
+Let $S$ indicate student status and $I$ denote income.
+
+Without an interaction:
+$$E(Y\mid I,S)=\beta_0+\beta_1I+\beta_2S.$$
+
+With an interaction:
+$$E(Y\mid I,S)=\beta_0+\beta_1I+\beta_2S+\beta_3IS.$$
+
+The group difference is $\beta_2$ in the first model and $\beta_2+\beta_3I$ in the second.
+
+Original teaching deck, physical PDF pages 58-59.
+
+### Compare parallel lines and different slopes {#credit-interaction}
+
+![Original Credit illustration: additive income/student effects on the left and an interaction on the right.](../assets/slides/source/regression-credit-interaction.svg){fig-alt="Original Credit illustration: additive income/student effects on the left and an interaction on the right."}
+
+[Open the retained figure at full size](../assets/slides/source/regression-credit-interaction.svg)
+
+Original teaching deck, physical PDF pages 60.
+
+## Nonlinear features and diagnostics {#topic-l09}
+
+### Transform features to capture curvature {#auto-polynomial}
+
+![Original Auto MPG-versus-horsepower comparison: linear, quadratic, and degree-five polynomial fits.](../assets/slides/source/regression-auto-polynomial.svg){fig-alt="Original Auto MPG-versus-horsepower comparison: linear, quadratic, and degree-five polynomial fits."}
+
+[Open the retained figure at full size](../assets/slides/source/regression-auto-polynomial.svg)
+
+Original teaching deck, physical PDF pages 61.
+
+### A quadratic is linear in its coefficients {#quadratic-auto}
+
+$$\operatorname{mpg}=\beta_0+\beta_1h+\beta_2h^2+\varepsilon.$$
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Term | Estimate | SE | t | p |
+|---|---:|---:|---:|---:|
+| Intercept | 56.9001 | 1.8004 | 31.6 | <0.0001 |
+| horsepower | −0.4662 | 0.0311 | −15.0 | <0.0001 |
+| horsepower² | 0.0012 | 0.0001 | 10.1 | <0.0001 |
+
+:::
+
+Original Auto results. The local slope is $\beta_1+2\beta_2h$; a polynomial fitted over an observed range can extrapolate poorly.
+
+Original teaching deck, physical PDF pages 62.
+
+### Check what the fitted equation leaves behind {#regression-diagnostics}
+
+Inspect residuals for nonlinearity and unequal variance; examine outliers, high-leverage observations, and correlated predictors.
+
+An unusual response is not the same as an unusual feature vector. Leverage concerns the latter; influence concerns how the fit changes when an observation changes.
+
+The original chapter flags these issues for further study. The activity provides a short diagnostic example without treating a plot as proof of all assumptions.
+
+Original teaching deck, physical PDF pages 63.
+
+## Computing the regression workflow {#topic-l10}
+
+### Build and inspect the design matrix {#regression-lab}
+
+The original Python lab includes simple and multiple OLS, reusable functions, design specifications, multivariable F/ANOVA comparisons, list comprehensions, interactions, nonlinear terms, and qualitative predictors.
+
+The new synthetic activity follows that workflow: construct $X$, inspect columns and rank, fit by least squares, compute uncertainty, and compare nested models. Boston is the original lab’s named data case; no new results are attributed to it.
+
+Original teaching deck, physical PDF pages 64.
+
+### The linear-model framework extends further {#linear-next}
+
+Changing the response model leads to **classification** and generalized linear models. Changing features or penalties leads to **smoothing**, **regularization**, and component methods.
+
+Trees and ensembles supply different function families. Keep the same questions: what is fitted, under which assumptions, and how is it assessed?
+
+Original teaching deck, physical PDF pages 64.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter3.qmd)

@@ -1,0 +1,233 @@
+---
+title: Discriminant analysis and assessment
+---
+
+Develop generative models and evaluate the resulting decisions, retaining the original source evidence.
+
+## Multiclass and generative modeling {#topic-c05}
+
+### Model each class, then apply Bayes’ rule {#generative-bayes}
+
+Let $\pi_k=P(Y=k)$ and $f_k(x)$ be the class-conditional feature density or mass. Then
+
+$$p_k(x)=\frac{\pi_k f_k(x)}{\sum_{\ell=1}^K\pi_\ell f_\ell(x)}.$$
+
+Choose the largest posterior under equal costs. For continuous features, $f_k(x)$ is a **density**, not the probability of observing exactly $x$. Priors and class distributions both move the boundary.
+
+Original teaching deck, physical PDF pages 26-31.
+
+### Changing priors can move the decision boundary {#prior-boundary}
+
+![Original equal-prior and unequal-prior Gaussian comparisons. Compare the weighted class densities.](../assets/slides/source/classification-priors.svg){fig-alt="Original equal-prior and unequal-prior Gaussian comparisons. Compare the weighted class densities."}
+
+[Open the retained figure at full size](../assets/slides/source/classification-priors.svg)
+
+Original teaching deck, physical PDF pages 32-33.
+
+## Linear discriminant analysis {#topic-c06}
+
+### LDA assumes a common within-class variance {#lda-univariate}
+
+For one feature,
+
+$$f_k(x)=\frac1{\sqrt{2\pi\sigma^2}}\exp\left[-\frac{(x-\mu_k)^2}{2\sigma^2}\right].$$
+
+Dropping terms common to all classes gives
+
+$$\delta_k(x)=\frac{x\mu_k}{\sigma^2}-\frac{\mu_k^2}{2\sigma^2}+\log\pi_k.$$
+
+For two classes with equal priors, the boundary is $(\mu_1+\mu_2)/2$. Unequal priors shift it.
+
+Original teaching deck, physical PDF pages 34-38.
+
+### Estimate the class distributions from observations {#gaussian-estimation}
+
+![Original oracle and estimated Gaussian comparison: means −1.5 and 1.5, common variance 1, equal priors.](../assets/slides/source/classification-normal-estimation.svg){fig-alt="Original oracle and estimated Gaussian comparison: means −1.5 and 1.5, common variance 1, equal priors."}
+
+[Open the retained figure at full size](../assets/slides/source/classification-normal-estimation.svg)
+
+Original teaching deck, physical PDF pages 39-40.
+
+### Pool variance across the classes {#lda-estimates}
+
+With $n_k$ observations in class $k$,
+
+$$\hat\pi_k=\frac{n_k}{n},\quad\hat\mu_k=\frac1{n_k}\sum_{i:y_i=k}x_i,$$
+$$\hat\sigma^2=\frac1{n-K}\sum_{k=1}^K\sum_{i:y_i=k}(x_i-\hat\mu_k)^2.$$
+
+This pools within-class variation using $n-K$ degrees of freedom. Multivariate LDA similarly pools covariance; it requires an estimable covariance matrix or an explicit regularization strategy.
+
+Original teaching deck, physical PDF pages 41.
+
+### Covariance determines feature geometry {#gaussian-surfaces}
+
+![Original multivariate Gaussian density surfaces illustrating different covariance structures.](../assets/slides/source/classification-gaussian-surfaces.svg){fig-alt="Original multivariate Gaussian density surfaces illustrating different covariance structures."}
+
+[Open the retained figure at full size](../assets/slides/source/classification-gaussian-surfaces.svg)
+
+Original teaching deck, physical PDF pages 42-44.
+
+### Common covariance produces linear scores {#lda-multivariate}
+
+For $p$ features and common positive-definite $\Sigma$,
+
+$$f_k(x)=\frac{\exp[-\tfrac12(x-\mu_k)^T\Sigma^{-1}(x-\mu_k)]}{(2\pi)^{p/2}|\Sigma|^{1/2}},$$
+$$\delta_k(x)=x^T\Sigma^{-1}\mu_k-\tfrac12\mu_k^T\Sigma^{-1}\mu_k+\log\pi_k.$$
+
+The quadratic term common to all classes cancels when scores are compared, leaving linear boundaries. Small samples or collinear features can make pooled covariance singular.
+
+Original teaching deck, physical PDF pages 42-44.
+
+### LDA also separates more than two classes {#three-class-lda}
+
+![Original three-class Gaussian illustration with equal priors 1/3 and linear pairwise boundaries.](../assets/slides/source/classification-three-classes.svg){fig-alt="Original three-class Gaussian illustration with equal priors 1/3 and linear pairwise boundaries."}
+
+[Open the retained figure at full size](../assets/slides/source/classification-three-classes.svg)
+
+Original teaching deck, physical PDF pages 45.
+
+### The original Iris case has four measurements {#iris-data}
+
+![Original Iris scatterplot matrix: four features, three species, 50 flowers per species (150 observations).](../assets/slides/source/classification-iris-matrix.svg){fig-alt="Original Iris scatterplot matrix: four features, three species, 50 flowers per species (150 observations)."}
+
+[Open the retained figure at full size](../assets/slides/source/classification-iris-matrix.svg)
+
+Original teaching deck, physical PDF pages 46.
+
+### Class separation occupies a low-dimensional span {#discriminant-dimension}
+
+For $K$ classes, differences between LDA scores depend on at most $K-1$ independent mean contrasts.
+
+After whitening by the common covariance, the discriminant subspace has dimension at most $\min(p,K-1)$, possibly smaller if the contrasts are rank deficient.
+
+The original Iris display uses two discriminant coordinates and reports **three resubstitution errors**. These are training errors, not an independent assessment.
+
+Original teaching deck, physical PDF pages 47-49.
+
+### View Iris in the discriminant coordinates {#iris-discriminants}
+
+![Original two-coordinate Iris projection and fitted class boundaries.](../assets/slides/source/classification-iris-discriminants.svg){fig-alt="Original two-coordinate Iris projection and fitted class boundaries."}
+
+[Open the retained figure at full size](../assets/slides/source/classification-iris-discriminants.svg)
+
+Original teaching deck, physical PDF pages 49.
+
+### Convert discriminant scores to probabilities {#lda-posteriors}
+
+$$\hat p_k(x)=\frac{\exp\hat\delta_k(x)}{\sum_\ell\exp\hat\delta_\ell(x)}.$$
+
+Under equal error costs, predict the class with largest posterior. In the binary case, this means a threshold of 0.5.
+
+Other thresholds may match unequal costs or a screening objective. LDA’s Gaussian/shared-covariance assumptions describe the feature distributions within each class.
+
+Original teaching deck, physical PDF pages 50-51.
+
+## Assessment, thresholds, and ROC {#topic-c07}
+
+### Read the original LDA confusion matrix {#default-confusion}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Prediction | Actual no | Actual yes | Total |
+|---|---:|---:|---:|
+| No | 9644 | 252 | 9896 |
+| Yes | 23 | 81 | 104 |
+| Total | 9667 | 333 | 10000 |
+
+:::
+
+The original **training** error is $275/10000=2.75\%$, compared with 3.33% for always predicting no.
+
+False-positive rate $=23/9667\approx0.24\%$; false-negative rate $=252/333\approx75.7\%$. A small overall error can hide poor sensitivity.
+
+Original teaching deck, physical PDF pages 52-55.
+
+### Choose the threshold for the decision {#error-costs}
+
+A false positive predicts yes for an actual no; a false negative predicts no for an actual yes.
+
+For zero correct-decision cost, predict yes when
+
+$$p(x)>\frac{C_{\rm FP}}{C_{\rm FP}+C_{\rm FN}}.$$
+
+A higher false-negative cost lowers the threshold. Tune thresholds using appropriate training/validation data and assess them separately.
+
+Original teaching deck, physical PDF pages 56.
+
+### Threshold changes trade different errors {#threshold-curves}
+
+![Original Default error-rate curves across thresholds: overall error, false positives, and false negatives.](../assets/slides/source/classification-thresholds.svg){fig-alt="Original Default error-rate curves across thresholds: overall error, false positives, and false negatives."}
+
+[Open the retained figure at full size](../assets/slides/source/classification-thresholds.svg)
+
+Original teaching deck, physical PDF pages 57.
+
+### ROC compares sensitivity and false-positive rate {#roc-curve}
+
+![Original ROC curve. The vertical axis is TPR = 1 − FNR, and the horizontal axis is FPR.](../assets/slides/source/classification-roc.svg){fig-alt="Original ROC curve. The vertical axis is TPR = 1 − FNR, and the horizontal axis is FPR."}
+
+[Open the retained figure at full size](../assets/slides/source/classification-roc.svg)
+
+Original teaching deck, physical PDF pages 58-59.
+
+### AUC summarizes ranking across thresholds {#roc-interpretation}
+
+ROC traces TPR against FPR as the threshold varies. AUC summarizes how well scores rank a randomly selected positive above a negative, with a tie convention.
+
+AUC does not select a threshold, supply calibrated probabilities, or encode error costs. In a rare-class setting, also inspect precision and the number of positive predictions.
+
+Original teaching deck, physical PDF pages 58-59.
+
+## QDA and naïve Bayes {#topic-c08}
+
+### Relax the density assumptions in different ways {#generative-alternatives}
+
+**LDA:** Gaussian classes with shared covariance.
+
+**QDA:** Gaussian classes with their own covariance matrices.
+
+**Naïve Bayes:** conditional independence of features within a class, with separate one-dimensional distributions.
+
+Nonparametric density estimates are another possibility. Flexibility, estimation variance, feature types, and sample size determine which assumptions are useful.
+
+Original teaching deck, physical PDF pages 60-62.
+
+### QDA retains class-specific quadratic terms {#qda-score}
+
+For a class-specific positive-definite $\Sigma_k$,
+
+$$\delta_k(x)=-\tfrac12(x-\mu_k)^T\Sigma_k^{-1}(x-\mu_k)-\tfrac12\log|\Sigma_k|+\log\pi_k.$$
+
+The quadratic terms no longer cancel between classes. Each class needs enough data to estimate its covariance. QDA can reduce approximation bias while increasing estimation variance relative to LDA.
+
+Original teaching deck, physical PDF pages 63.
+
+### Covariance flexibility changes the boundaries {#qda-boundaries}
+
+![Original LDA/QDA boundary comparison. The appropriate boundary depends on the generating class geometry.](../assets/slides/source/classification-qda.svg){fig-alt="Original LDA/QDA boundary comparison. The appropriate boundary depends on the generating class geometry."}
+
+[Open the retained figure at full size](../assets/slides/source/classification-qda.svg)
+
+Original teaching deck, physical PDF pages 63.
+
+### Conditional independence simplifies the score {#gaussian-naive-bayes}
+
+Assume $f_k(x)=\prod_{j=1}^pf_{kj}(x_j)$. With class/feature Gaussian variances $\sigma_{kj}^2$,
+
+$$\delta_k(x)=\log\pi_k-\frac12\sum_j\left[\log\sigma_{kj}^2+\frac{(x_j-\mu_{kj})^2}{\sigma_{kj}^2}\right].$$
+
+This estimates diagonal covariance within each class. Independence is conditional on the class; features may still be associated marginally.
+
+Original teaching deck, physical PDF pages 64.
+
+### A shared functional form can arise in different ways {#logit-versus-lda}
+
+Binary logistic regression models $P(Y\mid X)$ directly. Gaussian shared-covariance LDA models $P(X\mid Y)$ and uses Bayes’ rule.
+
+Both imply linear log odds in their basic forms, but their likelihoods, assumptions, and estimates differ. Logistic models can also include explicit quadratic features.
+
+The original comparison includes logistic regression, LDA, naïve Bayes, and KNN. Assess the fitted procedures using the same valid assessment scheme.
+
+Original teaching deck, physical PDF pages 65-70 76-77.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter4.qmd)

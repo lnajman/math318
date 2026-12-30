@@ -1,0 +1,29 @@
+---
+title: Chapter 13 Python activity
+---
+
+## Activity M · Family-wise error and false discoveries {#activity-m}
+
+[Download Activity M notebook](../notebooks/multiple-testing.ipynb){download="multiple-testing.ipynb"} · [Matching Python script](../code/multiple_testing.py) · [Python setup](../resources.qmd#software)
+
+The exercise uses synthetic observations. It provides known nulls with which to check what the procedures control.
+
+### Compare decision rules {#rules-checkpoint}
+
+Work through the four-p-value step-up example and compare the results with the order of the original hypothesis labels. The notebook cross-checks BH against SciPy and checks the step-down and step-up rejection sets. Use the [fund manager table](familywise.qmd#testing-fund-table) to compare this calculation with the original lecture's five p-values.
+
+### Estimate error rates across repetitions {#error-checkpoint}
+
+Compare unadjusted tests, Bonferroni, Holm, and Benjamini–Hochberg at a nominal level of 0.05. One experiment has only true nulls and another has 12 signals. The notebook averages the indicator of any false rejection and the false share of discoveries separately. [Simulation results](../data/multiple-testing/error-rates.csv)
+
+![Estimated FWER and FDR in two synthetic settings.](../assets/multiple-testing/family-error-rates.svg){fig-alt="All-null FDR and FWER estimates agree for each rule. With twelve signals, the two measures can differ."}
+
+### Construct a two-sample permutation reference {#permutation-checkpoint}
+
+Use the pooled statistic on eight observations. Enumerate all 70 group assignments, then draw a Monte Carlo reference by sampling assignments from the same set. Count absolute statistics at least as large as the observed value. Compare the exact fraction with the plus-one estimate. [Exact assignment results](../data/multiple-testing/exact-permutation.csv) · [Run summary](../data/multiple-testing/summary.json)
+
+![Exact permutation null and observed cutoffs for the synthetic two-sample example.](../assets/multiple-testing/permutation-tail.svg){fig-alt="A histogram of exact pooled t statistics with the observed absolute cutoff marked in both tails."}
+
+The [original gene-expression exhibits](permutation.qmd#testing-gene-eleven) display the lecture's own null distributions and reported p-values.
+
+[Chapter route](index.qmd) · [Chapter 13 practice](practice.qmd)

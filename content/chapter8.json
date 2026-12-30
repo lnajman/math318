@@ -1,0 +1,465 @@
+{
+  "chapter": 8,
+  "title": "Tree-Based Methods",
+  "prefix": "T",
+  "pages": 81,
+  "source_file": "Ch8_Tree_Based_Methods.pdf",
+  "slug": "trees",
+  "introduction": "Grow and prune regression and classification trees, then compare bagging, random forests, boosting, and Bayesian additive regression trees. Original Hitters, Heart, gene-expression, California Housing, and Spam exhibits accompany the methods.",
+  "objectives": [
+    "Compute a split by RSS or weighted class impurity.",
+    "Choose a subtree using cost-complexity pruning and validation.",
+    "Construct out-of-bag predictions and explain how random forests differ from bagging.",
+    "Compute boosting and BART residual updates and interpret their resulting ensembles."
+  ],
+  "topics": [
+    "Regression trees and recursive binary splitting",
+    "Cost-complexity pruning",
+    "Classification trees and model boundaries",
+    "Bagging, OOB error and random forests",
+    "Boosting and variable importance",
+    "Bayesian additive regression trees and lab cases"
+  ],
+  "reading_pages": [
+    {
+      "file": "trees",
+      "title": "Growing and pruning decision trees",
+      "topics": [
+        1,
+        2,
+        3
+      ],
+      "introduction": "Start with a single set of rules and follow its predictions, split loss, and validation."
+    },
+    {
+      "file": "ensembles",
+      "title": "Bagging, random forests, and boosting",
+      "topics": [
+        4,
+        5
+      ],
+      "introduction": "Compare averaging independent bootstrap fits conditional on the sample with sequential residual fitting."
+    },
+    {
+      "file": "bart",
+      "title": "Bayesian additive regression trees",
+      "topics": [
+        6
+      ],
+      "introduction": "Follow a sweep, update a component using partial residuals, and summarize retained ensemble draws."
+    }
+  ],
+  "slides": [
+    {
+      "id": "tree-route",
+      "title": "What a tree learns from the data",
+      "pages": "1-3",
+      "topic": "1",
+      "body": "A tree segments the feature space into regions and assigns a simple prediction to each region. Read the prediction by following a path of tests.\n\nSmall trees are easy to draw and explain. A single tree can be unstable and may predict less accurately than other approaches.\n\nThis chapter develops regression and classification trees, then combines trees through bagging, random forests, boosting, and Bayesian additive regression trees (BART)."
+    },
+    {
+      "id": "hitters-data",
+      "title": "How would you group the Hitters data?",
+      "pages": "4",
+      "topic": "1",
+      "body": "![Original Hitters data. Color encodes salary from low (blue and green) to high (yellow and red). Years and Hits are the two predictors.](../assets/slides/source/hitters-cloud.svg){fig-alt=\"Original Hitters data. Color encodes salary from low (blue and green) to high (yellow and red). Years and Hits are the two predictors.\"}",
+      "classes": ".plot",
+      "original_figure": "hitters-cloud"
+    },
+    {
+      "id": "hitters-tree",
+      "title": "Read a prediction along a branch",
+      "pages": "5",
+      "topic": "1",
+      "body": "![Original tree for log salary. The three leaf predictions are 5.11, 6.00, and 6.74. A true split condition leads left.](../assets/slides/source/hitters-tree.svg){fig-alt=\"Original tree for log salary. The three leaf predictions are 5.11, 6.00, and 6.74. A true split condition leads left.\"}",
+      "classes": ".plot",
+      "original_figure": "hitters-tree"
+    },
+    {
+      "id": "hitters-interpret",
+      "title": "Years and Hits define three regions",
+      "pages": "6-9",
+      "topic": "1",
+      "body": "| Region | Rule | Mean log salary |\n|---|---|---:|\n| $R_1$ | Years < 4.5 | 5.11 |\n| $R_2$ | Years ≥ 4.5 and Hits < 117.5 | 6.00 |\n| $R_3$ | Years ≥ 4.5 and Hits ≥ 117.5 | 6.74 |\n\nThe two tests are **internal nodes**. The three regions are **terminal nodes** or leaves. The first split uses Years. Hits changes the fitted prediction only on the branch for players with at least five years. This is a description of the fitted tree.",
+      "classes": ".compact"
+    },
+    {
+      "id": "hitters-boxes",
+      "title": "The leaves are regions of feature space",
+      "pages": "7",
+      "topic": "1",
+      "body": "![Original Hitters partition. The split in Hits only applies to observations on the experienced-player side of the Years split.](../assets/slides/source/hitters-regions.svg){fig-alt=\"Original Hitters partition. The split in Hits only applies to observations on the experienced-player side of the Years split.\"}",
+      "classes": ".plot",
+      "original_figure": "hitters-regions"
+    },
+    {
+      "id": "tree-rss",
+      "title": "Leaf means minimize squared error",
+      "pages": "10-11 14",
+      "topic": "1",
+      "body": "Divide the predictor space into $J$ disjoint regions $R_1,\\ldots,R_J$. For a fixed region, its mean $\\bar y_{R_j}$ minimizes the sum of squared discrepancies from a constant.\n\n$$\n\\widehat f(x)=\\bar y_{R_j}\\quad(x\\in R_j),\\qquad\n\\mathrm{RSS}=\\sum_{j=1}^J\\sum_{i:x_i\\in R_j}(y_i-\\bar y_{R_j})^2.\n$$\n\nAxis-aligned splits create rectangular regions in the feature space. Reuse the fitted rules and training-leaf means for new observations.",
+      "supplements": "concepts7-9:9-10"
+    },
+    {
+      "id": "greedy-split",
+      "title": "Grow the tree by recursive binary splitting",
+      "pages": "12-14",
+      "topic": "1",
+      "body": "At a current region $R$, try a predictor $j$ and a cut $s$. Split into\n$R_L=R\\cap\\{x_j<s\\}$ and $R_R=R\\cap\\{x_j\\ge s\\}$.\n\n$$\n\\Delta=\\mathrm{RSS}(R)-\\mathrm{RSS}(R_L)-\\mathrm{RSS}(R_R).\n$$\n\nChoose an eligible split with the largest reduction. Repeat on the resulting regions until the stopping rule applies, such as a node size cutoff.\n\nThe search starts at the root and optimizes one split at a time. A locally best split need not lead to the best tree of a given size."
+    },
+    {
+      "id": "partition-geometry",
+      "title": "A sequence of cuts limits the partitions",
+      "pages": "15",
+      "topic": "1",
+      "body": "![Top left cannot be produced by recursive binary splitting. Top right shows a valid partition. The tree and piecewise-constant surface appear below.](../assets/slides/source/recursive-partitions.svg){fig-alt=\"Top left cannot be produced by recursive binary splitting. Top right shows a valid partition. The tree and piecewise-constant surface appear below.\"}",
+      "classes": ".plot",
+      "original_figure": "recursive-partitions"
+    },
+    {
+      "id": "split-check",
+      "title": "Calculate a split by hand",
+      "pages": "10-16",
+      "topic": "1",
+      "body": "For ordered inputs $x=(1,2,3,4)$ and responses $y=(2,4,8,10)$, the parent mean is $6$ and its RSS is $40$.\n\nThe cut $x<2.5$ gives leaf means $3$ and $9$, and two child RSS values of $2$ each. The reduction is $40-4=36$.\n\nDraw both regions and compare the reduction with the cuts at $1.5$ and $3.5$. Explain why the same rule makes a constant prediction throughout each leaf."
+    },
+    {
+      "id": "grow-then-prune",
+      "title": "An early weak split can open a useful branch",
+      "pages": "17-18",
+      "topic": "2",
+      "body": "A large tree can fit sample noise. A smaller tree can reduce variance and make the rules easier to explain, at the cost of bias.\n\nA large minimum improvement at each split can stop the search before a useful descendant split. Grow a large eligible tree $T_0$ and compare subtrees obtained by pruning branches."
+    },
+    {
+      "id": "pruning-objective",
+      "title": "Put a cost on each terminal node",
+      "pages": "19-20",
+      "topic": "2",
+      "body": "For each $\\alpha\\ge0$, choose a subtree $T$ of $T_0$ that minimizes\n\n$$\n\\sum_{m=1}^{|T|}\\sum_{i:x_i\\in R_m}(y_i-\\bar y_{R_m})^2\n+\\alpha|T|.\n$$\n\n$|T|$ counts terminal nodes. Larger $\\alpha$ favors fewer leaves. Weakest-link pruning removes branches at the lowest increase in RSS per leaf saved.\n\nWhen software uses mean impurity, compare its penalty on that scale. For unweighted regression, dividing the whole objective by $n_{\\rm train}$ gives $\\texttt{ccp\\_alpha}=\\alpha/n_{\\rm train}$.",
+      "classes": ".compact",
+      "supplements": "concepts7-9:11-12"
+    },
+    {
+      "id": "pruning-cv",
+      "title": "Choose the pruning penalty by validation",
+      "pages": "20-22",
+      "topic": "2",
+      "body": "1. Grow a large tree and compute its pruning path.\n2. In each of $K$ folds, grow and prune using the other folds. Evaluate held-out loss for the candidate penalties.\n3. Compare pooled validation losses, choose a penalty, and recover its subtree on the full development set.\n4. Assess the chosen tree on reserved observations.\n\nThe original Hitters cut uses 132 training and 131 test observations, with six-fold CV on training data. Growth rules and the pruning penalty both influence tree size.",
+      "classes": ".compact"
+    },
+    {
+      "id": "hitters-grown",
+      "title": "The original large Hitters tree",
+      "pages": "23",
+      "topic": "2",
+      "body": "![Original grown tree, with split variables and 12 terminal log-salary predictions.](../assets/slides/source/hitters-full-tree.svg){fig-alt=\"Original grown tree, with split variables and 12 terminal log-salary predictions.\"}",
+      "classes": ".plot",
+      "original_figure": "hitters-full-tree"
+    },
+    {
+      "id": "hitters-cv",
+      "title": "Read training, validation, and test curves",
+      "pages": "24",
+      "topic": "2",
+      "body": "![Original Hitters MSE and error bars across tree sizes. Use development CV to select size. The separate test curve describes assessment in the source example.](../assets/slides/source/hitters-pruning.svg){fig-alt=\"Original Hitters MSE and error bars across tree sizes. Use development CV to select size. The separate test curve describes assessment in the source example.\"}",
+      "classes": ".plot",
+      "original_figure": "hitters-pruning"
+    },
+    {
+      "id": "leaf-classes",
+      "title": "Class frequencies guide predictions",
+      "pages": "25-26",
+      "topic": "3",
+      "body": "Let $\\widehat p_{mk}=n_{mk}/n_m$ be the proportion of class $k$ in leaf $m$. Predict a class attaining $\\max_k\\widehat p_{mk}$, with a stated tie rule.\n\n$$\nE_m=1-\\max_k\\widehat p_{mk}.\n$$\n\nThis is the leaf training misclassification rate. A split may change class proportions substantially while leaving the same predicted class on both sides. Use a more sensitive impurity measure when growing the tree."
+    },
+    {
+      "id": "impurity",
+      "title": "Gini and entropy measure node impurity",
+      "pages": "26-28",
+      "topic": "3",
+      "body": "$$\nG_m=\\sum_k\\widehat p_{mk}(1-\\widehat p_{mk})\n=1-\\sum_k\\widehat p_{mk}^2,\\qquad\nD_m=-\\sum_k\\widehat p_{mk}\\log\\widehat p_{mk}.\n$$\n\nUse $0\\log0=0$. Both are zero in a pure node and increase when class proportions spread. $D_m$ is node entropy, called cross-entropy in the source.\n\nFor a parent with $n_m$ observations, compare its impurity with the child impurities weighted by $n_L/n_m$ and $n_R/n_m$. Multiplying by $n_m$ gives a total impurity decrease.",
+      "classes": ".compact"
+    },
+    {
+      "id": "classification-deviance",
+      "title": "From leaf entropy to training deviance",
+      "pages": "25-28",
+      "topic": "3",
+      "classes": ".compact",
+      "lab": "Fitting Classification Trees",
+      "body": "If $n_{mk}$ counts class $k$ in terminal node $m$, the leaf-frequency likelihood gives\n\n$$\n-2\\sum_m\\sum_k n_{mk}\\log\\widehat p_{mk}\n=2\\sum_m n_m D_m .\n$$\n\nThis reports deviance relative to a saturated per-observation fit. A mean log-loss routine reports the total negative log likelihood divided by $n$, so multiply it by $2n$ to match this scale.\n\nFor a categorical predictor, a split can partition its levels into two groups. The original Python lab encodes indicators, so its fitted tree tests individual encoded columns. Depth, node size, and tie handling affect the grown tree."
+    },
+    {
+      "id": "heart-case",
+      "title": "How the Heart tree is assessed",
+      "pages": "29-30",
+      "topic": "3",
+      "body": "The original Heart data have 303 patients who presented with chest pain, 13 predictors, and an angiography-based Yes/No response.\n\nCompare the full tree, the CV path, and the six-leaf subtree selected by cross-validation. Follow a branch in the original display and interpret its terminal class.\n\nThe Chapter 4 Western Cape case-control example uses a different source dataset and sampling design."
+    },
+    {
+      "id": "heart-tree-figure",
+      "title": "Pruning the original Heart tree",
+      "pages": "30",
+      "topic": "3",
+      "body": "![Original Heart case. A large tree, the size-error curves with uncertainty, and the selected six-leaf subtree show the stages of pruning.](../assets/slides/source/heart-pruning.svg){fig-alt=\"Original Heart case. A large tree, the size-error curves with uncertainty, and the selected six-leaf subtree show the stages of pruning.\"}",
+      "classes": ".plot",
+      "original_figure": "heart-pruning"
+    },
+    {
+      "id": "tree-linear-comparison",
+      "title": "The shape of the boundary matters",
+      "pages": "31",
+      "topic": "3",
+      "body": "![Original comparison. Top row has a true linear boundary. Bottom row has a nonlinear boundary. Linear fit on the left, tree fit on the right.](../assets/slides/source/linear-tree-boundaries.svg){fig-alt=\"Original comparison. Top row has a true linear boundary. Bottom row has a nonlinear boundary. Linear fit on the left, tree fit on the right.\"}",
+      "classes": ".plot",
+      "original_figure": "linear-tree-boundaries"
+    },
+    {
+      "id": "tree-tradeoffs",
+      "title": "When a single tree is useful",
+      "pages": "1-2 32",
+      "topic": "3",
+      "body": "A short path of questions can communicate a decision clearly. A tree adapts its shape to the data and can express interactions through successive branches.\n\nTree algorithms can split qualitative predictors directly when the implementation supports it. The original Python lab builds encoded design columns.\n\nSmall trees give a compact description. Larger trees can be unstable. Averaging or combining many trees can improve prediction while making the combined rule harder to describe."
+    },
+    {
+      "id": "bag-mean",
+      "title": "Bagging averages predictions from bootstrap fits",
+      "pages": "33-35",
+      "topic": "4",
+      "body": "If $Z_1,\\ldots,Z_n$ are independent with common variance $\\sigma^2$, then $\\operatorname{Var}(\\bar Z)=\\sigma^2/n$.\n\nDraw $B$ resamples of the training data and fit a tree $\\widehat f^{*b}$ to each.\n\n$$\n\\widehat f_{\\rm bag}(x)=\\frac1B\\sum_{b=1}^B\\widehat f^{*b}(x).\n$$\n\nFor classification, the original rule takes the most common predicted class. Averaging leaf probabilities and then choosing a class is another aggregation rule and can give a different decision."
+    },
+    {
+      "id": "oob-predict",
+      "title": "Predict each training case using eligible trees",
+      "pages": "38",
+      "topic": "4",
+      "body": "Let $\\mathcal B_i$ contain the trees whose bootstrap samples omit row $i$. For regression,\n\n$$\n\\widehat y_i^{\\rm OOB}=\\frac1{|\\mathcal B_i|}\n\\sum_{b\\in\\mathcal B_i}\\widehat f^{*b}(x_i).\n$$\n\nUse votes for the original classification version. Each resample omits a row with probability $(1-1/n)^n\\to e^{-1}$. Expect roughly $B/3$ eligible predictions per row. Track rows with no eligible trees.\n\nIn spirit this is a leave-one-out assessment of bagging. It uses omitted bootstrap draws instead of ordinary leave-one-out refits of a fixed full ensemble.",
+      "classes": ".compact"
+    },
+    {
+      "id": "forest-splits",
+      "title": "Random forests redraw the split candidates",
+      "pages": "39",
+      "topic": "4",
+      "body": "At **each split**, draw $m$ candidate predictors from $p$, then choose the best eligible split among them. Bagging considers $m=p$. The source often uses $m\\approx\\sqrt p$, with four of thirteen predictors in its Heart example.\n\nFor $B$ predictions with common variance $\\sigma^2$ and pairwise correlation $\\rho$,\n\n$$\n\\operatorname{Var}(\\text{average})=\\sigma^2\\left[\\rho+\\frac{1-\\rho}{B}\\right].\n$$\n\nRestricting candidates can reduce correlation between trees. The choice also changes individual trees and can affect bias. Treat $m$ as a tuning choice.",
+      "classes": ".compact",
+      "supplements": "concepts7-9:13-14"
+    },
+    {
+      "id": "heart-ensemble-curves",
+      "title": "Heart test error and OOB error",
+      "pages": "36",
+      "topic": "4",
+      "body": "![Original Heart bagging and random-forest error curves. The dashed reference is the single-tree test error. OOB and test curves describe different assessments.](../assets/slides/source/heart-bagging.svg){fig-alt=\"Original Heart bagging and random-forest error curves. The dashed reference is the single-tree test error. OOB and test curves describe different assessments.\"}",
+      "classes": ".plot",
+      "original_figure": "heart-bagging"
+    },
+    {
+      "id": "gene-forest-case",
+      "title": "Compare forest settings on the gene data",
+      "pages": "37 40-42",
+      "topic": "4",
+      "body": "The original example uses 349 tissue samples, 4,718 expression measurements, and 15 labels (normal and 14 cancer types). It retains the 500 genes with largest **training** variance.\n\nThe source compares $m=p$, $m=p/2$, and $m\\approx\\sqrt p$. A single tree has 45.7% test error. Predictor subsampling gives a modest improvement over bagging in this example.\n\nThe OOB curves in the earlier Heart comparison are lower than its held-out test curves. Their ordering depends on the data and the assessment split."
+    },
+    {
+      "id": "gene-forest-curves",
+      "title": "Gene expression and split-candidate counts",
+      "pages": "41",
+      "topic": "4",
+      "body": "![Original fifteen-class test error by number of trees and three choices of m.](../assets/slides/source/genes-forest.svg){fig-alt=\"Original fifteen-class test error by number of trees and three choices of m.\"}",
+      "classes": ".plot",
+      "original_figure": "genes-forest"
+    },
+    {
+      "id": "boosting-update",
+      "title": "Add a small tree to the residual fit",
+      "pages": "43-45",
+      "topic": "5",
+      "body": "Initialize $\\widehat f(x)=0$ and $r_i=y_i$. For $b=1,\\ldots,B$, fit a tree $\\widehat f^b$ with $d$ splits and $d+1$ leaves to $(X,r)$, then update\n\n$$\n\\widehat f(x)\\leftarrow \\widehat f(x)+\\lambda\\widehat f^b(x),\n\\qquad r_i\\leftarrow r_i-\\lambda\\widehat f^b(x_i).\n$$\n\nThe resulting predictor is $\\sum_{b=1}^B\\lambda\\widehat f^b(x)$. Each new tree depends on the current residuals. A small tree and a small positive learning rate allow gradual adjustment.",
+      "classes": ".compact",
+      "supplements": "concepts7-9:15-16"
+    },
+    {
+      "id": "boosting-tuning",
+      "title": "Tune the rate, tree size, and stopping stage",
+      "pages": "46 49-51",
+      "topic": "5",
+      "body": "- **Number of trees $B$.** A long sequence can overfit. Choose the stage on development data.\n- **Learning rate $\\lambda$.** The source gives 0.01 and 0.001 as examples. Smaller values can require more trees.\n- **Complexity $d$.** A stump has one split, so a sum of stumps is additive in individual features. Larger trees can express interactions along paths.\n\nThe source counts splits. Software can also control maximum path depth. Classification uses a suitable loss, such as Bernoulli log loss. The original notes point to ESL Chapter 10 and the R package gbm.",
+      "classes": ".compact"
+    },
+    {
+      "id": "gene-boosting-case",
+      "title": "Read the size of the observed differences",
+      "pages": "47-48",
+      "topic": "5",
+      "body": "For cancer versus normal, the source compares depth-one and depth-two boosting with a random forest. It uses $\\lambda=0.01$ for both boosted fits.\n\nDepth one is slightly better than depth two and both have lower displayed test error than the forest in this split. The source reports SEs around 0.02 and treats the differences as inconclusive. The single-tree test error is 24%.\n\nThe response in this comparison is binary. The earlier forest example used all 15 labels."
+    },
+    {
+      "id": "gene-boosting-curves",
+      "title": "Boosting for cancer versus normal",
+      "pages": "47",
+      "topic": "5",
+      "body": "![Original binary test-error curves for depth-one and depth-two boosting and the random forest.](../assets/slides/source/genes-boosting.svg){fig-alt=\"Original binary test-error curves for depth-one and depth-two boosting and the random forest.\"}",
+      "classes": ".plot",
+      "original_figure": "genes-boosting"
+    },
+    {
+      "id": "housing-ensemble-curves",
+      "title": "California Housing uses absolute error",
+      "pages": "52",
+      "topic": "5",
+      "body": "![Original California Housing comparison from ESL Chapter 15. Read mean absolute test error for RF m = 2 or 6 and GBM depth 4 or 6.](../assets/slides/source/housing-ensembles.svg){fig-alt=\"Original California Housing comparison from ESL Chapter 15. Read mean absolute test error for RF m = 2 or 6 and GBM depth 4 or 6.\"}",
+      "classes": ".plot",
+      "original_figure": "housing-ensembles"
+    },
+    {
+      "id": "spam-ensemble-curves",
+      "title": "Spam classifiers use classification error",
+      "pages": "53",
+      "topic": "5",
+      "body": "![Original Spam comparison from ESL Chapter 15. Bagging, random forest and five-node gradient boosting have separate test-error traces.](../assets/slides/source/spam-ensembles.svg){fig-alt=\"Original Spam comparison from ESL Chapter 15. Bagging, random forest and five-node gradient boosting have separate test-error traces.\"}",
+      "classes": ".plot",
+      "original_figure": "spam-ensembles"
+    },
+    {
+      "id": "tree-importance",
+      "title": "Attribute impurity reductions to split variables",
+      "pages": "54-55",
+      "topic": "5",
+      "body": "For each variable, add the reductions at splits that use it. Average this total over trees.\n\n$$\nI_j=\\frac1B\\sum_{b=1}^B\\sum_{t:\\,j(t)=j}\\Delta_t.\n$$\n\nFor regression, $\\Delta_t$ is the decrease in node RSS. For classification, use the parent count times the decrease in weighted Gini. Software may normalize the resulting vector.\n\nA large value describes how the fitted ensemble used that variable. Correlated variables can share credit and variables with many candidate cuts can receive more opportunities.",
+      "classes": ".compact",
+      "supplements": "concepts7-9:17-18"
+    },
+    {
+      "id": "heart-importance-figure",
+      "title": "Which variables split the Heart data?",
+      "pages": "54",
+      "topic": "5",
+      "body": "![Original Heart variable-importance ranking. Thal, Ca, and ChestPain are the leading variables in this fitted ensemble.](../assets/slides/source/heart-importance.svg){fig-alt=\"Original Heart variable-importance ranking. Thal, Ca, and ChestPain are the leading variables in this fitted ensemble.\"}",
+      "classes": ".plot",
+      "original_figure": "heart-importance"
+    },
+    {
+      "id": "bart-model",
+      "title": "BART updates a fixed collection of trees",
+      "pages": "56-63 65-67",
+      "topic": "6",
+      "body": "Bagging and random forests average separately fitted trees. Boosting adds new trees sequentially. BART keeps $K$ trees and revisits each tree while accounting for the others.\n\nLet $\\widehat f_k^b$ be tree $k$ in iteration $b$. The iteration produces an entire sum:\n\n$$\n\\widehat f^b(x)=\\sum_{k=1}^{K}\\widehat f_k^b(x),\\qquad b=1,\\ldots,B.\n$$\n\nThe source focuses on regression. The Bayesian tree framework also has versions for classification and other outcomes."
+    },
+    {
+      "id": "bart-sweeps",
+      "title": "One sweep visits all K trees",
+      "pages": "64",
+      "topic": "6",
+      "body": "![Original BART sweep diagram. Each row contains a full ensemble. Later ensembles contribute to the final average.](../assets/slides/source/bart-iteration-diagram.svg){fig-alt=\"Original BART sweep diagram. Each row contains a full ensemble. Later ensembles contribute to the final average.\"}",
+      "classes": ".plot",
+      "original_figure": "bart-iteration-diagram"
+    },
+    {
+      "id": "bart-initialize",
+      "title": "Initialize each tree with a share of the mean",
+      "pages": "68-70",
+      "topic": "6",
+      "body": "For the first iteration, each tree has one root leaf.\n\n$$\n\\widehat f_k^1(x)=\\frac1{nK}\\sum_i y_i,\\qquad\n\\widehat f^1(x)=\\sum_k\\widehat f_k^1(x)=\\frac1n\\sum_i y_i.\n$$\n\nFor later iterations, revisit one tree at a time. Give that tree the part of the response left over after subtracting all the other current predictions."
+    },
+    {
+      "id": "bart-partial-residual",
+      "title": "Use the latest available trees for each update",
+      "pages": "69-71",
+      "topic": "6",
+      "body": "When updating tree $k$ in sweep $b$, compute\n\n$$\nr_i=y_i\n-\\sum_{j<k}\\widehat f_j^b(x_i)\n-\\sum_{j>k}\\widehat f_j^{b-1}(x_i).\n$$\n\nTrees earlier in the sweep already have their new values. Later trees still have their previous values.\n\nPropose a change to the previous tree structure (grow or prune a branch) and update terminal predictions using the partial residuals. The old tree’s own prediction is excluded from this residual."
+    },
+    {
+      "id": "bart-tree-moves",
+      "title": "Three ways a prior tree can change",
+      "pages": "72",
+      "topic": "6",
+      "body": "![Original BART move examples. Compare revised leaves with fixed topology, pruning, and growing a new branch.](../assets/slides/source/bart-perturbations.svg){fig-alt=\"Original BART move examples. Compare revised leaves with fixed topology, pruning, and growing a new branch.\"}",
+      "classes": ".plot",
+      "original_figure": "bart-perturbations"
+    },
+    {
+      "id": "bart-average",
+      "title": "Average the retained ensembles",
+      "pages": "73-77",
+      "topic": "6",
+      "body": "After discarding $L$ initial sweeps, use\n\n$$\n\\widehat f(x)=\\frac1{B-L}\\sum_{b=L+1}^{B}\\widehat f^b(x).\n$$\n\nPercentiles of retained $\\widehat f^b(x)$ describe posterior uncertainty in the fitted mean function at $x$, under the model. Predicting a future response also requires drawing its noise.\n\nRegularizing priors and updates of the component trees constrain how strongly the ensemble chases residuals. Check the posterior simulation and the quality of predictions."
+    },
+    {
+      "id": "bart-posterior",
+      "title": "Why the perturbations have a Bayesian target",
+      "pages": "79-81",
+      "topic": "6",
+      "body": "In Gaussian BART, write $Y=f(X)+\\varepsilon$ with $f$ a sum of trees and $\\varepsilon\\sim N(0,\\sigma^2)$. Priors favor small trees and modest leaf contributions.\n\nThe likelihood of the partial residual and the prior determine the conditional tree update. A Metropolis move can propose a topology change, with leaf values drawn conditionally. Repeated sweeps form Markov chain Monte Carlo.\n\nThe lecture gives $K=200$, $B=1000$, $L=100$ as illustrative choices and describes useful performance with limited tuning. The choices depend on the problem and the chain.",
+      "classes": ".compact"
+    },
+    {
+      "id": "bart-heart-curves",
+      "title": "The original Heart BART example",
+      "pages": "78",
+      "topic": "6",
+      "body": "![Original Heart training and test error across iterations for BART and boosting. BART uses 200 trees and 10000 sweeps. The gray area marks the initial burn-in.](../assets/slides/source/bart-heart-error.svg){fig-alt=\"Original Heart training and test error across iterations for BART and boosting. BART uses 200 trees and 10000 sweeps. The gray area marks the initial burn-in.\"}",
+      "classes": ".plot",
+      "original_figure": "bart-heart-error"
+    },
+    {
+      "id": "bart-heart-meaning",
+      "title": "Read BART draws and boosting stages differently",
+      "pages": "76-81",
+      "topic": "6",
+      "body": "After the initial period, the original Heart BART errors settle. Boosting changes the predictor as new trees are added. Its late test curve rises in the displayed comparison.\n\nThe Heart plot is a classification application. The preceding partial-residual equations describe the regression version. BART variations for binary outcomes use an appropriate response model.\n\nEach retained BART sweep represents a draw of the whole ensemble. Check posterior mixing and the assessment design before interpreting uncertainty or comparing errors."
+    },
+    {
+      "id": "tree-lab-cases",
+      "title": "Keep the original lab cases in view",
+      "pages": "22-26 32-39 43-55",
+      "topic": "6",
+      "body": "| Source lab | Workflow and reported result |\n|---|---|\n| Carseats | Define High as Sales > 8. Fit an entropy tree on the remaining predictors, inspect leaves and counts, prune by CV, and assess using a confusion table. Source reports 30 leaves, 68.5% CV accuracy, and 72.0% held-out accuracy for the pruned fit. |\n| Boston | Reported test MSE is 28.07 for the pruned tree, 14.63 for bagging, 20.04 for the forest with $m=6$, and 14.48 for boosting. |\n| Boston BART | Fit quantitative BART using ISLP, predict held-out cases, and inspect variable inclusion across draws. |\n\nThe activity reproduces the workflow with synthetic observations. Read the original case details and assumptions in the lab companion.",
+      "classes": ".compact",
+      "lab": "Fitting Classification Trees; Fitting Regression Trees; Bagging and Random Forests; Boosting; Bayesian Additive Regression Trees"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Trace a Hitters leaf",
+      "prompt": "Find the original prediction for Years = 7 and Hits = 100. Explain what happens at the split boundary."
+    },
+    {
+      "title": "Measure the RSS gain",
+      "prompt": "Calculate all three eligible cuts for the four-point example and verify which cut wins."
+    },
+    {
+      "title": "Compare two subtrees",
+      "prompt": "A four-leaf tree has RSS 21 and its two-leaf subtree has RSS 33. At what penalty do these candidates tie? Which is preferred on each side?"
+    },
+    {
+      "title": "Compare impurities",
+      "prompt": "A node has six positives and four negatives. A split gives children with (4,1) and (2,3) counts. Compare the parent and weighted-child classification error, Gini and entropy."
+    },
+    {
+      "title": "Construct an OOB estimate",
+      "prompt": "Given three bootstrap samples and four training rows, identify the eligible trees for each row. Describe how to handle a row with no eligible predictions."
+    },
+    {
+      "title": "Read the forest tradeoff",
+      "prompt": "Explain the effect of reducing the number of split candidates on tree correlation and possible bias. Use the original Heart and gene-expression figures to describe two comparisons."
+    },
+    {
+      "title": "Do a boosting update",
+      "prompt": "At one row, y = 10, the current fit is 6 and the next tree predicts 3 on the residual scale. With learning rate 0.1, compute the new fit and residual."
+    },
+    {
+      "title": "Interpret importance",
+      "prompt": "Explain how a feature earns Gini importance. What happens to the interpretation if a nearly duplicate feature is added?"
+    },
+    {
+      "title": "Compute a BART partial residual",
+      "prompt": "For y = 8, update tree 2 of 3. Tree 1 has new prediction 2 and tree 3 has old prediction 3. Compute the partial residual and explain which prediction you omitted."
+    },
+    {
+      "title": "Summarize BART draws",
+      "prompt": "With one burn-in sweep and retained ensemble predictions 2, 4 and 6, compute the posterior mean estimate. Explain what must be added to construct a future-response interval."
+    }
+  ],
+  "lab_link": "labs.qmd#activity-j"
+}

@@ -1,0 +1,110 @@
+---
+title: Multiple regression and model choice
+---
+
+Interpret coefficients conditionally and separate global testing, selection, fit, and prediction.
+
+## Multiple regression and conditional interpretation {#topic-l05}
+
+### Include predictors jointly {#multiple-model}
+
+The multiple linear model is
+
+$$Y=\beta_0+\sum_{j=1}^p\beta_jX_j+\varepsilon.$$
+
+Estimate coefficients by minimizing $\sum_i(y_i-\beta_0-\sum_j\beta_jx_{ij})^2$. Predict with the same feature definition.
+
+A slope describes a fitted change **holding the other included predictors fixed**. Marginal and conditional associations can differ in sign.
+
+Original teaching deck, physical PDF pages 23-24 30.
+
+### “Holding fixed” changes the comparison {#conditional-examples}
+
+**Coins:** more coins can mean more money. At a fixed total number of coins, more pennies, nickels, and dimes can mean fewer quarters and less money.
+
+**Football:** the original fitted equation uses weight $W$ and height $H$:
+
+$$\hat Y=b_0+0.50W-0.10H.$$
+
+The height coefficient compares players of the same weight. Observational regression summarizes conditional association; an intervention requires further causal assumptions.
+
+Original teaching deck, physical PDF pages 25-29.
+
+### The fitted mean is now a plane {#regression-plane}
+
+![Original two-predictor plane and residuals. Each slope follows a coordinate direction while the other predictor stays fixed.](../assets/slides/source/regression-plane.svg){fig-alt="Original two-predictor plane and residuals. Each slope follows a coordinate direction while the other predictor stays fixed."}
+
+[Open the retained figure at full size](../assets/slides/source/regression-plane.svg)
+
+Original teaching deck, physical PDF pages 31.
+
+### Read coefficients conditional on the other media {#multiple-table}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Term | Estimate | SE | t | p |
+|---|---|---|---|---|
+| Intercept | 2.939 | 0.3119 | 9.42 | <0.0001 |
+| TV | 0.046 | 0.0014 | 32.81 | <0.0001 |
+| radio | 0.189 | 0.0086 | 21.89 | <0.0001 |
+| newspaper | −0.001 | 0.0059 | −0.18 | 0.8599 |
+
+:::
+
+Original Advertising multiple-regression table. Newspaper’s marginal relationship with sales does not become an equally strong conditional relationship after including the other media.
+
+Original teaching deck, physical PDF pages 32.
+
+### Correlated predictors change attribution {#advertising-correlations}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+|  | TV | radio | newspaper | sales |
+|---|---|---|---|---|
+| TV | 1 | 0.0548 | 0.0567 | 0.7822 |
+| radio | 0.0548 | 1 | 0.3541 | 0.5762 |
+| newspaper | 0.0567 | 0.3541 | 1 | 0.2283 |
+| sales | 0.7822 | 0.5762 | 0.2283 | 1 |
+
+:::
+
+Original correlations. Radio and newspaper are positively associated; omitting radio changes what the newspaper slope summarizes.
+
+Original teaching deck, physical PDF pages 32.
+
+## Global tests and model selection {#topic-l06}
+
+### Ask four distinct regression questions {#four-questions}
+
+1. Is there evidence that any predictor relates to the response?
+2. Which predictors should the model include?
+3. How well does the model fit, and where does it fail?
+4. How uncertain is a mean estimate or a new prediction?
+
+A confidence interval for a mean and a prediction interval for a new response differ because a new response contains additional noise.
+
+Original teaching deck, physical PDF pages 33-36.
+
+### Test all slopes together {#global-f}
+
+For $H_0:\beta_1=\cdots=\beta_p=0$,
+
+$$F=\frac{(\operatorname{TSS}-\operatorname{RSS})/p}{\operatorname{RSS}/(n-p-1)}.$$
+
+Under the fixed-design Gaussian null with full rank, compare with $F_{p,n-p-1}$.
+
+The original three-media fit reports **RSE = 1.69**, **$R^2=0.897$**, **F = 570**. A global rejection does not show that every individual slope is nonzero.
+
+Original teaching deck, physical PDF pages 37.
+
+### Model selection searches a collection of fits {#model-selection-preview}
+
+Best subset examines $2^p$ predictor subsets; with $p=40$ there are over a trillion.
+
+Forward selection adds predictors. Backward selection removes them from an estimable full model; p-value removal is one historical heuristic.
+
+Training RSS favors larger nested models. Adjusted $R^2$, $C_p$, AIC, BIC, and cross-validation account for model size or assess prediction. Chapter 6 develops their assumptions and tuning.
+
+Original teaching deck, physical PDF pages 38-42.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter3.qmd)

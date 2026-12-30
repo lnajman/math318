@@ -1,0 +1,38 @@
+---
+title: Chapter 9 Python labs
+---
+
+Use the checkpoints to connect a fitted score to a margin, a feature map, and a held-out comparison.
+
+## Activity K · Margins, kernels, and generalization {#activity-k}
+
+[Download Activity K notebook](../notebooks/support-vectors.ipynb){download="support-vectors.ipynb"} · [Matching Python script](../code/support_vectors.py) · [Synthetic input data](../data/svm/synthetic-inputs.csv) · [Python setup](../resources.qmd#software)
+
+All observations in Activity K are synthetic. The notebook runs without external data. The original lab cases appear below with their reported results.
+
+### Calculate signed margins {#margin-checkpoint}
+
+Start with the unit-normal distance example in [Block 9A](../teaching-map.qmd#block-9a). In the notebook, calculate $y_i f(x_i)$ and the resulting slack for an overlapping two-class sample. Change the software penalty, then compare the margin width, total slack, support-vector count, and training errors. [Linear margin results](../data/svm/linear-margins.csv)
+
+### Calculate kernels {#kernel-checkpoint}
+
+Lift two circles with $r^2=x_1^2+x_2^2$. Rebuild the quadratic kernel from its six weighted features and calculate the radial Gram matrix. The notebook checks symmetry, unit diagonal, and eigenvalues for the five-point illustration. [Five-point Gram matrix](../data/svm/gram.csv)
+
+### Choose and evaluate a classifier {#tuning-checkpoint}
+
+Five stratified folds compare linear, polynomial, and radial SVCs. Each training fold estimates its own scaling. The selected setting is refitted on the development rows. Rebuild the fitted test scores from support vectors, then open the reserved test outcomes and draw ROC curves. [CV results](../data/svm/kernel-cv.csv) · [Run summary](../data/svm/summary.json)
+
+![Development and held-out ROC curves from the selected synthetic activity model.](../assets/svm/svm-roc.svg){fig-alt="Development and test ROC curves both rise steeply near a false-positive rate of zero."}
+
+### Compare multiclass scores {#multiclass-checkpoint}
+
+Check the six pairwise decisions for four classes and tally their votes. Compare the pairwise model’s four transformed class scores with the scores from four binary one-versus-all fits.
+
+## Original lab cases {#original-lab-cases}
+
+- **Linear SVC.** The supplied lab draws 50 overlapping points in two dimensions and compares software penalties 10 and 0.1. Inspect the support vectors and the fitted coefficients. The original five-fold search across 0.001, 0.01, 0.1, 1, 5, 10, and 100 reports 0.74 CV accuracy at a tied setting of 1. On 20 new cases, it reports 70% accuracy at 1 and 60% at 0.001. After moving the positive cluster farther away, it compares $10^5$ and 0.1. Both separate that training sample, and the smaller penalty leaves a wider margin.
+- **Radial SVM.** The original 200-row simulation places one class in two groups around the other and reserves half the rows for testing. With $\gamma=1$, it compares penalties 1 and $10^5$. The five-fold search uses penalties 0.1, 1, 10, 100, and 1,000 and $\gamma$ values 0.5, 1, 2, 3, and 4. The reported selection is $C_{\mathrm{pen}}=1$, $\gamma=0.5$, with some ties and 12% test error. The lab also shows how the more flexible $\gamma=50$ fit changes training ROC and how the tuned setting compares on test data.
+- **Three classes.** The lab adds 50 cases to form a third class. It uses a radial SVC with $C_{\mathrm{pen}}=10$, $\gamma=1$, and pairwise scores. SVC training fits one-versus-one models. The option for one score per class transforms the pairwise scores. Use a separate one-versus-rest estimator to train the one-versus-all construction. For a continuous response, the lab points to support vector regression through the Python SVR estimator.
+- **Khan.** The four cancer subtypes have 2,308 gene-expression predictors, 63 training samples, and 20 test samples. A linear kernel with $C_{\mathrm{pen}}=10$ gives zero training errors and two test errors in the original lab. Inspect the confusion matrix to see which classes overlap in the held-out predictions. The result belongs to that original split.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Original Heart ROC exhibits](evaluation.qmd#svm-heart-train-roc)

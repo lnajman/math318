@@ -1,0 +1,80 @@
+---
+title: Smoothing splines
+subtitle: Control curvature with a penalty rather than selecting a few knots.
+---
+
+<p class="eyebrow">Chapter 7 / Reading block 3 continued</p>
+
+## Penalize roughness {#criterion}
+
+The original criterion searches over functions with square-integrable second derivative:
+
+$$
+\min_g\left\{\sum_{i=1}^n[y_i-g(x_i)]^2
++\lambda\int [g''(t)]^2\,dt\right\},\qquad\lambda\ge0.
+$$
+
+RSS rewards agreement with responses; the integral penalizes curvature. Straight lines have zero penalty. Small positive $\lambda$ allows more variation; large $\lambda$ discourages curvature. With distinct inputs and the usual natural-boundary setup, the solution for positive $\lambda$ is a natural cubic spline with possible knots at every observed input. Thus the primary tuning choice is roughness, rather than a small subset of knot locations.
+
+As $\lambda\downarrow0$, the canonical solution tends to the natural interpolating spline; for $\lambda\to\infty$ it tends to the least-squares line. At exactly zero, RSS alone admits many interpolating functions, and the natural-spline limit specifies the one used here. Repeated inputs cannot interpolate conflicting responses: aggregate them with appropriate counts/weights or use a method that handles ties. Activity H uses distinct inputs.
+
+![Synthetic smoothing fits ranging from the interpolating natural-spline limit to a nearly straight line, including LOOCV and target-df choices.](../assets/nonlinearity/smoothing-fits.svg){fig-alt="Synthetic smoothing fits ranging from the interpolating natural-spline limit to a nearly straight line, including LOOCV and target-df choices."}
+
+## A linear smoother and its effective df {#smoother-matrix}
+
+For fixed inputs and a fixed penalty, write the fitted vector as
+
+$$
+\hat g_\lambda=S_\lambda y,\qquad
+\operatorname{df}_\lambda=\operatorname{tr}(S_\lambda)=\sum_i(S_\lambda)_{ii}.
+$$
+
+The matrix depends on the inputs and $\lambda$, not on response values. Effective df can be noninteger. It approaches $n$ for interpolation of $n$ distinct inputs and 2 for a line with intercept. This measures response sensitivity, rather than counting the many available spline basis functions.
+
+In a natural nodal basis, write the exact roughness as $g^T\Omega g$. Minimizing $\|y-g\|^2+\lambda g^T\Omega g$ gives
+$S_\lambda=(I+\lambda\Omega)^{-1}$. The two affine directions are in the penalty's null space and remain unshrunk. Activity H keeps that null space explicitly when computing its eigenbasis.
+
+<details><summary>Added computational detail: an exact curvature matrix</summary>
+
+For ordered distinct sites and gaps $h_i=x_{i+1}-x_i$, column j of Q has three entries
+$1/h_j$, $-1/h_j-1/h_{j+1}$, and $1/h_{j+1}$ on consecutive rows. The tridiagonal R has diagonal $(h_j+h_{j+1})/3$ and off-diagonal $h_{j+1}/6$. Then
+$\Omega=QR^{-1}Q^T$ reproduces the integrated squared curvature of the natural cubic interpolant through nodal values g. The notebook checks its fitted values against a separate SciPy implementation.
+
+</details>
+
+## Choose λ or specify effective df {#choosing-lambda}
+
+For the same fixed $\lambda$ and quadratic fitting rule, the deleted residual identity gives
+
+$$
+\begin{aligned}
+\operatorname{RSS}_{\mathrm{LOO}}(\lambda)
+&=\sum_{i=1}^n[y_i-\hat g_\lambda^{(-i)}(x_i)]^2\\
+&=\sum_{i=1}^n\left[\frac{y_i-\hat g_\lambda(x_i)}{1-(S_\lambda)_{ii}}\right]^2.
+\end{aligned}
+$$
+
+The slides call this an RSS: divide by n to obtain LOO **MSE**. If a diagonal entry is one, as at interpolation, the shortcut is undefined; do not plug in a zero-over-zero residual. Choosing $\lambda$ afresh within each deleted fit would be a different procedure from this fixed-$\lambda$ identity.
+
+One can minimize LOO error over a development grid, or solve $\operatorname{tr}(S_\lambda)=d_0$ for a specified target $2<d_0<n$. The original slides compare a more flexible fit with the LOO-selected one; Activity H displays both a target-df fit and its selected fit. The original R interface `smooth.spline(..., df=...)` expresses the same tuning idea.
+
+![Effective degrees of freedom decrease with lambda; exact leave-one-out and generalized cross-validation scores are shown separately.](../assets/nonlinearity/smoothing-selection.svg){fig-alt="Effective degrees of freedom decrease with lambda; exact leave-one-out and generalized cross-validation scores are shown separately."}
+
+{{< include ../_includes/nonlinear-smoothing.qmd >}}
+
+GCV replaces each individual leverage by their average:
+
+$$
+\operatorname{GCV}(\lambda)=
+\frac{\operatorname{RSS}(\lambda)/n}{[1-\operatorname{tr}(S_\lambda)/n]^2}.
+$$
+
+It is generally different from exact LOO. The original lab's automatic `pygam.gridsearch()` is also not literally a held-out K-fold loop: its default objective uses GCV for unknown scale and UBRE for known scale. See the [GAM search documentation](https://pygam.readthedocs.io/en/latest/reference/_autosummary/pygam.pygam.GAM.html). Activity H selects by its explicitly calculated exact LOO MSE, then freezes and evaluates separately; GCV is a comparison only.
+
+## Match the objective before comparing software {#implementation}
+
+The original lab uses `pygam` penalized B-spline smooths. Such a finite-basis coefficient-difference penalty is a useful smoothing method but is not automatically identical to the all-data-knot classical integrated-curvature solution. The [pyGAM penalty definition](https://pygam.readthedocs.io/en/latest/reference/_autosummary/pygam.penalties.derivative.html) and [SciPy classical criterion](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.make_smoothing_spline.html) make this distinction inspectable. Both methods remain part of the original workflow discussion; the new exact calculation teaches the criterion stated in the slides.
+
+Numerical $\lambda$ values also depend on input units and whether the loss is RSS or mean squared error. Activity H states its input scale and uses unnormalized RSS. Its target-df calculation includes intercept and linear direction, so “df=6” means six total effective degrees of freedom. In the original lab some displayed smooth dfs exclude a constant and the helper is called with `df+1`; check that convention before transferring a value.
+
+Continue to [Local regression](local-regression.qmd).

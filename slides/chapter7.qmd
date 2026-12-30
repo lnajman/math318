@@ -1,0 +1,1756 @@
+---
+title: Moving beyond linearity
+subtitle: Chapter 7
+author: Laurent Najman
+include-after-body: navigation.html
+format:
+  revealjs:
+    theme: [default, theme.scss]
+    width: 1280
+    height: 720
+    margin: 0.08
+    center: false
+    slide-number: c/t
+    transition: none
+    auto-stretch: false
+    pdf-max-pages-per-slide: 1
+    pdf-separate-fragments: false
+    show-notes: false
+    html-math-method:
+      method: katex
+      url: ../assets/vendor/katex/
+---
+
+## When a line is not enough {#motivation data-source="1-4" data-topic="N01"}
+
+A linear approximation can be useful even when the underlying relationship curves.
+
+When that approximation is inadequate:
+
+- Transform predictors into polynomial or step bases
+- Join polynomial pieces with splines
+- Fit local regressions
+- Combine functions in an additive model
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 1–4</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 7A: Polynomial mean and probability models.
+- Objectives: Build a polynomial design and distinguish linearity in coefficients from curvature in inputs. Distinguish mean/prediction intervals, nested F tests, and logit-transformed probability intervals.
+- Discussion: What uncertainty target changes when an individual prediction interval replaces a fitted-mean interval?
+- Recall: [3A](../teaching-map.qmd#block-3a), [3B](../teaching-map.qmd#block-3b), [4A](../teaching-map.qmd#block-4a), [5C](../teaching-map.qmd#block-5c).
+- [Notation and conventions](../notation.qmd) reconcile symbols, parameter counts, data roles, and uncertainty targets across chapters.
+
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 1–4.
+:::
+
+## The original Wage questions {#wage-case data-source="5 10-13 42 48" data-topic="N01 N03 N11 N13"}
+
+1. How does expected wage vary with age?
+2. How does $P(\mathrm{Wage}>250\mid X)$ vary?
+3. What changes after adjusting for year and education?
+
+Wage uses thousands of dollars. The high-earner threshold is $250,000.
+
+Original cases remain identifiable. New numerical figures use explicitly synthetic observations.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 5; 10–13; 42; 48</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 5; 10–13; 42; 48.
+:::
+
+## Polynomial regression {.divider #polynomials data-source="5-9" data-topic="N02"}
+
+Curved in x, linear in its coefficients
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 5–9</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 5–9.
+:::
+
+## Powers become design columns {#polynomial-space data-source="5-9" data-topic="N02"}
+
+$$
+y_i=\beta_0+\beta_1x_i+\beta_2x_i^2+\cdots+\beta_dx_i^d+\varepsilon_i.
+$$
+
+Construct $b(x)=(1,x,\ldots,x^d)^T$.
+
+Fit by multiple linear regression on those columns. At a new input,
+
+$$
+\hat f(x_0)=b(x_0)^T\hat\beta.
+$$
+
+Interpret the fitted function rather than an isolated power coefficient.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 5–9</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 5–9.
+:::
+
+## Stable coordinates preserve the space {#polynomial-transform data-source="6-9" data-topic="N02" data-lab="Polynomial Regression and Step Functions"}
+
+Raw powers can be ill conditioned.
+
+For a training QR factorization $V=QR$, predictions in Q coordinates use
+
+$$
+q(x)^T=v(x)^TR^{-1}.
+$$
+
+Centering, scaling, and orthogonalization change coordinates while preserving the polynomial space.
+
+Reuse the training transformation for prediction. Learn it anew within each CV fold.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 6–9</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 6–9.
+- Original Chapter 7 Python lab, section Polynomial Regression and Step Functions.
+:::
+
+## Polynomial fits on the Wage data {.plot #wage-polynomial-source data-source="5" data-topic="N02 N03" data-figure-kind="source" data-original-figure="wage-polynomial"}
+
+![Original degree-four Wage fits: conditional mean at left, high-earner probability at right, with pointwise uncertainty. Wage is in thousands of dollars.](../assets/slides/source/wage-polynomial.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 5</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 5.
+- Original exhibit retained from Ch7_Moving_Beyond_Linearity.pdf, physical PDF page 5. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Pointwise mean uncertainty {#mean-uncertainty data-source="8-9" data-topic="N02"}
+
+For a full-rank fixed design B under a Gaussian model,
+
+$$
+\widehat{\operatorname{Cov}}(\hat\beta)
+=\hat\sigma^2(B^TB)^{-1},\qquad
+\hat\sigma^2=\frac{\operatorname{RSS}}{n-d-1}.
+$$
+
+$$
+s_f(x)^2=b(x)^T
+\widehat{\operatorname{Cov}}(\hat\beta)b(x).
+$$
+
+The source plots $\hat f(x)\pm2s_f(x)$, an approximate pointwise mean-response interval.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 8–9</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 8–9.
+:::
+
+## Prediction adds irreducible noise {#prediction-uncertainty data-source="8-9" data-topic="N02"}
+
+For an independent future response,
+
+$$
+s_{\rm pred}(x)=\sqrt{s_f(x)^2+\hat\sigma^2}.
+$$
+
+Use a t critical value for the usual Gaussian finite-sample interval.
+
+A pointwise interval at each x is not a simultaneous band for the curve. Choosing the model first also changes the inferential problem.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 8–9</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 8–9.
+:::
+
+## Mean and prediction intervals {.plot #interval-plot data-source="5 8-9" data-topic="N02" data-evidence="data/nonlinearity/polynomial-steps/intervals.csv"}
+
+![New synthetic degree-four fit with pointwise mean and prediction intervals](../assets/slides/polynomial-intervals.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 5; 8–9</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 5; 8–9.
+- New synthetic calculation: [data/nonlinearity/polynomial-steps/intervals.csv](../data/nonlinearity/polynomial-steps/intervals.csv).
+:::
+
+## Nested-model F tests {#nested-f data-source="9" data-topic="N02" data-lab="Polynomial Regression and Step Functions"}
+
+For fixed nested spaces with ranks $r_0<r_1$,
+
+$$
+F=\frac{(\operatorname{RSS}_0-\operatorname{RSS}_1)/(r_1-r_0)}
+{\operatorname{RSS}_1/(n-r_1)}.
+$$
+
+Under the null and standard Gaussian assumptions,
+$F\sim F_{r_1-r_0,n-r_1}$.
+
+The comparison asks whether the additional directions improve the conditional mean model.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 9</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 9.
+- Original Chapter 7 Python lab, section Polynomial Regression and Step Functions.
+:::
+
+## The original lab's degree comparisons {#wage-degree-tests data-source="9" data-topic="N02" data-lab="Polynomial Regression and Step Functions"}
+
+| Comparison | Original reported evidence |
+|---|---|
+| Linear versus quadratic | Very small p-value |
+| Quadratic versus cubic | p ≈ 0.0017 |
+| Cubic versus degree four | p near 0.05 |
+| Degree four versus five | p ≈ 0.37 |
+
+The lab also keeps education in both models while changing the age polynomial.
+
+These are the original Wage results, not results from the new synthetic activity.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 9</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 9.
+- Original Chapter 7 Python lab, section Polynomial Regression and Step Functions.
+:::
+
+## Why a one-term F can equal t squared {#f-t data-source="9" data-topic="N02" data-lab="Polynomial Regression and Step Functions"}
+
+For one added coefficient, using the same larger-model variance,
+
+$$
+F=t^2.
+$$
+
+The source illustrates $(-11.983)^2\approx143.5923$.
+
+Orthogonal columns expose sequential RSS reductions. A multi-model ANOVA can use one largest-model variance for all steps, while pairwise tests use different variances.
+
+Match the denominator and model before comparing statistics.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 9</p>
+
+::: {.notes}
+**Notes**
+
+- Compare statistics using the same residual-variance denominator. A multi-model ANOVA can use the largest model's scale.
+
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 9.
+- Original Chapter 7 Python lab, section Polynomial Regression and Step Functions.
+:::
+
+## Degree selection and extrapolation {#degree-selection data-source="9 12 27-28" data-topic="N02 N07"}
+
+Choose a modest degree in advance, compare fixed models under stated assumptions, or tune by development-only CV.
+
+A high-degree polynomial changes globally and can behave badly in sparse tails.
+
+Prediction outside the observed range requires assumptions that training fit cannot establish.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 9; 12; 27–28</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 9; 12; 27–28.
+:::
+
+## Polynomial logistic regression {#polynomial-logistic data-source="10-12" data-topic="N03" data-supplements="discussion:10-11"}
+
+For $Z=I(\mathrm{Wage}>250)$,
+
+$$
+\eta(x)=\beta_0+\beta_1x+\cdots+\beta_dx^d,
+$$
+
+$$
+p(x)=\frac{\exp\{\eta(x)\}}{1+\exp\{\eta(x)\}}.
+$$
+
+For a 0/1 response, $E(Y\mid X)=P(Y=1\mid X)$. Direct polynomial least squares can leave [0,1]; the logistic inverse link stays inside it.
+
+Maximize the Bernoulli likelihood on the transformed columns. Several predictors can contribute separate sets of basis columns.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 10–12 · Najman, In-class discussion, pp. 10–11</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 10–12.
+- Laurent Najman, Concept Questions: Statistical Learning — In-class discussion, physical PDF pages 10–11.
+:::
+
+## Invert the logit endpoints {#logistic-interval data-source="10-12" data-topic="N03"}
+
+For a regular finite fit,
+
+$$
+\widehat{\operatorname{Cov}}(\hat\beta)
+\approx(B^TWB)^{-1},
+\quad W_{ii}=\hat p_i(1-\hat p_i).
+$$
+
+Calculate logit SE $s_\eta(x)$, then transform
+
+$$
+\left[
+\operatorname{expit}\{\hat\eta-1.96s_\eta\},
+\operatorname{expit}\{\hat\eta+1.96s_\eta\}
+\right].
+$$
+
+The interval is generally asymmetric on the probability scale.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 10–12</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 10–12.
+:::
+
+## Synthetic high-response probabilities {.plot #logistic-plot data-source="5 10-12" data-topic="N03" data-evidence="data/nonlinearity/polynomial-steps/logistic.csv"}
+
+![New synthetic polynomial logistic fit and pointwise logit-transformed interval](../assets/slides/polynomial-logistic.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 5; 10–12</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 5; 10–12.
+- New synthetic calculation: [data/nonlinearity/polynomial-steps/logistic.csv](../data/nonlinearity/polynomial-steps/logistic.csv).
+:::
+
+## Why choose a low-degree polynomial? {#question-polynomial data-source="5-12" data-topic="N01 N02" data-supplements="concepts7-9:2-3;discussion:2-5"}
+
+**Student question:** Why add polynomial curvature instead of fitting a line, and why stop at a modest degree?
+
+A low-degree polynomial can represent a useful curved approximation while keeping linear-regression estimation.
+
+Higher powers change the fit globally and can behave erratically in sparse tails. Choose complexity using the stated model comparison or validation procedure.
+
+The goal is useful prediction or interpretation, rather than exact recovery of an unknown function.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 5–12 · Najman, Conceptual questions, pp. 2–3 · Najman, In-class discussion, pp. 2–5</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 7A. Resume at #steps. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 5–12.
+- Laurent Najman, Conceptual Questions — Statistical Learning, ISLR2 Chapters 7–9, physical PDF pages 2–3.
+- Laurent Najman, Concept Questions: Statistical Learning — In-class discussion, physical PDF pages 2–5.
+:::
+
+## Step functions {.divider #steps data-source="13-17" data-topic="N04"}
+
+Use indicators for distinct input regions
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 13–17</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 7B: Steps, coding, and grouped slopes.
+- Objectives: Construct nonoverlapping indicator bins and interpret reference coding. Explain cutpoint ties, one-class bins, and group-specific slopes.
+- Discussion: Why do all bin indicators together with a separate intercept create a rank problem?
+- Recall: [3D](../teaching-map.qmd#block-3d), [7A](../teaching-map.qmd#block-7a).
+
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 13–17.
+:::
+
+## Four age bins {#step-basis data-source="13-14" data-topic="N04"}
+
+$$
+\begin{aligned}
+C_1(x)&=I(x<35),&
+C_2(x)&=I(35\le x<50),\\
+C_3(x)&=I(50\le x<65),&
+C_4(x)&=I(x\ge65).
+\end{aligned}
+$$
+
+Fit $f(x)=\sum_{j=1}^4\mu_jC_j(x)$ without an extra intercept.
+
+Least squares estimates each nonempty bin's mean. The function can jump at a cutpoint.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 13–14</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 13–14.
+:::
+
+## Coding changes coefficient meanings {#step-coding data-source="14-17" data-topic="N04" data-lab="Polynomial Regression and Step Functions"}
+
+Equivalent reference coding:
+
+$$
+f(x)=\beta_0+\sum_{j=2}^4\beta_jC_j(x),
+$$
+
+$$
+\beta_0=\mu_1,\qquad \beta_j=\mu_j-\mu_1.
+$$
+
+All indicators plus an intercept are linearly dependent.
+
+In logistic bin models, the same design estimates bin probabilities. A one-class bin gives an infinite unpenalized logit.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 14–17</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 14–17.
+- Original Chapter 7 Python lab, section Polynomial Regression and Step Functions.
+:::
+
+## Wage: step means and probabilities {.plot #wage-steps-source data-source="13" data-topic="N04" data-figure-kind="source" data-original-figure="wage-steps"}
+
+![Original Wage fits using common age cutpoints: mean response at left and high-earner probability at right, with uncertainty.](../assets/slides/source/wage-steps.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 13</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 13.
+- Original exhibit retained from Ch7_Moving_Beyond_Linearity.pdf, physical PDF page 13. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## A new synthetic step fit {.plot #step-plot data-source="13-17" data-topic="N04" data-evidence="data/nonlinearity/polynomial-steps/bins.csv"}
+
+![New synthetic bin means at age cutpoints 35, 50, and 65](../assets/slides/step-functions.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 13–17</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 13–17.
+- New synthetic calculation: [data/nonlinearity/polynomial-steps/bins.csv](../data/nonlinearity/polynomial-steps/bins.csv).
+:::
+
+## Cutpoints and exact ties {#step-cutpoints data-source="16-17" data-topic="N04" data-lab="Splines"}
+
+The original lab uses quantile cuts and compares them with degree-zero splines.
+
+- Fixed cuts and quantile cuts define different partitions
+- Learn quantile cuts using training inputs
+- State whether a cutpoint goes to its left or right bin
+- Handle duplicate quantiles and empty bins explicitly
+
+The source's 94.158 + 22.349 = 116.507 differs from a reported bin mean 116.611 because boundary conventions differ.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 16–17</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 16–17.
+- Original Chapter 7 Python lab, section Splines.
+:::
+
+## Year groups can have different age slopes {#step-interactions data-source="15-17" data-topic="N04"}
+
+$$
+\begin{aligned}
+f(a,t)=\beta_0+\delta I(t\ge2005)
+&+\gamma_1aI(t<2005)\\
+&+\gamma_2aI(t\ge2005).
+\end{aligned}
+$$
+
+Early-year line: $\beta_0+\gamma_1a$.
+
+Later-year line: $\beta_0+\delta+\gamma_2a$.
+
+The year indicators define the groups. The group indicator allows different intercepts as well as different slopes.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 15–17</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 15–17.
+:::
+
+## What do step functions trade away? {#question-steps data-source="13-19" data-topic="N04 N05" data-supplements="concepts7-9:4-5"}
+
+**Student question:** What are their strengths and limitations?
+
+They fit a constant within each input interval. The bin means are interpretable, and indicators make simple interactions easy to construct.
+
+They can jump at cutpoints and depend on where those cutpoints lie. Splines retain piecewise flexibility while imposing continuity conditions.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 13–19 · Najman, Conceptual questions, pp. 4–5</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 7B. Resume at #regression-splines. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 13–19.
+- Laurent Najman, Conceptual Questions — Statistical Learning, ISLR2 Chapters 7–9, physical PDF pages 4–5.
+:::
+
+## Regression splines {.divider #regression-splines data-source="18-19" data-topic="N05"}
+
+Join low-degree polynomial pieces with continuity constraints
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 18–19</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 7C: Regression splines and natural boundaries.
+- Objectives: Count continuity constraints and build linear/cubic hinge spaces. Reconcile interior/boundary knots, constant conventions, equal dimension, and extrapolation.
+- Discussion: How can two natural-spline df formulas both be correct while counting different knot or intercept conventions?
+- Recall: [7A](../teaching-map.qmd#block-7a), [7B](../teaching-map.qmd#block-7b).
+
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 18–19.
+:::
+
+## Count the cubic constraints {#piecewise-counts data-source="18-19" data-topic="N05"}
+
+With m interior knots:
+
+$$
+4(m+1)\quad\text{unrestricted cubic coefficients}.
+$$
+
+Matching function values, first derivatives, and second derivatives gives three constraints per knot:
+
+$$
+4(m+1)-3m=m+4.
+$$
+
+Matching third derivatives too would join the pieces into one global cubic.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 18–19</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 18–19.
+:::
+
+## From discontinuities to smooth joins {.plot #continuity-plot data-source="18-19" data-topic="N05"}
+
+![New function illustrations showing independent, continuous, C2 cubic, and continuous linear pieces](../assets/slides/continuity.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 18–19</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 18–19.
+:::
+
+## Linear splines use hinges {#linear-spline data-source="20-22" data-topic="N06"}
+
+$$
+f(x)=\beta_0+\beta_1x+
+\sum_{k=1}^m\gamma_k(x-\xi_k)_+,
+$$
+
+where $(u)_+=\max(u,0)$.
+
+A hinge is zero before its knot and linear after it.
+
+The function is continuous, its slope may jump, and the model has **m+2 parameters** including the intercept.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 20–22</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 20–22.
+:::
+
+## How one linear hinge changes the fit {.plot #linear-hinge-build data-source="20-22" data-topic="N06" data-figure-kind="schematic"}
+
+![A fresh single-hinge illustration: the added term is zero before the knot and changes the slope after it.](../assets/slides/hinge-build-1.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 20–22</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 20–22.
+:::
+
+## A linear-spline basis {.plot #linear-basis-plot data-source="20-22" data-topic="N06"}
+
+![New two-knot example with named hinge terms and knot markers. The constant basis 1 is included in the fit and omitted from the basis panel.](../assets/slides/basis-1.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 20–22</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 20–22.
+:::
+
+## Cubic splines use truncated cubes {#cubic-spline data-source="23-24" data-topic="N06"}
+
+$$
+f(x)=\beta_0+\beta_1x+\beta_2x^2+\beta_3x^3
++\sum_k\gamma_k(x-\xi_k)_+^3.
+$$
+
+The hinge, its first derivative, and its second derivative meet continuously at the knot.
+
+The third derivative jumps by $6\gamma_k$.
+
+There are **m+4 coefficients** for m interior knots.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 23–24</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 23–24.
+:::
+
+## How one cubic hinge changes the fit {.plot #cubic-hinge-build data-source="23-24" data-topic="N06" data-figure-kind="schematic"}
+
+![A fresh truncated-cubic illustration: the function and first two derivatives join continuously at the knot.](../assets/slides/hinge-build-3.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 23–24</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 23–24.
+:::
+
+## A cubic-spline basis {.plot #cubic-basis-plot data-source="23-24" data-topic="N06"}
+
+![New polynomial and truncated-cubic basis with marked knots. The constant basis 1 is included in the fit and omitted from the basis panel.](../assets/slides/basis-3.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 23–24</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 23–24.
+:::
+
+## B-splines span the same space {#bsplines data-source="26" data-topic="N06" data-lab="Splines"}
+
+The lab's cubic B-spline example uses interior knots at ages 25, 40, and 60.
+
+- Seven total columns if the constant direction is included
+- Six nonconstant spline columns plus a separate intercept
+- Degree zero gives piecewise constants
+
+The alternative df=6 call chooses three interior knots at training quantiles, reported as 33.75, 42.0, and 51.0.
+
+Compare fitted functions across bases, not isolated coefficients.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 26</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 26.
+- Original Chapter 7 Python lab, section Splines.
+:::
+
+## Natural boundary conditions {#natural-spline data-source="25-26" data-topic="N07"}
+
+A natural cubic spline has zero second derivative at the two boundaries and continues linearly outside them.
+
+With m interior knots on $[a,b]$:
+
+$$
+\underbrace{m+4}_{\text{ordinary cubic}}
+-\underbrace{2}_{\text{endpoint conditions}}
+=m+2.
+$$
+
+Linear tails restrain extrapolation. They do not guarantee that the extrapolated relationship is correct.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 25–26</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 25–26.
+:::
+
+## Reconcile the source's df counts {#natural-df data-source="25 27-28" data-topic="N07"}
+
+If $K=m+2$ includes both boundaries, the natural space has dimension K.
+
+The source's **four constraints** use an enlarged cubic space with the two outside pieces:
+
+$$
+K+4-4=K.
+$$
+
+Each outside piece loses its quadratic and cubic terms.
+
+Software df may exclude a constant. The lab's five nonconstant natural-spline columns plus intercept give six total parameters.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 25; 27–28</p>
+
+::: {.notes}
+**Notes**
+
+- Draw the two boundaries separately from the interior knots before counting the constraints.
+
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 25; 27–28.
+:::
+
+## Ordinary and natural boundaries {.plot #natural-plot data-source="25-26" data-topic="N07"}
+
+![The same three interior knots give seven ordinary-cubic versus five natural-spline parameters. Shading shows conditional, model-based pointwise 95% mean intervals.](../assets/slides/natural-cubic.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 25–26</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 25–26.
+:::
+
+## Wage: natural-spline means and probabilities {.plot #wage-natural-source data-source="26" data-topic="N03 N07" data-figure-kind="source" data-original-figure="wage-natural"}
+
+![Original Wage natural-spline mean and high-earner probability, with knot markers and pointwise uncertainty. Compare with the polynomial and step fits.](../assets/slides/source/wage-natural.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 26</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 26.
+- Original exhibit retained from Ch7_Moving_Beyond_Linearity.pdf, physical PDF page 26. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Knot placement and equal dimension {#knot-placement data-source="27-28" data-topic="N07"}
+
+Choose the number of knots and place them at training-input quantiles, or use scientifically specified positions.
+
+The source compares a degree-14 polynomial with a natural spline, both with **15 total parameters**.
+
+For the natural spline,
+
+$$
+m+2=15\quad\Longrightarrow\quad m=13.
+$$
+
+Use validation to select complexity. Refit learned knot locations inside each training fold.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 27–28</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 27–28.
+:::
+
+## Wage: two fits with fifteen parameters {.plot #wage-equal-df-source data-source="28" data-topic="N07" data-figure-kind="source" data-original-figure="wage-equal-df"}
+
+![Original observed-age comparison: degree 14 and a natural spline, each with 15 total parameters. Software df can exclude the intercept.](../assets/slides/source/wage-equal-df.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 28</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 28.
+- Original exhibit retained from Ch7_Moving_Beyond_Linearity.pdf, physical PDF page 28. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Fifteen parameters within the data range {.plot #equal-dimension data-source="27-28" data-topic="N07"}
+
+![New equal-dimension comparison on a linear response scale, restricted to the observed training range; both mean models have 15 parameters.](../assets/slides/equal-df.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 27–28</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 27–28.
+:::
+
+## Extrapolation at the same dimension {.plot #equal-dimension-extrapolation data-source="27-28" data-topic="N07" data-figure-kind="synthetic"}
+
+![The same new fits beyond the training boundaries. The symmetric-log scale displays tail excursions; dotted lines mark the observed range.](../assets/slides/equal-df-tails.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 27–28</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 7C. Resume at #smoothing. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 27–28.
+:::
+
+## Smoothing splines {.divider #smoothing data-source="29-33" data-topic="N08"}
+
+Penalize curvature rather than choosing a few knots
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 29–33</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 7D: Smoothing penalties and effective df.
+- Objectives: Connect integrated curvature, the smoother matrix, and trace-defined effective df. Compare exact LOO, GCV, and software smoothness choices.
+- Discussion: How can a smoother use one basis direction per observation yet have a noninteger effective df?
+- Recall: [7C](../teaching-map.qmd#block-7c), [6D](../teaching-map.qmd#block-6d), [5B](../teaching-map.qmd#block-5b).
+
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 29–33.
+:::
+
+## The smoothing criterion {#smoothing-criterion data-source="29-33" data-topic="N08"}
+
+$$
+\min_g\left[
+\sum_i\{y_i-g(x_i)\}^2+
+\lambda\int\{g''(t)\}^2\,dt
+\right].
+$$
+
+RSS rewards fit. Integrated squared curvature discourages wiggles.
+
+Lines have zero curvature penalty. Small positive $\lambda$ allows more flexibility, while large $\lambda$ favors an affine fit.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 29–33</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 29–33.
+:::
+
+## The solution and its limits {#smoothing-solution data-source="32-36" data-topic="N08"}
+
+For distinct inputs and positive $\lambda$, the solution is a natural cubic spline with potential knots at every observed input.
+
+As $\lambda\downarrow0$, its canonical limit interpolates.
+
+As $\lambda\to\infty$, it approaches the least-squares line.
+
+Conflicting responses at identical inputs need aggregation/weights. At exactly zero, RSS alone admits many interpolating functions.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 32–36</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 32–36.
+:::
+
+## A linear smoothing matrix {#smoothing-matrix data-source="37" data-topic="N09"}
+
+For fixed inputs and penalty,
+
+$$
+\hat g_\lambda=S_\lambda y,
+\qquad {\rm df}_\lambda=\operatorname{tr}(S_\lambda).
+$$
+
+In a natural nodal basis with curvature matrix $\Omega$,
+
+$$
+S_\lambda=(I+\lambda\Omega)^{-1}.
+$$
+
+The two affine directions remain unpenalized. Effective df can be noninteger.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 37</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 37.
+:::
+
+## Choose smoothness in df units {.plot #effective-df-plot data-source="37-38" data-topic="N09" data-evidence="data/nonlinearity/splines-local/smoothing-selection.csv"}
+
+![New synthetic effective degrees of freedom decrease from interpolation toward an affine fit as lambda grows](../assets/slides/smoothing-edf.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 37–38</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 37–38.
+- New synthetic calculation: [data/nonlinearity/splines-local/smoothing-selection.csv](../data/nonlinearity/splines-local/smoothing-selection.csv).
+:::
+
+## Leave-one-out smoothing error {#smoothing-loo data-source="38-39" data-topic="N09"}
+
+For the same fixed-$\lambda$ quadratic fitting rule,
+
+$$
+\operatorname{RSS}_{\rm LOO}(\lambda)
+=\sum_i\{y_i-\hat g_\lambda^{(-i)}(x_i)\}^2
+$$
+
+$$
+=\sum_i
+\left[\frac{y_i-\hat g_\lambda(x_i)}
+{1-(S_\lambda)_{ii}}\right]^2.
+$$
+
+Divide by n for LOO MSE. The shortcut is undefined at unit leverage and does not itself evaluate retuning within every deletion.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 38–39</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 38–39.
+:::
+
+## Exact LOO and GCV {.plot #smoothing-cv data-source="39-40" data-topic="N09" data-evidence="data/nonlinearity/splines-local/smoothing-selection.csv"}
+
+![New synthetic exact LOO and generalized cross-validation curves](../assets/slides/smoothing-cv.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 39–40</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 39–40.
+- New synthetic calculation: [data/nonlinearity/splines-local/smoothing-selection.csv](../data/nonlinearity/splines-local/smoothing-selection.csv).
+:::
+
+## Original choices and software conventions {#smoothing-software data-source="38-40" data-topic="N08 N09" data-lab="Smoothing Splines and GAMs"}
+
+The original Wage figure compares 16 df with a 6.8-df LOO-selected fit.
+
+The lab varies penalties from $10^{-2}$ to $10^6$, and displays smooth df values 1, 3, 4, 8, and 15 using its constant-exclusion convention.
+
+The new classical example reports **total** df and selects approximately 7.49 on its own sample.
+
+Numerical penalties depend on input units and loss normalization.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 38–40</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 38–40.
+- Original Chapter 7 Python lab, section Smoothing Splines and GAMs.
+:::
+
+## Wage: fixed and LOO-selected smoothness {.plot #wage-smoothing-source data-source="40" data-topic="N08 N09" data-figure-kind="source" data-original-figure="wage-smoothing"}
+
+![Original Wage comparison: 16 degrees of freedom and the 6.8-df leave-one-out choice, evaluated over the observed ages.](../assets/slides/source/wage-smoothing.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 40</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 40.
+- Original exhibit retained from Ch7_Moving_Beyond_Linearity.pdf, physical PDF page 40. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Classical and finite-basis smoothing {#smoothing-implementations data-source="34-40" data-topic="N08 N09" data-lab="Smoothing Splines and GAMs"}
+
+The slides state an integrated-curvature smoothing spline. The original Python lab uses penalized B-spline smooths.
+
+Finite-basis coefficient-difference penalties need not equal the all-data-knot classical solution.
+
+Default pyGAM grid search uses GCV for unknown scale or UBRE for known scale, rather than literal held-out K-fold CV.
+
+Specify the objective before comparing implementations or penalty values.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 34–40</p>
+
+::: {.notes}
+**Notes**
+
+- The classical integrated-curvature problem and finite-basis coefficient-difference penalties can give different numeric fits.
+
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 34–40.
+- Original Chapter 7 Python lab, section Smoothing Splines and GAMs.
+:::
+
+## A family of smoothing fits {.plot #smoothing-fit-plot data-source="29-40" data-topic="N08 N09"}
+
+![New synthetic interpolation, LOO-selected, fixed-df, and nearly linear fits within the observed range. These are separate from the Wage 6.8-df result.](../assets/slides/smoothing-fits.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 29–40</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 29–40.
+:::
+
+## Why use splines rather than one high degree? {#question-splines data-source="18-40" data-topic="N05 N06 N07 N08 N09" data-supplements="concepts7-9:6-7"}
+
+**Student question:** How do splines improve on steps and high-degree polynomials?
+
+They join low-degree polynomial pieces at knots. Continuity constraints give smooth joins while permitting local changes in shape.
+
+Smoothing splines replace a small-knot choice with a curvature penalty. The smoothing parameter controls the tradeoff between fit and roughness.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 18–40 · Najman, Conceptual questions, pp. 6–7</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 7D. Resume at #local. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 18–40.
+- Laurent Najman, Conceptual Questions — Statistical Learning, ISLR2 Chapters 7–9, physical PDF pages 6–7.
+:::
+
+## Local regression {.divider #local data-source="41" data-topic="N10"}
+
+Move a weighted least-squares fit across the input range
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 41</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 7E: Local weighted regression.
+- Objectives: Fit a weighted line at one target and explain the moving neighborhood. Distinguish fixed-weight local fitting from robust response-dependent LOWESS.
+- Discussion: Which weights change when only the prediction target moves, and which can change after observing residuals?
+- Recall: [2B](../teaching-map.qmd#block-2b), [7C](../teaching-map.qmd#block-7c).
+
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 41.
+:::
+
+## Fit a line at each target {#local-objective data-source="41" data-topic="N10"}
+
+At target $x_0$,
+
+$$
+(\hat a,\hat b)=
+\arg\min_{a,b}\sum_i w_i(x_0)
+[y_i-a-b(x_i-x_0)]^2.
+$$
+
+The prediction is $\hat f(x_0)=\hat a$.
+
+With neighborhood radius h, tricube weights are
+
+$$
+w_i(x_0)=
+\left[1-\left|\frac{x_i-x_0}{h}\right|^3\right]_+^3.
+$$
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 41</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 41.
+:::
+
+## One target, one weighted line {.plot #local-first-window data-source="41" data-topic="N10"}
+
+![New synthetic local regression near target x=0.25, with observation weights encoded by color](../assets/slides/local-window-25.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 41</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 41.
+:::
+
+## Move the target {.plot #local-second-window data-source="41" data-topic="N10"}
+
+![The weighted local line changes near target x=0.70](../assets/slides/local-window-70.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 41</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 41.
+:::
+
+## Span controls neighborhood size {.plot #local-span-plot data-source="41" data-topic="N10" data-lab="Local Regression"}
+
+![New fixed-weight local linear fits with spans 0.2 and 0.5, shown within the observed range. Robust LOWESS adds response-dependent reweighting.](../assets/slides/local-spans.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 41</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 41.
+- Original Chapter 7 Python lab, section Local Regression.
+:::
+
+## Robust LOWESS and validation {#robust-lowess data-source="41" data-topic="N10" data-lab="Local Regression"}
+
+The source Python LOWESS call defaults to three residual reweightings.
+
+Fixed distance-weight WLS is linear in y. Residual-based robust weights make the whole algorithm nonlinear in y.
+
+Choose span and any robust settings using training-only fits within validation.
+
+Sparse boundaries, too few distinct weighted inputs, and extrapolation can produce unstable local fits.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 41</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 41.
+- Original Chapter 7 Python lab, section Local Regression.
+:::
+
+## Local regression and GAMs answer different needs {#question-local-gam data-source="41-47" data-topic="N10 N11 N12" data-supplements="concepts7-9:8"}
+
+**Student question:** What is the main idea behind local regression and generalized additive models?
+
+Local regression moves a weighted simple fit through neighborhoods of an input.
+
+A GAM combines component functions for several predictors in an additive predictor. Components may use splines or local smoothers.
+
+Additivity keeps separate effects interpretable; interactions require an explicit extension.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 41–47 · Najman, Conceptual questions, pp. 8</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 7E. Resume at #gams. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 41–47.
+- Laurent Najman, Conceptual Questions — Statistical Learning, ISLR2 Chapters 7–9, physical PDF pages 8.
+:::
+
+## Additive models {.divider #gams data-source="42-43" data-topic="N11"}
+
+Combine interpretable component functions
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 42–43</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 7F: Additive effects, uncertainty, and interactions.
+- Objectives: Identify centered component functions and propagate uncertainty for centered contrasts. Compare absent, linear, and nonlinear terms and explain low-order interactions.
+- Discussion: Why must an estimated centering contrast be included when calculating a component interval?
+- Recall: [3E](../teaching-map.qmd#block-3e), [7C](../teaching-map.qmd#block-7c), [7D](../teaching-map.qmd#block-7d).
+
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 42–43.
+:::
+
+## Gaussian additive regression {#gam-model data-source="42-46" data-topic="N11"}
+
+$$
+y_i=\beta_0+f_1(x_{i1})+\cdots+f_p(x_{ip})+\varepsilon_i.
+$$
+
+The original case combines **year, age, and education**.
+
+Stack natural-spline and indicator columns in one linear model, or fit penalized smooths jointly.
+
+The original manual lab uses four age columns, five year columns, and five education indicators without an extra intercept.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 42–46</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 42–46.
+:::
+
+## Wage: adjusted additive effects {.plot #wage-gam-source data-source="42" data-topic="N11" data-figure-kind="source" data-original-figure="wage-gam"}
+
+![Original Wage functions for year, age, and named education categories, with pointwise uncertainty. These source results are separate from the following synthetic exercise.](../assets/slides/source/wage-gam.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 42</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 42.
+- Original exhibit retained from Ch7_Moving_Beyond_Linearity.pdf, physical PDF page 42. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## What does “holding other predictors fixed” mean? {#conditional-effects data-source="42-47" data-topic="N11 N12" data-supplements="discussion:6-7"}
+
+In an additive conditional-mean model, changing only predictor j from a to b changes the model's mean by
+
+$$
+f_j(b)-f_j(a).
+$$
+
+This is a **conditional association** at the other predictors' fixed values. It need not match the marginal relationship obtained by ignoring them.
+
+Correlated predictors can make interpretation difficult. A fitted component alone does not establish a causal effect.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 42–47 · Najman, In-class discussion, pp. 6–7</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 42–47.
+- Laurent Najman, Concept Questions: Statistical Learning — In-class discussion, physical PDF pages 6–7.
+:::
+
+## Identify the component functions {#gam-centering data-source="44-46" data-topic="N11"}
+
+Constants can move between components without changing predictions.
+
+One constraint is
+
+$$
+\sum_{i\in{\rm train}}f_j(x_{ij})=0.
+$$
+
+The unpenalized Gaussian intercept then equals the training mean.
+
+Holding other basis columns at their training means isolates a component plus a constant. Reuse the same centering for new observations.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 44–46</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 44–46.
+:::
+
+## Synthetic adjusted age effect {.plot #gam-age data-source="42-46" data-topic="N11" data-evidence="data/nonlinearity/additive-models/components.csv"}
+
+![New synthetic centered Gaussian age effect and pointwise model-based interval.](../assets/slides/gam-age.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 42–46</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 42–46.
+- New synthetic calculation: [data/nonlinearity/additive-models/components.csv](../data/nonlinearity/additive-models/components.csv).
+:::
+
+## Synthetic adjusted year effect {.plot #gam-year data-source="42-46" data-topic="N11" data-evidence="data/nonlinearity/additive-models/components.csv"}
+
+![New synthetic centered Gaussian year effect. Original Wage tests reported later concern the source data.](../assets/slides/gam-year.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 42–46</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 42–46.
+- New synthetic calculation: [data/nonlinearity/additive-models/components.csv](../data/nonlinearity/additive-models/components.csv).
+:::
+
+## Synthetic education effects {.plot #gam-education data-source="42-46" data-topic="N11" data-evidence="data/nonlinearity/additive-models/components.csv"}
+
+![New simulated education categories 0–4, with centered effects and pointwise model-based intervals.](../assets/slides/gam-education.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 42–46</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 42–46.
+- New synthetic calculation: [data/nonlinearity/additive-models/components.csv](../data/nonlinearity/additive-models/components.csv).
+:::
+
+## Propagate centered contrasts {#gam-uncertainty data-source="44-46" data-topic="N11"}
+
+For a centered component contrast,
+
+$$
+\hat f_j(x)=c_j(x)^T\hat\beta,
+$$
+
+$$
+\widehat{\operatorname{Var}}\{\hat f_j(x)\}
+=c_j(x)^T\widehat{\operatorname{Cov}}(\hat\beta)c_j(x).
+$$
+
+Center the contrast when subtracting an estimated average. Shifting already calculated interval endpoints alone does not propagate that subtraction's uncertainty.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 44–46</p>
+
+::: {.notes}
+**Notes**
+
+- Represent the displayed centered function as a coefficient contrast before propagating covariance.
+
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 44–46.
+:::
+
+## Penalized additive functions {#penalized-gam data-source="46" data-topic="N11" data-lab="Smoothing Splines and GAMs"}
+
+With combined design A and block roughness penalty P,
+
+$$
+\hat\beta=(A^TA+P)^{-1}A^Ty,
+$$
+
+$$
+S=A(A^TA+P)^{-1}A^T,\qquad {\rm df}=\operatorname{tr}(S).
+$$
+
+Each component can have its own penalty. Factor/linear terms can remain unpenalized.
+
+Nominal basis dimension and effective df answer different questions.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 46</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 46.
+- Original Chapter 7 Python lab, section Smoothing Splines and GAMs.
+:::
+
+## Test absent, linear, and nonlinear terms {#gam-tests data-source="45-46" data-topic="N11" data-lab="ANOVA Tests for Additive Models"}
+
+For year, retain the same age and education terms and compare:
+
+1. No year effect
+2. A linear year effect
+3. A nonlinear year function
+
+The original lab reports p≈0.002 for adding linear year and p≈0.435 for its nonlinear extension.
+
+It repeats the exercise for age, where the source finds strong nonlinear evidence.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 45–46</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 45–46.
+- Original Chapter 7 Python lab, section ANOVA Tests for Additive Models.
+:::
+
+## Qualify tests after smoothing selection {#gam-test-qualification data-source="45-46" data-topic="N11"}
+
+Fixed unpenalized nested Gaussian models admit the usual F tests under their assumptions.
+
+Penalized smoother tests involve approximations. Treating estimated smoothness as fixed can make p-values too optimistic.
+
+The source's descriptive findings and the synthetic fixed-model comparisons answer their stated model questions. Prediction choices still need appropriate validation.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 45–46</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 45–46.
+:::
+
+## Component choices and interactions {#gam-interactions data-source="46-47" data-topic="N12"}
+
+The source allows smoothing splines or local-regression operators as component fits.
+
+An additive sum can be extended by a bivariate function:
+
+$$
+f_{jk}(x_j,x_k)
+=\sum_{r,s}\gamma_{rs}b_{jr}(x_j)b_{ks}(x_k).
+$$
+
+The source's natural-spline age-by-year interaction uses such products.
+
+Retain suitable main effects, constrain duplicate directions, and validate the expanded procedure.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 46–47</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 7F. Resume at #logistic-gam. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 46–47.
+:::
+
+## Logistic GAMs {#logistic-gam data-source="48" data-topic="N13"}
+
+$$
+\log\frac{p(X)}{1-p(X)}
+=\beta_0+\sum_j f_j(X_j).
+$$
+
+For binary outcomes, one penalized objective is
+
+$$
+\sum_i[\log(1+e^{\eta_i})-z_i\eta_i]
++\frac12\sum_j\lambda_j\theta_j^T\Omega_j\theta_j.
+$$
+
+The additive functions describe log odds. Apply the inverse link after combining the intercept and all specified terms.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 48</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 7G: Logistic GAMs and the target population.
+- Objectives: Interpret additive components on the log-odds scale and combine them before inverse-link prediction. Explain outcome-only sampling, separation, category exclusion, and probability-scale evaluation.
+- Discussion: What changes when a no-event education category is removed from the analysis?
+- Recall: [4C](../teaching-map.qmd#block-4c), [7F](../teaching-map.qmd#block-7f).
+- Recall the case-control derivation in block 4C, then check which claims still apply to additive log odds and penalized finite fits.
+
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 48.
+:::
+
+## Why can case–control sampling shift the intercept? {#case-control-shift data-source="48" data-topic="N13" data-supplements="case-control:1-18;discussion:12-13"}
+
+Let selection depend only on outcome: $P(S=1\mid Y=y,X)=c_y>0$.
+
+$$
+\frac{P(Y=1\mid X,S=1)}{P(Y=0\mid X,S=1)}
+=\frac{c_1}{c_0}\frac{P(Y=1\mid X)}{P(Y=0\mid X)}.
+$$
+
+Thus the sample log odds equal the population log odds plus $\log(c_1/c_0)$: a vertical shift.
+
+A correctly specified logistic model keeps the same slopes, or additive functions, at the model level. Finite-sample estimates need not be identical or unbiased, especially with penalization or model selection.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 48 · Najman, Case–control sampling, pp. 1–18 · Najman, In-class discussion, pp. 12–13</p>
+
+::: {.notes}
+**Notes**
+
+- The intercept-shift statement concerns the correctly specified population model under sampling independent of X within each outcome group. It is not a finite-sample unbiasedness guarantee, especially after smoothing selection or penalization.
+
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 48.
+- Laurent Najman, Case–Control Sampling and Logistic Regression: Why Only the Intercept is Biased, physical PDF pages 1–18.
+- Laurent Najman, Concept Questions: Statistical Learning — In-class discussion, physical PDF pages 12–13.
+:::
+
+## Parallel lines on the log-odds scale {.plot #case-control-picture data-source="48" data-topic="N13" data-figure-kind="schematic" data-supplements="case-control:12-21;discussion:12-13"}
+
+![Under outcome-only sampling, log(s1/s0) shifts the intercept while the population log-odds slope stays the same. Finite fitted estimates can vary.](../assets/slides/case-control-log-odds.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 48 · Najman, Case–control sampling, pp. 12–21 · Najman, In-class discussion, pp. 12–13</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 48.
+- Laurent Najman, Case–Control Sampling and Logistic Regression: Why Only the Intercept is Biased, physical PDF pages 12–21.
+- Laurent Najman, Concept Questions: Statistical Learning — In-class discussion, physical PDF pages 12–13.
+:::
+
+## Correct the population intercept {#case-control-correction data-source="48" data-topic="N13" data-supplements="case-control:19-23"}
+
+Let $\pi=P(Y=1)$ and $\pi_s=P(Y=1\mid S=1)$.
+
+$$
+\log\frac{c_1}{c_0}
+=\operatorname{logit}(\pi_s)-\operatorname{logit}(\pi).
+$$
+
+With known sampling information or population prevalence,
+
+$$
+\widehat\beta_{0,\rm pop}
+=\widehat\beta_{0,s}
++\operatorname{logit}(\pi)-\operatorname{logit}(\pi_s).
+$$
+
+Apply the inverse link after correcting the intercept. This addresses the sampling shift under the stated model and design assumptions.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 48 · Najman, Case–control sampling, pp. 19–23</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 48.
+- Laurent Najman, Case–Control Sampling and Logistic Regression: Why Only the Intercept is Biased, physical PDF pages 19–23.
+:::
+
+## Ranking is different from absolute risk {#case-control-identification data-source="48" data-topic="N13" data-supplements="case-control:24-28"}
+
+A common intercept shift preserves fitted score ordering and model odds ratios.
+
+Without population prevalence, sampling odds, or other identifying information, a case–control sample alone cannot recover the population intercept or absolute risks.
+
+Validation within the same case–control design measures performance for that sampled population. Population probability calibration requires the sampling correction and appropriate evaluation.
+
+This sampling issue is separate from the sparse-category separation issue below.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 48 · Najman, Case–control sampling, pp. 24–28</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 48.
+- Laurent Najman, Case–Control Sampling and Logistic Regression: Why Only the Intercept is Biased, physical PDF pages 24–28.
+:::
+
+## Synthetic logistic age effect {.plot #logistic-gam-age data-source="48" data-topic="N13"}
+
+![New synthetic five-category population: centered age effect and pointwise Wald interval on the log-odds scale.](../assets/slides/logistic-gam-age.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 48</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 48.
+:::
+
+## Synthetic logistic year effect {.plot #logistic-gam-year data-source="48" data-topic="N13"}
+
+![New synthetic five-category population: centered year effect on the log-odds scale.](../assets/slides/logistic-gam-year.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 48</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 48.
+:::
+
+## Synthetic logistic education effects {.plot #logistic-gam-education data-source="48" data-topic="N13"}
+
+![New synthetic categories 0–4 with pointwise Wald intervals; this fit retains all five simulated categories.](../assets/slides/logistic-gam-education.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 48</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 48.
+:::
+
+## Sparse categories and separation {#separation data-source="48" data-topic="N13" data-lab="ANOVA Tests for Additive Models"}
+
+The original lab finds no high earners in its below-high-school education category.
+
+An unpenalized category effect can diverge, giving unstable estimates and large standard errors.
+
+The source excludes that group and recodes categories. This changes the target population.
+
+An explicitly penalized finite fit retaining all rows is an alternative modeling choice. It does not create missing information.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 48</p>
+
+::: {.notes}
+**Notes**
+
+- Ask which population the restricted analysis describes after excluding the education category.
+
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 48.
+- Original Chapter 7 Python lab, section ANOVA Tests for Additive Models.
+:::
+
+## Wage: the restricted logistic GAM {.plot #wage-logistic-gam-source data-source="48" data-topic="N13" data-figure-kind="source" data-original-figure="wage-logistic-gam"}
+
+![Original Wage log-odds components after excluding the below-high-school group. Four named education categories remain; the target population has changed.](../assets/slides/source/wage-logistic-gam.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 48</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 48.
+- Original exhibit retained from Ch7_Moving_Beyond_Linearity.pdf, physical PDF page 48. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Probability averages and evaluation {#probability-evaluation data-source="48" data-topic="N13"}
+
+Because the inverse link is nonlinear,
+
+$$
+\mathbb E[\operatorname{expit}(\eta)]
+\ne \operatorname{expit}\{\mathbb E(\eta)\}
+$$
+
+in general. Define the intended probability-scale partial summary.
+
+Refit knots, centering, and coefficients in each training fold. Tune with binary log loss or a specified classification loss, then assess a frozen fit separately.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 48</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 48.
+:::
+
+## Activities and chapter review {#review data-source="4 26 40-48" data-topic="N01 N07 N09 N11 N13"}
+
+- **Activity G:** polynomials, uncertainty, nested tests, and steps
+- **Activity H:** splines, trace df, LOO, and local fits
+- **Activity I:** Gaussian and logistic additive models
+
+Identify the function space, loss, constraints, uncertainty target, and validation procedure.
+
+[Open the Chapter 7 activities](../nonlinearity/labs.qmd)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 7, PDF pp. 4; 26; 40–48</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 7G. Continue with the next chapter or review. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 7, Moving Beyond Linearity, physical PDF pages 4; 26; 40–48.
+:::
+

@@ -1,0 +1,11 @@
+::: {.table-scroll tabindex="0" role="region" aria-label="Reference results"}
+
+| Level | Rows | Synthetic events | Separate separation example |
+| --- | --- | --- | --- |
+| 0 | 38 | 7 | 0 |
+| 1 | 35 | 12 | 12 |
+| 2 | 31 | 12 | 12 |
+| 3 | 37 | 26 | 26 |
+| 4 | 39 | 30 | 30 |
+
+:::

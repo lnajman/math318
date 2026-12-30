@@ -1,0 +1,23 @@
+---
+title: "Chapter 1: Introduction to Statistical Learning"
+---
+
+Begin with the decisions behind a learning system: what is observed, what is predicted, what is learned, and how performance is assessed. The original number, fruit, apartment, and housing examples remain part of the route.
+
+[Lecture slides](../slides/chapter1.qmd) · [PDF](../downloads/chapter1-slides.pdf) · [Learning map](../teaching-map.qmd#chapter-1) · [Notation](../notation.qmd)
+
+## Reading blocks
+
+- [Learning from examples](concepts.qmd)
+- [Models and generalization](evaluation.qmd)
+
+## Learning objectives
+
+- Distinguish labeled prediction from unlabeled structure discovery.
+- Represent a learning task using observations, features, responses, and parameters.
+- Explain the apartment and housing cases, including their reported counts.
+- Separate fitting, model choice, and assessment.
+
+[Practice](practice.qmd) · [Activities](../foundations/labs.qmd#chapter-1)
+
+The retained source figures show the original cases. New activity calculations are labeled synthetic. Source-page notes identify the original development, including overlays.

@@ -1,0 +1,7 @@
+{
+  "chosen_degree": 6,
+  "test_mse": 0.5637993684501532,
+  "n_train": 108,
+  "n_validation": 36,
+  "n_test": 36
+}

@@ -1,0 +1,117 @@
+---
+title: Choose model size
+subtitle: Penalized training criteria, validation, and the one-standard-error rule.
+---
+
+<p class="eyebrow">Chapter 6 / Reading block 2</p>
+
+Minimizing training RSS alone chooses the largest available least-squares model. Training R²,
+$1-\operatorname{RSS}/\operatorname{TSS}$, rewards the same fit. To compare sizes, adjust for complexity or estimate prediction error using held-out rows.
+
+## Cp and the slide-scale BIC {#cp-bic}
+
+Let a candidate have $k$ slopes and one intercept, so $d=k+1$. With a **common** noise-variance estimate $\hat\sigma^2$, the slide conventions are
+
+$$
+C_p=\frac1n\left(\operatorname{RSS}+2d\hat\sigma^2\right),\qquad
+\operatorname{BIC}_{\mathrm{error}}=\frac1n\left(\operatorname{RSS}+\log(n)d\hat\sigma^2\right).
+$$
+
+Smaller is preferred. A typical estimate is the full-model residual mean square,
+$\hat\sigma^2=\operatorname{RSS}_{\mathrm{full}}/(n-p-1)$, assuming that model is identifiable, has positive residual degrees of freedom, and gives a reasonable noise estimate. The Gaussian homoscedastic linear model motivates these corrections. For a fixed candidate subspace under the usual assumptions, $2d\sigma^2/n$ corrects expected training optimism for prediction at the same design (including future response noise). Searching many subspaces introduces additional adaptation: the chosen minimum is not automatically an unbiased assessment of the entire search procedure.
+
+For $n>e^2$, $\log n>2$, so the BIC penalty per parameter is larger. It often chooses a smaller model, but different criteria need not give different answers on every dataset. Other common definitions of Mallows' Cp subtract $n$ and divide by $\hat\sigma^2$; those constants do not change rankings when $n$ and the variance estimate are common.
+
+## AIC and the Cp equivalence {#aic-proof}
+
+In a likelihood model with $q$ fitted parameters,
+
+$$
+\operatorname{AIC}=-2\max\log L+2q,\qquad
+\operatorname{BIC}=-2\max\log L+\log(n)q.
+$$
+
+For independent Gaussian responses with the **same fixed variance** $\sigma^2$ in every candidate,
+
+$$
+\log L(\hat\beta)=-\frac n2\log(2\pi\sigma^2)-\frac{\operatorname{RSS}}{2\sigma^2}.
+$$
+
+Here $q=d$, and therefore
+
+$$
+\operatorname{AIC}=n\log(2\pi\sigma^2)+\frac{\operatorname{RSS}}{\sigma^2}+2d.
+$$
+
+Multiply by $\sigma^2/n$ and remove the common constant: the result is $(\operatorname{RSS}+2d\sigma^2)/n$. Thus AIC and Cp give identical rankings under this common-variance convention; the same algebra gives the slide-scale BIC. Substituting one common full-model variance estimate preserves this algebraic ranking equivalence.
+
+If instead variance is maximized **separately within each candidate**, $\hat\sigma^2_{\mathrm{ML}}=\operatorname{RSS}/n$ and $q=d+1$, giving
+
+$$
+\begin{aligned}
+\operatorname{AIC}_{\mathrm{profile}}&=n\log(\operatorname{RSS}/n)+2(d+1)+C_n,\\
+\operatorname{BIC}_{\mathrm{profile}}&=n\log(\operatorname{RSS}/n)+\log(n)(d+1)+C_n,
+\end{aligned}
+$$
+
+where $C_n=n[1+\log(2\pi)]$ is common. These profiled criteria are **not algebraically identical** to Cp with a common estimated variance. Activity D exports both conventions rather than equating their raw scores. All comparisons here keep the observations and response fixed; changing the analysis rows changes the comparison.
+
+## Adjusted R² {#adjusted-r2}
+
+With an intercept and $k$ predictor columns,
+
+$$
+R^2_{\mathrm{adj}}=1-\frac{\operatorname{RSS}/(n-k-1)}{\operatorname{TSS}/(n-1)}
+=1-\frac{\operatorname{RSS}/(n-d)}{\operatorname{TSS}/(n-1)}.
+$$
+
+Larger is preferred. Unlike training R², it need not increase when a predictor is added: the RSS reduction must compensate for the loss of residual degrees of freedom. It may be negative and is undefined at zero residual degrees of freedom. It is a training-based comparison, not a held-out R² or an inferential guarantee after selection.
+
+![Training R squared rises with model size while adjusted R squared can fall.](../assets/model-selection/adjusted-r2.svg){fig-alt="Training R squared rises with model size while adjusted R squared can fall."}
+
+### One shared synthetic frontier
+
+{{< include ../_includes/model-criteria.qmd >}}
+
+![Cp and the slide-scale BIC combine the same RSS with different complexity penalties.](../assets/model-selection/criteria-penalties.svg){fig-alt="Cp and the slide-scale BIC combine the same RSS with different complexity penalties."}
+
+Inspect [all criterion conventions](../data/model-selection/subset-selection/criteria.csv). Differences in their numerical scales are expected; compare each criterion's preferred size, not one column's raw value with another column's.
+
+## Validation and CV must include the search {#validation}
+
+For each training/validation split, **rebuild** the best-subset or stepwise path using only its training rows. At each size, predict the held-out rows with that fold's chosen variables and fitted coefficients. With folds $I_1,\ldots,I_K$,
+
+$$
+\widehat E(k)=\frac1n\sum_{v=1}^K\sum_{i\in I_v}
+\left(y_i-\hat f^{(-v)}_k(x_i)\right)^2.
+$$
+
+Different folds can choose different columns at the same $k$. Selecting the full-data best subset first and validating only its coefficient fit reuses held-out responses in predictor selection. A single validation split follows the same principle but is more sensitive to its partition and uses fewer fitting rows. The original slides compare validation and CV on the Credit selection problem; Activity D reproduces that comparison with a new sample.
+
+![Training MSE, single-split validation MSE, and CV MSE for rebuilt synthetic subset paths.](../assets/model-selection/subset-validation.svg){fig-alt="Training MSE, single-split validation MSE, and CV MSE for rebuilt synthetic subset paths."}
+
+After choosing the search method and size, rebuild that procedure on **all development rows**. A test set reserved before the search evaluates the resulting frozen fit. CV used to select a minimum is not itself an independent final estimate of that selected procedure's error; use the reserved test set or an outer CV layer if an assessment of the full tuning procedure is required.
+
+Validation and CV directly estimate held-out prediction loss without requiring an estimate of the noise variance or a simple parameter-count formula. This makes the approach useful beyond the settings where Cp and related training-error corrections are easy to justify.
+
+## The one-standard-error rule {#one-se}
+
+Let $k_*$ minimize CV error along a specified path. For equal folds, a commonly used heuristic is
+
+$$
+\widehat{\mathrm{SE}}(k)=\frac{s\{E_1(k),\ldots,E_K(k)\}}{\sqrt K}.
+$$
+
+Choose the **smallest** size $k$ whose CV error is at most
+
+$$
+\widehat E(k_*)+\widehat{\mathrm{SE}}(k_*).
+$$
+
+The uncertainty allowance is evaluated at the minimizer, not at each candidate separately. This favors a simpler model with a similar observed error. Training sets overlap, so fold errors are dependent: the formula is a parsimony heuristic, not a calibrated confidence interval or proof of equal predictive performance. With unequal folds, define weighting and the variability summary explicitly. See the [study of CV variance](https://www.jmlr.org/papers/v5/grandvalet04a.html).
+
+{{< include ../_includes/model-one-se.qmd >}}
+
+Activity D reports these pathwise alternatives, while its prespecified primary result uses the minimum CV score across the three search methods and sizes. It does not change the rule after seeing test error.
+
+Continue to [Ridge](ridge.qmd), or complete [Activity D](labs.qmd#activity-d).

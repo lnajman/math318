@@ -1,0 +1,1 @@
+For 96 draws, the expected omitted fraction is **0.3660**; the observed mean is **0.3662**. The mean resample-training MSE is **0.4664** and the mean omitted-row MSE is **0.5032**. These are descriptive results for bootstrap-trained fits.

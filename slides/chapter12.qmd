@@ -1,0 +1,892 @@
+---
+title: Unsupervised Learning
+subtitle: Chapter 12
+author: Laurent Najman
+include-after-body: navigation.html
+format:
+  revealjs:
+    theme: [default, theme.scss]
+    width: 1280
+    height: 720
+    margin: 0.08
+    center: false
+    slide-number: c/t
+    transition: none
+    auto-stretch: false
+    pdf-max-pages-per-slide: 1
+    pdf-separate-fragments: false
+    show-notes: false
+    html-math-method:
+      method: katex
+      url: ../assets/vendor/katex/
+---
+
+## What can we learn from features alone? {#unsup-route data-source="1-2" data-topic="U01"}
+
+Each row gives measurements $x_i=(x_{i1},\ldots,x_{ip})$. Supervised learning also uses a response $y_i$ to fit a prediction rule.
+
+With unlabeled data, use **principal components** to represent variation in fewer coordinates and **clustering** to look for groups.
+
+The groups may involve observations or variables. Scores can also become predictors in a subsequent supervised model.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 1–2</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 12A: Unsupervised goals and PCA directions.
+- Objectives: Explain the different roles of a score, loading and eigenvalue. Connect the first direction to variance maximization.
+- Discussion: What prevents us from doubling every loading to make its score variance larger?
+- Recall: [6G](../teaching-map.qmd#block-6g).
+- [Notation and conventions](../notation.qmd) reconcile symbols, parameter counts, data roles, and uncertainty targets across chapters.
+
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 1–2.
+:::
+
+## Exploration depends on the measurements {#unsup-goals data-source="2-4" data-topic="U01"}
+
+Samples from an instrument or a computer can be easier to obtain than labels. For example, a movie review arrives as text. Deciding whether its overall sentiment is favorable can require interpretation.
+
+The original chapter considers breast tumor expression profiles, shopping and browsing behavior, and movies rated by viewers.
+
+The feature definitions and the measure of similarity help determine what structure the analysis can reveal.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 2–4</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 2–4.
+:::
+
+## Choose the unit direction of greatest variance {#unsup-pca-first data-source="5-6 8-9" data-topic="U01" data-supplements="pca:5-7"}
+
+For centered columns of $X\in\mathbb R^{n\times p}$, the first score is a linear combination of the features.
+$$
+z_{i1}=\phi_{11}x_{i1}+\cdots+\phi_{p1}x_{ip},
+\qquad
+\max_{\|\phi_1\|^2=1}\frac{1}{n}\sum_{i=1}^{n}z_{i1}^2 .
+$$
+The entries of $\phi_1$ are the **loadings**. The $z_{i1}$ are the **scores**, one per row. Their mean is zero, and the unit norm prevents rescaling the loadings to inflate variance.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 5–6; 8–9 · Najman, PCA and eigenvectors, pp. 5–7</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 5–6; 8–9.
+- Laurent Najman, PCA: Covariance vs Correlation — Relation with eigenvectors, physical PDF pages 5–7.
+:::
+
+## The first city component follows the long axis {#unsup-city-pca data-source="7 10" data-topic="U01" data-original-figure="pca-city-directions"}
+
+![Population and ad spending for 100 cities, with the first direction solid green and the second dashed blue.](../assets/slides/source/pca-city-directions.svg){height=351px fig-alt="Population and ad spending for 100 cities, with the first direction solid green and the second dashed blue."}
+
+Each score is the signed projection of a centered city onto a component direction. The second direction captures variation orthogonal to the first.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 7; 10</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 7; 10.
+- Original exhibit retained from Ch12_Unsupervised_Learning.pdf, physical PDF page 7. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## The covariance eigenvector gives the direction {#unsup-pca-eigen data-source="8-12" data-topic="U01" data-supplements="pca:2-10"}
+
+$$
+S=\frac{1}{n}X^\top X,\qquad
+\frac1n\|Xv\|^2=v^\top Sv.
+$$
+Under $v^\top v=1$, the stationary equation is $Sv=\lambda v$. The leading eigenvector attains the largest value, $\lambda_1$.
+
+If $X=U\operatorname{diag}(d_m)V^\top$, the directions $\phi_m$ are columns of $V$. The score vectors are $d_m u_m$, with variance $d_m^2/n$.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 8–12 · Najman, PCA and eigenvectors, pp. 2–10</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 8–12.
+- Laurent Najman, PCA: Covariance vs Correlation — Relation with eigenvectors, physical PDF pages 2–10.
+:::
+
+## Later scores are mutually uncorrelated {#unsup-pca-later data-source="11-12" data-topic="U01"}
+
+The second direction maximizes variance among unit directions whose scores are uncorrelated with $Z_1$.
+$$
+\operatorname{Cov}(Xv,X\phi_1)=v^\top S\phi_1=\lambda_1 v^\top\phi_1 .
+$$
+When $\lambda_1>0$, this condition is equivalent to orthogonality to $\phi_1$. Continue in the remaining perpendicular subspace.
+
+Centering leaves at most $\min(n-1,p)$ nonzero score variances. Reversing a loading vector reverses its scores and preserves the projection.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 11–12</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 12A. Resume at #unsup-arrests-data. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 11–12.
+:::
+
+## USArrests gives 50 scores per direction {#unsup-arrests-data data-source="13-16" data-topic="U02"}
+
+Each row represents one of the 50 states. Murder, Assault and Rape record arrests per 100,000 residents. UrbanPop is the percent living in urban areas.
+
+The original PCA centers and scales all four measurements to unit standard deviation. Each loading vector has four entries and each score vector has 50 entries.
+
+A biplot shows both the score coordinates of the states and the loading coordinates of the features.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 13–16</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 12B: Projection and covariance versus correlation.
+- Objectives: Read a biplot using the score and loading axes. Explain when standardization can change principal directions and reconstruction.
+- Discussion: Which matrix gives the loadings after we give every column unit variance?
+- Recall: [12A](../teaching-map.qmd#block-12a).
+
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 13–16.
+:::
+
+## Read scores and loadings on different axes {#unsup-arrests-biplot data-source="14-15" data-topic="U02" data-original-figure="pca-arrests-biplot"}
+
+![Original standardized USArrests biplot with state scores and four feature arrows.](../assets/slides/source/pca-arrests-biplot.svg){height=382px fig-alt="Original standardized USArrests biplot with state scores and four feature arrows."}
+
+Blue state names use the bottom and left axes. Orange loading arrows use the top and right axes. The Rape loading coordinates are approximately $(0.54,0.17)$.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 14–15</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 14–15.
+- Original exhibit retained from Ch12_Unsupervised_Learning.pdf, physical PDF page 14. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## The first two USArrests loading vectors {#unsup-arrests-loadings data-source="15-16" data-topic="U02"}
+
+| Feature | PC1 | PC2 |
+|---|---:|---:|
+| Murder | 0.5358995 | −0.4181809 |
+| Assault | 0.5831836 | −0.1879856 |
+| UrbanPop | 0.2781909 | 0.8728062 |
+| Rape | 0.5434321 | 0.1673186 |
+
+PC1 weights the three arrest variables positively. On PC2, UrbanPop has the largest absolute loading. Read these patterns in the standardized coordinates.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 15–16</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 15–16.
+:::
+
+## Projection gives a two-dimensional view {#unsup-plane-figure data-source="17-18" data-topic="U02" data-original-figure="pca-plane-projection"}
+
+![Original projection of three-dimensional points onto the first two principal directions and their two-dimensional scores.](../assets/slides/source/pca-plane-projection.svg){height=366px fig-alt="Original projection of three-dimensional points onto the first two principal directions and their two-dimensional scores."}
+
+On the left, the segments connect the points to their projections. On the right, the first two scores give coordinates within that plane.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 17–18</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 17–18.
+- Original exhibit retained from Ch12_Unsupervised_Learning.pdf, physical PDF page 17. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## PCA minimizes squared reconstruction error {#unsup-pca-reconstruct data-source="17-18 66" data-topic="U02"}
+
+For an orthonormal loading matrix $\Phi_M$, the projection of a centered observation is
+$$
+\widehat x_i=\Phi_M\Phi_M^\top x_i,\qquad
+\|x_i-\widehat x_i\|^2=\|x_i\|^2-\|\Phi_M^\top x_i\|^2 .
+$$
+The first $M$ components capture the most variance, so their subspace minimizes the average squared distance. In original units, restore the centering and any feature scaling.
+
+For $M=1$ the closest subspace is a line. For $M=2$ it is a plane through the centered origin.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 17–18; 66</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 17–18; 66.
+:::
+
+## Scaling chooses the covariance matrix to diagonalize {#unsup-pca-scaling data-source="8-9 19" data-topic="U02" data-supplements="pca:8-17"}
+
+With centered $X$, let $s_j^2=S_{jj}>0$, $D=\operatorname{diag}(s_1,\ldots,s_p)$, and $Z=XD^{-1}$.
+$$
+S=X^\top X/n,\qquad
+R=Z^\top Z/n=D^{-1}SD^{-1}.
+$$
+Covariance PCA keeps the units and their variance weights. Correlation PCA gives each column unit variance. Use the same variance denominator for $s_j^2$ and the matrix product.
+
+Covariance and correlation PCA coincide when the columns already have unit variance.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 8–9; 19 · Najman, PCA and eigenvectors, pp. 8–17</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 8–9; 19.
+- Laurent Najman, PCA: Covariance vs Correlation — Relation with eigenvectors, physical PDF pages 8–17.
+:::
+
+## When do both analyses share directions? {#unsup-pca-scale-question data-source="19" data-topic="U02" data-supplements="pca:15-28"}
+
+If all columns have the same positive variance $s^2$, then $R=S/s^2$. Scaling the entire matrix rescales eigenvalues and preserves eigenvectors.
+
+Feature-specific scaling can rotate the directions. Unequal variances alone do not guarantee a rotation. For instance, diagonal matrices share the coordinate axes and scaling can introduce ties.
+
+In the height-and-income example, income can dominate the raw covariance. Standardization gives both columns unit variance before combining them.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 19 · Najman, PCA and eigenvectors, pp. 15–28</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 19.
+- Laurent Najman, PCA: Covariance vs Correlation — Relation with eigenvectors, physical PDF pages 15–28.
+:::
+
+## Scaling changes the USArrests interpretation {#unsup-arrests-scaled data-source="19" data-topic="U02" data-original-figure="pca-arrests-scaling" data-supplements="pca:19-28"}
+
+![Original USArrests score and loading plots for standardized and unstandardized features.](../assets/slides/source/pca-arrests-scaling.svg){height=350px fig-alt="Original USArrests score and loading plots for standardized and unstandardized features."}
+
+The unscaled first direction follows Assault strongly. In the scaled fit, all three arrest rates contribute appreciably. Different units usually motivate scaling. With common units, choose whether raw variance should drive the analysis.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 19 · Najman, PCA and eigenvectors, pp. 19–28</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 12B. Resume at #unsup-pve. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 19.
+- Laurent Najman, PCA: Covariance vs Correlation — Relation with eigenvectors, physical PDF pages 19–28.
+- Original exhibit retained from Ch12_Unsupervised_Learning.pdf, physical PDF page 19. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Each component accounts for a share of variation {#unsup-pve data-source="20-21" data-topic="U03"}
+
+For centered nonconstant data, the variance of feature $j$ is $\sum_i x_{ij}^2/n$ and the variance of score $m$ is $\sum_i z_{im}^2/n$.
+$$
+\operatorname{PVE}_m=\frac{\sum_{i=1}^n z_{im}^2}
+{\sum_{j=1}^p\sum_{i=1}^n x_{ij}^2}
+=\frac{\lambda_m}{\sum_\ell\lambda_\ell}.
+$$
+The total variance is the sum of the component variances. The PVE values sum to one, and cumulative PVE adds the shares of the first $M$ components.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 20–21</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 12C: Variance explained and choosing dimension.
+- Objectives: Calculate marginal and cumulative explained variance. Choose dimension using an interpretation or a measurable validation objective.
+- Discussion: Why does training reconstruction error alone tend to favor the largest available rank?
+- Recall: [12A](../teaching-map.qmd#block-12a), [5C](../teaching-map.qmd#block-5c).
+
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 20–21.
+:::
+
+## A scree plot shows diminishing returns {#unsup-scree data-source="21-24" data-topic="U03" data-original-figure="pca-arrests-scree"}
+
+![Original per-component and cumulative proportions of variance explained for USArrests.](../assets/slides/source/pca-arrests-scree.svg){height=341px fig-alt="Original per-component and cumulative proportions of variance explained for USArrests."}
+
+Look for a bend where later components contribute relatively little. The first two components account for about 87% of variation in this standardized example.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 21–24</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 21–24.
+- Original exhibit retained from Ch12_Unsupervised_Learning.pdf, physical PDF page 21. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Choose a dimension for a stated task {#unsup-choose-m data-source="22-24" data-topic="U03"}
+
+For exploratory PCA, use a scree elbow, cumulative variance, and interpretability. Test accuracy requires an outcome to predict, and full-data reconstruction always improves as the rank grows.
+
+When PCA feeds a supervised model, choose $M$ by validation of the full pipeline. Fit centering, scaling, and PCA within each training fold.
+
+When the target is matrix completion, hold out observed entries and compare how well candidate ranks recover them.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 22–24</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 12C. Resume at #unsup-clustering-goal. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 22–24.
+:::
+
+## Clustering defines similarity before grouping {#unsup-clustering-goal data-source="25-28" data-topic="U04"}
+
+Decide what similar observations mean in the application. For market segmentation, features might include income, occupation, and distance from an urban area. Similarity depends on how those features are represented and weighted.
+
+PCA gives coordinates for each observation. Clustering groups observations. K-means starts with a chosen $K$. Agglomerative clustering builds a tree that can be cut at different heights.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 25–28</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 12D: K-means partitions and local solutions.
+- Objectives: Derive the equality between ordered-pair WCV and twice inertia. Explain why alternating updates can reach different solutions.
+- Discussion: Why can each K-means step lower inertia while different starts still finish at different values?
+- Recall: [12B](../teaching-map.qmd#block-12b), [8A](../teaching-map.qmd#block-8a).
+
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 25–28.
+:::
+
+## Different values of K give different partitions {#unsup-cluster-count data-source="29" data-topic="U04" data-original-figure="kmeans-cluster-count"}
+
+![Original K-means partitions of 150 simulated observations at K equal to 2, 3, and 4.](../assets/slides/source/kmeans-cluster-count.svg){height=343px fig-alt="Original K-means partitions of 150 simulated observations at K equal to 2, 3, and 4."}
+
+Each point receives one cluster. Colors are arbitrary identifiers assigned after fitting. Match groups by their memberships or centroids when comparing different runs.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 29</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 29.
+- Original exhibit retained from Ch12_Unsupervised_Learning.pdf, physical PDF page 29. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Minimize within-cluster variation {#unsup-kmeans-objective data-source="30-32" data-topic="U04"}
+
+A partition has $\bigcup_{k=1}^K C_k=\{1,\ldots,n\}$ and $C_k\cap C_\ell=\varnothing$ for $k\ne\ell$. Require every $C_k$ to contain at least one observation.
+
+Write $|C_k|$ for its size. In the original objective, the pair sum counts ordered pairs.
+$$
+\min_{\{C_1,\ldots,C_K\}}\sum_{k=1}^K
+\underbrace{\frac1{|C_k|}\sum_{\substack{i,i'\in C_k}}\sum_{j=1}^p
+(x_{ij}-x_{i'j})^2}_{\operatorname{WCV}(C_k)}.
+$$
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 30–32</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 30–32.
+:::
+
+## The pairwise sum equals twice the centroid loss {#unsup-kmeans-identity data-source="32-35" data-topic="U04"}
+
+Set $\bar x_k=|C_k|^{-1}\sum_{i\in C_k}x_i$. Subtract the mean from both vectors in each pair.
+$$
+\frac{1}{|C_k|}\sum_{i,i'\in C_k}\|x_i-x_{i'}\|^2
+=2\sum_{i\in C_k}\|x_i-\bar x_k\|^2.
+$$
+The cross term vanishes because the deviations sum to zero. For an arbitrary center $\mu$, the right-hand sum before doubling increases by $|C_k|\|\mu-\bar x_k\|^2$.
+
+The centroid sum is the usual software inertia. It selects the same partition.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 32–35</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 32–35.
+:::
+
+## Alternate centroid updates and assignments {#unsup-kmeans-algorithm data-source="33-35" data-topic="U04"}
+
+1. Begin with a random assignment into $K$ groups, ensuring each group has a point.
+2. Compute each group’s mean vector.
+3. Assign every row to its nearest centroid in Euclidean distance. Repeat until the assignments stabilize.
+
+For fixed groups the means minimize squared distance. With fixed means, the nearest-centroid assignment minimizes each row’s contribution. The objective is nonincreasing with consistent handling of ties and empty groups.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 33–35</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 33–35.
+:::
+
+## Follow the centroid updates {#unsup-kmeans-steps data-source="36-37" data-topic="U04" data-original-figure="kmeans-iterations"}
+
+![Six original panels showing random assignments, centroids and changes during ten iterations of K-means.](../assets/slides/source/kmeans-iterations.svg){height=385px fig-alt="Six original panels showing random assignments, centroids and changes during ten iterations of K-means."}
+
+Read left to right across each row. The starting centroids nearly overlap after random assignments. Reassigning to the nearest centroid moves the groups, and recomputing their means moves the centroids.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 36–37</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 36–37.
+- Original exhibit retained from Ch12_Unsupervised_Learning.pdf, physical PDF page 36. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Different starts can reach different local optima {#unsup-kmeans-starts data-source="38-39" data-topic="U04" data-original-figure="kmeans-starts"}
+
+![Six original K-means runs on the same data with their reported objective values.](../assets/slides/source/kmeans-starts.svg){height=379px fig-alt="Six original K-means runs on the same data with their reported objective values."}
+
+The lecture reports three distinct objective values, 320.9, 310.9 and 235.8. Four of the six runs reach 235.8. Compare multiple starts at the same K and keep the lowest objective found.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 38–39</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 38–39.
+- Original exhibit retained from Ch12_Unsupervised_Learning.pdf, physical PDF page 38. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Cluster count needs its own criterion {#unsup-kmeans-choice data-source="28-29 34-39 54" data-topic="U04"}
+
+Even a stable run can stop at a local solution. Multiple starts help search a fixed $K$.
+
+The best within-cluster sum of squares decreases as more clusters are allowed. An elbow, stability under perturbations, or the interpretability of a partition can guide the choice.
+
+Retain the features and units used to define distances when reporting a clustering.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 28–29; 34–39; 54</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 12D. Resume at #unsup-hierarchy-start. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 28–29; 34–39; 54.
+:::
+
+## Agglomeration builds a tree from the leaves {#unsup-hierarchy-start data-source="40-47" data-topic="U05"}
+
+1. Give each observation its own singleton cluster.
+2. Merge the closest two clusters according to the linkage rule.
+3. Update the dissimilarities involving the merged cluster.
+4. Repeat until all observations belong to one cluster.
+
+The dendrogram records the merge history. Choose the number of groups by cutting the tree after fitting.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 40–47</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 12E: Hierarchical clustering and choice of dissimilarity.
+- Objectives: Compute single, complete, average, and centroid linkage. Interpret a dendrogram cut and evaluate scale and feature choices.
+- Discussion: Why can a cut at one height give different groups under two linkage rules?
+- Recall: [12D](../teaching-map.qmd#block-12d), [12B](../teaching-map.qmd#block-12b).
+
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 40–47.
+:::
+
+## Trace the merges in the five-point example {#unsup-hierarchy-five data-source="41-45" data-topic="U05" data-original-figure="hierarchy-five-overlay"}
+
+![Original five observations with nested outlines around AC, DE, ABC, and the full group.](../assets/slides/source/hierarchy-five-overlay.svg){height=360px fig-alt="Original five observations with nested outlines around AC, DE, ABC, and the full group."}
+
+Starting with A, B, C, D and E alone, the source first joins A and C, then D and E. B joins AC. The final merge joins ABC with DE.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 41–45</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 41–45.
+- Original exhibit retained from Ch12_Unsupervised_Learning.pdf, physical PDF page 45. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Read merge distances on the vertical axis {#unsup-hierarchy-tree data-source="46-47" data-topic="U05" data-original-figure="hierarchy-five-tree"}
+
+![Original spatial nesting paired with a dendrogram whose leaves run D, E, B, A, C.](../assets/slides/source/hierarchy-five-tree.svg){height=343px fig-alt="Original spatial nesting paired with a dendrogram whose leaves run D, E, B, A, C."}
+
+The vertical axis shows the dissimilarity at which each pair of branches joins. Rotating a branch changes leaf order and preserves the merges and heights.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 46–47</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 46–47.
+- Original exhibit retained from Ch12_Unsupervised_Learning.pdf, physical PDF page 47. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Use the labels to interpret the fitted tree {#unsup-hierarchy-points data-source="48" data-topic="U05" data-original-figure="hierarchy-45-points"}
+
+![Original two-dimensional sample of 45 observations in three generating classes.](../assets/slides/source/hierarchy-45-points.svg){height=344px fig-alt="Original two-dimensional sample of 45 observations in three generating classes."}
+
+For fitting, use only the two coordinates. The original colors identify the hidden generating classes and let us compare them with the fitted groups afterward.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 48</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 48.
+- Original exhibit retained from Ch12_Unsupervised_Learning.pdf, physical PDF page 48. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Cut the same dendrogram at two heights {#unsup-hierarchy-cuts data-source="49-50" data-topic="U05" data-original-figure="hierarchy-cut-levels"}
+
+![Three original dendrogram panels for complete linkage, a cut at height 9, and a cut at height 5.](../assets/slides/source/hierarchy-cut-levels.svg){height=369px fig-alt="Three original dendrogram panels for complete linkage, a cut at height 9, and a cut at height 5."}
+
+With Euclidean distance and complete linkage, a cut at height 9 in the center panel yields two clusters. A cut at height 5 in the right panel yields three. Colors mark groups after the cut.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 49–50</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 49–50.
+- Original exhibit retained from Ch12_Unsupervised_Learning.pdf, physical PDF page 49. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Linkage measures distance between groups {#unsup-linkage-definitions data-source="51-52" data-topic="U05"}
+
+For two nonempty groups $A$ and $B$, let $d_{ij}=d(x_i,x_j)$ for each cross-group pair.
+$$
+\begin{aligned}
+d_{\rm complete}(A,B)&=\max_{i\in A,j\in B}d_{ij},\\
+d_{\rm single}(A,B)&=\min_{i\in A,j\in B}d_{ij},\\
+d_{\rm average}(A,B)&=\frac{1}{|A||B|}\sum_{i\in A,j\in B}d_{ij},\\
+d_{\rm centroid}(A,B)&=d(\bar x_A,\bar x_B).
+\end{aligned}
+$$
+The centroid is the vector of feature means in the group. Centroid linkage can give a lower height at a later merge.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 51–52</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 51–52.
+:::
+
+## Check how a centroid inversion occurs {#unsup-linkage-inversion data-source="51" data-topic="U05"}
+
+Take $A=(0,0)$, $B=(2,0)$ and $C=(1,1.8)$. Under Euclidean distance, $d(A,B)=2$ and both distances to $C$ are $\sqrt{4.24}\approx2.06$.
+
+Centroid linkage first joins $A$ and $B$ at height 2. Their centroid is $(1,0)$, at distance 1.8 from $C$. The next merge has a lower height.
+
+This is an inversion. It complicates interpreting the groups by a simple horizontal cut.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 51</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 51.
+:::
+
+## Correlate profiles across measurements {#unsup-profile-dissimilarity data-source="53" data-topic="U05" data-original-figure="clustering-profile-distance"}
+
+![Original three measurement profiles showing similar shape at different vertical levels.](../assets/slides/source/clustering-profile-distance.svg){height=342px fig-alt="Original three measurement profiles showing similar shape at different vertical levels."}
+
+Use $d(i,i^\prime)=1-\operatorname{cor}(x_i,x_{i^\prime})$ for nonconstant profiles. Correlate across the features of two rows. Similar profiles can lie far apart in Euclidean distance if their levels differ. In the figure, profiles 1 and 2 have similar shapes at very different levels.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 53</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 53.
+- Original exhibit retained from Ch12_Unsupervised_Learning.pdf, physical PDF page 53. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Scaling and linkage define the grouping question {#unsup-clustering-practice data-source="53-54 58" data-topic="U05"}
+
+Choose features with a reason for grouping on them. Standardizing feature columns balances scale. Centering or scaling individual observation profiles changes the question to one about shape.
+
+For hierarchical clustering, compare dissimilarity and linkage rules. For both methods, examine plausible group counts and the stability and meaning of the result.
+
+Use the clustering to explore variation or to construct features for a later predictive task.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 53–54; 58</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 53–54; 58.
+:::
+
+## Tumor profiles illustrate the role of feature choice {.compact #unsup-tumor-method data-source="55-56" data-topic="U05"}
+
+The original lecture describes measurements on about 8,000 genes for 88 patients, and clustering with average linkage and a correlation dissimilarity.
+
+The intrinsic-gene idea favors genes that vary little across repeat samples of the same tumor and vary across patients. The comparison uses samples taken around treatment.
+
+The published Norway/Stanford figure uses 122 tissue samples and 534 intrinsic genes. Of these, 500 correspond to distinct UniGene clusters. [Sørlie et al., 2003](https://www.pnas.org/doi/10.1073/pnas.0932692100)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 55–56</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 55–56.
+:::
+
+## Read the tumor dendrogram with the heatmap {#unsup-tumor-exhibit data-source="55-56" data-topic="U05" data-original-figure="clustering-tumor-heatmap"}
+
+![Original Norway and Stanford dendrogram and expression heatmap with enlarged gene blocks.](../assets/slides/source/clustering-tumor-heatmap.svg){height=386px fig-alt="Original Norway and Stanford dendrogram and expression heatmap with enlarged gene blocks."}
+
+Columns are tissue samples and rows are genes. The dendrogram groups sample profiles. The enlarged gene blocks show which expression patterns characterize the groups.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 55–56</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 55–56.
+- Original exhibit retained from Ch12_Unsupervised_Learning.pdf, physical PDF page 56. The RGB excerpt retains the original raster artwork.
+:::
+
+## Compare survival after identifying the groups {#unsup-tumor-survival data-source="57" data-topic="U05" data-original-figure="clustering-tumor-survival"}
+
+![Original Norway and Stanford Kaplan–Meier panel of overall survival across tumor groups, labeled p less than 0.01.](../assets/slides/source/clustering-tumor-survival.svg){height=354px fig-alt="Original Norway and Stanford Kaplan–Meier panel of overall survival across tumor groups, labeled p less than 0.01."}
+
+The original panel tracks overall survival for 72 patients in the Norway cohort. Expression measurements supplied the group structure. Survival was compared afterward. [Sørlie et al., Figure 5B](https://pmc.ncbi.nlm.nih.gov/articles/PMC166244/)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 57</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 57.
+- Original exhibit retained from Ch12_Unsupervised_Learning.pdf, physical PDF page 57. The RGB excerpt retains the original raster artwork.
+:::
+
+## Interpret an unsupervised result in context {#unsup-clustering-conclusion data-source="54 58" data-topic="U05"}
+
+Without outcome labels there is usually no single test accuracy or gold-standard partition. Explain the units, features, and objective behind a PCA display or clustering.
+
+Other approaches include self-organizing maps, independent component analysis, and spectral clustering. The original lecture points to Chapters 13 and 14 of *The Elements of Statistical Learning* for clustering and related methods.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 54; 58</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 12E. Resume at #unsup-missing-target. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 54; 58.
+:::
+
+## Missing entries can themselves be the target {#unsup-missing-target data-source="59-64" data-topic="U06"}
+
+An NA is an unobserved value. Some regression and GLM workflows need a complete feature matrix. Recommenders instead use the missing entries as the prediction targets.
+
+Column-mean imputation uses only the observed values in that column. A low-rank approach can borrow information from relationships across columns.
+
+The lecture assumes **missing at random**. Conditional on observed information, missingness is taken to be independent of the unseen value. Selective movie ratings can violate that assumption.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 59–64</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 12F: Low-rank completion and masked validation.
+- Objectives: Fit rank-M approximations with an observed-entry objective. Explain the iterative replacement step and select rank on masked entries.
+- Discussion: Which cells may influence the fit when some known values are deliberately masked for validation?
+- Recall: [12B](../teaching-map.qmd#block-12b), [12C](../teaching-map.qmd#block-12c), [5B](../teaching-map.qmd#block-5b).
+
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 59–64.
+:::
+
+## Recommend movies from a sparse rating table {#unsup-movie-ratings data-source="65" data-topic="U06" data-original-figure="completion-ratings"}
+
+![Original movie ratings table with customers in rows, movies in columns, and mostly blank entries.](../assets/slides/source/completion-ratings.svg){height=364px fig-alt="Original movie ratings table with customers in rows, movies in columns, and mostly blank entries."}
+
+Only a small fraction of customer–movie pairs have a rating. Predicting an unobserved rating allows a recommender to order titles a customer might like.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 65</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 65.
+- Original exhibit retained from Ch12_Unsupervised_Learning.pdf, physical PDF page 65. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## A complete matrix has a best rank-M approximation {#unsup-full-matrix data-source="17-18 66" data-topic="U06"}
+
+Use a score matrix $A\in\mathbb R^{n\times M}$ and a loading matrix $B\in\mathbb R^{p\times M}$.
+$$
+\min_{A,B}\sum_{i=1}^n\sum_{j=1}^p
+\left(x_{ij}-\sum_{m=1}^M a_{im}b_{jm}\right)^2
+=\min_{\operatorname{rank}(L)\le M}\|X-L\|_F^2.
+$$
+In centered coordinates, a solution uses $a_{im}=z_{im}$ and $b_{jm}=\phi_{jm}$. These are the scores and loadings of the first $M$ components. Add the column means back for reconstruction in the raw coordinates.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 17–18; 66</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 17–18; 66.
+:::
+
+## Fit the low-rank model on observed entries {#unsup-observed-loss data-source="67-69" data-topic="U06"}
+
+Let $\mathcal O$ be the set of row and column pairs with observed entries. The completion criterion is
+$$
+\min_{A,B}\ \sum_{(i,j)\in\mathcal O}
+\left(x_{ij}-\sum_{m=1}^{M}a_{im}b_{jm}\right)^2.
+$$
+Predict a missing cell with $\widehat x_{ij}=\sum_m\widehat a_{im}\widehat b_{jm}$. Under appropriate structure and coverage, the estimated subspace can approximate the PCA obtained from complete data. Factors can be rotated without changing their product.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 67–69</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 67–69.
+:::
+
+## Alternate a low-rank fit with filling the blanks {#unsup-completion-algorithm data-source="70" data-topic="U06"}
+
+1. Initialize a filled matrix $\widetilde X$ by inserting observed column means into its blank cells.
+2. Find the best rank-$M$ approximation to $\widetilde X$ in the working coordinates. Use a truncated SVD for the displayed squared-error objective.
+3. Replace only missing entries in $\widetilde X$ with their fitted values. Keep observed entries pinned.
+4. Monitor the squared error on $\mathcal O$. Stop when it no longer decreases appreciably, then return the filled missing entries.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 70</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 70.
+:::
+
+## Why the observed error is nonincreasing {#unsup-completion-descent data-source="67-70" data-topic="U06"}
+
+Let $L_t$ be the current low-rank approximation and form $\widetilde X_t$ using $X$ on $\mathcal O$ and $L_t$ everywhere else.
+$$
+\begin{aligned}
+\|P_{\mathcal O}(X-L_{t+1})\|_F^2
+&\le \|\widetilde X_t-L_{t+1}\|_F^2\\
+&\le \|\widetilde X_t-L_t\|_F^2\\
+&=\|P_{\mathcal O}(X-L_t)\|_F^2 .
+\end{aligned}
+$$
+Here $P_{\mathcal O}$ sets unobserved entries to zero. An improving objective alone gives no guarantee of the global minimum or accurate recovery.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 67–70</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 67–70.
+:::
+
+## USArrests holds out 20 known entries {#unsup-arrests-completion data-source="71-74" data-topic="U06" data-original-figure="completion-arrests"}
+
+![Original observed-versus-imputed USArrests plot, with state abbreviations, four feature colors, and the equality line.](../assets/slides/source/completion-arrests.svg){height=358px fig-alt="Original observed-versus-imputed USArrests plot, with state abbreviations, four feature colors, and the equality line."}
+
+The source chooses 20 of 50 states at random and hides one of four values in each chosen row. A rank-one fit gives correlation 0.63 between those original and imputed values. The diagonal marks exact recovery.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 71–74</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 71–74.
+- Original exhibit retained from Ch12_Unsupervised_Learning.pdf, physical PDF page 73. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Validate rank using intentionally hidden entries {#unsup-choose-rank data-source="74-76" data-topic="U06"}
+
+With four features, the source uses one component and hides at most one entry per state. Each affected row still has three observed features.
+
+Choose rank $M$ by temporarily hiding a subset of the known entries and comparing their predictions. Use masks that reflect the missingness you expect to face. Refit at the chosen rank when restoring the validation entries.
+
+The original lecture mentions the R package softImpute for large sparse rating matrices. It offers related regularized completion algorithms.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 12, PDF pp. 74–76</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 12F. Continue with the next chapter or review. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 12, Unsupervised Learning, physical PDF pages 74–76.
+:::
+

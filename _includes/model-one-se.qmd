@@ -1,0 +1,9 @@
+::: {.table-scroll tabindex="0" role="region" aria-label="Reference results"}
+
+| Search | Minimum-CV k | One-SE k | MSE threshold |
+| --- | --- | --- | --- |
+| best | 3 | 3 | 0.4395 |
+| forward | 6 | 4 | 0.4582 |
+| backward | 3 | 3 | 0.4395 |
+
+:::

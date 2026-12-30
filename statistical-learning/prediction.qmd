@@ -1,0 +1,167 @@
+---
+title: Prediction and regression functions
+---
+
+Work from a data-generating relationship to fitted alternatives and their assumptions.
+
+## Prediction and inference {#topic-s01}
+
+### Start with a relationship to explain {#advertising}
+
+![Original Advertising case: Sales against TV, Radio, and Newspaper spending, with separate fitted lines.](../assets/slides/source/learning-advertising.svg){fig-alt="Original Advertising case: Sales against TV, Radio, and Newspaper spending, with separate fitted lines."}
+
+[Open the retained figure at full size](../assets/slides/source/learning-advertising.svg)
+
+Original teaching deck, physical PDF pages 1.
+
+### Separate signal from unexplained variation {#statistical-model}
+
+Write $X=(X_1,\ldots,X_p)$ and
+
+$$Y=f(X)+\varepsilon,\qquad E(\varepsilon\mid X)=0.$$
+
+**Prediction:** estimate a response at a new feature vector.
+
+**Inference:** understand which predictors matter and how they relate to the response. The original income example contrasts education and seniority with marital status. Predictive association alone does not establish causation.
+
+Original teaching deck, physical PDF pages 2-3.
+
+## The regression function and irreducible error {#topic-s02}
+
+### Average responses at a fixed input {#conditional-mean}
+
+![Original regression-function illustration, with the target at X = 4.](../assets/slides/source/learning-conditional-mean.svg){fig-alt="Original regression-function illustration, with the target at X = 4."}
+
+[Open the retained figure at full size](../assets/slides/source/learning-conditional-mean.svg)
+
+Original teaching deck, physical PDF pages 4.
+
+### Squared error selects a conditional mean {#regression-function}
+
+The ideal squared-error predictor is
+
+$$f(x)=E(Y\mid X=x).$$
+
+For any number $g(x)$, conditional on $X=x$,
+
+$$E[(Y-g(x))^2\mid x]=\operatorname{Var}(Y\mid x)+(f(x)-g(x))^2.$$
+
+The second term is minimized at $g(x)=f(x)$. The first is irreducible for these features. Under constant noise variance it is $\sigma^2$; more generally it may depend on $x$.
+
+Original teaching deck, physical PDF pages 5-8.
+
+## Neighborhoods and dimensionality {#topic-s03}
+
+### Approximate conditioning with nearby cases {#neighborhood-mean}
+
+Exact repetitions of $x$ may be rare. Estimate the conditional mean using a neighborhood $\mathcal N(x)$:
+
+$$\hat f(x)=\operatorname{Ave}\{y_i:x_i\in\mathcal N(x)\}.$$
+
+A small neighborhood is local but noisy; a large one averages more observations but may smooth away structure. Distance and feature scale define what “nearby” means.
+
+Original teaching deck, physical PDF pages 9-11.
+
+### The neighborhood supplies a local average {#neighborhood-figure}
+
+![Original one-dimensional neighborhood and fitted local mean near X = 4.](../assets/slides/source/learning-neighborhood.svg){fig-alt="Original one-dimensional neighborhood and fitted local mean near X = 4."}
+
+[Open the retained figure at full size](../assets/slides/source/learning-neighborhood.svg)
+
+Original teaching deck, physical PDF pages 9.
+
+### Local neighborhoods become sparse {#dimensionality}
+
+![Original dimensionality illustration: capturing a fixed fraction of observations requires a larger neighborhood as dimension grows.](../assets/slides/source/learning-dimensionality.svg){fig-alt="Original dimensionality illustration: capturing a fixed fraction of observations requires a larger neighborhood as dimension grows."}
+
+[Open the retained figure at full size](../assets/slides/source/learning-dimensionality.svg)
+
+Original teaching deck, physical PDF pages 10-12.
+
+### Dimension changes the amount of local evidence {#curse-explanation}
+
+In a uniformly populated unit hypercube, an axis-aligned neighborhood of side $\ell$ covers a fraction $\ell^p$. A target fraction $v$ needs side $v^{1/p}$.
+
+As $p$ grows, that side approaches 1: “local” can cover most of a coordinate range. The original low-dimensional rule of thumb ($p\leq4$) is context, not a mathematical cutoff. Structure, sample size, and metric all matter.
+
+Original teaching deck, physical PDF pages 10-12.
+
+## Parametric and flexible fits {#topic-s04}
+
+### A parametric family trades shape for estimation {#parametric-linear}
+
+The linear family is
+
+$$f_L(x)=\beta_0+\beta_1x_1+\cdots+\beta_px_p.$$
+
+Estimate $p+1$ coefficients rather than an unrestricted function. This can reduce estimation variance while introducing approximation bias. Transformed features can expand the family; linearity here concerns the coefficients.
+
+Original teaching deck, physical PDF pages 13-14.
+
+### A line summarizes the sample globally {#linear-fit}
+
+![Original fitted straight line compared with the same observed response pattern.](../assets/slides/source/learning-linear-fit.svg){fig-alt="Original fitted straight line compared with the same observed response pattern."}
+
+[Open the retained figure at full size](../assets/slides/source/learning-linear-fit.svg)
+
+Original teaching deck, physical PDF pages 14.
+
+### A quadratic allows systematic curvature {#quadratic-fit}
+
+![Original quadratic alternative. Extra flexibility can reduce approximation error and increase estimation variability.](../assets/slides/source/learning-quadratic-fit.svg){fig-alt="Original quadratic alternative. Extra flexibility can reduce approximation error and increase estimation variability."}
+
+[Open the retained figure at full size](../assets/slides/source/learning-quadratic-fit.svg)
+
+Original teaching deck, physical PDF pages 14.
+
+### A simulated truth provides a reference {#income-truth}
+
+![Original simulated income surface over education and seniority; the red observations vary around the truth.](../assets/slides/source/learning-income-truth.svg){fig-alt="Original simulated income surface over education and seniority; the red observations vary around the truth."}
+
+[Open the retained figure at full size](../assets/slides/source/learning-income-truth.svg)
+
+Original teaching deck, physical PDF pages 15.
+
+### A plane cannot reproduce every surface {#income-linear}
+
+![Original linear-regression fit to the simulated income observations.](../assets/slides/source/learning-income-linear.svg){fig-alt="Original linear-regression fit to the simulated income observations."}
+
+[Open the retained figure at full size](../assets/slides/source/learning-income-linear.svg)
+
+Original teaching deck, physical PDF pages 16.
+
+### A smooth flexible surface can capture curvature {#income-smooth}
+
+![Original thin-plate-spline fit to the simulated income observations.](../assets/slides/source/learning-income-smooth.svg){fig-alt="Original thin-plate-spline fit to the simulated income observations."}
+
+[Open the retained figure at full size](../assets/slides/source/learning-income-smooth.svg)
+
+Original teaching deck, physical PDF pages 17.
+
+### Interpolation can also capture sample noise {#income-interpolating}
+
+![Original highly flexible interpolating spline, retained as a comparison with the smoother fit.](../assets/slides/source/learning-income-interpolating.svg){fig-alt="Original highly flexible interpolating spline, retained as a comparison with the smoother fit."}
+
+[Open the retained figure at full size](../assets/slides/source/learning-income-interpolating.svg)
+
+Original teaching deck, physical PDF pages 18.
+
+## Accuracy and interpretability {#topic-s05}
+
+### Choose flexibility for the question and data {#flexibility-choices}
+
+More flexibility can approximate more relationships, but fitting a finite sample may become less stable.
+
+Interpretation may also change: a few slopes, a local rule, and a complex ensemble offer different kinds of explanation. Parsimony favors a simpler adequate account, assessed against the task and evidence rather than parameter count alone.
+
+Original teaching deck, physical PDF pages 19-21.
+
+### Compare the original method landscape {#interpretability}
+
+![Original flexibility–interpretability map: subset selection, lasso, least squares, GAMs, trees, bagging/boosting, and SVMs.](../assets/slides/source/learning-interpretability.svg){fig-alt="Original flexibility–interpretability map: subset selection, lasso, least squares, GAMs, trees, bagging/boosting, and SVMs."}
+
+[Open the retained figure at full size](../assets/slides/source/learning-interpretability.svg)
+
+Original teaching deck, physical PDF pages 22.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter2.qmd)

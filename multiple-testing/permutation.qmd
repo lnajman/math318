@@ -1,0 +1,82 @@
+---
+title: Permutation nulls and multiple testing
+---
+
+Use a sampling or randomization design to justify a reference distribution. Compare parametric and shuffled tail areas with the family in view.
+
+## Two-sample permutation inference and gene-expression examples {#topic-h05}
+
+### Choose a null distribution for the statistic {#testing-null-reference}
+
+The reference distribution specifies how $T$ would vary under $H_0$. The original two-sample test compares $H_0:\mathbb E X=\mathbb E Y$ with a two-sided alternative and uses
+$$
+T=\frac{\bar X-\bar Y}{s_p\sqrt{1/n_X+1/n_Y}} .
+$$
+A parametric reference uses distribution and variance assumptions. A permutation reference uses a valid relabeling scheme. Both require a justification for the stated null.
+
+Original teaching deck, physical PDF pages 102-107.
+
+### Permute group labels with fixed group sizes {#testing-permute-pool}
+
+1. Compute the observed statistic $T_{\mathrm{obs}}$.
+2. Pool the rows, randomly assign $n_X$ of them to group X, and place the rest in group Y.
+3. Recompute the same statistic, including its standard error. Repeat $B$ times. The original lecture suggests $B=1{,}000$.
+4. Compare $|T_{\mathrm{obs}}|$ with the shuffled absolute statistics.
+
+Use the randomization design or an exchangeable common-distribution null. Equality of means alone can hold even when the groups have different distributions.
+
+Original teaching deck, physical PDF pages 104-114.
+
+### Count ties in the permutation tail {#testing-permute-pvalue}
+
+Let $b_{\ge}=\sum_{b=1}^{B}1\{|T_b^*|\ge |T_{\mathrm{obs}}|\}$. The source reports the shuffled tail fraction $b_{\ge}/B$.
+
+For Monte Carlo inference based on $B$ random valid relabelings, retain the observed arrangement in the comparison and use
+$$
+\widehat p=\frac{1+b_{\ge}}{B+1}.
+$$
+If enumerating the entire set of distinct equally likely assignments, use the exact fraction of that set including the observed arrangement. The two conventions have different denominators.
+
+Original teaching deck, physical PDF pages 108-114.
+
+### Gene 11 gives similar p-values in both references {#testing-gene-eleven}
+
+![Original gene 11 histogram and reference curve with observed t statistic marked at minus 2.0936.](../assets/slides/source/testing-gene-11.svg){fig-alt="Original gene 11 histogram and reference curve with observed t statistic marked at minus 2.0936."}
+
+The lecture reports a theoretical p-value of 0.041 and a resampling p-value of 0.042. The original histogram and reference curve have similar shapes in this example.
+
+[Open the retained figure at full size](../assets/slides/source/testing-gene-11.svg)
+
+Original teaching deck, physical PDF pages 115.
+
+### Gene 877 shows how the reference can matter {#testing-gene-eight}
+
+![Original gene 877 histogram and reference curve with observed t statistic marked at minus 0.5696.](../assets/slides/source/testing-gene-877.svg){fig-alt="Original gene 877 histogram and reference curve with observed t statistic marked at minus 0.5696."}
+
+The lecture reports a theoretical p-value of 0.571 and a resampling p-value of 0.673. These are both far above 0.05. The reference distribution changes the tail area even when the decision at that threshold agrees.
+
+[Open the retained figure at full size](../assets/slides/source/testing-gene-877.svg)
+
+Original teaching deck, physical PDF pages 116.
+
+### Repeat a selection pipeline under its null {#testing-selection-link}
+
+The source extends the idea of generating a null distribution to other statistics and to multiple testing. A valid resampled p-value can enter a multiple-testing procedure whose conditions hold for the family.
+
+The pre-validation question about gene selection illustrates a different target. If labels drive feature selection and model fitting, a global-null permutation needs to repeat those steps inside each shuffle.
+
+Shuffling labels globally breaks the relationship with clinical predictors too. Testing conditional added value requires a calibration that preserves the relationships allowed under that null.
+
+Original teaching deck, physical PDF pages 117-120.
+
+### Specify the family and the error target {#testing-wrap}
+
+State which hypotheses form the family and what null each p-value tests.
+
+Choose the error rate according to the decision. Holm controls the chance of any false rejection. BH controls the expected false share under its assumptions.
+
+Check that the reference distribution, possible selection steps, and dependence assumptions support the reported error guarantee.
+
+Original teaching deck, physical PDF pages 117-120.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter13.qmd)

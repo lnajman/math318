@@ -1,0 +1,300 @@
+{
+  "chapter": 13,
+  "title": "Multiple Hypothesis Testing",
+  "prefix": "H",
+  "pages": 120,
+  "source_file": "Ch13_Multiple_Testing.pdf",
+  "slug": "multiple-testing",
+  "introduction": "This supplementary chapter uses the original coin, fund manager, and gene-expression examples to move from one hypothesis test to a family. Compare Bonferroni, Holm, and Benjamini–Hochberg, then construct a permutation reference for a two-sample statistic.",
+  "objectives": [
+    "Distinguish a marginal Type I error rate from a family-wise error rate.",
+    "Apply Bonferroni, Holm, and Benjamini–Hochberg and state the target of each rule.",
+    "Distinguish a realized false discovery proportion from its expectation.",
+    "Choose a valid relabeling scheme and compute exact and Monte Carlo p-values."
+  ],
+  "topics": [
+    "Single hypothesis tests and error types",
+    "Multiplicity, family-wise error, and Bonferroni",
+    "Holm step-down testing and structured families",
+    "False discovery rate and Benjamini–Hochberg",
+    "Two-sample permutation inference and gene-expression examples"
+  ],
+  "reading_pages": [
+    {
+      "file": "familywise",
+      "title": "Testing, family-wise error, and Holm",
+      "topics": [
+        1,
+        2,
+        3
+      ],
+      "introduction": "Start with the single-test decision table. Then calculate how false positives accumulate and apply two procedures for family-wise error."
+    },
+    {
+      "file": "discovery",
+      "title": "False discovery rate and step-up testing",
+      "topics": [
+        4
+      ],
+      "introduction": "Move from controlling the occurrence of any false discovery to controlling the expected share among rejections."
+    },
+    {
+      "file": "permutation",
+      "title": "Permutation nulls and multiple testing",
+      "topics": [
+        5
+      ],
+      "introduction": "Use a sampling or randomization design to justify a reference distribution. Compare parametric and shuffled tail areas with the family in view."
+    }
+  ],
+  "lab_link": "labs.qmd#activity-m",
+  "slides": [
+    {
+      "title": "From one null hypothesis to a family",
+      "id": "testing-route",
+      "topic": 1,
+      "pages": "1-11",
+      "body": "A single hypothesis asks whether two groups have the same expected blood pressure, or whether a regression coefficient is zero. Use a null $H_0$ and an alternative $H_a$.\n\nIn a family $H_{01},\\ldots,H_{0m}$, each hypothesis may test a separate group difference. A small per-test error rate can still yield several false rejections across the family.\n\nDefine the hypotheses, construct the statistics, compute the p-values, and choose a decision rule suited to the family."
+    },
+    {
+      "title": "Standardize the observed difference",
+      "id": "testing-two-means",
+      "topic": 1,
+      "pages": "10-14",
+      "body": "For the blood-pressure comparison, use $H_0:\\mu_t=\\mu_c$ and $H_a:\\mu_t\\ne\\mu_c$. The original pooled statistic is\n$$\nT=\\frac{\\bar X_t-\\bar X_c}{s_p\\sqrt{1/n_t+1/n_c}},\n\\qquad\ns_p^2=\\frac{(n_t-1)s_t^2+(n_c-1)s_c^2}{n_t+n_c-2}.\n$$\nUnder independent normal samples with a common variance, the null reference is $t_{n_t+n_c-2}$. With large degrees of freedom, a standard normal reference can approximate it."
+    },
+    {
+      "title": "Read a two-sided probability under the null",
+      "id": "testing-pvalue-tail",
+      "topic": 1,
+      "pages": "15-23",
+      "body": "![Original standard normal curve with the observed value 2.33 marked.](../assets/slides/source/testing-normal-reference.svg){height=335px fig-alt=\"Original standard normal curve with the observed value 2.33 marked.\"}\n\nFor the lecture’s normal approximation, compare $|T|$ to $2.33$. Adding both tail areas gives $2[1-\\Phi(2.33)]\\approx0.020$. The blue line marks the positive cutoff.",
+      "original_figure": "testing-normal-reference"
+    },
+    {
+      "title": "Decisions and errors for one test",
+      "id": "testing-single-errors",
+      "topic": 1,
+      "pages": "20-31",
+      "body": "| Decision | Null holds | Alternative holds |\n|---|---|---|\n| Reject $H_0$ | Type I error | Correct rejection |\n| Do not reject $H_0$ | Correct decision | Type II error |\n\nA valid null p-value satisfies $\\Pr(P\\le a)\\le a$. Choosing a cutoff $\\alpha$ therefore bounds the Type I error probability by $\\alpha$.\n\nAt a specified alternative, power is the probability of rejection and equals one minus the Type II error probability. The p-value measures tail extremeness under the null."
+    },
+    {
+      "title": "Many fair coins produce extreme sequences",
+      "id": "testing-fair-coins",
+      "topic": 2,
+      "pages": "32-40",
+      "body": "Flip each of 1,024 fair coins ten times. For one coin,\n$$\n\\Pr(0\\ \\text{heads})=2^{-10},\\qquad\n\\Pr(0\\ \\text{or}\\ 10\\ \\text{heads})=2\\cdot 2^{-10}.\n$$\nExpect one all-tail sequence across the experiment. Such a sequence has a two-sided p-value of approximately 0.00195 when considered as one test.\n\nIf the coins are independent, the chance of finding at least one all-tail sequence is $1-(1-2^{-10})^{1024}\\approx0.632$."
+    },
+    {
+      "title": "Count expected false rejections",
+      "id": "testing-expected-v",
+      "topic": 2,
+      "pages": "41-45",
+      "body": "Test $m=10{,}000$ true nulls using $p\\le0.01$. With exactly uniform null p-values the expected number of false rejections is $0.01m=100$. Linearity of expectation gives this result even when tests are dependent.\n\nA single low p-value can occur in a large search. The original lecture illustrates the selection problem with [xkcd’s jelly-bean example](https://xkcd.com/882/)."
+    },
+    {
+      "title": "The family-wise error rate counts any false rejection",
+      "id": "testing-fwer-definition",
+      "topic": 2,
+      "pages": "46-49",
+      "body": "| Decision | True nulls | False nulls | Total |\n|---|---:|---:|---:|\n| Reject | $V$ | $S$ | $R$ |\n| Do not reject | $U$ | $W$ | $m-R$ |\n| Total | $m_0$ | $m-m_0$ | $m$ |\n\n$V$ counts false rejections. The family-wise error rate is $\\Pr(V\\ge1)$, the probability that at least one false rejection occurs in a run of the procedure."
+    },
+    {
+      "title": "Independent tests multiply the chance of no errors",
+      "id": "testing-fwer-growth",
+      "topic": 2,
+      "pages": "48-50",
+      "body": "![Original curves of family-wise error versus number of independent true-null tests at three cutoffs.](../assets/slides/source/testing-familywise-growth.svg){height=352px fig-alt=\"Original curves of family-wise error versus number of independent true-null tests at three cutoffs.\"}\n\nIf all $m$ nulls are true and tests are independent, each has rejection probability $\\alpha$. Then $\\Pr(V\\ge1)=1-(1-\\alpha)^m$. At $\\alpha=0.05$ and $m=20$, this is about 0.642.",
+      "original_figure": "testing-familywise-growth"
+    },
+    {
+      "title": "Bonferroni divides the family error budget",
+      "id": "testing-bonferroni",
+      "topic": 2,
+      "pages": "51-52",
+      "body": "For each hypothesis, let $A_j$ be the event of a false rejection. Reject $H_{0j}$ when $p_j\\le\\alpha/m$. The union bound gives\n$$\n\\Pr(V\\ge1)=\\Pr\\!\\left(\\bigcup_{j=1}^{m}A_j\\right)\n\\le\\sum_{j=1}^m\\Pr(A_j)\n\\le m_0\\frac{\\alpha}{m}\\le\\alpha .\n$$\nA false null contributes zero to this sum. The bound accommodates dependence and any configuration of the true nulls, provided their marginal p-values are valid."
+    },
+    {
+      "title": "Five managers give one family of tests",
+      "id": "testing-fund-table",
+      "topic": 3,
+      "pages": "53-58 65-67 97-101",
+      "body": "Each $H_{0j}$ says the manager’s expected excess return equals zero. Values are as reported in the source.\n\n| Manager | Mean | $s$ | $t$ statistic | p-value |\n|---|---:|---:|---:|---:|\n| One | 3.0 | 7.4 | 2.86 | 0.006 |\n| Two | −0.1 | 6.9 | −0.10 | 0.918 |\n| Three | 2.8 | 7.5 | 2.62 | 0.012 |\n| Four | 0.5 | 6.7 | 0.53 | 0.601 |\n| Five | 0.3 | 6.8 | 0.31 | 0.756 |\n\nAt 0.05 per test, reject for One and Three. Bonferroni uses $0.05/5=0.01$ and rejects only for One.",
+      "classes": ".compact"
+    },
+    {
+      "title": "Holm stops at the first failed comparison",
+      "id": "testing-holm-rule",
+      "topic": 3,
+      "pages": "59-64",
+      "body": "Order $p_{(1)}\\le\\cdots\\le p_{(m)}$ and keep the original labels. Starting at rank 1, compare each p-value with $\\alpha/(m+1-j)$.\n\n$$\nL=\\min\\!\\left\\{j:p_{(j)}>\\frac{\\alpha}{m+1-j}\\right\\}.\n$$\n\nReject ranks strictly before $L$. If every comparison passes, set $L=m+1$ and reject all. Holm controls FWER at $\\alpha$ under arbitrary dependence among valid p-values."
+    },
+    {
+      "title": "Why Holm bounds the first false rejection",
+      "id": "testing-holm-proof",
+      "topic": 3,
+      "pages": "59-64 70",
+      "body": "If Holm rejects a true null, consider the first true null in the ordered list. Its rank $j$ leaves at least $m_0$ hypotheses, so $m+1-j\\ge m_0$.\n\nIts p-value must be at most $\\alpha/(m+1-j)\\le\\alpha/m_0$. By the union bound, the chance that any of the $m_0$ true-null p-values meets that tighter cutoff is at most $\\alpha$.\n\nAll p-values satisfying the Bonferroni cutoff pass the initial Holm thresholds. Holm can continue to reject additional hypotheses."
+    },
+    {
+      "title": "The fund example passes two Holm steps",
+      "id": "testing-holm-fund",
+      "topic": 3,
+      "pages": "65-67",
+      "body": "| Rank | Manager | Reported p-value | Holm cutoff |\n|---:|---|---:|---:|\n| 1 | One | 0.006 | 0.0100 |\n| 2 | Three | 0.012 | 0.0125 |\n| 3 | Four | 0.601 | 0.0167 |\n| 4 | Five | 0.756 | 0.0250 |\n| 5 | Two | 0.918 | 0.0500 |\n\nThe first failure occurs at rank 3. Reject for One and Three and stop before testing the remaining ranks against their thresholds.",
+      "classes": ".compact"
+    },
+    {
+      "title": "Holm can add a rejection at the same error target",
+      "id": "testing-holm-one",
+      "topic": 3,
+      "pages": "68",
+      "body": "![Original ordered p-values with fixed Bonferroni cutoff, increasing Holm cutoffs, and one red point.](../assets/slides/source/testing-holm-one-extra.svg){height=308px fig-alt=\"Original ordered p-values with fixed Bonferroni cutoff, increasing Holm cutoffs, and one red point.\"}\n\nThe red point passes its Holm cutoff after the earlier ranks pass. It lies above the Bonferroni threshold. Both procedures target a family-wise error rate of 0.05.",
+      "original_figure": "testing-holm-one-extra"
+    },
+    {
+      "title": "The second example adds five Holm rejections",
+      "id": "testing-holm-five",
+      "topic": 3,
+      "pages": "69-70",
+      "body": "![Original comparison in which five red ordered p-values pass Holm after the preceding ranks pass.](../assets/slides/source/testing-holm-five-extra.svg){height=308px fig-alt=\"Original comparison in which five red ordered p-values pass Holm after the preceding ranks pass.\"}\n\nInspect the ordered points up to the first failed Holm comparison. Here the rank-dependent cutoffs let Holm reject five hypotheses beyond those rejected by Bonferroni.",
+      "original_figure": "testing-holm-five-extra"
+    },
+    {
+      "title": "Use specialized procedures for structured families",
+      "id": "testing-structured-families",
+      "topic": 3,
+      "pages": "71-74",
+      "body": "Tukey’s method compares all pairs of means under the relevant group model. Scheffé’s method controls simultaneous error across all linear contrasts of the means, such as\n$$\nH_0:\\quad \\frac{\\mu_1+\\mu_3}{2}=\\frac{\\mu_2+\\mu_4+\\mu_5}{3}.\n$$\nTheir guarantees use model assumptions. Bonferroni and Holm can be used with a general family of valid marginal p-values."
+    },
+    {
+      "title": "The false discovery rate averages a proportion",
+      "id": "testing-fdr-definition",
+      "topic": 4,
+      "pages": "75-85",
+      "body": "If $R$ is the number of rejections and $V$ are false rejections, define\n$$\n\\mathrm{FDP}=\\frac{V}{\\max(R,1)},\\qquad\n\\mathrm{FDR}=\\mathbb E[\\mathrm{FDP}].\n$$\nA run with no rejections has FDP zero. For the original example of screening 20,000 candidates for follow-up, this target permits some false discoveries while bounding their expected share.\n\nSince $\\mathrm{FDP}\\le 1\\{V\\ge1\\}$, FDR is at most FWER for a given decision rule. Under the global null the two are equal."
+    },
+    {
+      "title": "Benjamini–Hochberg uses the last passing rank",
+      "id": "testing-bh-rule",
+      "topic": 4,
+      "pages": "86-92",
+      "body": "Order the $m$ p-values and specify the target FDR $q$. Find\n$$\nk=\\max\\{j:p_{(j)}\\le qj/m\\}.\n$$\nReject every hypothesis at ranks 1 through $k$. Reject none if the set is empty.\n\nThe procedure is step-up. An early point above its own line can be rejected if a later rank meets its cutoff."
+    },
+    {
+      "title": "The BH guarantee depends on the null p-values",
+      "id": "testing-bh-conditions",
+      "topic": 4,
+      "pages": "86-92",
+      "body": "With valid p-values under independence, BH controls FDR at most $q\\,m_0/m$. The bound also holds under positive regression dependence on the true nulls.\n\nUnder arbitrary dependence, the Benjamini–Yekutieli adjustment divides the BH level by $\\sum_{j=1}^m 1/j$. Marginal validity and the joint dependence structure are separate requirements.\n\n[Benjamini and Yekutieli, 2001](https://doi.org/10.1214/aos/1013699998)",
+      "classes": ".compact"
+    },
+    {
+      "title": "Compare the original 2,000 ordered p-values",
+      "id": "testing-bh-figure",
+      "topic": 4,
+      "pages": "93-96",
+      "body": "![Original 2,000 ordered p-values on log axes with green Bonferroni and orange BH boundaries and blue BH rejections.](../assets/slides/source/testing-bh-bonferroni.svg){height=385px fig-alt=\"Original 2,000 ordered p-values on log axes with green Bonferroni and orange BH boundaries and blue BH rejections.\"}\n\nAt target 0.1, the green Bonferroni line is $0.1/2000$. No points cross it. The BH procedure uses the increasing orange cutoffs and includes the points shown in blue.",
+      "original_figure": "testing-bh-bonferroni"
+    },
+    {
+      "title": "The same five p-values yield different decisions",
+      "id": "testing-fund-decisions",
+      "topic": 4,
+      "pages": "97-101",
+      "body": "At 0.05, the two smallest p-values are 0.006 and 0.012. The BH cutoffs at those ranks are 0.010 and 0.020. The remaining p-values exceed their BH cutoffs.\n\n| Rule | Error target | Rejected managers |\n|---|---|---|\n| Bonferroni | FWER at most 0.05 | One |\n| Holm | FWER at most 0.05 | One and Three |\n| Benjamini–Hochberg | FDR at most 0.05 under its conditions | One and Three |\n\nThe last two decisions agree in this sample and promise different error rates across repetitions.",
+      "classes": ".compact"
+    },
+    {
+      "title": "Choose a null distribution for the statistic",
+      "id": "testing-null-reference",
+      "topic": 5,
+      "pages": "102-107",
+      "body": "The reference distribution specifies how $T$ would vary under $H_0$. The original two-sample test compares $H_0:\\mathbb E X=\\mathbb E Y$ with a two-sided alternative and uses\n$$\nT=\\frac{\\bar X-\\bar Y}{s_p\\sqrt{1/n_X+1/n_Y}} .\n$$\nA parametric reference uses distribution and variance assumptions. A permutation reference uses a valid relabeling scheme. Both require a justification for the stated null."
+    },
+    {
+      "title": "Permute group labels with fixed group sizes",
+      "id": "testing-permute-pool",
+      "topic": 5,
+      "pages": "104-114",
+      "body": "1. Compute the observed statistic $T_{\\mathrm{obs}}$.\n2. Pool the rows, randomly assign $n_X$ of them to group X, and place the rest in group Y.\n3. Recompute the same statistic, including its standard error. Repeat $B$ times. The original lecture suggests $B=1{,}000$.\n4. Compare $|T_{\\mathrm{obs}}|$ with the shuffled absolute statistics.\n\nUse the randomization design or an exchangeable common-distribution null. Equality of means alone can hold even when the groups have different distributions."
+    },
+    {
+      "title": "Count ties in the permutation tail",
+      "id": "testing-permute-pvalue",
+      "topic": 5,
+      "pages": "108-114",
+      "body": "Let $b_{\\ge}=\\sum_{b=1}^{B}1\\{|T_b^*|\\ge |T_{\\mathrm{obs}}|\\}$. The source reports the shuffled tail fraction $b_{\\ge}/B$.\n\nFor Monte Carlo inference based on $B$ random valid relabelings, retain the observed arrangement in the comparison and use\n$$\n\\widehat p=\\frac{1+b_{\\ge}}{B+1}.\n$$\nIf enumerating the entire set of distinct equally likely assignments, use the exact fraction of that set including the observed arrangement. The two conventions have different denominators."
+    },
+    {
+      "title": "Gene 11 gives similar p-values in both references",
+      "id": "testing-gene-eleven",
+      "topic": 5,
+      "pages": "115",
+      "body": "![Original gene 11 histogram and reference curve with observed t statistic marked at minus 2.0936.](../assets/slides/source/testing-gene-11.svg){height=323px fig-alt=\"Original gene 11 histogram and reference curve with observed t statistic marked at minus 2.0936.\"}\n\nThe lecture reports a theoretical p-value of 0.041 and a resampling p-value of 0.042. The original histogram and reference curve have similar shapes in this example.",
+      "original_figure": "testing-gene-11"
+    },
+    {
+      "title": "Gene 877 shows how the reference can matter",
+      "id": "testing-gene-eight",
+      "topic": 5,
+      "pages": "116",
+      "body": "![Original gene 877 histogram and reference curve with observed t statistic marked at minus 0.5696.](../assets/slides/source/testing-gene-877.svg){height=323px fig-alt=\"Original gene 877 histogram and reference curve with observed t statistic marked at minus 0.5696.\"}\n\nThe lecture reports a theoretical p-value of 0.571 and a resampling p-value of 0.673. These are both far above 0.05. The reference distribution changes the tail area even when the decision at that threshold agrees.",
+      "original_figure": "testing-gene-877"
+    },
+    {
+      "title": "Repeat a selection pipeline under its null",
+      "id": "testing-selection-link",
+      "topic": 5,
+      "pages": "117-120",
+      "body": "The source extends the idea of generating a null distribution to other statistics and to multiple testing. A valid resampled p-value can enter a multiple-testing procedure whose conditions hold for the family.\n\nThe pre-validation question about gene selection illustrates a different target. If labels drive feature selection and model fitting, a global-null permutation needs to repeat those steps inside each shuffle.\n\nShuffling labels globally breaks the relationship with clinical predictors too. Testing conditional added value requires a calibration that preserves the relationships allowed under that null.",
+      "supplements": "prevalidation:3-7",
+      "classes": ".compact"
+    },
+    {
+      "title": "Specify the family and the error target",
+      "id": "testing-wrap",
+      "topic": 5,
+      "pages": "117-120",
+      "body": "State which hypotheses form the family and what null each p-value tests.\n\nChoose the error rate according to the decision. Holm controls the chance of any false rejection. BH controls the expected false share under its assumptions.\n\nCheck that the reference distribution, possible selection steps, and dependence assumptions support the reported error guarantee."
+    }
+  ],
+  "practice": [
+    {
+      "title": "Read the null probability",
+      "prompt": "With a standard normal null reference and an observed score of $-2.33$, calculate the two-sided p-value and the left-tail p-value. State what each probability conditions on."
+    },
+    {
+      "title": "Coin searches and family-wise error",
+      "prompt": "Flip each of 1,024 fair independent coins ten times. Compute the expected number of coins exhibiting only tails. Then compute the probability of at least one all-tail coin. Compare with a search for either all-head or all-tail sequences."
+    },
+    {
+      "title": "Expected count versus chance of an error",
+      "prompt": "Test 20 independent true nulls at 0.05 using uniform p-values. Compute $\\mathbb E[V]$ and $\\Pr(V\\ge1)$. Now suppose the 20 p-values are identical but marginally uniform."
+    },
+    {
+      "title": "Apply Holm at the edge of the thresholds",
+      "prompt": "Use the five ordered p-values $0.010,0.012,0.016,0.020,0.050$ at $\\alpha=0.05$. Compare the rejection sets under Bonferroni and Holm using inclusive cutoffs."
+    },
+    {
+      "title": "Apply the BH step-up rule",
+      "prompt": "Apply BH at $q=0.05$ to the ordered values $0.014,0.018,0.032,0.8$. Mark all ranks with $p_{(j)}\\le qj/m$. Report the full rejected prefix."
+    },
+    {
+      "title": "Calculate FDP across runs",
+      "prompt": "Three equally likely runs give $(V,R)=(0,0),(1,2),(1,8)$. Compute the FDR, FWER, and the mean FDP conditional on at least one rejection."
+    },
+    {
+      "title": "Choose the family and target",
+      "prompt": "Describe an example where one false claim would be costly and one where a shortlist is needed for follow-up. Define the family and choose an error target for each. Explain why the independence or dependence assumptions matter to BH."
+    },
+    {
+      "title": "Compare exact and sampled permutation tails",
+      "prompt": "For groups of two and three observations, how many distinct label assignments preserve the group sizes? If two assignments, including the observed one, are at least as extreme, calculate the exact p-value. Compute the Monte Carlo plus-one estimate with 20 exceedances in 999 random relabelings."
+    },
+    {
+      "title": "State the permutation null after screening",
+      "prompt": "A procedure screens scores using observed outcomes and then tests the winning score. Explain which steps must be repeated for a global-null permutation. Explain how the question changes if an existing clinical predictor is allowed to remain related to the outcome under the null."
+    }
+  ]
+}

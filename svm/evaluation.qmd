@@ -1,0 +1,131 @@
+---
+title: Tuning, ROC, and multiclass SVMs
+---
+
+Compare scores on development and test data. Then extend binary decisions to several classes and compare hinge and logistic loss.
+
+## Tuning and the Heart ROC comparisons {#topic-s05}
+
+### Choose the kernel and tune it together with C {#svm-tuning}
+
+Use cross-validation to choose $C_{\mathrm{pen}}$ and kernel settings such as polynomial degree $d$ or radial $\gamma$. Large $C_{\mathrm{pen}}$ and large $\gamma$ can fit noise.
+
+Fit scaling within each training fold. Compare a linear baseline with the radial kernel. A polynomial kernel can be useful when interactions of a known order are plausible.
+
+A dense Gram matrix uses $O(n^2)$ memory. Large datasets may benefit from approximate features or a linear solver.
+
+Original teaching deck, physical PDF pages 11 16-17 23-28 34.
+
+### Sweep the decision threshold to trace ROC {#svm-roc-rule}
+
+Predict the positive class when $\widehat f(x)>t$. As $t$ varies, record
+$$
+\mathrm{TPR}(t)=\frac{\mathrm{TP}(t)}{\mathrm{TP}(t)+\mathrm{FN}(t)},\qquad
+\mathrm{FPR}(t)=\frac{\mathrm{FP}(t)}{\mathrm{FP}(t)+\mathrm{TN}(t)}.
+$$
+The original default threshold is $t=0$. The ROC curve uses the ordering of raw decision scores.
+
+Choose models within development data. Read the held-out ROC after choosing the fitting procedure.
+
+Original teaching deck, physical PDF pages 27-28.
+
+### Heart training ROC includes three radial settings {#svm-heart-train-roc}
+
+![Original two Heart training ROC panels comparing a linear support vector classifier with LDA and radial SVM at three gamma settings.](../assets/slides/source/svm-heart-train.svg){fig-alt="Original two Heart training ROC panels comparing a linear support vector classifier with LDA and radial SVM at three gamma settings."}
+
+The left panel compares linear SVC with LDA. The right compares it with radial SVM at $\gamma=10^{-3},10^{-2},10^{-1}$. Training curves describe the sample used to fit.
+
+[Open the retained figure at full size](../assets/slides/source/svm-heart-train.svg)
+
+Original teaching deck, physical PDF pages 27.
+
+### Heart test ROC checks performance on new rows {#svm-heart-test-roc}
+
+![Original two Heart test ROC panels with the same LDA, linear SVC and three radial SVM settings.](../assets/slides/source/svm-heart-test.svg){fig-alt="Original two Heart test ROC panels with the same LDA, linear SVC and three radial SVM settings."}
+
+Compare these curves with the training panels. Look for changes in the relative advantage across the test thresholds. Each panel uses the original test partition.
+
+[Open the retained figure at full size](../assets/slides/source/svm-heart-test.svg)
+
+Original teaching deck, physical PDF pages 28.
+
+## Multiclass SVMs, logistic regression, and lab cases {#topic-s06}
+
+### One versus all compares K scores {#svm-ova}
+
+For $K>2$ classes, fit $K$ binary SVMs. Model $\widehat f_k$ compares class $k$ with all the other labels combined.
+$$
+\widehat y(x^*)=\operatorname*{arg\,max}_{k=1,\ldots,K}\widehat f_k(x^*).
+$$
+This rule compares scores from separately trained classifiers. They can have different scales and class balances.
+
+Original teaching deck, physical PDF pages 29-32.
+
+### One versus one lets pairs vote {#svm-ovo}
+
+Fit $\binom K2$ classifiers $\widehat f_{k\ell}$, each trained on its two classes. Every pair casts one vote. Predict a class with the most votes and specify a tie rule.
+
+The original lecture suggests one versus one when $K$ is modest. Libraries can expose pairwise scores or aggregate them by class. A true one-versus-all fit trains a separate classifier for each class.
+
+Original teaching deck, physical PDF pages 29-32.
+
+### Eliminate the slack to get hinge loss {#svm-hinge-objective}
+
+For $f(x)=b+w^\top x$, the minimum feasible slack is $\epsilon_i=\max(0,1-y_i f(x_i))$. Substitute and divide by $C_{\mathrm{pen}}>0$.
+$$
+\min_{b,w}\left\{\sum_{i=1}^n\max(0,1-y_i f(x_i)) + \lambda\sum_{j=1}^p w_j^2\right\},
+\qquad
+\lambda=\frac1{2C_{\mathrm{pen}}}.
+$$
+Here losses are summed and the intercept is unpenalized. With average loss the corresponding $\lambda$ is $1/(2nC_{\mathrm{pen}})$.
+
+Original teaching deck, physical PDF pages 10-11 33.
+
+### Hinge and logistic loss use the same margin {#svm-loss-chart}
+
+![Original hinge and logistic loss curves against signed score.](../assets/slides/source/svm-losses.svg){fig-alt="Original hinge and logistic loss curves against signed score."}
+
+At signed score $u=y f(x)$, hinge loss is $\max(0,1-u)$ and logistic negative log-likelihood is $\log(1+e^{-u})$. Hinge loss is zero for $u\ge1$. Logistic loss decreases smoothly toward zero.
+
+[Open the retained figure at full size](../assets/slides/source/svm-losses.svg)
+
+Original teaching deck, physical PDF pages 33.
+
+### Compare classifiers for the task at hand {#svm-model-choice}
+
+The original lecture favors SVMs near separation. A separable sample can send unpenalized logistic coefficients to infinity. LDA can also work well when its class assumptions fit. With overlapping classes, ridge logistic regression and a linear SVC often perform similarly.
+
+Logistic regression connects scores to class probabilities. A plain SVM supplies a decision score. Probability calibration needs its own validation.
+
+Kernels can also be used with logistic regression and discriminant analysis. Compare computation and validation costs.
+
+Original teaching deck, physical PDF pages 34.
+
+### The original lab compares linear and radial fits {#svm-lab-linear-radial}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Original simulation | Reported result |
+|---|---|
+| Linear, five-fold CV | $C_{\mathrm{pen}}=1$, tied at 0.74 accuracy |
+| Linear, 20 new rows | 70% accuracy at $C_{\mathrm{pen}}=1$, 60% at $0.001$ |
+| Radial, five-fold CV | $C_{\mathrm{pen}}=1$, $\gamma=0.5$, with ties |
+| Radial, 100 test rows | 12% test classification error |
+
+:::
+
+The source also compares two fits on separable data, checks training and test ROC, and adds a third simulated class.
+
+Original teaching deck, physical PDF pages 9-12 26-28.
+
+### Khan gene expression uses a linear kernel {#svm-khan-lab}
+
+In the original lab, 2,308 gene measurements describe four types of small round blue cell tumors. Use 63 samples for training and 20 for testing.
+
+A linear SVC with $C_{\mathrm{pen}}=10$ gives zero training errors and two test errors. With many predictors and few samples, separation can occur even when accuracy on new samples is limited.
+
+The lab also mentions the continuous-response analogue, support vector regression. In Python the estimator is called SVR.
+
+Original teaching deck, physical PDF pages 29-34.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter9.qmd)

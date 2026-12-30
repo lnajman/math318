@@ -1,0 +1,91 @@
+---
+title: Notation and conventions
+subtitle: A reference for reading Chapters 1–7 together
+---
+
+The chapters use the original teaching notation where it helps connect an equation to its source. A symbol can therefore have different meanings in different sections. Read its local definition before transferring a formula or a numerical setting.
+
+[Learning map](teaching-map.qmd) · [Lecture slides and PDFs](lecture-slides.qmd)
+
+## Observations, features, and fitted functions {#data-models}
+
+An observation contains a feature vector $x_i$ and, in supervised learning, a response $y_i$. Uppercase $X,Y$ often denote random quantities. In a matrix equation, $X$ denotes the design matrix, with one row per observation. An intercept column belongs to that matrix when the text says so.
+
+The introductory deck uses $N$ observations, $Q$ features, and a parameter vector $\theta$. Later chapters usually use $n$, $p$, and $\beta$. A feature is an available input. A design column can instead be an indicator, a polynomial power, or a spline basis function built from those inputs.
+
+The function $f$ may denote a conditional mean, while $f_k(x)$ in generative classification is a class-conditional density. The context distinguishes these objects. A density value is not a probability mass at a continuous point.
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Symbols reused across the course"}
+
+| Symbol | Meanings encountered | Where to check |
+|---|---|---|
+| $p$ | Number of predictors; $p(x)$ is an event probability | [Linear models](linear-regression/multiple.qmd), [logistic models](classification/logistic.qmd) |
+| $K$ | Number of classes, nearest neighbors, CV folds, or knots in a stated counting convention | [Bayes/KNN](statistical-learning/classification.qmd), [CV](resampling/cross-validation.qmd), [splines](nonlinearity/splines.qmd#natural-counts) |
+| $d$ | Polynomial degree in Chapter 7; mean-model coefficient count in Chapter 6 | [Polynomial design](nonlinearity/polynomials.qmd), [selection criteria](model-selection/criteria.qmd) |
+| $\alpha$ | Portfolio allocation; an interval tail level; a software penalty parameter | [Bootstrap](resampling/bootstrap.qmd), [penalty conventions](model-selection/lasso.qmd) |
+| $\lambda$ | A regularization/smoothing parameter; an eigenvalue; a Poisson mean $\lambda(x)$ | Read the objective, eigen-equation, or response model beside it |
+
+:::
+
+## Count the fitted directions before using degrees of freedom {#counts}
+
+Let $r$ be the rank of a fixed, unpenalized mean-model design. Its Gaussian residual degrees of freedom are $n-r$. With an intercept and $p$ independent slope columns, $r=p+1$.
+
+Chapter 6 uses $k$ included slopes and $d=k+1$ mean coefficients. When a Gaussian likelihood also estimates its variance, its total likelihood parameter count is $q=d+1$. The earlier RSS supplement calls the total number of design columns $p$ instead. These are different naming conventions for the same count.
+
+A degree-$d$ polynomial has $d+1$ coefficient directions including its intercept, provided the observed design has that rank. Thus Chapter 7's residual denominator $n-d-1$ agrees with $n-r$.
+
+For splines with $m$ **interior** knots on fixed boundaries:
+
+- A continuous linear spline has $m+2$ coefficient directions.
+- An ordinary cubic spline with continuous first two derivatives has $m+4$.
+- A natural cubic spline has $m+2$, including its constant direction.
+
+If $K=m+2$ counts the boundary knots as well, the same natural-spline dimension is $K$. Software may report a basis dimension with the constant excluded. State both conventions before comparing a number.
+
+For penalized smoothers, effective df is $\operatorname{tr}(S_\lambda)$ rather than simply the number of basis columns. The [spline reading](nonlinearity/splines.qmd#natural-counts) and [smoothing reading](nonlinearity/smoothing-splines.qmd) develop these distinctions.
+
+## Give data their roles {#data-roles}
+
+**Training observations** fit a candidate procedure. **Validation observations** help choose its settings. **Development data** comprise the observations eligible for fitting and model choice, including internal training/validation folds. A **reserved test set** assesses the procedure after those choices are frozen.
+
+The introductory 60/20/20 split and the later splits illustrate those roles with different sample sizes. They do not prescribe a course-wide ratio. In CV, an observation can train other fold fits while remaining excluded from the fit that predicts its own outcome.
+
+A learned transformation, predictor search, or tuning step belongs inside the eligible training boundary. A score used to choose a model answers a selection question. Assessing the selected procedure requires separate observations or a suitable outer validation loop.
+
+The bias–variance decomposition averages over training samples and a new response under its sampling setup. Conditional test risk for one fitted dataset instead holds that dataset fixed. A finite held-out MSE estimates a prediction target with its own sampling variation. These quantities share squared-error units but have different conditioning and randomness. See [prediction risk](statistical-learning/assessment.qmd) and [cross-validation](resampling/cross-validation.qmd).
+
+## Match the objective before comparing penalties or scales {#objectives}
+
+The chapter's ridge and lasso equations use **RSS-scale** penalties. In the activities, ridge uses $\mathrm{RSS}+\alpha\|b\|_2^2$, so $\alpha=\lambda$. Lasso uses $\mathrm{RSS}/(2n_{\rm train})+\alpha\|b\|_1$, so $\alpha=\lambda/(2n_{\rm train})$.
+
+The orthogonal-design lasso threshold is $\lambda/2$ when $Z^TZ=I$ under that RSS convention. A different loss normalization or column norm changes the numerical threshold. The [software-objective slide](slides/chapter6.qmd#/software-penalty) states the conversion used here.
+
+Regularization activities standardize using training means and scales with denominator $n_{\rm train}$. The PCA covariance derivation uses $n-1$ and defines its scales consistently with that covariance. Switching a covariance normalization rescales eigenvalues without changing its directions. Rescaling individual features can change directions. Fit all scales and directions inside training folds when they form part of a prediction procedure.
+
+In $Cv=\lambda v$, a zero eigenvalue sends $v$ to the zero vector. Only a nonzero image has a direction to compare. Repeated eigenvalues allow different orthonormal bases within the same eigenspace. See [PCA coordinate choices](model-selection/dimension-reduction.qmd).
+
+## Distinguish probability, odds, and a decision {#probabilities}
+
+For binary outcomes, $p(x)$ is a probability, $p(x)/(1-p(x))$ its odds, and $\eta(x)=\log[p(x)/(1-p(x))]$ its log odds. Additive logistic components live on the log-odds scale. Combine them with the intercept before applying the inverse link.
+
+The equal-cost binary threshold is 0.5. Unequal error costs can justify another threshold. AUC describes score ranking across thresholds; it does not establish probability calibration.
+
+Chapter 4 writes sample prevalence as $\tilde\pi$, while Chapter 7 writes $\pi_s$. Both distinguish it from target prevalence $\pi$. Their case-control correction is the same identity:
+
+$$
+\beta_{0,\mathrm{pop}}=\beta_{0,\mathrm{sample}}
++\operatorname{logit}(\pi)-\operatorname{logit}(\pi_s).
+$$
+
+It requires the stated outcome-only sampling and model conditions. The source's 5.1% study description and rounded 5% illustration should not be silently interchanged during a calculation. The [first derivation](classification/logistic.qmd#case-control-odds) and [GAM application](nonlinearity/additive-models.qmd) use the same sampling argument.
+
+## Interpret the uncertainty and evidence on display {#uncertainty-evidence}
+
+A coefficient SE, an interval for a conditional mean, a prediction interval for a new response, and a simultaneous band have different targets. The default displayed curve intervals are pointwise and conditional on their specified model and fitting assumptions. Searching a model or choosing smoothness can alter their inferential interpretation.
+
+A bootstrap sampling distribution and a permutation null distribution also answer different questions. Fold-based CV variability and the one-SE rule provide useful heuristics here, without a claim of an ordinary calibrated confidence interval.
+
+Retained source figures and tables show the original named cases and reported results. New activity calculations use synthetic observations and identify that distinction. A rounded source SE or p-value printed as zero represents its display precision. It does not imply exact zero uncertainty or probability. Conditional associations in these examples do not by themselves establish causal effects.
+
+[Return to the learning map](teaching-map.qmd)

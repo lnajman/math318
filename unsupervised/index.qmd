@@ -1,0 +1,24 @@
+---
+title: "Chapter 12: Unsupervised Learning"
+---
+
+Use PCA to describe variation, K-means and hierarchical clustering to find groups, and low-rank approximation to estimate missing entries. The original city, USArrests, clustering, tumor-expression, and recommender-system cases anchor the mathematics.
+
+[Lecture slides](../slides/chapter12.qmd) · [PDF](../downloads/chapter12-slides.pdf) · [Learning map](../teaching-map.qmd#chapter-12) · [Notation](../notation.qmd)
+
+## Reading blocks
+
+- [PCA scores, scaling, and explained variance](pca.qmd)
+- [K-means and hierarchical clustering](clustering.qmd)
+- [Matrix completion and missing values](completion.qmd)
+
+## Learning objectives
+
+- Calculate scores, loadings, and explained variance under an explicit scaling convention.
+- Derive the K-means objective and explain what its alternating updates guarantee.
+- Read a dendrogram and compare dissimilarities, linkages, and cuts.
+- Fit a low-rank approximation on observed entries and select rank using masked validation.
+
+[Practice](practice.qmd) · [Activities](labs.qmd#activity-l)
+
+The retained source figures show the original cases. New activity calculations are labeled synthetic. Source-page notes identify the original development, including overlays.

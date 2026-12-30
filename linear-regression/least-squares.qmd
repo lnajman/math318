@@ -1,0 +1,173 @@
+---
+title: Least squares and uncertainty
+---
+
+Follow the original simple-regression development, with the instructor’s matrix derivation integrated at the fitting step.
+
+## Linear models and the Advertising questions {#topic-l01}
+
+### What can a linear model tell us? {#linear-route}
+
+The Advertising case asks whether advertising relates to sales, which media matter, how accurately sales can be predicted, and whether media interact.
+
+A linear model can be a useful approximation even when the underlying relationship is more complex. We will separate **fitting**, **uncertainty**, **interpretation**, and **prediction**.
+
+Original teaching deck, physical PDF pages 1-4.
+
+### A simple approximation can still be useful {#linear-approximation}
+
+![Original comparison between a nonlinear relationship and a linear approximation.](../assets/slides/source/regression-linear-approximation.svg){fig-alt="Original comparison between a nonlinear relationship and a linear approximation."}
+
+[Open the retained figure at full size](../assets/slides/source/regression-linear-approximation.svg)
+
+Original teaching deck, physical PDF pages 3.
+
+### Three views of the same sales response {#regression-advertising}
+
+![Original Advertising plots. A separate simple regression answers a different question from a joint multiple regression.](../assets/slides/source/regression-advertising.svg){fig-alt="Original Advertising plots. A separate simple regression answers a different question from a joint multiple regression."}
+
+[Open the retained figure at full size](../assets/slides/source/regression-advertising.svg)
+
+Original teaching deck, physical PDF pages 5.
+
+## Simple least squares {#topic-l02}
+
+### Start with one predictor {#simple-model}
+
+Write
+
+$$Y=\beta_0+\beta_1X+\varepsilon,\qquad E(\varepsilon\mid X)=0.$$
+
+A fitted model predicts $\hat y=\hat\beta_0+\hat\beta_1x$. The intercept is the fitted response at $x=0$; the slope is the fitted change in response per unit change in $x$.
+
+Interpret these units and whether zero lies in the observed predictor range.
+
+Original teaching deck, physical PDF pages 6.
+
+### Choose coefficients by minimizing RSS {#least-squares}
+
+For $e_i=y_i-\hat\beta_0-\hat\beta_1x_i$,
+
+$$\operatorname{RSS}=\sum_{i=1}^ne_i^2.$$
+
+With $S_{xx}=\sum_i(x_i-\bar x)^2>0$,
+
+$$\hat\beta_1=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{S_{xx}},\qquad\hat\beta_0=\bar y-\hat\beta_1\bar x.$$
+
+The fitted line passes through $(\bar x,\bar y)$.
+
+Original teaching deck, physical PDF pages 7-9.
+
+### Residuals measure vertical discrepancies {#simple-residuals}
+
+![Original TV-sales fit and its residual segments. Squared vertical distances determine RSS.](../assets/slides/source/regression-advertising-residuals.svg){fig-alt="Original TV-sales fit and its residual segments. Squared vertical distances determine RSS."}
+
+[Open the retained figure at full size](../assets/slides/source/regression-advertising-residuals.svg)
+
+Original teaching deck, physical PDF pages 10.
+
+### Least squares is also a projection {#normal-equations}
+
+Let $X$ include an intercept column. Then
+
+$$\operatorname{RSS}(b)=(y-Xb)^T(y-Xb),$$
+$$\nabla_b\operatorname{RSS}=-2X^T(y-Xb)=0.$$
+
+If $X$ has full column rank,
+
+$$\hat\beta=(X^TX)^{-1}X^Ty,\quad \hat y=H y,\quad H=X(X^TX)^{-1}X^T.$$
+
+Residuals are orthogonal to the column space: $X^T(y-\hat y)=0$. Compute fits with QR or SVD rather than explicitly forming an inverse.
+
+Original teaching deck, physical PDF pages 7-9 30.
+
+### Check the projection on three observations {#rss-example}
+
+For $x=(1,2,3)$ and $y=(1,2,2.5)$,
+
+$$\hat\beta_0=\frac13,\qquad\hat\beta_1=\frac34,$$
+$$\hat y=\left(\frac{13}{12},\frac{11}{6},\frac{31}{12}\right),\quad e=\left(-\frac1{12},\frac16,-\frac1{12}\right).$$
+
+Thus $\sum e_i=\sum x_ie_i=0$ and $\operatorname{RSS}=1/24$. This example from the RSS supplement makes the normal equations directly checkable.
+
+Original teaching deck, physical PDF pages 7-9.
+
+## Coefficient uncertainty and testing {#topic-l03}
+
+### Quantify coefficient variation across samples {#standard-errors}
+
+For fixed $x_i$, independent errors with common variance $\sigma^2$ give
+
+$$\operatorname{Var}(\hat\beta_1)=\frac{\sigma^2}{S_{xx}},\qquad\operatorname{Var}(\hat\beta_0)=\sigma^2\left(\frac1n+\frac{\bar x^2}{S_{xx}}\right).$$
+
+Estimate $\sigma^2$ by $s^2=\operatorname{RSS}/(n-2)$ for simple regression. Standard errors are square roots of the estimated variances. Gaussian errors provide the exact finite-sample $t$ reference.
+
+More generally, $\operatorname{Cov}(\hat\beta\mid X)=\sigma^2(X^TX)^{-1}$ for a full-rank fixed design.
+
+Original teaching deck, physical PDF pages 11-12.
+
+### A confidence interval needs a sampling model {#confidence-intervals}
+
+An approximate 95% interval is $\hat\beta_j\pm2\operatorname{SE}(\hat\beta_j)$.
+
+Under the Gaussian model, use the exact form
+
+$$\hat\beta_j\pm t_{n-2,\,0.975}\operatorname{SE}(\hat\beta_j).$$
+
+The original TV slope interval is **[0.042, 0.053]**. Coverage concerns repeated datasets under the assumptions; it does not assign 95% probability to a fixed coefficient after observing this interval.
+
+Original teaching deck, physical PDF pages 13-14.
+
+### Test whether a slope is zero {#slope-test}
+
+For $H_0:\beta_1=0$ against $H_A:\beta_1\ne0$,
+
+$$t=\frac{\hat\beta_1}{\operatorname{SE}(\hat\beta_1)}.$$
+
+Under the Gaussian null this has a $t_{n-2}$ distribution. The two-sided p-value is $2P(t_{n-2}\geq|t_{\rm obs}|)$.
+
+A p-value measures incompatibility with a specified null model; it does not measure effect size or establish causation.
+
+Original teaching deck, physical PDF pages 15-17.
+
+### Read the original simple-regression results {#tv-table}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Term | Estimate | SE | t | p |
+|---|---|---|---|---|
+| Intercept | 7.0325 | 0.4578 | 15.36 | <0.0001 |
+| TV | 0.0475 | 0.0027 | 17.67 | <0.0001 |
+
+:::
+
+Reported Advertising results, with the original rounding. Sales are measured in thousands of units; TV spending in thousands of dollars. The fitted increase is about 47.5 sales units per additional USD 1000 of TV spending.
+
+Original teaching deck, physical PDF pages 18.
+
+## Measuring fit {#topic-l04}
+
+### Summarize residual scale and explained variation {#rse-rsquared}
+
+For simple regression with an intercept,
+
+$$\operatorname{RSE}=\sqrt{\frac{\operatorname{RSS}}{n-2}},\quad\operatorname{TSS}=\sum_i(y_i-\bar y)^2,$$
+$$R^2=1-\frac{\operatorname{RSS}}{\operatorname{TSS}}.$$
+
+RSE has response units; $R^2$ is a unitless training-fit summary. Neither replaces an independent prediction assessment.
+
+Original teaching deck, physical PDF pages 19-21.
+
+### Connect simple regression and correlation {#correlation}
+
+Sample correlation is
+
+$$r=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum_i(x_i-\bar x)^2\sum_i(y_i-\bar y)^2}}.$$
+
+In simple least squares **with an intercept**, $R^2=r^2$.
+
+The original TV-only fit reports **RSE = 3.26**, **$R^2=0.612$**, and **F = 312.1**. These numbers describe the reported original fit, not a new simulation.
+
+Original teaching deck, physical PDF pages 21-22.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter3.qmd)

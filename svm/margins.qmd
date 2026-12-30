@@ -1,0 +1,157 @@
+---
+title: Separating hyperplanes and soft margins
+---
+
+Read a hyperplane in the original feature coordinates. Compute the margin and interpret each training point’s violation.
+
+## Hyperplanes and the maximal-margin classifier {#topic-s01}
+
+### Two ways to extend a linear separator {#svm-route}
+
+**Start with a hyperplane.** Predict a class from the side on which an observation lies.
+
+**Allow violations.** A soft margin lets points cross the margin and, when necessary, the decision boundary.
+
+**Expand the feature space.** A hyperplane there can give a curved boundary in the original inputs.
+
+Original teaching deck, physical PDF pages 1.
+
+### A hyperplane is an affine set {#svm-hyperplane}
+
+For $x\in\mathbb{R}^p$ and $\beta\ne0$, define
+$$
+f(x)=\beta_0+\beta^\top x=\beta_0+\sum_{j=1}^p\beta_jx_j.
+$$
+The set $f(x)=0$ has dimension $p-1$. It is a line when $p=2$ and goes through the origin when $\beta_0=0$.
+
+If $u$ and $v$ lie on the plane, $\beta^\top(u-v)=0$. Thus $\beta$ is normal to the plane.
+
+Original teaching deck, physical PDF pages 2.
+
+### Convert a score into signed distance {#svm-distance}
+
+![Original coordinates and normal vector for the parallel lines with scores zero, 1.6, and minus 4.](../assets/slides/source/svm-normal.svg){fig-alt="Original coordinates and normal vector for the parallel lines with scores zero, 1.6, and minus 4."}
+
+$\beta=(0.8,0.6)^\top$, so $\|\beta\|=1$. The signed distance to $f(x)=0$ is $f(x)/\|\beta\|$. Here the score contours lie at signed distances $1.6$ and $-4$.
+
+[Open the retained figure at full size](../assets/slides/source/svm-normal.svg)
+
+Original teaching deck, physical PDF pages 3.
+
+### Many hyperplanes can separate the classes {#svm-separation}
+
+![Several separating lines in the left panel and one separator with class regions in the right panel.](../assets/slides/source/svm-separating-lines.svg){fig-alt="Several separating lines in the left panel and one separator with class regions in the right panel."}
+
+Code blue as $+1$ and mauve as $-1$. The two sides have $f(x)>0$ and $f(x)<0$. Every training pair satisfies $y_i f(x_i)>0$ for a strict separator.
+
+[Open the retained figure at full size](../assets/slides/source/svm-separating-lines.svg)
+
+Original teaching deck, physical PDF pages 4.
+
+### The closest observations set the margin {#svm-margin-picture}
+
+![Original maximal-margin line, two dashed margin lines and support vectors on the margin.](../assets/slides/source/svm-max-margin.svg){fig-alt="Original maximal-margin line, two dashed margin lines and support vectors on the margin."}
+
+The two dashed lines are $M$ units from the boundary. Maximizing the nearest training distance maximizes the full gap $2M$. The points that meet those lines are the hard-margin support vectors.
+
+[Open the retained figure at full size](../assets/slides/source/svm-max-margin.svg)
+
+Original teaching deck, physical PDF pages 5-6.
+
+### Maximize the nearest signed distance {#svm-maximize-margin}
+
+With $\|\beta\|=1$, $y_i f(x_i)$ is the signed distance measured toward the correct side.
+$$
+\begin{aligned}
+\max_{\beta_0,\beta,M}\quad &M\\
+\text{subject to}\quad &\sum_{j=1}^p\beta_j^2=1,\qquad
+y_i(\beta_0+\beta^\top x_i)\ge M,\quad i=1,\ldots,n.
+\end{aligned}
+$$
+The constraints give the minimum over the observations. A positive optimum requires strict separability.
+
+Original teaching deck, physical PDF pages 5-6.
+
+### An equivalent convex quadratic program {#svm-hard-qp}
+
+When $M>0$, set $w=\beta/M$ and $b=\beta_0/M$.
+$$
+\begin{aligned}
+\min_{b,w}\quad &\tfrac12\|w\|^2\\
+\text{subject to}\quad &y_i(b+w^\top x_i)\ge1,\quad i=1,\ldots,n.
+\end{aligned}
+$$
+Now the margin on each side is $1/\|w\|$. The original lecture points to R’s e1071 package and its svm function. A sufficiently large finite slack penalty can recover the hard-margin solution on separable data.
+
+Original teaching deck, physical PDF pages 5-6.
+
+## Soft margins and support vector classifiers {#topic-s02}
+
+### Some training data overlap {#svm-nonseparable}
+
+![Overlapping two-class point plot with no separating line.](../assets/slides/source/svm-overlap.svg){fig-alt="Overlapping two-class point plot with no separating line."}
+
+An affine separator can be easier to find when $p$ is large relative to $n$. For example, affinely independent inputs can interpolate arbitrary class scores when $p\ge n-1$. Dimension alone gives no guarantee for an arbitrary design.
+
+[Open the retained figure at full size](../assets/slides/source/svm-overlap.svg)
+
+Original teaching deck, physical PDF pages 7.
+
+### One noisy point can rotate a separator {#svm-noise}
+
+![Two original panels showing the change in a separating line after the addition of a near-boundary point.](../assets/slides/source/svm-noisy.svg){fig-alt="Two original panels showing the change in a separating line after the addition of a near-boundary point."}
+
+The dashed line recalls the earlier boundary. Forcing the new point onto the correct side can change the entire fit. A soft margin lets the model trade training violations against margin width.
+
+[Open the retained figure at full size](../assets/slides/source/svm-noisy.svg)
+
+Original teaching deck, physical PDF pages 8-9.
+
+### Allow slack in the margin constraints {#svm-soft-budget}
+
+Use the original lecture’s slack-budget formulation.
+$$
+\begin{aligned}
+\max_{\beta_0,\beta,M,\epsilon}\quad & M\\
+\text{subject to}\quad & \|\beta\|^2=1,\qquad y_i f(x_i)\ge M(1-\epsilon_i),\\
+&\epsilon_i\ge0,\qquad\sum_i\epsilon_i\le C_{\mathrm{budget}}.
+\end{aligned}
+$$
+With $M>0$, dividing by $M$ gives constraints $y_i(b+w^\top x_i)\ge 1-\epsilon_i$. A larger budget permits more total slack and can widen the best margin. Zero slack recovers the separable formulation.
+
+Original teaching deck, physical PDF pages 10-11.
+
+### Read violations from the margin lines {#svm-numbered-points}
+
+![Original two-panel numbered support-vector plots with solid boundaries and dashed margin lines.](../assets/slides/source/svm-numbered-slack.svg){fig-alt="Original two-panel numbered support-vector plots with solid boundaries and dashed margin lines."}
+
+At minimum slack, $\epsilon_i=0$ on or outside the correct margin, $0<\epsilon_i<1$ inside it on the correct side, $\epsilon_i=1$ on the boundary, and $\epsilon_i>1$ on the wrong side.
+
+[Open the retained figure at full size](../assets/slides/source/svm-numbered-slack.svg)
+
+Original teaching deck, physical PDF pages 10.
+
+### Changing the budget changes the fit {#svm-budget-figure}
+
+![Original four fitted separating lines and dashed soft margins at different regularization settings.](../assets/slides/source/svm-budget-path.svg){fig-alt="Original four fitted separating lines and dashed soft margins at different regularization settings."}
+
+Compare the widths of the dashed bands and count violations. The budget bounds the sum of their sizes, which can differ even for fits with the same number of training errors.
+
+[Open the retained figure at full size](../assets/slides/source/svm-budget-path.svg)
+
+Original teaching deck, physical PDF pages 11.
+
+### Software C penalizes slack {#svm-penalty}
+
+A common software formulation uses a penalty instead of a fixed slack budget.
+$$
+\begin{aligned}
+\min_{b,w,\epsilon}\quad &\tfrac12\|w\|^2+C_{\mathrm{pen}}\sum_i\epsilon_i\\
+\text{subject to}\quad &y_i(b+w^\top x_i)\ge 1-\epsilon_i,\qquad \epsilon_i\ge0.
+\end{aligned}
+$$
+Larger $C_{\mathrm{pen}}$ makes violations more costly. Smaller $C_{\mathrm{pen}}$ favors a smaller norm and typically a wider margin. The software penalty and the lecture budget move the slack trade-off in opposite directions.
+
+Original teaching deck, physical PDF pages 10-11 33.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter9.qmd)

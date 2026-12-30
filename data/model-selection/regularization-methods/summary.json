@@ -1,0 +1,13 @@
+{
+  "n_development": 120,
+  "n_test": 40,
+  "selected_method": "Ridge",
+  "selected_lambda": 4.216965034285822,
+  "selected_cv_mse": 1.294277912827927,
+  "test_mse": 1.212849482635241,
+  "selected_active_slopes": 7,
+  "original_intercept": 0.9886397389429673,
+  "risk_repetitions": 60,
+  "risk_training_rows": 50,
+  "risk_predictors": 45
+}

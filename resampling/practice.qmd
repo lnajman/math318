@@ -1,0 +1,139 @@
+---
+title: Resampling practice
+subtitle: Calculate, explain, and check the question behind the method.
+---
+
+<p class="eyebrow">Chapter 5 / A practice bank alongside the original slides</p>
+
+Questions 1–5 follow cross-validation, 6–9 follow the bootstrap, 10 follows pre-validation, and 11–12 connect the resampling questions. Question 13 extends the adaptive-procedure computation. The instructor selects work for class or follow-up; inclusion here creates no new submission or grading requirement.
+
+Attempt a question before opening its hint. Worked instructor guidance is kept separately from the student site.
+
+## 1. Training fit and predictive evidence {#question-1}
+
+Two nested least-squares polynomial models use the same fitting observations. The more flexible model has smaller training MSE but larger validation MSE on a common validation sample.
+
+Explain why the training result is expected and why it does not settle the prediction question. State what would change if you used the reserved test sample to pick the degree. Identify which learning operations must remain inside the training portion of a split.
+
+## 2. Two CV formulas, one loss {#question-2}
+
+Three validation folds contain 3, 3, and 4 observations, with fold MSEs 1, 4, and 2 respectively.
+
+Calculate the pooled out-of-fold MSE. Compare it with the unweighted mean of the three fold MSEs and explain the difference. Derive the equality between the size-weighted fold formula and the average squared residual across all ten observations.
+
+<details><summary>Hint</summary>
+
+Convert each fold average back to a residual sum of squares before adding the folds.
+
+</details>
+
+## 3. Verify a leave-one-out shortcut {#question-3}
+
+Fit an intercept-only model to responses 1, 2, 3, and 4.
+
+1. Calculate the fitted mean, four residuals, and training MSE.
+2. For this model all four leverages equal $1/4$. Use the deleted-residual identity to calculate LOOCV MSE.
+3. Check by leaving each response out and averaging the other three directly.
+4. In a different, larger least-squares fit, two observations have equal fitted residual 0.2 but leverages 0.1 and 0.8. Compare their deleted residuals.
+5. State the design assumptions needed for the shortcut. Why is selecting predictors from all responses beforehand a separate problem?
+
+## 4. Classification and unequal folds {#question-4}
+
+A five-fold classification calculation gives:
+
+| Fold | Held-out observations | Mistakes |
+|---|---:|---:|
+| 1 | 31 | 7 |
+| 2 | 31 | 13 |
+| 3 | 31 | 11 |
+| 4 | 30 | 9 |
+| 5 | 30 | 6 |
+
+Calculate the pooled misclassification rate and the unweighted mean fold error. Which equals the weighted formula in the slides? Explain why estimating uncertainty by treating the five errors as independent observations requires care. What practical problem does stratification address, and what dependence problem does it not remove?
+
+## 5. Right and wrong validation {#question-5}
+
+An analysis selects the predictors most correlated with all class labels, then performs CV only on the classifier fit. It also repeats the partition ten times and reports the seed with the smallest error.
+
+Identify both selection problems. Sketch an evaluation in which predictor selection is learned within each training fold, and explain how to report partition sensitivity without presenting it as independent population sampling. Distinguish this from final evaluation of a chosen procedure.
+
+## 6. Allocation statistic and paired resampling {#question-6}
+
+Differentiate the variance of $\alpha A+(1-\alpha)B$ and derive the allocation formula. Use variances 1 and 1.25 and covariance 0.5 to compute the population value. State the condition on the denominator and how a separate 0-to-1 constraint could change the answer.
+
+For a three-row paired-return dataset, construct the resample with indices `(3, 3, 1)`. Identify its distinct and omitted rows. Explain what goes wrong if the two columns are resampled with unrelated index vectors.
+
+## 7. Standard error or Monte Carlo error? {#question-7}
+
+Five illustrative bootstrap estimates are 0.4, 0.5, 0.6, 0.7, and 0.8.
+
+Calculate their mean and the sample SD using denominator $B-1$. Which quantity estimates the original estimator's SE under the bootstrap approximation? Explain why dividing this SD by $\sqrt5$ answers a different question. Would increasing $B$ repair an unrepresentative original sample?
+
+<details><summary>Hint</summary>
+
+The observed sample size and the number of computer repetitions play different roles. Five repetitions here permit a hand calculation; they are not a recommendation for a stable analysis.
+
+</details>
+
+## 8. A coefficient interval is not a prediction interval {#question-8}
+
+You resample regression pairs and record a slope from each refit. The 5th and 95th percentiles are 1.33 and 1.54.
+
+Interpret the nominal 90% percentile interval, including its approximate nature. Explain why it is not an interval containing 90% of future responses and why it is not automatically a 90% posterior probability statement about a fixed slope. State the sampling unit and the assumption that would fail for repeated measurements of the same subject.
+
+## 9. Count overlap before estimating prediction error {#question-9}
+
+A bootstrap dataset is formed by making $n$ draws with replacement from $n$ original rows.
+
+1. Derive the probability that a specified original row is omitted.
+2. Calculate its large-$n$ limit and the corresponding represented fraction.
+3. Explain why evaluating a bootstrap fit on all original rows is partly a training-data evaluation.
+4. What does restricting evaluation to omitted rows improve? Why does it still not automatically give an unbiased error estimate for a model fitted to all distinct original observations?
+5. Distinguish averaging losses from individual bootstrap fits from evaluating an averaged, bagged predictor.
+
+## 10. Constructing a score and testing its contribution {#question-10}
+
+A researcher selects genes using every outcome, fits a predictor, then adds that predictor to a model containing pre-existing clinical variables.
+
+Explain the reuse problem and specify a pre-validation construction. Which steps must be repeated within each training fold? After collecting scores, explain why “each row was held out” does not by itself justify ordinary second-stage p-values. What further evaluation is needed for predictive claims about the entire combined two-stage procedure?
+
+<details><summary>Hint</summary>
+
+Trace the complete history of a score and remember that different scores share training observations. Prediction evaluation and inference about a coefficient are distinct targets.
+
+</details>
+
+## 11. Specify a permutation test {#question-11}
+
+Two independent groups are compared using the absolute difference of their sample means. Under the null they share one distribution and group labels are exchangeable. In 999 random permutations, 27 statistics are at least as large as the observed statistic.
+
+1. Compute the Monte Carlo p-value using the stated plus-one convention.
+2. Should you double that answer for this absolute statistic? Explain.
+3. What is the smallest reportable value with 999 random permutations? Does observing no exceedances justify reporting zero?
+4. Would a generic reassignment of individual group labels remain justified for paired or clustered observations?
+5. Explain what a non-rejection does and does not establish.
+
+## 12. Choose the resampling question {#question-12}
+
+For each task, state the target, a plausible resampling/evaluation unit, and an assumption to check:
+
+- Estimate uncertainty in a coefficient from independent observational rows.
+- Compare the prediction errors of candidate model settings.
+- Test association between a response and many candidate predictors under a global independence null.
+- Predict next year's outcome for countries already observed in a panel.
+- Study a newly developed predictor's contribution after clinical adjustment.
+
+Explain why one universal row-shuffling or row-bootstrap script cannot answer all five. If many hypotheses are tested, does generating permutation p-values alone establish false-discovery-rate control?
+
+## 13. Repeat the adaptive statistic {#question-13}
+
+<span class="label label-extension">Added computational extension</span>
+
+Activity C's final loop permutes the response and reconstructs a prevalidated predictor on every permutation. Explain why freezing a predictor list selected with the original outcomes would change the test. State the global null being tested and why it differs from added value conditional on clinical covariates.
+
+With 199 random permutations and zero exceedances, calculate the reported Monte Carlo value. Describe how increasing the number of permutations changes resolution, and what it does not change about the original observations or the null assumptions.
+
+## Before moving on
+
+For each answer, underline the sampling or evaluation unit and circle the quantity being estimated or tested. If an answer contains only a number or a software command, add the statistical interpretation.
+

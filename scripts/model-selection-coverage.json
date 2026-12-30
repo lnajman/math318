@@ -1,0 +1,287 @@
+[
+  {
+    "id": "M01",
+    "original_heading": "Why alternatives to least squares; three approaches",
+    "destinations": [
+      "model-selection/index.html#motivation"
+    ],
+    "math_items": [
+      "OLS rank and variance",
+      "accuracy and interpretability",
+      "subset, shrinkage, dimension reduction"
+    ],
+    "source_pdf_physical_pages": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "M02",
+    "original_heading": "Best-subset selection; Credit and Hitters lab",
+    "destinations": [
+      "model-selection/subset-selection.html#best-subset",
+      "model-selection/subset-selection.html#columns-and-likelihoods",
+      "model-selection/subset-selection.html#size-penalty",
+      "model-selection/index.html#cases"
+    ],
+    "math_items": [
+      "null model",
+      "choose(p,k), 2^p",
+      "fixed-size frontier",
+      "dummy columns",
+      "logistic deviance",
+      "L0 constraint versus penalty path"
+    ],
+    "source_pdf_physical_pages": [
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "id": "M03",
+    "original_heading": "Forward and backward stepwise",
+    "destinations": [
+      "model-selection/subset-selection.html#forward",
+      "model-selection/subset-selection.html#backward"
+    ],
+    "math_items": [
+      "addition/deletion algorithms",
+      "1+p(p+1)/2",
+      "greedy versus global",
+      "nested versus nonnested",
+      "rank and p>n"
+    ],
+    "source_pdf_physical_pages": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  {
+    "id": "M04",
+    "original_heading": "Cp, AIC, BIC, adjusted R-squared",
+    "destinations": [
+      "model-selection/criteria.html#cp-bic",
+      "model-selection/criteria.html#aic-proof",
+      "model-selection/criteria.html#adjusted-r2"
+    ],
+    "math_items": [
+      "Cp",
+      "slide-scale BIC",
+      "general likelihood AIC/BIC",
+      "common-variance equivalence proof",
+      "profiled likelihood qualification",
+      "adjusted R2 degrees of freedom"
+    ],
+    "source_pdf_physical_pages": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ]
+  },
+  {
+    "id": "M05",
+    "original_heading": "Validation/CV model size and one-standard-error rule",
+    "destinations": [
+      "model-selection/criteria.html#validation",
+      "model-selection/criteria.html#one-se"
+    ],
+    "math_items": [
+      "fold-specific search",
+      "pooled squared error",
+      "minimum CV",
+      "one-SE threshold at minimizer",
+      "SE heuristic",
+      "refit and test"
+    ],
+    "source_pdf_physical_pages": [
+      23,
+      24,
+      25,
+      26
+    ]
+  },
+  {
+    "id": "M06",
+    "original_heading": "Ridge regression",
+    "destinations": [
+      "model-selection/ridge.html#objective",
+      "model-selection/ridge.html#scaling",
+      "model-selection/ridge.html#closed-form",
+      "model-selection/ridge.html#paths",
+      "model-selection/ridge.html#bias-variance"
+    ],
+    "math_items": [
+      "RSS+lambda L2 squared",
+      "unpenalized intercept",
+      "limits",
+      "scaling",
+      "closed form and SVD",
+      "lambda and relative L2 paths",
+      "n50 p45 bias-variance",
+      "risk indexed by relative L2 norm"
+    ],
+    "source_pdf_physical_pages": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ]
+  },
+  {
+    "id": "M07",
+    "original_heading": "Lasso; constrained geometry and sparsity",
+    "destinations": [
+      "model-selection/lasso.html#objective",
+      "model-selection/lasso.html#geometry",
+      "model-selection/lasso.html#soft-threshold",
+      "model-selection/lasso.html#paths"
+    ],
+    "math_items": [
+      "RSS+lambda L1",
+      "L1/L2 constraints",
+      "diamond/circle geometry",
+      "zeros",
+      "KKT and orthogonal threshold",
+      "lambda and relative L1 paths"
+    ],
+    "source_pdf_physical_pages": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ]
+  },
+  {
+    "id": "M08",
+    "original_heading": "Ridge/lasso comparisons",
+    "destinations": [
+      "model-selection/lasso.html#comparison"
+    ],
+    "math_items": [
+      "dense and sparse signals",
+      "bias variance and MSE",
+      "training R2 index",
+      "no universal winner"
+    ],
+    "source_pdf_physical_pages": [
+      40,
+      41,
+      42
+    ]
+  },
+  {
+    "id": "M09",
+    "original_heading": "Choosing lambda; original lab implementation",
+    "destinations": [
+      "model-selection/lasso.html#tuning",
+      "model-selection/lasso.html#software",
+      "model-selection/labs.html#activity-e"
+    ],
+    "math_items": [
+      "grid and CV",
+      "full refit and reserved test",
+      "Ridge/Lasso normalization",
+      "fold scaling",
+      "fast path versus generic search",
+      "MSE versus mean fold R2",
+      "CV indexed by relative L1 norm"
+    ],
+    "source_pdf_physical_pages": [
+      43,
+      44,
+      45
+    ]
+  },
+  {
+    "id": "M10",
+    "original_heading": "Dimension-reduction methods",
+    "destinations": [
+      "model-selection/dimension-reduction.html#linear-combinations"
+    ],
+    "math_items": [
+      "Z=Phi X",
+      "beta=Phi theta expansion",
+      "linear constrained model",
+      "bias variance"
+    ],
+    "source_pdf_physical_pages": [
+      46,
+      47,
+      48
+    ]
+  },
+  {
+    "id": "M11",
+    "original_heading": "PCA and PCR",
+    "destinations": [
+      "model-selection/dimension-reduction.html#pca",
+      "model-selection/dimension-reduction.html#pcr",
+      "model-selection/dimension-reduction.html#x-versus-y",
+      "model-selection/dimension-reduction.html#pcr-risk",
+      "model-selection/dimension-reduction.html#choosing-m"
+    ],
+    "math_items": [
+      "unit loading maximum variance",
+      "uncorrelated scores",
+      "minimum perpendicular reconstruction",
+      "population/advertising case",
+      "PCR SVD formula",
+      "full M OLS",
+      "dense/sparse PCR risk",
+      "CV component count",
+      "X variance only"
+    ],
+    "source_pdf_physical_pages": [
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55
+    ]
+  },
+  {
+    "id": "M12",
+    "original_heading": "Partial least squares",
+    "destinations": [
+      "model-selection/dimension-reduction.html#pls",
+      "model-selection/dimension-reduction.html#choosing-m",
+      "model-selection/labs.html#activity-f",
+      "model-selection/index.html#beyond"
+    ],
+    "math_items": [
+      "supervised first weights",
+      "simple slopes/correlation",
+      "residualization/deflation",
+      "PCR comparison",
+      "CV component count",
+      "original-variable slopes",
+      "chapter recap and future elastic net"
+    ],
+    "source_pdf_physical_pages": [
+      56,
+      57,
+      58,
+      59
+    ]
+  }
+]

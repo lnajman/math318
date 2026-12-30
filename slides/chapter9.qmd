@@ -1,0 +1,784 @@
+---
+title: Support Vector Machines
+subtitle: Chapter 9
+author: Laurent Najman
+include-after-body: navigation.html
+format:
+  revealjs:
+    theme: [default, theme.scss]
+    width: 1280
+    height: 720
+    margin: 0.08
+    center: false
+    slide-number: c/t
+    transition: none
+    auto-stretch: false
+    pdf-max-pages-per-slide: 1
+    pdf-separate-fragments: false
+    show-notes: false
+    html-math-method:
+      method: katex
+      url: ../assets/vendor/katex/
+---
+
+## Two ways to extend a linear separator {#svm-route data-source="1" data-topic="S01"}
+
+**Start with a hyperplane.** Predict a class from the side on which an observation lies.
+
+**Allow violations.** A soft margin lets points cross the margin and, when necessary, the decision boundary.
+
+**Expand the feature space.** A hyperplane there can give a curved boundary in the original inputs.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 1</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 9A: Separating hyperplanes and maximal margin.
+- Objectives: Determine the signed distance to a hyperplane. Derive the canonical quadratic program and find the nearest training points.
+- Discussion: If we double every coefficient in the score, what happens to the hyperplane, the distance, and the margin?
+- Recall: [4D](../teaching-map.qmd#block-4d), [8C](../teaching-map.qmd#block-8c).
+- [Notation and conventions](../notation.qmd) reconcile symbols, parameter counts, data roles, and uncertainty targets across chapters.
+
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 1.
+:::
+
+## A hyperplane is an affine set {#svm-hyperplane data-source="2" data-topic="S01"}
+
+For $x\in\mathbb{R}^p$ and $\beta\ne0$, define
+$$
+f(x)=\beta_0+\beta^\top x=\beta_0+\sum_{j=1}^p\beta_jx_j.
+$$
+The set $f(x)=0$ has dimension $p-1$. It is a line when $p=2$ and goes through the origin when $\beta_0=0$.
+
+If $u$ and $v$ lie on the plane, $\beta^\top(u-v)=0$. Thus $\beta$ is normal to the plane.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 2</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 2.
+:::
+
+## Convert a score into signed distance {#svm-distance data-source="3" data-topic="S01" data-original-figure="svm-normal"}
+
+![Original coordinates and normal vector for the parallel lines with scores zero, 1.6, and minus 4.](../assets/slides/source/svm-normal.svg){height=342px fig-alt="Original coordinates and normal vector for the parallel lines with scores zero, 1.6, and minus 4."}
+
+$\beta=(0.8,0.6)^\top$, so $\|\beta\|=1$. The signed distance to $f(x)=0$ is $f(x)/\|\beta\|$. Here the score contours lie at signed distances $1.6$ and $-4$.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 3</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 3.
+- Original exhibit retained from Ch9_Support_Vector_Machines.pdf, physical PDF page 3. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Many hyperplanes can separate the classes {#svm-separation data-source="4" data-topic="S01" data-original-figure="svm-separating-lines" data-supplements="concepts7-9:19-20"}
+
+![Several separating lines in the left panel and one separator with class regions in the right panel.](../assets/slides/source/svm-separating-lines.svg){height=326px fig-alt="Several separating lines in the left panel and one separator with class regions in the right panel."}
+
+Code blue as $+1$ and mauve as $-1$. The two sides have $f(x)>0$ and $f(x)<0$. Every training pair satisfies $y_i f(x_i)>0$ for a strict separator.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 4 · Najman, Conceptual questions, pp. 19–20</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 4.
+- Laurent Najman, Conceptual Questions — Statistical Learning, ISLR2 Chapters 7–9, physical PDF pages 19–20.
+- Original exhibit retained from Ch9_Support_Vector_Machines.pdf, physical PDF page 4. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## The closest observations set the margin {#svm-margin-picture data-source="5-6" data-topic="S01" data-original-figure="svm-max-margin" data-supplements="concepts7-9:19-20"}
+
+![Original maximal-margin line, two dashed margin lines and support vectors on the margin.](../assets/slides/source/svm-max-margin.svg){height=343px fig-alt="Original maximal-margin line, two dashed margin lines and support vectors on the margin."}
+
+The two dashed lines are $M$ units from the boundary. Maximizing the nearest training distance maximizes the full gap $2M$. The points that meet those lines are the hard-margin support vectors.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 5–6 · Najman, Conceptual questions, pp. 19–20</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 5–6.
+- Laurent Najman, Conceptual Questions — Statistical Learning, ISLR2 Chapters 7–9, physical PDF pages 19–20.
+- Original exhibit retained from Ch9_Support_Vector_Machines.pdf, physical PDF page 6. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Maximize the nearest signed distance {#svm-maximize-margin data-source="5-6" data-topic="S01"}
+
+With $\|\beta\|=1$, $y_i f(x_i)$ is the signed distance measured toward the correct side.
+$$
+\begin{aligned}
+\max_{\beta_0,\beta,M}\quad &M\\
+\text{subject to}\quad &\sum_{j=1}^p\beta_j^2=1,\qquad
+y_i(\beta_0+\beta^\top x_i)\ge M,\quad i=1,\ldots,n.
+\end{aligned}
+$$
+The constraints give the minimum over the observations. A positive optimum requires strict separability.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 5–6</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 5–6.
+:::
+
+## An equivalent convex quadratic program {#svm-hard-qp data-source="5-6" data-topic="S01"}
+
+When $M>0$, set $w=\beta/M$ and $b=\beta_0/M$.
+$$
+\begin{aligned}
+\min_{b,w}\quad &\tfrac12\|w\|^2\\
+\text{subject to}\quad &y_i(b+w^\top x_i)\ge1,\quad i=1,\ldots,n.
+\end{aligned}
+$$
+Now the margin on each side is $1/\|w\|$. The original lecture points to R’s e1071 package and its svm function. A sufficiently large finite slack penalty can recover the hard-margin solution on separable data.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 5–6</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 9A. Resume at #svm-nonseparable. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 5–6.
+:::
+
+## Some training data overlap {#svm-nonseparable data-source="7" data-topic="S02" data-original-figure="svm-overlap"}
+
+![Overlapping two-class point plot with no separating line.](../assets/slides/source/svm-overlap.svg){height=327px fig-alt="Overlapping two-class point plot with no separating line."}
+
+An affine separator can be easier to find when $p$ is large relative to $n$. For example, affinely independent inputs can interpolate arbitrary class scores when $p\ge n-1$. Dimension alone gives no guarantee for an arbitrary design.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 7</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 9B: Soft margins and regularization.
+- Objectives: Compute minimal slack from signed scores. Distinguish how the budget and software penalty act on margin violations.
+- Discussion: Which slack values put a point inside the margin, on the boundary, and on the wrong side?
+- Recall: [9A](../teaching-map.qmd#block-9a), [6D](../teaching-map.qmd#block-6d).
+
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 7.
+- Original exhibit retained from Ch9_Support_Vector_Machines.pdf, physical PDF page 7. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## One noisy point can rotate a separator {#svm-noise data-source="8-9" data-topic="S02" data-original-figure="svm-noisy" data-supplements="concepts7-9:21-22"}
+
+![Two original panels showing the change in a separating line after the addition of a near-boundary point.](../assets/slides/source/svm-noisy.svg){height=325px fig-alt="Two original panels showing the change in a separating line after the addition of a near-boundary point."}
+
+The dashed line recalls the earlier boundary. Forcing the new point onto the correct side can change the entire fit. A soft margin lets the model trade training violations against margin width.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 8–9 · Najman, Conceptual questions, pp. 21–22</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 8–9.
+- Laurent Najman, Conceptual Questions — Statistical Learning, ISLR2 Chapters 7–9, physical PDF pages 21–22.
+- Original exhibit retained from Ch9_Support_Vector_Machines.pdf, physical PDF page 9. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Allow slack in the margin constraints {#svm-soft-budget data-source="10-11" data-topic="S02"}
+
+Use the original lecture’s slack-budget formulation.
+$$
+\begin{aligned}
+\max_{\beta_0,\beta,M,\epsilon}\quad & M\\
+\text{subject to}\quad & \|\beta\|^2=1,\qquad y_i f(x_i)\ge M(1-\epsilon_i),\\
+&\epsilon_i\ge0,\qquad\sum_i\epsilon_i\le C_{\mathrm{budget}}.
+\end{aligned}
+$$
+With $M>0$, dividing by $M$ gives constraints $y_i(b+w^\top x_i)\ge 1-\epsilon_i$. A larger budget permits more total slack and can widen the best margin. Zero slack recovers the separable formulation.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 10–11</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 10–11.
+:::
+
+## Read violations from the margin lines {#svm-numbered-points data-source="10" data-topic="S02" data-original-figure="svm-numbered-slack"}
+
+![Original two-panel numbered support-vector plots with solid boundaries and dashed margin lines.](../assets/slides/source/svm-numbered-slack.svg){height=320px fig-alt="Original two-panel numbered support-vector plots with solid boundaries and dashed margin lines."}
+
+At minimum slack, $\epsilon_i=0$ on or outside the correct margin, $0<\epsilon_i<1$ inside it on the correct side, $\epsilon_i=1$ on the boundary, and $\epsilon_i>1$ on the wrong side.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 10</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 10.
+- Original exhibit retained from Ch9_Support_Vector_Machines.pdf, physical PDF page 10. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Changing the budget changes the fit {#svm-budget-figure data-source="11" data-topic="S02" data-original-figure="svm-budget-path"}
+
+![Original four fitted separating lines and dashed soft margins at different regularization settings.](../assets/slides/source/svm-budget-path.svg){height=350px fig-alt="Original four fitted separating lines and dashed soft margins at different regularization settings."}
+
+Compare the widths of the dashed bands and count violations. The budget bounds the sum of their sizes, which can differ even for fits with the same number of training errors.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 11</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 11.
+- Original exhibit retained from Ch9_Support_Vector_Machines.pdf, physical PDF page 11. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Software C penalizes slack {#svm-penalty data-source="10-11 33" data-topic="S02" data-supplements="concepts7-9:21-22;kernels:5"}
+
+A common software formulation uses a penalty instead of a fixed slack budget.
+$$
+\begin{aligned}
+\min_{b,w,\epsilon}\quad &\tfrac12\|w\|^2+C_{\mathrm{pen}}\sum_i\epsilon_i\\
+\text{subject to}\quad &y_i(b+w^\top x_i)\ge 1-\epsilon_i,\qquad \epsilon_i\ge0.
+\end{aligned}
+$$
+Larger $C_{\mathrm{pen}}$ makes violations more costly. Smaller $C_{\mathrm{pen}}$ favors a smaller norm and typically a wider margin. The software penalty and the lecture budget move the slack trade-off in opposite directions.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 10–11; 33 · Najman, Conceptual questions, pp. 21–22 · Najman, Kernels, pp. 5</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 9B. Resume at #svm-linear-limits. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 10–11; 33.
+- Laurent Najman, Conceptual Questions — Statistical Learning, ISLR2 Chapters 7–9, physical PDF pages 21–22.
+- Laurent Najman, Kernels, the Kernel Trick, and SVMs, physical PDF pages 5.
+:::
+
+## A straight line can miss the class structure {#svm-linear-limits data-source="12" data-topic="S03" data-original-figure="svm-linear-boundary"}
+
+![Original oblique linear fit crossing the blue and mauve clusters.](../assets/slides/source/svm-linear-boundary.svg){height=355px fig-alt="Original oblique linear fit crossing the blue and mauve clusters."}
+
+Changing regularization can rotate the line or widen its margin. Extra features change the shapes the classifier can express.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 12</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 9C: Feature expansions and support vectors.
+- Objectives: Express the circle and the cubic boundary in expanded features. Determine which coefficients contribute to a support-vector prediction.
+- Discussion: How can a plane in lifted coordinates have a curved boundary in the original plane?
+- Recall: [9A](../teaching-map.qmd#block-9a), [7B](../teaching-map.qmd#block-7b).
+
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 12.
+- Original exhibit retained from Ch9_Support_Vector_Machines.pdf, physical PDF page 12. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Lift the inputs into a larger feature space {#svm-quadratic-basis data-source="13-14" data-topic="S03"}
+
+Products and powers such as $x_1^2$, $x_1^3$, $x_1x_2$ and $x_1x_2^2$ enlarge the input space from $p$ to $M>p$ features.
+
+For two inputs, use $(x_1,x_2,x_1^2,x_2^2,x_1x_2)$. A linear support vector classifier in these five coordinates has the boundary
+$$
+\beta_0+\beta_1 x_1+\beta_2 x_2+\beta_3x_1^2+\beta_4x_2^2+\beta_5x_1x_2=0.
+$$
+The quadratic boundary can be a conic section in the original plane.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 13–14</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 13–14.
+:::
+
+## A plane above the bowl becomes a circle {#svm-circle-lift data-source="12-14 17" data-topic="S03" data-supplements="kernels:2-3"}
+
+![Exact geometric illustration of two rings separated by a circular boundary and by a horizontal plane in lifted coordinates.](../assets/svm/svm-lift.svg){height=310px fig-alt="Exact geometric illustration of two rings separated by a circular boundary and by a horizontal plane in lifted coordinates."}
+
+For $\phi(x_1,x_2)=(x_1,x_2,r^2)$ with $r^2=x_1^2+x_2^2$, the plane $r^2=t$ pulls back to a circle of radius $\sqrt t$. Inner and outer rings separate along the third coordinate.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 12–14; 17 · Najman, Kernels, pp. 2–3</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 12–14; 17.
+- Laurent Najman, Kernels, the Kernel Trick, and SVMs, physical PDF pages 2–3.
+:::
+
+## A cubic fit uses nine nonconstant features {#svm-cubic-boundary-fit data-source="15-16" data-topic="S03" data-original-figure="svm-cubic-boundary"}
+
+![Original fitted cubic boundary with dashed margin contours and two classes.](../assets/slides/source/svm-cubic-boundary.svg){height=349px fig-alt="Original fitted cubic boundary with dashed margin contours and two classes."}
+
+In the plotted fit, a plane in nine features becomes a curved boundary in the input plane.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 15–16</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 15–16.
+- Original exhibit retained from Ch9_Support_Vector_Machines.pdf, physical PDF page 16. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Write the cubic boundary in input coordinates {#svm-cubic-equation data-source="15-17" data-topic="S03"}
+
+$$
+\begin{aligned}
+0={}&\beta_0+\beta_1x_1+\beta_2x_2+\beta_3x_1^2+\beta_4x_2^2+\beta_5x_1x_2\\
+  &+\beta_6x_1^3+\beta_7x_2^3+\beta_8x_1x_2^2+\beta_9x_1^2x_2.
+\end{aligned}
+$$
+Two linear, three quadratic, and four cubic terms give nine features plus the intercept. High-degree terms can create unstable behavior. Kernel methods compute inner products in a chosen feature representation.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 15–17</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 15–17.
+:::
+
+## An inner product determines the linear score {#svm-inner-products data-source="18-21" data-topic="S03"}
+
+$$
+\langle x_i,x_{i'}\rangle=\sum_{j=1}^p x_{ij}x_{i'j},
+\qquad
+f(x)=b+\sum_{i=1}^n \alpha_i\langle x,x_i\rangle.
+$$
+The slope $w=\sum_i a_i y_i x_i$ lies in the span of the training observations. Here $a_i\ge0$ is a dual multiplier and $\alpha_i=a_i y_i$ is signed.
+
+The Gram matrix has $\binom n2$ unique off-diagonal products and $n$ self-products. These supply the inner products needed in fitting.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 18–21</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 18–21.
+:::
+
+## Only support vectors contribute to a prediction {#svm-support-score data-source="20-21" data-topic="S03" data-supplements="concepts7-9:25-26;kernels:4"}
+
+$$
+f(x)=b+\sum_{i\in S}\alpha_i\langle x,x_i\rangle,
+\qquad S=\{i:a_i>0\}=\{i:\alpha_i\ne0\}.
+$$
+A point strictly beyond its correct margin has $a_i=0$. Active support vectors can lie on the margin, inside it, or on the wrong side of the boundary.
+
+Some points on a margin can have zero multiplier in a degenerate fit. The score uses the nonzero coefficients from the fitted solution.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 20–21 · Najman, Conceptual questions, pp. 25–26 · Najman, Kernels, pp. 4</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 9C. Resume at #svm-kernel-trick. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 20–21.
+- Laurent Najman, Conceptual Questions — Statistical Learning, ISLR2 Chapters 7–9, physical PDF pages 25–26.
+- Laurent Najman, Kernels, the Kernel Trick, and SVMs, physical PDF pages 4.
+:::
+
+## A kernel evaluates an inner product directly {#svm-kernel-trick data-source="22-25" data-topic="S04" data-supplements="concepts7-9:23-24;kernels:1 4-5 10-11"}
+
+$$
+K(x,x')=\langle\phi(x),\phi(x')\rangle,\qquad
+f(x)=b+\sum_{i\in S}\alpha_iK(x,x_i).
+$$
+Fit with the training inner products $K(x_i,x_j)$. Predict with the inner products between the new row and the support vectors.
+
+The linear kernel $K(x,x')=x^\top x'$ uses the original features. Polynomial and radial kernels give access to richer representations without storing their coordinates.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 22–25 · Najman, Conceptual questions, pp. 23–24 · Najman, Kernels, pp. 1; 4–5; 10–11</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 9D: Kernel functions and Gram matrices.
+- Objectives: Rebuild a polynomial kernel using weighted monomials. Explain the symmetry and positive semidefiniteness of a Gram matrix.
+- Discussion: What weights give exactly the square of one plus a dot product for two predictors?
+- Recall: [9C](../teaching-map.qmd#block-9c), [6G](../teaching-map.qmd#block-6g).
+
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 22–25.
+- Laurent Najman, Conceptual Questions — Statistical Learning, ISLR2 Chapters 7–9, physical PDF pages 23–24.
+- Laurent Najman, Kernels, the Kernel Trick, and SVMs, physical PDF pages 1; 4–5; 10–11.
+:::
+
+## The dual depends on the Gram matrix {#svm-kernel-dual data-source="18-25" data-topic="S04" data-supplements="kernels:4 6 8"}
+
+For the soft-margin penalty, maximize
+$$
+\sum_i a_i-\tfrac12\sum_{i,j} a_i a_j y_i y_j K(x_i,x_j),
+\qquad 0\le a_i\le C_{\mathrm{pen}},\quad \sum_i a_i y_i=0.
+$$
+The quadratic term equals $\|\sum_i a_i y_i\phi(x_i)\|^2$ before multiplication by $-\tfrac12$. With a valid kernel the objective is concave in $a$, so this is a convex optimization problem.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 18–25 · Najman, Kernels, pp. 4; 6; 8</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 18–25.
+- Laurent Najman, Kernels, the Kernel Trick, and SVMs, physical PDF pages 4; 6; 8.
+:::
+
+## Which similarities are valid kernels? {#svm-kernel-psd data-source="22-25" data-topic="S04" data-supplements="kernels:6-7 10-11"}
+
+For every finite set of inputs, the Gram matrix $G_{ij}=K(x_i,x_j)$ must be symmetric and positive semidefinite.
+$$
+c^\top Gc = \left\|\sum_i c_i\phi(x_i)\right\|^2\ge0
+\quad\text{for every }c\in\mathbb R^n.
+$$
+Conversely, this condition guarantees an inner-product representation in a Hilbert space, which may be infinite-dimensional. Mercer’s spectral expansion is a version with additional analytic conditions.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 22–25 · Najman, Kernels, pp. 6–7; 10–11</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 22–25.
+- Laurent Najman, Kernels, the Kernel Trick, and SVMs, physical PDF pages 6–7; 10–11.
+:::
+
+## Polynomial features have specific weights {#svm-poly-kernel data-source="23-25" data-topic="S04" data-supplements="concepts7-9:23-24;kernels:5"}
+
+$$
+K(x,x')=\left(1+\sum_{j=1}^p x_jx'_j\right)^d
+$$
+For integer $d\ge1$, the feature map contains weighted monomials through total degree $d$. There are $\binom{p+d}{d}$ terms including the constant.
+
+For $p=2$ and $d=2$, use
+$$
+\phi(x)=\bigl(1,\sqrt2 x_1,\sqrt2 x_2,x_1^2,\sqrt2 x_1x_2,x_2^2\bigr).
+$$
+Take the dot product of two such vectors and expand the square to verify the weights.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 23–25 · Najman, Conceptual questions, pp. 23–24 · Najman, Kernels, pp. 5</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 23–25.
+- Laurent Najman, Conceptual Questions — Statistical Learning, ISLR2 Chapters 7–9, physical PDF pages 23–24.
+- Laurent Najman, Kernels, the Kernel Trick, and SVMs, physical PDF pages 5.
+:::
+
+## Radial similarity decays with distance {#svm-rbf-kernel data-source="26" data-topic="S04" data-supplements="concepts7-9:23-24;kernels:5"}
+
+$$
+K(x,x')=\exp\!\left(-\gamma\sum_{j=1}^p (x_j-x'_j)^2\right),
+\qquad\gamma>0.
+$$
+At distance $r$ from a support vector its contribution is proportional to $\exp(-\gamma r^2)$. Equal-similarity contours are circles in two dimensions. Larger $\gamma$ concentrates a contribution nearer its support vector.
+
+The feature space can be infinite-dimensional. Expanding $\exp(2\gamma x^\top x')$ leaves factorial weights by degree, with factors $\exp(-\gamma\|x\|^2)\exp(-\gamma\|x'\|^2)$.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 26 · Najman, Conceptual questions, pp. 23–24 · Najman, Kernels, pp. 5</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 26.
+- Laurent Najman, Conceptual Questions — Statistical Learning, ISLR2 Chapters 7–9, physical PDF pages 23–24.
+- Laurent Najman, Kernels, the Kernel Trick, and SVMs, physical PDF pages 5.
+:::
+
+## Read a radial Gram matrix {#svm-gram-image data-source="22-26" data-topic="S04" data-supplements="kernels:6-7"}
+
+![Calculated Gram matrix for five equally spaced points. Diagonal entries are one and off-diagonal entries decay with distance.](../assets/svm/svm-gram.svg){height=325px fig-alt="Calculated Gram matrix for five equally spaced points. Diagonal entries are one and off-diagonal entries decay with distance."}
+
+A bright diagonal records self-similarity $K(x_i,x_i)=1$. Symmetry reflects the same pair in reverse order. Check positive semidefiniteness using the quadratic form or eigenvalues, since symmetry alone is insufficient.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 22–26 · Najman, Kernels, pp. 6–7</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 22–26.
+- Laurent Najman, Kernels, the Kernel Trick, and SVMs, physical PDF pages 6–7.
+:::
+
+## A radial kernel gives a local boundary {#svm-radial-fit data-source="26" data-topic="S04" data-original-figure="svm-radial-boundary"}
+
+![Original radial SVM fitted around the mauve cluster with isolated blue points nearby.](../assets/slides/source/svm-radial-boundary.svg){height=346px fig-alt="Original radial SVM fitted around the mauve cluster with isolated blue points nearby."}
+
+The boundary solves $b+\sum_{i\in S}\alpha_iK(x,x_i)=0$. Each support vector’s signed contribution decays as the input moves away. Regularization controls the fitted score in this feature space.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 26</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 9D. Resume at #svm-tuning. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 26.
+- Original exhibit retained from Ch9_Support_Vector_Machines.pdf, physical PDF page 26. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Choose the kernel and tune it together with C {#svm-tuning data-source="11 16-17 23-28 34" data-topic="S05" data-supplements="concepts7-9:27-28;kernels:5 8-9"}
+
+Use cross-validation to choose $C_{\mathrm{pen}}$ and kernel settings such as polynomial degree $d$ or radial $\gamma$. Large $C_{\mathrm{pen}}$ and large $\gamma$ can fit noise.
+
+Fit scaling within each training fold. Compare a linear baseline with the radial kernel. A polynomial kernel can be useful when interactions of a known order are plausible.
+
+A dense Gram matrix uses $O(n^2)$ memory. Large datasets may benefit from approximate features or a linear solver.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 11; 16–17; 23–28; 34 · Najman, Conceptual questions, pp. 27–28 · Najman, Kernels, pp. 5; 8–9</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 9E: Tuning and Heart ROC.
+- Objectives: Tune scaling, the kernel, and the penalty within development folds. Compute TPR and FPR and distinguish training ROC from test ROC.
+- Discussion: What changes in the prediction when the model is fixed and the ROC threshold moves?
+- Recall: [5C](../teaching-map.qmd#block-5c), [4E](../teaching-map.qmd#block-4e), [9D](../teaching-map.qmd#block-9d).
+
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 11; 16–17; 23–28; 34.
+- Laurent Najman, Conceptual Questions — Statistical Learning, ISLR2 Chapters 7–9, physical PDF pages 27–28.
+- Laurent Najman, Kernels, the Kernel Trick, and SVMs, physical PDF pages 5; 8–9.
+:::
+
+## Sweep the decision threshold to trace ROC {#svm-roc-rule data-source="27-28" data-topic="S05" data-lab="ROC Curves"}
+
+Predict the positive class when $\widehat f(x)>t$. As $t$ varies, record
+$$
+\mathrm{TPR}(t)=\frac{\mathrm{TP}(t)}{\mathrm{TP}(t)+\mathrm{FN}(t)},\qquad
+\mathrm{FPR}(t)=\frac{\mathrm{FP}(t)}{\mathrm{FP}(t)+\mathrm{TN}(t)}.
+$$
+The original default threshold is $t=0$. The ROC curve uses the ordering of raw decision scores.
+
+Choose models within development data. Read the held-out ROC after choosing the fitting procedure.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 27–28</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 27–28.
+- Original Chapter 9 Python lab, section ROC Curves.
+:::
+
+## Heart training ROC includes three radial settings {#svm-heart-train-roc data-source="27" data-topic="S05" data-original-figure="svm-heart-train"}
+
+![Original two Heart training ROC panels comparing a linear support vector classifier with LDA and radial SVM at three gamma settings.](../assets/slides/source/svm-heart-train.svg){height=374px fig-alt="Original two Heart training ROC panels comparing a linear support vector classifier with LDA and radial SVM at three gamma settings."}
+
+The left panel compares linear SVC with LDA. The right compares it with radial SVM at $\gamma=10^{-3},10^{-2},10^{-1}$. Training curves describe the sample used to fit.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 27</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 27.
+- Original exhibit retained from Ch9_Support_Vector_Machines.pdf, physical PDF page 27. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Heart test ROC checks performance on new rows {#svm-heart-test-roc data-source="28" data-topic="S05" data-original-figure="svm-heart-test"}
+
+![Original two Heart test ROC panels with the same LDA, linear SVC and three radial SVM settings.](../assets/slides/source/svm-heart-test.svg){height=374px fig-alt="Original two Heart test ROC panels with the same LDA, linear SVC and three radial SVM settings."}
+
+Compare these curves with the training panels. Look for changes in the relative advantage across the test thresholds. Each panel uses the original test partition.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 28</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 9E. Resume at #svm-ova. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 28.
+- Original exhibit retained from Ch9_Support_Vector_Machines.pdf, physical PDF page 28. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## One versus all compares K scores {#svm-ova data-source="29-32" data-topic="S06"}
+
+For $K>2$ classes, fit $K$ binary SVMs. Model $\widehat f_k$ compares class $k$ with all the other labels combined.
+$$
+\widehat y(x^*)=\operatorname*{arg\,max}_{k=1,\ldots,K}\widehat f_k(x^*).
+$$
+This rule compares scores from separately trained classifiers. They can have different scales and class balances.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 29–32</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 9F: Multiclass decisions and loss functions.
+- Objectives: Explain one-versus-all score comparison and one-versus-one voting. Derive hinge loss and compare it with logistic loss.
+- Discussion: At signed score 2, how much do the hinge and logistic losses contribute?
+- Recall: [9B](../teaching-map.qmd#block-9b), [9E](../teaching-map.qmd#block-9e), [4F](../teaching-map.qmd#block-4f).
+
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 29–32.
+:::
+
+## One versus one lets pairs vote {#svm-ovo data-source="29-32" data-topic="S06" data-lab="SVM with Multiple Classes"}
+
+Fit $\binom K2$ classifiers $\widehat f_{k\ell}$, each trained on its two classes. Every pair casts one vote. Predict a class with the most votes and specify a tie rule.
+
+The original lecture suggests one versus one when $K$ is modest. Libraries can expose pairwise scores or aggregate them by class. A true one-versus-all fit trains a separate classifier for each class.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 29–32</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 29–32.
+- Original Chapter 9 Python lab, section SVM with Multiple Classes.
+:::
+
+## Eliminate the slack to get hinge loss {#svm-hinge-objective data-source="10-11 33" data-topic="S06"}
+
+For $f(x)=b+w^\top x$, the minimum feasible slack is $\epsilon_i=\max(0,1-y_i f(x_i))$. Substitute and divide by $C_{\mathrm{pen}}>0$.
+$$
+\min_{b,w}\left\{\sum_{i=1}^n\max(0,1-y_i f(x_i)) + \lambda\sum_{j=1}^p w_j^2\right\},
+\qquad
+\lambda=\frac1{2C_{\mathrm{pen}}}.
+$$
+Here losses are summed and the intercept is unpenalized. With average loss the corresponding $\lambda$ is $1/(2nC_{\mathrm{pen}})$.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 10–11; 33</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 10–11; 33.
+:::
+
+## Hinge and logistic loss use the same margin {#svm-loss-chart data-source="33" data-topic="S06" data-original-figure="svm-losses"}
+
+![Original hinge and logistic loss curves against signed score.](../assets/slides/source/svm-losses.svg){height=346px fig-alt="Original hinge and logistic loss curves against signed score."}
+
+At signed score $u=y f(x)$, hinge loss is $\max(0,1-u)$ and logistic negative log-likelihood is $\log(1+e^{-u})$. Hinge loss is zero for $u\ge1$. Logistic loss decreases smoothly toward zero.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 33</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 33.
+- Original exhibit retained from Ch9_Support_Vector_Machines.pdf, physical PDF page 33. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Compare classifiers for the task at hand {#svm-model-choice data-source="34" data-topic="S06"}
+
+The original lecture favors SVMs near separation. A separable sample can send unpenalized logistic coefficients to infinity. LDA can also work well when its class assumptions fit. With overlapping classes, ridge logistic regression and a linear SVC often perform similarly.
+
+Logistic regression connects scores to class probabilities. A plain SVM supplies a decision score. Probability calibration needs its own validation.
+
+Kernels can also be used with logistic regression and discriminant analysis. Compare computation and validation costs.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 34</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 34.
+:::
+
+## The original lab compares linear and radial fits {.compact #svm-lab-linear-radial data-source="9-12 26-28" data-topic="S06" data-lab="Support Vector Classifier and Support Vector Machine"}
+
+| Original simulation | Reported result |
+|---|---|
+| Linear, five-fold CV | $C_{\mathrm{pen}}=1$, tied at 0.74 accuracy |
+| Linear, 20 new rows | 70% accuracy at $C_{\mathrm{pen}}=1$, 60% at $0.001$ |
+| Radial, five-fold CV | $C_{\mathrm{pen}}=1$, $\gamma=0.5$, with ties |
+| Radial, 100 test rows | 12% test classification error |
+
+The source also compares two fits on separable data, checks training and test ROC, and adds a third simulated class.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 9–12; 26–28</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 9–12; 26–28.
+- Original Chapter 9 Python lab, section Support Vector Classifier and Support Vector Machine.
+:::
+
+## Khan gene expression uses a linear kernel {#svm-khan-lab data-source="29-34" data-topic="S06" data-lab="Application to Gene Expression Data"}
+
+In the original lab, 2,308 gene measurements describe four types of small round blue cell tumors. Use 63 samples for training and 20 for testing.
+
+A linear SVC with $C_{\mathrm{pen}}=10$ gives zero training errors and two test errors. With many predictors and few samples, separation can occur even when accuracy on new samples is limited.
+
+The lab also mentions the continuous-response analogue, support vector regression. In Python the estimator is called SVR.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 9, PDF pp. 29–34</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 9F. Continue with the next chapter or review. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 9, Support Vector Machines, physical PDF pages 29–34.
+- Original Chapter 9 Python lab, section Application to Gene Expression Data.
+:::
+

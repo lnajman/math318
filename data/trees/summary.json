@@ -1,0 +1,9 @@
+{
+  "pruned_tree_mse": 0.4155114898083889,
+  "forest_mse": 0.3856926883230012,
+  "forest_oob_mse": 0.5129658528617962,
+  "boosting_mse": 0.36309728753813864,
+  "classification_accuracy": 0.875,
+  "retained_sweeps": 250,
+  "posterior_mean_at_zero": 1.210527624956202
+}

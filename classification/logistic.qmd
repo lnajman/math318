@@ -1,0 +1,213 @@
+---
+title: Logistic regression and sampling
+---
+
+Keep probability modeling, conditional interpretation, and the sampling design connected.
+
+## Classification and linear regression {#topic-c01}
+
+### Predict a label and quantify uncertainty {#classification-route}
+
+The response takes values in an unordered set of classes. The task may require a class label, a probability, or a decision with unequal error costs.
+
+We will connect **conditional probability models**, **generative density models**, and **assessment rules**. Numeric labels are identifiers; assigning them numbers does not create a meaningful distance between classes.
+
+Original teaching deck, physical PDF pages 1-2.
+
+### Default is rare and associated with balance {#default-case}
+
+![Original Default feature plot and class-conditional balance and income boxplots.](../assets/slides/source/classification-default.svg){fig-alt="Original Default feature plot and class-conditional balance and income boxplots."}
+
+[Open the retained figure at full size](../assets/slides/source/classification-default.svg)
+
+Original teaching deck, physical PDF pages 3.
+
+### What does least squares do to a binary response? {#binary-ols}
+
+With $Y\in\{0,1\}$, $E(Y\mid X=x)=P(Y=1\mid X=x)$.
+
+A linear probability fit approximates this conditional mean but can predict below 0 or above 1. A threshold converts the fit to a class label.
+
+OLS and LDA can share a linear score direction under suitable conditions; their fitted probabilities and default classification thresholds are not generally identical, especially with unequal priors.
+
+Original teaching deck, physical PDF pages 4-6.
+
+### Respect the probability range {#linear-logistic}
+
+![Original comparison between an OLS probability approximation and a logistic fit on Default balance.](../assets/slides/source/classification-linear-logistic.svg){fig-alt="Original comparison between an OLS probability approximation and a logistic fit on Default balance."}
+
+[Open the retained figure at full size](../assets/slides/source/classification-linear-logistic.svg)
+
+Original teaching deck, physical PDF pages 7 12.
+
+### A numeric code must not impose a false order {#unordered-labels}
+
+For classes such as **stroke**, **drug overdose**, and **seizure**, coding responses 1, 2, 3 and applying ordinary regression imposes an arbitrary order and spacing.
+
+Changing the numeric coding can change the fitted predictions. Model the class probabilities or use a method designed for class labels instead.
+
+Original teaching deck, physical PDF pages 8-9.
+
+## Logistic regression {#topic-c02}
+
+### Make log odds linear in the predictors {#logistic-link}
+
+Let $p(x)=P(Y=1\mid X=x)$ and $\eta=\beta_0+\beta_1x$.
+
+$$p(x)=\frac{e^\eta}{1+e^\eta},\qquad\frac{p(x)}{1-p(x)}=e^\eta,$$
+$$\log\frac{p(x)}{1-p(x)}=\eta.$$
+
+A one-unit increase in $x$ multiplies the odds by $e^{\beta_1}$. Its probability change depends on the starting value of $p$.
+
+Original teaching deck, physical PDF pages 10-11.
+
+### Fit probabilities by maximum likelihood {#logistic-likelihood}
+
+For independent binary outcomes,
+
+$$L(\beta)=\prod_i p_i^{y_i}(1-p_i)^{1-y_i},$$
+$$\ell(\beta)=\sum_i[y_i\eta_i-\log(1+e^{\eta_i})].$$
+
+Numerical optimization estimates the coefficients. Wald z statistics compare estimates with their estimated SEs asymptotically. Complete separation can prevent a finite unpenalized maximum.
+
+Original teaching deck, physical PDF pages 13-14.
+
+### Read the original balance model {#default-logit}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Term | Estimate | SE | z | p |
+|---|---|---|---|---|
+| Intercept | −10.6513 | 0.3612 | −29.5 | <0.0001 |
+| balance | 0.0055 | 0.0002 | 24.9 | <0.0001 |
+
+:::
+
+The original fit reports default probabilities about **0.006 at balance 1000** and **0.586 at balance 2000**. These use the original fitted precision; substituting rounded table coefficients need not recover every digit.
+
+Original teaching deck, physical PDF pages 14-16.
+
+## Conditional effects and confounding {#topic-c03}
+
+### A marginal association can be positive {#student-logit}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Term | Estimate | SE | z | p |
+|---|---|---|---|---|
+| Intercept | −3.5041 | 0.0707 | −49.55 | <0.0001 |
+| studentYes | 0.4049 | 0.1150 | 3.52 | 0.0004 |
+
+:::
+
+The original student-only model reports **0.0431 for students** and **0.0292 for nonstudents**. These are marginal fitted comparisons for the source case.
+
+Original teaching deck, physical PDF pages 17-18.
+
+### Conditioning changes the comparison {#multiple-logit}
+
+$$\log\frac{p(x)}{1-p(x)}=\beta_0+\beta_1\,\mathrm{balance}+\beta_2\,\mathrm{income}+\beta_3\,\mathrm{studentYes}.$$
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Term | Estimate | SE | z | p |
+|---|---:|---:|---:|---:|
+| Intercept | −10.8690 | 0.4923 | −22.08 | <0.0001 |
+| balance | 0.0057 | 0.0002 | 24.74 | <0.0001 |
+| income | 0.0030 | 0.0082 | 0.37 | 0.7115 |
+| studentYes | −0.6468 | 0.2362 | −2.74 | 0.0062 |
+
+:::
+
+Original reported scaling and rounding are retained; the income coefficient should be interpreted in the source’s analysis units.
+
+Original teaching deck, physical PDF pages 19.
+
+### Compare marginal and conditional patterns {#confounding}
+
+![Original student/balance illustration: students tend to have higher balances, while the conditional student coefficient is negative.](../assets/slides/source/classification-confounding.svg){fig-alt="Original student/balance illustration: students tend to have higher balances, while the conditional student coefficient is negative."}
+
+[Open the retained figure at full size](../assets/slides/source/classification-confounding.svg)
+
+Original teaching deck, physical PDF pages 20.
+
+### Opposite signs can describe different questions {#confounding-meaning}
+
+The student-only comparison mixes different balance distributions. The multiple model compares students and nonstudents at the same included balance and income values.
+
+Neither association alone estimates the effect of changing student status. State the conditioning variables, relevant population, and model assumptions before interpreting a coefficient.
+
+Original teaching deck, physical PDF pages 20.
+
+## Case-control sampling {#topic-c04}
+
+### The sampling design changes the intercept {#heart-design}
+
+The original Western Cape heart study contains **160 myocardial-infarction cases and 302 controls**, all men aged 15–64, with seven predictors.
+
+The source describes population prevalence as **5.1%**, far below the sample fraction $160/462\approx34.6\%$.
+
+A model fitted to the case-enriched sample needs a sampling correction before its intercept can represent the target population risk.
+
+Original teaching deck, physical PDF pages 21.
+
+### Retain the original heart-study relationships {#heart-matrix}
+
+![Original South African heart-study scatterplot matrix, with response-coded observations.](../assets/slides/source/classification-heart-matrix.svg){fig-alt="Original South African heart-study scatterplot matrix, with response-coded observations."}
+
+[Open the retained figure at full size](../assets/slides/source/classification-heart-matrix.svg)
+
+Original teaching deck, physical PDF pages 22.
+
+### The original multivariable heart fit {#heart-coefficients}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Term | Estimate | SE | z | p |
+|---|---|---|---|---|
+| Intercept | −4.1295997 | 0.9641558 | −4.283 | 1.84e−5 |
+| sbp | 0.0057607 | 0.0056326 | 1.023 | 0.30643 |
+| tobacco | 0.0795256 | 0.026215 | 3.034 | 0.00242 |
+| ldl | 0.1847793 | 0.0574115 | 3.219 | 0.00129 |
+| famhistPresent | 0.9391855 | 0.2248691 | 4.177 | 2.96e−5 |
+| obesity | −0.0345434 | 0.0291053 | −1.187 | 0.23529 |
+| alcohol | 0.0006065 | 0.004455 | 0.136 | 0.89171 |
+| age | 0.0425412 | 0.0101749 | 4.181 | 2.90e−5 |
+
+:::
+
+Null deviance 596.11 (461 df); residual deviance 483.17 (454 df); AIC 499.17. Original reported results.
+
+Original teaching deck, physical PDF pages 23.
+
+### Outcome-dependent sampling shifts the log odds {#case-control-odds}
+
+Let $S$ indicate inclusion and assume $P(S=1\mid X,Y)=s_Y$. Bayes’ rule gives
+
+$$\frac{P(Y=1\mid x,S=1)}{P(Y=0\mid x,S=1)}=\frac{s_1}{s_0}\frac{P(Y=1\mid x)}{P(Y=0\mid x)}.$$
+
+Thus a correctly specified logistic population model has the same slopes after this sampling, but its intercept shifts by $\log(s_1/s_0)$. This is a population/model statement, not a finite-sample unbiasedness guarantee.
+
+Original teaching deck, physical PDF pages 24.
+
+### Recover a population intercept from the priors {#case-control-correction}
+
+For target prevalence $\pi$ and sample prevalence $\tilde\pi$,
+
+$$\beta_{0,\rm pop}=\beta_{0,\rm sample}+\operatorname{logit}(\pi)-\operatorname{logit}(\tilde\pi).$$
+
+The original lecture uses rounded $\pi\approx0.05$ and $\tilde\pi\approx0.35$; the study description gives 5.1%. Use the intended population and consistent precision when calculating a correction.
+
+Outcome-only selection, appropriate model specification, and known target prevalence are essential.
+
+Original teaching deck, physical PDF pages 24.
+
+### More controls can yield diminishing precision gains {#control-ratio}
+
+![Original control-to-case ratio illustration. The suggested five-to-one region is an example, not a universal optimal ratio.](../assets/slides/source/classification-control-ratio.svg){fig-alt="Original control-to-case ratio illustration. The suggested five-to-one region is an example, not a universal optimal ratio."}
+
+[Open the retained figure at full size](../assets/slides/source/classification-control-ratio.svg)
+
+Original teaching deck, physical PDF pages 25.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter4.qmd)

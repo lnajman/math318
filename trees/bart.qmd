@@ -1,0 +1,126 @@
+---
+title: Bayesian additive regression trees
+---
+
+Follow a sweep, update a component using partial residuals, and summarize retained ensemble draws.
+
+## Bayesian additive regression trees and lab cases {#topic-t06}
+
+### BART updates a fixed collection of trees {#bart-model}
+
+Bagging and random forests average separately fitted trees. Boosting adds new trees sequentially. BART keeps $K$ trees and revisits each tree while accounting for the others.
+
+Let $\widehat f_k^b$ be tree $k$ in iteration $b$. The iteration produces an entire sum:
+
+$$
+\widehat f^b(x)=\sum_{k=1}^{K}\widehat f_k^b(x),\qquad b=1,\ldots,B.
+$$
+
+The source focuses on regression. The Bayesian tree framework also has versions for classification and other outcomes.
+
+Original teaching deck, physical PDF pages 56-63 65-67.
+
+### One sweep visits all K trees {#bart-sweeps}
+
+![Original BART sweep diagram. Each row contains a full ensemble. Later ensembles contribute to the final average.](../assets/slides/source/bart-iteration-diagram.svg){fig-alt="Original BART sweep diagram. Each row contains a full ensemble. Later ensembles contribute to the final average."}
+
+[Open the retained figure at full size](../assets/slides/source/bart-iteration-diagram.svg)
+
+Original teaching deck, physical PDF pages 64.
+
+### Initialize each tree with a share of the mean {#bart-initialize}
+
+For the first iteration, each tree has one root leaf.
+
+$$
+\widehat f_k^1(x)=\frac1{nK}\sum_i y_i,\qquad
+\widehat f^1(x)=\sum_k\widehat f_k^1(x)=\frac1n\sum_i y_i.
+$$
+
+For later iterations, revisit one tree at a time. Give that tree the part of the response left over after subtracting all the other current predictions.
+
+Original teaching deck, physical PDF pages 68-70.
+
+### Use the latest available trees for each update {#bart-partial-residual}
+
+When updating tree $k$ in sweep $b$, compute
+
+$$
+r_i=y_i
+-\sum_{j<k}\widehat f_j^b(x_i)
+-\sum_{j>k}\widehat f_j^{b-1}(x_i).
+$$
+
+Trees earlier in the sweep already have their new values. Later trees still have their previous values.
+
+Propose a change to the previous tree structure (grow or prune a branch) and update terminal predictions using the partial residuals. The old tree’s own prediction is excluded from this residual.
+
+Original teaching deck, physical PDF pages 69-71.
+
+### Three ways a prior tree can change {#bart-tree-moves}
+
+![Original BART move examples. Compare revised leaves with fixed topology, pruning, and growing a new branch.](../assets/slides/source/bart-perturbations.svg){fig-alt="Original BART move examples. Compare revised leaves with fixed topology, pruning, and growing a new branch."}
+
+[Open the retained figure at full size](../assets/slides/source/bart-perturbations.svg)
+
+Original teaching deck, physical PDF pages 72.
+
+### Average the retained ensembles {#bart-average}
+
+After discarding $L$ initial sweeps, use
+
+$$
+\widehat f(x)=\frac1{B-L}\sum_{b=L+1}^{B}\widehat f^b(x).
+$$
+
+Percentiles of retained $\widehat f^b(x)$ describe posterior uncertainty in the fitted mean function at $x$, under the model. Predicting a future response also requires drawing its noise.
+
+Regularizing priors and updates of the component trees constrain how strongly the ensemble chases residuals. Check the posterior simulation and the quality of predictions.
+
+Original teaching deck, physical PDF pages 73-77.
+
+### Why the perturbations have a Bayesian target {#bart-posterior}
+
+In Gaussian BART, write $Y=f(X)+\varepsilon$ with $f$ a sum of trees and $\varepsilon\sim N(0,\sigma^2)$. Priors favor small trees and modest leaf contributions.
+
+The likelihood of the partial residual and the prior determine the conditional tree update. A Metropolis move can propose a topology change, with leaf values drawn conditionally. Repeated sweeps form Markov chain Monte Carlo.
+
+The lecture gives $K=200$, $B=1000$, $L=100$ as illustrative choices and describes useful performance with limited tuning. The choices depend on the problem and the chain.
+
+Original teaching deck, physical PDF pages 79-81.
+
+### The original Heart BART example {#bart-heart-curves}
+
+![Original Heart training and test error across iterations for BART and boosting. BART uses 200 trees and 10000 sweeps. The gray area marks the initial burn-in.](../assets/slides/source/bart-heart-error.svg){fig-alt="Original Heart training and test error across iterations for BART and boosting. BART uses 200 trees and 10000 sweeps. The gray area marks the initial burn-in."}
+
+[Open the retained figure at full size](../assets/slides/source/bart-heart-error.svg)
+
+Original teaching deck, physical PDF pages 78.
+
+### Read BART draws and boosting stages differently {#bart-heart-meaning}
+
+After the initial period, the original Heart BART errors settle. Boosting changes the predictor as new trees are added. Its late test curve rises in the displayed comparison.
+
+The Heart plot is a classification application. The preceding partial-residual equations describe the regression version. BART variations for binary outcomes use an appropriate response model.
+
+Each retained BART sweep represents a draw of the whole ensemble. Check posterior mixing and the assessment design before interpreting uncertainty or comparing errors.
+
+Original teaching deck, physical PDF pages 76-81.
+
+### Keep the original lab cases in view {#tree-lab-cases}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Source lab | Workflow and reported result |
+|---|---|
+| Carseats | Define High as Sales > 8. Fit an entropy tree on the remaining predictors, inspect leaves and counts, prune by CV, and assess using a confusion table. Source reports 30 leaves, 68.5% CV accuracy, and 72.0% held-out accuracy for the pruned fit. |
+| Boston | Reported test MSE is 28.07 for the pruned tree, 14.63 for bagging, 20.04 for the forest with $m=6$, and 14.48 for boosting. |
+| Boston BART | Fit quantitative BART using ISLP, predict held-out cases, and inspect variable inclusion across draws. |
+
+:::
+
+The activity reproduces the workflow with synthetic observations. Read the original case details and assumptions in the lab companion.
+
+Original teaching deck, physical PDF pages 22-26 32-39 43-55.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter8.qmd)

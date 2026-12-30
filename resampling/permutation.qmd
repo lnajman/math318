@@ -1,0 +1,88 @@
+---
+title: Bootstrap or permutation?
+subtitle: The resampling distribution must match the question.
+---
+
+<p class="eyebrow">Reading block 4 / Uncertainty and null hypotheses</p>
+
+Both methods repeat a statistic on changed data. They change the data in different ways because they answer different questions.
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Bootstrap and permutation comparison"}
+
+| Question | Ordinary nonparametric bootstrap | Permutation test |
+|---|---|---|
+| What is approximated? | Sampling variability of an estimator | Distribution of a statistic under a stated null |
+| What is repeated? | Draw observations with replacement and refit/recalculate | Apply allowed relabellings or rearrangements and recalculate |
+| Typical output | Standard error or confidence interval | A null distribution and p-value |
+| Key requirement here | The resampled units reflect the sampling process | The rearrangements are valid under the null or randomization design |
+
+:::
+
+The ordinary bootstrap samples from the empirical distribution of the observed data. It does not automatically impose a null hypothesis. A bootstrap can be specially constructed under a null, and an appropriately calibrated confidence interval can be related to a test, but those are additional inferential choices.
+
+## A two-group example {#groups}
+
+Suppose two independent groups each contain 24 observations. Under the null that both groups have the same distribution, labels are exchangeable: conditional on the pooled observations and group sizes, the allowed label assignments have the same status.
+
+Use the statistic
+
+$$
+T=\left|\overline y_B-\overline y_A\right|.
+$$
+
+Pool the observations, randomly reassign them to groups of the original sizes, and recompute $T$. Repeat to approximate the null distribution. Compare the observed statistic with that distribution's upper tail.
+
+This specifies a two-sided test through the **absolute** difference. Do not double its upper-tail probability again. Two-sided conventions differ across statistics and implementations, so define the statistic and tail rule explicitly.
+
+The null here is a common distribution, not merely equal means under arbitrary unequal distributions. Pairing, grouping, unequal dependence structures, or a different randomization design can change the set of valid rearrangements.
+
+## Random permutations and p-values
+
+Let $b$ be the number of $B$ randomly generated permutation statistics at least as extreme as the observed statistic. The activity uses
+
+$$
+p_{\mathrm{MC}}=\frac{b+1}{B+1}.
+$$
+
+This convention includes the observed arrangement in the Monte Carlo comparison and avoids reporting zero from a finite simulation. The [SciPy permutation-test reference](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html) explains the adjustment and its tail conventions. An exhaustive exact test instead counts the complete set of allowed arrangements, including the observed one, without adding a second copy of it.
+
+With $B=4,999$, the smallest possible Monte Carlo value under this rule is $1/5,000$. Increasing $B$ improves resolution and Monte Carlo stability; it does not add observations or strengthen the design's exchangeability assumptions.
+
+{{< include ../_includes/resampling-permutation.qmd >}}
+
+![The permutation null distribution of the absolute group mean difference, with the observed value marked.](../assets/resampling/group-permutation.svg){fig-alt="A histogram of 4,999 absolute mean differences after group reassignment; a vertical line marks the observed absolute mean difference."}
+
+For these simulated observations, a value above 0.05 does not prove equality of the populations. It says that this test did not reject its stated null at that cutoff. The simulation's known generating means and this finite-sample decision are different kinds of information.
+
+## Adaptive procedures must be repeated {#adaptive-procedure}
+
+If the statistic includes response-based feature selection or a fitted predictor, that adaptation is part of the statistic. Freezing the selected features from the original responses and permuting only a final regression would calibrate a different procedure.
+
+<span class="label label-extension">Added computational extension</span> Activity C defines $T$ as the absolute association between a response and its prevalidated predictor. For each response permutation, it refits scaling, selection, and regression inside the same response-independent folds, reconstructs every out-of-fold score, and recalculates $T$.
+
+Its null is **global independence of the response and the complete feature matrix**, for independent rows with exchangeable responses. The folds and estimator settings are fixed in advance. With 199 random permutations, the Monte Carlo resolution is deliberately coarse: the minimum value is 0.005.
+
+![A global-null permutation distribution obtained by refitting the complete adaptive score procedure.](../assets/resampling/pipeline-permutation.svg){fig-alt="A histogram of absolute out-of-fold correlations under shuffled responses; the observed association is marked separately."}
+
+This is not a test that the derived predictor adds value after clinical adjustment. If clinical covariates already predict the response, shuffling the response generically destroys that relationship too. A conditional added-value question needs an appropriately justified null and calibration, not a relabelled global-null p-value.
+
+## Confidence intervals, p-values, and multiple questions
+
+A percentile interval from the ordinary bootstrap and a permutation p-value need not correspond to each other automatically. Their statistics, nulls, and coverage or calibration arguments must align before using one as the inverse of the other.
+
+The original slides also connect permutation methods to multiple testing. Null-based p-values can contribute to a multiple-testing analysis, but making permutations alone does not control the false discovery rate. The chosen error criterion and adjustment procedure remain necessary and belong with the course's multiple-testing treatment.
+
+## A final check before trusting a resampling result
+
+| Ask | A precise answer should name |
+|---|---|
+| What is the target? | Prediction error, estimator uncertainty, or a null-based comparison |
+| What is the unit? | An independent row, a pair, a group, or a justified block |
+| What is repeated? | Every learned operation relevant to that target |
+| What stays fixed? | Candidate settings, folds, group sizes, or design constraints as specified |
+| What remains uncertain? | Sampling assumptions, finite sample size, Monte Carlo approximation, and selection effects |
+
+**Practice:** attempt [question 11](practice.qmd) and the [synthesis question](practice.qmd#question-12). Use [Activity C](labs.qmd#activity-c) to connect each null distribution to the actual code.
+
+
+For testing a family of hypotheses, see the supplementary [Chapter 13 permutation reading](../multiple-testing/permutation.qmd).

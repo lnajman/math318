@@ -1,0 +1,13 @@
+{
+  "n_development": 120,
+  "n_test": 40,
+  "predictor_columns": 7,
+  "exhaustive_models": 128,
+  "stepwise_candidates": 29,
+  "sigma2_full": 0.3966419866462851,
+  "selected_method": "backward",
+  "selected_k": 3,
+  "selected_cv_mse": 0.4045109532998969,
+  "test_mse": 0.3873814912195039,
+  "best_one_se_k": 3
+}

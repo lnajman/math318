@@ -1,0 +1,189 @@
+[
+  {
+    "chapter": 8,
+    "page": 4,
+    "id": "hitters-cloud",
+    "box": [
+      265,
+      276,
+      1175,
+      1040
+    ]
+  },
+  {
+    "chapter": 8,
+    "page": 5,
+    "id": "hitters-tree",
+    "box": [
+      340,
+      202,
+      1090,
+      940
+    ]
+  },
+  {
+    "chapter": 8,
+    "page": 7,
+    "id": "hitters-regions",
+    "box": [
+      320,
+      422,
+      1100,
+      1030
+    ]
+  },
+  {
+    "chapter": 8,
+    "page": 15,
+    "id": "recursive-partitions",
+    "box": [
+      185,
+      25,
+      1250,
+      1036
+    ]
+  },
+  {
+    "chapter": 8,
+    "page": 23,
+    "id": "hitters-full-tree",
+    "box": [
+      140,
+      150,
+      1270,
+      1020
+    ]
+  },
+  {
+    "chapter": 8,
+    "page": 24,
+    "id": "hitters-pruning",
+    "box": [
+      125,
+      160,
+      1330,
+      1010
+    ]
+  },
+  {
+    "chapter": 8,
+    "page": 30,
+    "id": "heart-pruning",
+    "box": [
+      150,
+      60,
+      1290,
+      1015
+    ]
+  },
+  {
+    "chapter": 8,
+    "page": 31,
+    "id": "linear-tree-boundaries",
+    "box": [
+      345,
+      151,
+      1110,
+      831
+    ]
+  },
+  {
+    "chapter": 8,
+    "page": 36,
+    "id": "heart-bagging",
+    "box": [
+      245,
+      325,
+      1120,
+      1020
+    ]
+  },
+  {
+    "chapter": 8,
+    "page": 41,
+    "id": "genes-forest",
+    "box": [
+      275,
+      310,
+      1130,
+      1020
+    ]
+  },
+  {
+    "chapter": 8,
+    "page": 47,
+    "id": "genes-boosting",
+    "box": [
+      230,
+      250,
+      1195,
+      990
+    ]
+  },
+  {
+    "chapter": 8,
+    "page": 52,
+    "id": "housing-ensembles",
+    "box": [
+      240,
+      170,
+      1210,
+      950
+    ]
+  },
+  {
+    "chapter": 8,
+    "page": 53,
+    "id": "spam-ensembles",
+    "box": [
+      220,
+      160,
+      1250,
+      930
+    ]
+  },
+  {
+    "chapter": 8,
+    "page": 54,
+    "id": "heart-importance",
+    "box": [
+      130,
+      534,
+      800,
+      1050
+    ]
+  },
+  {
+    "chapter": 8,
+    "page": 64,
+    "id": "bart-iteration-diagram",
+    "box": [
+      105,
+      215,
+      1350,
+      980
+    ]
+  },
+  {
+    "chapter": 8,
+    "page": 72,
+    "id": "bart-perturbations",
+    "box": [
+      40,
+      180,
+      1400,
+      1040
+    ]
+  },
+  {
+    "chapter": 8,
+    "page": 78,
+    "id": "bart-heart-error",
+    "box": [
+      285,
+      407,
+      1130,
+      1030
+    ]
+  }
+]

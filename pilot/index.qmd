@@ -1,0 +1,85 @@
+---
+title: Resampling & model selection
+subtitle: Two meetings, one question, and a result you can defend.
+---
+
+<p class="eyebrow">The pilot / A route through the material</p>
+
+::: {.callout-note title="Looking for the complete chapter?"}
+This is the original focused two-meeting route. The [complete resampling companion](../resampling/index.qmd) also develops LOOCV, classification CV, bootstrap uncertainty, pre-validation, and permutation methods.
+:::
+
+**How can a model fit beautifully and still fail on new data?**
+
+In this unit, you compare polynomial regression models on one simulated dataset. You first use a validation split, then five-fold cross-validation, and finally an untouched test sample. An AI-review activity asks you to find information leakage in an apparently successful analysis.
+
+## What you will be able to do
+
+By the end of the pilot, you should be able to:
+
+1. distinguish training, validation, and test error;
+2. explain a five-fold cross-validation calculation and why the same folds make comparisons easier;
+3. select complexity using development data while keeping the test sample out of that choice;
+4. identify information leakage when a data-dependent step occurs outside the resampling loop;
+5. write a conclusion that separates evidence, selection, and limitations.
+
+## Before the first meeting
+
+Review least-squares regression, residuals, and the distinction between an estimate and an observation. You should be able to read a Python loop and a table. The [software guide](../resources.qmd#software) gives the setup instructions.
+
+Bring the supplied Chapter 5 slides (*Resampling Methods*) and the instructor-selected parts of Chapter 6 (*Model Selection*). We will connect to the validation-set, cross-validation, and model-complexity discussions. Slide numbers vary with PDF overlays, so use those headings. The existing slides remain the lecture reference.
+
+Read [Fitting, choosing, and evaluating](companion.qmd#three-jobs) if those words feel interchangeable. No new software API needs to be memorized.
+
+## Meeting 1: when fit misleads
+
+<span class="label">Core</span> Notebook sections 1–3. Companion sections “Three different jobs” through “One validation split.”
+
+| Time | What we do | Evidence of understanding |
+|---|---|---|
+| 0–8 min | Predict which of a straight line and a flexible curve has smaller training error | A reason, before seeing an output |
+| 8–20 min | Use the slides to distinguish training fit from future prediction | State which observations have influenced the fit |
+| 20–32 min | Run notebook sections 1–2; reserve 40 test observations | Check the row counts and disjoint row identifiers |
+| 32–50 min | Run section 3: compare degrees 1, 2, and 12 on a development-only split | A training/validation comparison table |
+| 50–62 min | Explain the table in pairs; connect complexity to variance | A claim supported by validation evidence |
+| 62–70 min | Discuss why one split can give an unstable decision | Name what changes when the split changes |
+| 70–75 min | Individual exit check | Answer the prompt below |
+
+**Exit check 1.** A degree-12 model has the smallest training MSE. What evidence would you need before preferring it for future observations? State one comparison and which observations may be used for it.
+
+## Meeting 2: evaluate the procedure
+
+<span class="label">Core</span> Notebook sections 4–7. <span class="label label-guided">Guided</span> The AI review.
+
+| Time | What we do | Evidence of understanding |
+|---|---|---|
+| 0–8 min | Reconstruct the three data roles from memory | A labelled sketch of the data flow |
+| 8–20 min | Explain five-fold CV using the slides and companion | Identify the training and held-out rows in one fold |
+| 20–38 min | Run sections 4–5; compare degrees on the same folds | Select a degree using CV, without test errors |
+| 38–48 min | Freeze the choice; run sections 6–7 and draft a conclusion | Report one reserved-test result with a limitation |
+| 48–62 min | Audit the [plausible AI analysis](ai-review.qmd) | Point to the leaking step and describe a repair |
+| 62–70 min | Compare repairs; revisit what was actually evaluated | Put all learned steps inside each training fold |
+| 70–75 min | Individual exit check | Answer the prompt below |
+
+**Exit check 2.** A student selects predictors using all 120 development responses, then performs five-fold CV on those predictors. Explain why the validation responses have already influenced the model and how to change the workflow.
+
+## Workload {#workload}
+
+| Label | Exact selection | Suggested time outside class |
+|---|---|---|
+| **Core** | Revisit the companion sections used in class; finish the four-sentence lab conclusion; attempt Practice 1–4 | 60–90 min in total |
+| **Guided** | Practice 5 and the AI repair, if more support is useful or your instructor selects them | As needed |
+| **Extension** | Practice 6–7 and the optional bootstrap note | Optional |
+
+The in-class AI audit is included in the 75-minute second meeting. It is not a second full homework lab. Practice and exit checks here carry no new submission or grading rule; your instructor confirms how to share responses.
+
+## Boundaries of this pilot
+
+This unit bridges the resampling and model-selection chapters. It does not replace the full treatment of bootstrap methods, subset selection, ridge regression, lasso, or their mathematical development. Those topics retain their place in the course.
+
+The simulation uses independent observations from one stable distribution. Its ordinary shuffled folds are a deliberate assumption. Country panels, repeated measurements, and forecasting require a split suited to the intended prediction task; see [Practice 7](practice.qmd#practice-7).
+
+::: {.callout-tip title="If you get stuck"}
+First identify the role of each subset. Then run the notebook through section 3 and explain one row of its table. Return to the CV loop after you can explain the single validation split.
+:::
+

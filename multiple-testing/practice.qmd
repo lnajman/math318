@@ -1,0 +1,43 @@
+---
+title: "Chapter 13 practice"
+---
+
+Use these questions to explain the method and its assumptions. They are practice prompts, with no new grading or submission requirement.
+
+## 1. Read the null probability {#question-1}
+
+With a standard normal null reference and an observed score of $-2.33$, calculate the two-sided p-value and the left-tail p-value. State what each probability conditions on.
+
+## 2. Coin searches and family-wise error {#question-2}
+
+Flip each of 1,024 fair independent coins ten times. Compute the expected number of coins exhibiting only tails. Then compute the probability of at least one all-tail coin. Compare with a search for either all-head or all-tail sequences.
+
+## 3. Expected count versus chance of an error {#question-3}
+
+Test 20 independent true nulls at 0.05 using uniform p-values. Compute $\mathbb E[V]$ and $\Pr(V\ge1)$. Now suppose the 20 p-values are identical but marginally uniform.
+
+## 4. Apply Holm at the edge of the thresholds {#question-4}
+
+Use the five ordered p-values $0.010,0.012,0.016,0.020,0.050$ at $\alpha=0.05$. Compare the rejection sets under Bonferroni and Holm using inclusive cutoffs.
+
+## 5. Apply the BH step-up rule {#question-5}
+
+Apply BH at $q=0.05$ to the ordered values $0.014,0.018,0.032,0.8$. Mark all ranks with $p_{(j)}\le qj/m$. Report the full rejected prefix.
+
+## 6. Calculate FDP across runs {#question-6}
+
+Three equally likely runs give $(V,R)=(0,0),(1,2),(1,8)$. Compute the FDR, FWER, and the mean FDP conditional on at least one rejection.
+
+## 7. Choose the family and target {#question-7}
+
+Describe an example where one false claim would be costly and one where a shortlist is needed for follow-up. Define the family and choose an error target for each. Explain why the independence or dependence assumptions matter to BH.
+
+## 8. Compare exact and sampled permutation tails {#question-8}
+
+For groups of two and three observations, how many distinct label assignments preserve the group sizes? If two assignments, including the observed one, are at least as extreme, calculate the exact p-value. Compute the Monte Carlo plus-one estimate with 20 exceedances in 999 random relabelings.
+
+## 9. State the permutation null after screening {#question-9}
+
+A procedure screens scores using observed outcomes and then tests the winning score. Explain which steps must be repeated for a global-null permutation. Explain how the question changes if an existing clinical predictor is allowed to remain related to the outcome under the null.
+
+[Chapter route](index.qmd) · [Learning map](../teaching-map.qmd)

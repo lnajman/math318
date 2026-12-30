@@ -1,0 +1,27 @@
+---
+title: "Chapter 2 practice"
+---
+
+Use these questions to explain the method and its assumptions. They are practice prompts, with no new grading or submission requirement.
+
+## 1. Conditional risk {#question-1}
+
+Expand $E[(Y-g)^2\mid X=x]$ around $f(x)=E(Y\mid x)$. Explain why the cross term vanishes.
+
+## 2. Dimension {#question-2}
+
+For a uniformly populated hypercube, compare the side lengths needed to capture 10% of its volume when $p=1,2,10$. What does this illustrate, and what assumptions make the calculation possible?
+
+## 3. Bias and variance {#question-3}
+
+In the three original truth examples, explain why the test-error minimum need not occur at the same flexibility. Distinguish response noise from variation across training samples.
+
+## 4. Bayes and KNN {#question-4}
+
+Given probabilities $(0.2,0.5,0.3)$, choose a class under equal costs. How could unequal costs change the rule? Explain how KNN estimates these probabilities.
+
+## 5. Python workflow {#question-5}
+
+Load a CSV, inspect missingness, select rows with a Boolean condition, distinguish label-based loc from positional iloc, and plot two columns. Explain which operations must be fitted within training folds.
+
+[Chapter route](index.qmd) · [Learning map](../teaching-map.qmd)

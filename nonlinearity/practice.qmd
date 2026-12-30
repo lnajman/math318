@@ -1,0 +1,94 @@
+---
+title: Nonlinearity practice
+subtitle: Bases, smoothness, local fitting, and additive interpretation.
+---
+
+<p class="eyebrow">Chapter 7 / A practice bank alongside the original slides</p>
+
+The instructor selects questions for class or follow-up. Work through calculations before opening hints; availability here creates no new submission requirement. Worked answers are kept separately from the student site.
+
+## 1. Linear in what? {#question-1}
+
+Explain why degree-four polynomial regression is linear in its coefficients. Write its design and a new-input prediction. Show why replacing raw columns V by Q in a full-rank QR factorization preserves fitted values, and derive the transformation needed for new inputs. Which parts must be learned within a CV fold?
+
+## 2. Two intervals {#question-2}
+
+For a two-coefficient mean model, let $b(x_0)=(1,2)^T$ and estimated coefficient covariance $\begin{pmatrix}4&-1\\-1&1\end{pmatrix}$. The residual variance estimate is 9. Calculate mean SE and prediction SE. Using critical value 2 and fitted value 20, give both intervals. Explain pointwise versus simultaneous coverage and the effect of choosing a model first.
+
+## 3. A nested F test {#question-3}
+
+Let n=100, smaller rank 3, larger rank 5, and respective RSS values 240 and 190. Calculate the F statistic and its degrees of freedom. State the null and assumptions. If the smaller rank were 4 with RSS 210, calculate the one-added-term F and the corresponding absolute t statistic using the same larger-model variance.
+
+## 4. Orthogonal coefficients and variance denominators {#question-4}
+
+Explain why an orthogonal polynomial coefficient can identify a sequential RSS reduction. Compare a pairwise F test using its own larger model's residual variance with a multi-model ANOVA using the largest model's variance for every step. When does F=t² hold? How does keeping education in both candidate models change the meaning of the age test?
+
+## 5. Transform a logit interval {#question-5}
+
+At one input, a fitted logit is −2 with SE 0.5. Calculate the probability and the interval obtained by transforming −2±1.96×0.5. Explain why the interval is asymmetric on the probability scale and why it is not an interval for a new binary outcome.
+
+## 6. Bin means and coding {#question-6}
+
+Ages are (20,30,35,40,50,70), responses (10,20,40,60,80,100), and cutpoints (35,50,65). Use left-closed interior bins. Find all-indicator/no-intercept coefficients and intercept/reference-coded coefficients. Verify fitted-value equality. What rank problem arises from using an intercept and all four indicators? Which bin gets age 35 under the alternative right-closed convention?
+
+## 7. A group-specific slope {#question-7}
+
+Interpret each coefficient in $f(a,t)=\beta_0+\delta I(t\ge2005)+\gamma_1aI(t<2005)+\gamma_2aI(t\ge2005)$. Write the two lines. What restriction results if the group indicator is omitted? Why does this interaction define year groups rather than age groups?
+
+## 8. Count continuity constraints {#question-8}
+
+For three interior knots, count parameters in unrestricted piecewise cubics, in cubics constrained only to be continuous, and in ordinary C² cubic splines. Derive each count. Why would matching third derivatives too remove the intended piecewise flexibility?
+
+## 9. Differentiate hinges {#question-9}
+
+For $(x-\xi)_+$ and $(x-\xi)_+^3$, write their derivatives on each side and identify continuity at the knot. For two interior knots, write linear- and cubic-spline bases and their total dimensions. Explain what a cubic-hinge coefficient changes in the third derivative.
+
+## 10. Reconcile natural-spline df {#question-10}
+
+With three interior knots and two boundary knots, count ordinary cubic and natural cubic dimensions. Reconcile the source's K-dimensional natural space and four-constraint description with the m+2 formula. Distinguish software df excluding an intercept from total dimension. Does a zero endpoint second derivative alone force a library's extrapolation to be linear?
+
+## 11. Knot selection and equal dimension {#question-11}
+
+How many interior knots give a natural cubic spline the same total dimension as a degree-14 polynomial? Explain quantile knot placement, why it belongs inside CV, and why equal dimension does not imply equal tail behavior or test error. How would you fit the same regression-spline basis to a binary response?
+
+## 12. What does curvature penalize? {#question-12}
+
+Evaluate $\int_0^1[g''(t)]^2dt$ for a constant, a line, and $g(t)=t^2$. Two candidate functions have (RSS,roughness) equal to (100,0) and (90,10). Compare their objectives at λ=0 and λ=2. Describe the interpolation and linear limits, including the distinct-input qualification.
+
+## 13. Effective versus nominal df {#question-13}
+
+A symmetric linear smoother has eigenvalues (1,1,0.7,0.1). Find its effective df and interpret the two unshrunk directions for a cubic smoothing spline. Explain how a large basis can have small effective df and how one can specify df instead of λ.
+
+## 14. A deleted-residual calculation {#question-14}
+
+Two illustrative fitted residuals are 1 and −2, with corresponding diagonal smoother entries 0.5 and 0.25. Calculate the deleted residuals, their LOO RSS, and LOO MSE. State the fixed-procedure assumptions and explain what fails at interpolation. Does the shortcut automatically assess reselecting λ inside each deletion?
+
+<details><summary>Hint</summary>
+
+Divide each residual by its own 1−leverage before squaring; the slide's RSS and a mean loss differ by the number of held-out observations.
+
+</details>
+
+## 15. GCV and software search {#question-15}
+
+For RSS=5, n=10, and trace(S)=2, compute GCV. Explain the approximation relative to exact LOO. Distinguish an automatic GCV/UBRE search from a held-out K-fold loop, and a finite-basis coefficient-difference penalty from the classical integrated-curvature criterion. Why must input units and loss normalization be stated with λ?
+
+## 16. A local weighted line {#question-16}
+
+Write the weighted objective centered at x0. For x=(0,1,2), y=(0,1,0), target x0=1, and weights (0.5,1,0.5), find its fitted intercept, slope, and prediction. Explain how span .2 differs from .5 and why a nearest-neighbor span does not define a fixed-width window.
+
+## 17. Robust LOWESS {#question-17}
+
+Distinguish distance weights from residual bisquare weights. Why is fixed-weight local least squares linear in y while robust LOWESS generally is not? Which operations must be repeated inside a CV training fold? Discuss sparse boundaries, rank failures, and the danger of applying a fixed-smoother LOO identity to the robust algorithm.
+
+## 18. Identify an additive model {#question-18}
+
+Show why constants can be shifted between component functions and an intercept. Impose empirical centering and explain the resulting intercept. Count a fixed design with four nonconstant age columns, five nonconstant year columns, and all five education indicators without an extra intercept. Derive the covariance of a centered component contrast and explain why subtracting a plotted average afterward is not a complete variance adjustment.
+
+## 19. Test terms and allow interactions {#question-19}
+
+Specify absent, linear, and nonlinear models for year while retaining the same age and education terms. Distinguish the two nested tests. Explain why tuned penalized-GAM p-values need qualification. If age has four basis columns and year five, how many nominal product columns describe their interaction? What identifiability and validation issues remain?
+
+## 20. Audit a logistic GAM {#question-20}
+
+Write its logit-additive predictor and penalized likelihood. Explain the scale of a component plot, the difference between mean probabilities and inverse-link-of-mean-logit, and the effect of a category with no events. Assess the original lab's category exclusion and historical recoding. Sketch a complete development/CV/refit/freeze/test workflow and explain why Gaussian MSE and binary log loss from different activities cannot rank methods on a common scale.

@@ -1,0 +1,104 @@
+---
+title: Class probabilities and nearest neighbors
+---
+
+Connect local probability estimates, Bayes decisions, and computing foundations.
+
+## Class probabilities and Bayes decisions {#topic-s08}
+
+### For a class response, estimate probabilities {#class-probabilities}
+
+Let $Y\in\mathcal C=\{1,\ldots,K\}$. Define
+
+$$p_k(x)=P(Y=k\mid X=x),\qquad\sum_{k=1}^Kp_k(x)=1.$$
+
+Examples include spam/ham and the ten digit classes. For equal misclassification costs, the **Bayes classifier** chooses a class maximizing $p_k(x)$. Probability estimates also express uncertainty.
+
+Original teaching deck, physical PDF pages 29-30.
+
+### A probability curve defines a binary decision {#bayes-probability}
+
+![Original binary posterior curve and observed class marks. A 0.5 cutoff applies to equal-cost binary classification.](../assets/slides/source/learning-bayes-probability.svg){fig-alt="Original binary posterior curve and observed class marks. A 0.5 cutoff applies to equal-cost binary classification."}
+
+[Open the retained figure at full size](../assets/slides/source/learning-bayes-probability.svg)
+
+Original teaching deck, physical PDF pages 30.
+
+### Bayes minimizes conditional 0–1 risk {#classification-error}
+
+Predicting class $k$ at $x$ has conditional error $1-p_k(x)$, minimized by the largest probability.
+
+$$\operatorname{error}_{\rm train}=\frac1n\sum_{i=1}^n I\{y_i\ne\hat y_i\}.$$
+
+Estimate assessment error on held-out observations. Some methods, including SVMs, directly learn decision boundaries; probability modeling supplies additional information when calibrated well.
+
+Original teaching deck, physical PDF pages 32-33.
+
+## K-nearest neighbors {#topic-s09}
+
+### KNN estimates a local class distribution {#knn-rule}
+
+For the $K$ closest training observations $\mathcal N_K(x)$,
+
+$$\hat p_j(x)=\frac1K\sum_{i\in\mathcal N_K(x)}I(y_i=j).$$
+
+Choose the class with the largest estimated probability, using a stated tie rule. Smaller $K$ gives more local, variable fits. A predicted class can remain unchanged while its probability estimate moves substantially.
+
+Original teaching deck, physical PDF pages 31 35-37.
+
+### A local estimate need not be smooth {#knn-probability}
+
+![Original nearest-neighbor probability estimate and its local averaging region.](../assets/slides/source/learning-knn-probability.svg){fig-alt="Original nearest-neighbor probability estimate and its local averaging region."}
+
+[Open the retained figure at full size](../assets/slides/source/learning-knn-probability.svg)
+
+Original teaching deck, physical PDF pages 31.
+
+### An oracle boundary is a useful reference {#bayes-boundary}
+
+![Original simulated two-class sample with its Bayes boundary; the oracle uses the known generating distribution.](../assets/slides/source/learning-bayes-boundary.svg){fig-alt="Original simulated two-class sample with its Bayes boundary; the oracle uses the known generating distribution."}
+
+[Open the retained figure at full size](../assets/slides/source/learning-bayes-boundary.svg)
+
+Original teaching deck, physical PDF pages 34.
+
+### Ten neighbors approximate the boundary {#knn-ten}
+
+![Original K = 10 fitted boundary alongside the Bayes reference.](../assets/slides/source/learning-knn-ten.svg){fig-alt="Original K = 10 fitted boundary alongside the Bayes reference."}
+
+[Open the retained figure at full size](../assets/slides/source/learning-knn-ten.svg)
+
+Original teaching deck, physical PDF pages 35.
+
+### Compare very local and heavily averaged fits {#knn-extremes}
+
+![Original K = 1 and K = 100 comparison: sample sensitivity and smoothing affect the boundaries differently.](../assets/slides/source/learning-knn-one-hundred.svg){fig-alt="Original K = 1 and K = 100 comparison: sample sensitivity and smoothing affect the boundaries differently."}
+
+[Open the retained figure at full size](../assets/slides/source/learning-knn-one-hundred.svg)
+
+Original teaching deck, physical PDF pages 36.
+
+### Training and test errors select different K {#knn-errors}
+
+![Original KNN error curves plotted against 1/K. Moving right increases flexibility.](../assets/slides/source/learning-knn-errors.svg){fig-alt="Original KNN error curves plotted against 1/K. Moving right increases flexibility."}
+
+[Open the retained figure at full size](../assets/slides/source/learning-knn-errors.svg)
+
+Original teaching deck, physical PDF pages 37.
+
+## Computing foundations {#topic-s10}
+
+### Turn the definitions into reproducible code {#computing-foundations}
+
+The original Chapter 2 Python lab develops:
+
+- Python expressions, print/help, loops, and formatted strings.
+- NumPy arrays, sequences, slices, Boolean and submatrix indexing.
+- Plots, axes, and subplots.
+- pandas CSV import, missingness, summaries, and `loc` / `iloc`.
+
+The foundations activities keep these skills and add a labeled synthetic experiment for prediction and KNN.
+
+Original teaching deck, physical PDF pages 1-37.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter2.qmd)

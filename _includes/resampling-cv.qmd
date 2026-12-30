@@ -1,0 +1,13 @@
+::: {.table-scroll tabindex="0" role="region" aria-label="Reference results"}
+
+| Degree | Training | 5-fold CV | 10-fold CV | LOOCV |
+| --- | --- | --- | --- | --- |
+| 1 | 0.7923 | 0.8470 | 0.8268 | 0.8356 |
+| 2 | 0.3859 | 0.4322 | 0.4209 | 0.4151 |
+| 3 | 0.3816 | 0.4420 | 0.4247 | 0.4194 |
+| 4 | 0.3769 | 0.4466 | 0.4349 | 0.4233 |
+| 5 | 0.3674 | 0.4440 | 0.4278 | 0.4224 |
+
+:::
+
+Maximum absolute difference between explicit and shortcut LOO residuals: **2.33e-14**.

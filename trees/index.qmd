@@ -1,0 +1,24 @@
+---
+title: "Chapter 8: Tree-Based Methods"
+---
+
+Grow and prune regression and classification trees, then compare bagging, random forests, boosting, and Bayesian additive regression trees. Original Hitters, Heart, gene-expression, California Housing, and Spam exhibits accompany the methods.
+
+[Lecture slides](../slides/chapter8.qmd) · [PDF](../downloads/chapter8-slides.pdf) · [Learning map](../teaching-map.qmd#chapter-8) · [Notation](../notation.qmd)
+
+## Reading blocks
+
+- [Growing and pruning decision trees](trees.qmd)
+- [Bagging, random forests, and boosting](ensembles.qmd)
+- [Bayesian additive regression trees](bart.qmd)
+
+## Learning objectives
+
+- Compute a split by RSS or weighted class impurity.
+- Choose a subtree using cost-complexity pruning and validation.
+- Construct out-of-bag predictions and explain how random forests differ from bagging.
+- Compute boosting and BART residual updates and interpret their resulting ensembles.
+
+[Practice](practice.qmd) · [Activities](labs.qmd#activity-j)
+
+The retained source figures show the original cases. New activity calculations are labeled synthetic. Source-page notes identify the original development, including overlays.

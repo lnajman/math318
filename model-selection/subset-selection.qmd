@@ -1,0 +1,77 @@
+---
+title: Search predictor subsets
+subtitle: Separate finding a model at a fixed size from choosing the size.
+---
+
+<p class="eyebrow">Chapter 6 / Reading block 1</p>
+
+For subset $S\subseteq\{1,\ldots,p\}$, fit
+
+$$
+\operatorname{RSS}(S)=\min_{\beta_0,\beta_S}
+\sum_{i=1}^n\left(y_i-\beta_0-\sum_{j\in S}x_{ij}\beta_j\right)^2.
+$$
+
+The empty subset is the **null model**: $\hat y_i=\bar y$ and RSS equals $\operatorname{TSS}=\sum_i(y_i-\bar y)^2$. Every candidate includes an intercept. A model with more fitted columns can always imitate a smaller nested model by assigning zero to the extra slopes; its minimized training RSS cannot increase. This says nothing yet about prediction on new rows.
+
+## Best-subset selection {#best-subset}
+
+1. Fit the null model $\mathcal M_0$.
+2. For each $k=1,\ldots,p$, fit all $\binom pk$ subsets with $k$ predictor columns. Keep the one with smallest RSS (equivalently largest training R²), $\mathcal M_k$.
+3. Choose among the $p+1$ retained models using a size criterion, validation, or CV.
+
+There are
+
+$$
+\sum_{k=0}^p\binom pk=2^p
+$$
+
+candidate fits. At $p=7$, that is 128; at $p=30$, more than one billion. The original Credit figure displays many candidate fits at each size and highlights their lower RSS frontier. Activity D makes the same distinction with seven synthetic columns.
+
+![Every synthetic subset and the best, forward, and backward RSS paths. The exact frontier is at least as good as each greedy path at a fixed size.](../assets/model-selection/subset-frontier.svg){fig-alt="Every synthetic subset and the best, forward, and backward RSS paths. The exact frontier is at least as good as each greedy path at a fixed size."}
+
+Best models at successive sizes need **not** be nested. A variable useful on its own can be displaced by a complementary pair. Activity D deliberately includes correlated predictors whose difference predicts the response: inspect the column lists in [the saved paths](../data/model-selection/subset-selection/subset-paths.csv), not just the line plot.
+
+## Forward stepwise {#forward}
+
+Begin at $\mathcal M_0$. At size $k$, consider each of the $p-k$ additions to the current model, fit it, and retain the addition giving the smallest RSS. Repeat until the prescribed stopping size, then choose the final size using the same criteria or validation principles as above.
+
+The complete path examines
+
+$$
+1+p+(p-1)+\cdots+1=1+\frac{p(p+1)}2
+$$
+
+candidate models, including the null model. For seven columns this is 29. It is much cheaper than exhaustive search but can miss the globally best subset. An early choice is never revisited, so all later subsets must contain it. A useful pair can be missed when neither member looks strong alone.
+
+## Backward stepwise {#backward}
+
+Begin with the full $p$-column fit. At size $k$, consider dropping each of its $k$ columns, fit each remaining subset, and retain the deletion with smallest RSS. Repeat down to the null model, then choose a size. The full path has the same $1+p(p+1)/2$ candidate count. Its nested path can differ from both forward and exact best-subset paths.
+
+The usual backward algorithm requires an identifiable full least-squares fit: the intercept-augmented design needs full column rank, with $n\ge p+1$. A residual-variance estimate also needs positive residual degrees of freedom, $n>p+1$. Forward selection can **start** when $p>n$, because early models are small, but must stop before rank or residual degrees of freedom are exhausted. It does not make every high-dimensional fit identifiable. The small activities deliberately use full-rank designs with positive residual degrees of freedom.
+
+Both procedures are greedy searches. Neither their nested structure nor their low computational cost guarantees a best subset at each size.
+
+## Columns, variables, and other likelihoods {#columns-and-likelihoods}
+
+A categorical predictor with $L$ levels generally needs $L-1$ dummy columns with an intercept. Searching columns separately can keep only some contrasts; searching whole variable groups defines a different candidate family. State which is intended when interpreting “model size.” The original Credit example's ten variables produce eleven columns; the original Hitters lab also codes categorical variables before searching.
+
+The subset-search idea extends beyond Gaussian regression. In logistic regression a fit can be compared by **deviance**, here $-2\max_\beta\log L(\beta)$ up to the common saturated-model constant. Replace smallest RSS by smallest deviance at each size and use a suitable final criterion or held-out classification loss. Complete separation and nonexistence of a finite unpenalized logistic fit require separate care; the least-squares rank condition alone is insufficient.
+
+## A size constraint versus a size penalty {#size-penalty}
+
+Best subset at fixed $k$ solves an $\ell_0$-constrained problem. Writing $\|\beta\|_0$ for the number of nonzero slopes, its penalized counterpart is
+
+$$
+\min_{\beta_0,\beta}\{\operatorname{RSS}(\beta_0,\beta)+\tau\|\beta\|_0\}.
+$$
+
+Activity D minimizes $\operatorname{RSS}(\mathcal M_k)+\tau k$ over its exact frontier. Changing $\tau$ can skip some sizes. A penalty-path index is therefore not automatically the number of selected columns. The original lab's branch-and-bound search and its stepwise stopping rules illustrate why search, path indexing, and scoring must be identified separately.
+
+For an inspectable shared example, Activity D caches all 128 subset fits and derives both greedy paths from that cache. Its **29-candidate count describes an independently implemented stepwise search**, not the number of fits performed by the shared exhaustive cache.
+
+## Check your interpretation
+
+Why can a greedy path have monotonically decreasing RSS when read toward larger models and still be worse than the best-subset frontier? Why does neither curve choose the final model size?
+
+Continue to [Criteria and model size](criteria.qmd), then [Activity D](labs.qmd#activity-d).

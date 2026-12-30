@@ -1,0 +1,106 @@
+---
+title: Explain the choice
+subtitle: A small set of questions for reasoning beyond the output.
+---
+
+<p class="eyebrow">Practice / Attempt before opening a hint</p>
+
+**Core: questions 1–4.** Together with revisiting the companion and finishing the lab conclusion, these form the suggested 60–90 minutes of follow-up. Use words, equations, or a small diagram as appropriate. These questions introduce no new submission or grading rule.
+
+## 1. Same formula, different evidence
+
+<span class="label">Core</span>
+
+A model has training MSE 0.18 and validation MSE 0.92. Another has training MSE 0.31 and validation MSE 0.48, on the same split.
+
+Which would you provisionally prefer for prediction, and why? Explain what you still cannot conclude. Identify which score was optimized directly during coefficient fitting.
+
+<details>
+<summary>Hint</summary>
+
+Ask which observations were absent when the coefficients were fitted. A decision based on a validation comparison is still a model-selection decision, and one split can be variable.
+
+</details>
+
+## 2. Count the fits and the rows
+
+<span class="label">Core</span>
+
+You have 120 development observations, five equal folds, and twelve candidate degrees.
+
+1. How many observations fit one CV model? How many evaluate it?
+2. How many CV fits compare all candidates? Exclude the baseline and additional fits used for plots.
+3. For a fixed degree, how many held-out predictions does each development row supply?
+4. If the five fold MSEs for one candidate are 0.40, 0.50, 0.30, 0.60, and 0.45, calculate its CV MSE.
+5. Why would averaging fold MSEs without weights require care if their sizes were unequal?
+
+<details>
+<summary>Hint</summary>
+
+One fold is held out at a time. Count separately across folds and candidates. A pooled error weights observations equally; a mean of fold averages weights folds equally.
+
+</details>
+
+## 3. Where did the information enter?
+
+<span class="label">Core</span>
+
+A student selects predictors using correlations with all 120 development responses. They then perform five-fold CV using only those predictors.
+
+Explain why this is leakage even though each regression fit excludes its validation fold. Sketch a repaired workflow. Does the list of selected predictors have to be identical in every fold? Explain.
+
+<details>
+<summary>Hint</summary>
+
+Trace a validation response backward through every decision that influenced its prediction, including the decision about which columns to keep.
+
+</details>
+
+## 4. Challenge the conclusion
+
+<span class="label">Core</span>
+
+An analyst writes:
+
+> “Degree 2 had the lowest CV MSE and a test MSE of about 0.51. We have proved that degree 2 is the best model and that changing x causes the predicted change in y.”
+
+Rewrite this as a defensible three- or four-sentence conclusion. Distinguish selection from evaluation, and identify both a generalization limitation and an unsupported causal claim. State why a very close CV runner-up should make you cautious about a strong ranking claim.
+
+## 5. A numerical check on flexibility
+
+<span class="label label-guided">Guided</span>
+
+For the same 120 observations, explain why adding a polynomial term cannot increase the minimum unpenalized least-squares training error. State the nesting argument explicitly. Then explain why that proof says nothing equivalent about validation error.
+
+Optionally verify the training-error pattern in `cv-results.csv`, allowing for small numerical differences. Do not use this pattern to select the degree.
+
+## 6. How stable is the selection?
+
+<span class="label label-extension">Extension</span>
+
+Keep the original 120 development rows fixed. Rerun the CV comparison using fold seeds 7 and 19, in addition to the original 63. Record the selected degrees and their CV scores. Do **not** consult the test sample again.
+
+Does a different winning degree necessarily mean the predictive performance changed substantially? Explain why comparing the minimum scores from these runs does not produce three independent estimates of final-model performance. Do not choose the most favorable seed as your reported result.
+
+## 7. What will be new? {#practice-7}
+
+<span class="label label-extension">Extension</span>
+
+A dataset contains repeated yearly measurements for each country. You want to study either:
+
+1. prediction for a later year in countries already observed; or
+2. prediction for countries absent from the training sample.
+
+Propose an evaluation split for each task. Explain why a random row split may answer a different question. What extra restriction would be needed if both the countries and future period must be new?
+
+<details>
+<summary>Hint</summary>
+
+The split should imitate the intended prediction situation. “New row” does not necessarily mean “new country” or “future observation.”
+
+</details>
+
+## Check your explanation
+
+Before moving on, underline the part of each answer that identifies which observations influenced the choice. If that information is missing, add it. The aim is an argument someone else can inspect.
+

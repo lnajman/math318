@@ -1,0 +1,11 @@
+{
+  "covariance_first_pve": 0.9917169886946584,
+  "correlation_first_pve": 0.7040072002811344,
+  "best_kmeans_inertia": 100.90446417957821,
+  "best_kmeans_pairwise_wcv": 201.80892835915643,
+  "completion_rank": 2,
+  "validation_entries": 95,
+  "test_entries": 95,
+  "test_rmse": 0.29316957837920865,
+  "mean_baseline_rmse": 1.3309070319833394
+}

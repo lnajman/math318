@@ -1,0 +1,13 @@
+::: {.table-scroll tabindex="0" role="region" aria-label="Reference results"}
+
+| Fold | Held-out rows | Mistakes | Error rate |
+| --- | --- | --- | --- |
+| 1 | 31 | 7 | 0.2258 |
+| 2 | 31 | 13 | 0.4194 |
+| 3 | 31 | 11 | 0.3548 |
+| 4 | 30 | 9 | 0.3000 |
+| 5 | 30 | 6 | 0.2000 |
+
+:::
+
+Pooled CV error: **0.3007**; majority-rule baseline: **0.4118**.

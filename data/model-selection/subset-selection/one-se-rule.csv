@@ -1,0 +1,4 @@
+method,minimum_k,one_se_k,threshold
+best,3,3,0.43947978004320876
+forward,6,4,0.45824197434666064
+backward,3,3,0.43947978004320876

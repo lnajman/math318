@@ -1,0 +1,8 @@
+::: {.table-scroll tabindex="0" role="region" aria-label="Reference results"}
+
+| Coefficient | Estimate | Classical SE | Bootstrap SE | 90% lower | 90% upper |
+| --- | --- | --- | --- | --- | --- |
+| intercept | 1.9362 | 0.0730 | 0.0750 | 1.8221 | 2.0667 |
+| slope | 1.4295 | 0.0611 | 0.0651 | 1.3270 | 1.5401 |
+
+:::

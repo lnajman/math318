@@ -1,0 +1,12 @@
+{
+  "n_development": 120,
+  "n_test": 40,
+  "selected_method": "PLS",
+  "selected_components": 5,
+  "selected_cv_mse": 0.7785901460409066,
+  "test_mse": 1.1858209341720607,
+  "full_pcr_ols_max_difference": 1.1546319456101628e-14,
+  "manual_pls_max_difference": 2.042810365310288e-14,
+  "example_pc1_x_variance": 0.9417642820836489,
+  "example_pc2_response_r2": 0.9830981305160373
+}

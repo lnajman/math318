@@ -1,0 +1,31 @@
+---
+title: Chapter 12 Python activity
+---
+
+## Activity L · PCA, clustering, and matrix completion {#activity-l}
+
+[Download Activity L notebook](../notebooks/unsupervised-methods.ipynb){download="unsupervised-methods.ipynb"} · [Matching Python script](../code/unsupervised_methods.py) · [Python setup](../resources.qmd#software)
+
+This activity uses synthetic data throughout. It connects the original lecture methods to calculations that run without downloading a dataset.
+
+### Choose PCA coordinates {#pca-checkpoint}
+
+Compare covariance and correlation PCA for three columns measured on different numerical scales. Verify the eigenvalues against the SVD and check the rank-two reconstruction error. Use the sign and scale of the loadings to explain the change in the first component. [Variance results](../data/unsupervised/pca-variance.csv)
+
+![Component variance shares from both geometries.](../assets/unsupervised/pca-variance.svg){fig-alt="Covariance PCA puts almost all the synthetic variance in component one. Correlation PCA distributes variance across two leading components."}
+
+### Compare starts and linkage {#clustering-checkpoint}
+
+Compare the centroid loss across 12 K-means starts. Check the ordered-pair WCV against twice the inertia of the best fit. Cut single- and complete-linkage trees from the same rows and explain why the same height can cut different groups. The notebook also checks the three-point centroid inversion. [K-means results](../data/unsupervised/kmeans-starts.csv)
+
+![Original observations grouped by two linkage rules in the synthetic exercise.](../assets/unsupervised/linkage-demo.svg){fig-alt="Single-linkage and complete-linkage dendrograms for the same synthetic rows with a line at the common cutting height."}
+
+### Validate the imputation rank {#completion-checkpoint}
+
+Two disjoint masks hide observed cells. Compare ranks 1–4 on the validation mask. After choosing rank, restore validation entries, refit, and compare with column-mean imputation on the reserved test mask. Fitting keeps observed cells fixed. The candidate fits share a 400-iteration cap. Ranks 3 and 4 reach that cap, while the selected rank 2 meets the stopping tolerance. [Validation results](../data/unsupervised/completion-validation.csv) · [Test predictions](../data/unsupervised/completion-test.csv) · [Run summary](../data/unsupervised/summary.json)
+
+![Rank choice and final predictions from the synthetic completion exercise.](../assets/unsupervised/completion-validation.svg){fig-alt="The validation error has a minimum at rank two. Plotted test predictions lie near the equality line."}
+
+The original lecture masks 20 USArrests entries and reports an original-to-imputed correlation of 0.63 for one component. That result belongs to its own sample and mask. [Original USArrests experiment](completion.qmd#unsup-arrests-completion)
+
+[Chapter route](index.qmd) · [Chapter 12 practice](practice.qmd)

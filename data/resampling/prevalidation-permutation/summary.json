@@ -1,0 +1,15 @@
+{
+  "group_permutations": 4999,
+  "group_statistic": 0.46985031370594665,
+  "group_exceedances": 503,
+  "group_pvalue": 0.1008,
+  "score_rows": 78,
+  "score_predictors": 200,
+  "score_folds": 6,
+  "reused_mse": 0.5261362457020669,
+  "oof_mse": 1.1229835552824121,
+  "pipeline_permutations": 199,
+  "pipeline_statistic": 0.8116188726212231,
+  "pipeline_exceedances": 0,
+  "pipeline_pvalue": 0.005
+}

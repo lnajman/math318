@@ -1,0 +1,277 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+  - index.qmd
+  - pilot/index.qmd
+  - pilot/companion.qmd
+  - pilot/lab.qmd
+  - pilot/practice.qmd
+  - pilot/ai-review.qmd
+  - resources.qmd
+  - resampling/index.qmd
+  - resampling/cross-validation.qmd
+  - resampling/bootstrap.qmd
+  - resampling/pre-validation.qmd
+  - resampling/permutation.qmd
+  - resampling/labs.qmd
+  - resampling/practice.qmd
+  - model-selection/index.qmd
+  - model-selection/subset-selection.qmd
+  - model-selection/criteria.qmd
+  - model-selection/ridge.qmd
+  - model-selection/lasso.qmd
+  - model-selection/dimension-reduction.qmd
+  - model-selection/labs.qmd
+  - model-selection/practice.qmd
+  - nonlinearity/index.qmd
+  - nonlinearity/polynomials.qmd
+  - nonlinearity/steps-bases.qmd
+  - nonlinearity/splines.qmd
+  - nonlinearity/smoothing-splines.qmd
+  - nonlinearity/local-regression.qmd
+  - nonlinearity/additive-models.qmd
+  - nonlinearity/labs.qmd
+  - nonlinearity/practice.qmd
+  - lecture-slides.qmd
+  - teaching-map.qmd
+  - slides/chapter5.qmd
+  - slides/chapter6.qmd
+  - slides/chapter7.qmd
+  - introduction/index.qmd
+  - introduction/concepts.qmd
+  - introduction/evaluation.qmd
+  - introduction/practice.qmd
+  - slides/chapter1.qmd
+  - statistical-learning/index.qmd
+  - statistical-learning/prediction.qmd
+  - statistical-learning/assessment.qmd
+  - statistical-learning/classification.qmd
+  - statistical-learning/practice.qmd
+  - slides/chapter2.qmd
+  - linear-regression/index.qmd
+  - linear-regression/least-squares.qmd
+  - linear-regression/multiple.qmd
+  - linear-regression/extensions.qmd
+  - linear-regression/practice.qmd
+  - slides/chapter3.qmd
+  - classification/index.qmd
+  - classification/logistic.qmd
+  - classification/discriminant.qmd
+  - classification/multiclass-counts.qmd
+  - classification/practice.qmd
+  - slides/chapter4.qmd
+  - foundations/labs.qmd
+  - notation.qmd
+  - syllabus.qmd
+  - weekly-plan.qmd
+  - trees/index.qmd
+  - trees/trees.qmd
+  - trees/ensembles.qmd
+  - trees/bart.qmd
+  - trees/labs.qmd
+  - trees/practice.qmd
+  - slides/chapter8.qmd
+  - svm/index.qmd
+  - svm/margins.qmd
+  - svm/kernels.qmd
+  - svm/evaluation.qmd
+  - svm/labs.qmd
+  - svm/practice.qmd
+  - slides/chapter9.qmd
+  - unsupervised/index.qmd
+  - unsupervised/pca.qmd
+  - unsupervised/clustering.qmd
+  - unsupervised/completion.qmd
+  - unsupervised/labs.qmd
+  - unsupervised/practice.qmd
+  - slides/chapter12.qmd
+  - multiple-testing/index.qmd
+  - multiple-testing/familywise.qmd
+  - multiple-testing/discovery.qmd
+  - multiple-testing/permutation.qmd
+  - multiple-testing/labs.qmd
+  - multiple-testing/practice.qmd
+  - slides/chapter13.qmd
+  resources:
+  - assets/
+  - code/resampling_lab.py
+  - code/ai_review.py
+  - code/cv_methods.py
+  - code/bootstrap_methods.py
+  - code/prevalidation_permutation.py
+  - code/subset_selection.py
+  - code/regularization_methods.py
+  - code/component_regression.py
+  - code/polynomial_steps.py
+  - code/splines_local.py
+  - code/additive_models.py
+  - notebooks/resampling-lab.ipynb
+  - notebooks/cv-methods.ipynb
+  - notebooks/bootstrap-methods.ipynb
+  - notebooks/prevalidation-permutation.ipynb
+  - notebooks/subset-selection.ipynb
+  - notebooks/regularization-methods.ipynb
+  - notebooks/component-regression.ipynb
+  - notebooks/polynomial-steps.ipynb
+  - notebooks/splines-local.ipynb
+  - notebooks/additive-models.ipynb
+  - data/
+  - requirements.txt
+  - downloads/
+  - slides/coverage.json
+  - '!instructor/**'
+  - '!scripts/**'
+  - '!output/**'
+  - '!.venv/**'
+  - code/foundations_basics.py
+  - notebooks/foundations-basics.ipynb
+  - code/foundations_learning.py
+  - notebooks/foundations-learning.ipynb
+  - code/foundations_regression.py
+  - notebooks/foundations-regression.ipynb
+  - code/foundations_classification.py
+  - notebooks/foundations-classification.ipynb
+  - code/tree_methods.py
+  - notebooks/tree-methods.ipynb
+  - code/support_vectors.py
+  - notebooks/support-vectors.ipynb
+  - code/unsupervised_methods.py
+  - notebooks/unsupervised-methods.ipynb
+  - code/multiple_testing.py
+  - notebooks/multiple-testing.ipynb
+website:
+  title: MATH 318
+  description: A MATH 318 companion to Chapters 1–9 and 12–13 with the official syllabus and a 15-week teaching plan.
+  search: true
+  page-navigation: true
+  navbar:
+    background: '#152f38'
+    foreground: '#ffffff'
+    left:
+    - href: syllabus.qmd
+      text: Syllabus
+    - text: Foundations
+      menu:
+      - href: introduction/index.qmd
+        text: 'Chapter 1: Introduction to Statistical Learning'
+      - href: statistical-learning/index.qmd
+        text: 'Chapter 2: Statistical Learning'
+      - href: linear-regression/index.qmd
+        text: 'Chapter 3: Linear Regression'
+      - href: classification/index.qmd
+        text: 'Chapter 4: Classification and Generalized Linear Models'
+      - href: foundations/labs.qmd
+        text: Activities for Chapters 1–4
+    - text: Resampling
+      menu:
+      - href: resampling/index.qmd
+        text: Chapter route
+      - href: resampling/cross-validation.qmd
+        text: Cross-validation
+      - href: resampling/bootstrap.qmd
+        text: Bootstrap
+      - href: resampling/pre-validation.qmd
+        text: Pre-validation
+      - href: resampling/permutation.qmd
+        text: Permutation
+      - href: resampling/labs.qmd
+        text: Resampling labs
+      - href: resampling/practice.qmd
+        text: Resampling practice
+    - text: Model selection
+      menu:
+      - href: model-selection/index.qmd
+        text: Chapter 6 route
+      - href: model-selection/subset-selection.qmd
+        text: Subset selection
+      - href: model-selection/criteria.qmd
+        text: Criteria and model size
+      - href: model-selection/ridge.qmd
+        text: Ridge
+      - href: model-selection/lasso.qmd
+        text: Lasso and tuning
+      - href: model-selection/dimension-reduction.qmd
+        text: PCR and PLS
+      - href: model-selection/labs.qmd
+        text: Model-selection labs
+      - href: model-selection/practice.qmd
+        text: Chapter 6 practice
+    - text: Nonlinearity
+      menu:
+      - href: nonlinearity/index.qmd
+        text: Chapter 7 route
+      - href: nonlinearity/polynomials.qmd
+        text: Polynomials
+      - href: nonlinearity/steps-bases.qmd
+        text: Steps and bases
+      - href: nonlinearity/splines.qmd
+        text: Regression splines
+      - href: nonlinearity/smoothing-splines.qmd
+        text: Smoothing splines
+      - href: nonlinearity/local-regression.qmd
+        text: Local regression
+      - href: nonlinearity/additive-models.qmd
+        text: Additive models
+      - href: nonlinearity/labs.qmd
+        text: Nonlinearity labs
+      - href: nonlinearity/practice.qmd
+        text: Chapter 7 practice
+    - text: Trees
+      menu:
+      - href: trees/index.qmd
+        text: Chapter 8 route
+      - href: trees/trees.qmd
+        text: Grow and prune trees
+      - href: trees/ensembles.qmd
+        text: Tree ensembles
+      - href: trees/bart.qmd
+        text: BART
+      - href: trees/labs.qmd
+        text: Tree lab
+      - href: trees/practice.qmd
+        text: Chapter 8 practice
+    - href: svm/index.qmd
+      text: SVMs
+    - href: unsupervised/index.qmd
+      text: Unsupervised
+    right:
+    - href: weekly-plan.qmd
+      text: Weekly plan
+    - text: Study
+      menu:
+      - href: teaching-map.qmd
+        text: Learning map
+      - href: notation.qmd
+        text: Notation
+      - href: resources.qmd
+        text: Resources
+      - href: multiple-testing/index.qmd
+        text: Multiple testing
+      - href: pilot/index.qmd
+        text: Original pilot
+    - href: lecture-slides.qmd
+      text: Slides
+    collapse-below: xl
+  page-footer:
+    left: MATH 318 · Statistical Learning · Laurent Najman
+    right: Chapters 1–9 and 12–13 · Original teaching materials
+format:
+  html:
+    theme:
+    - cosmo
+    - theme.scss
+    css: styles.css
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    html-math-method:
+      method: katex
+      url: /assets/vendor/katex/
+    lang: en
+    link-external-newwindow: true
+    smooth-scroll: false
+    anchor-sections: true
+execute:
+  enabled: false

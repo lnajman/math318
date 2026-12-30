@@ -1,0 +1,31 @@
+---
+title: "Chapter 4 practice"
+---
+
+Use these questions to explain the method and its assumptions. They are practice prompts, with no new grading or submission requirement.
+
+## 1. Logistic probability {#question-1}
+
+Convert a linear predictor to a probability and derive the odds ratio for a one-unit predictor change. Explain why a rounded table need not reproduce all reported fitted digits.
+
+## 2. Confounding and sampling {#question-2}
+
+Explain the student-sign reversal without a causal claim. Derive the case-control odds identity under $S\perp X\mid Y$ and recover the intercept using sample and target prevalences.
+
+## 3. LDA and QDA {#question-3}
+
+Derive why common covariance cancels quadratic terms in LDA. What changes in QDA? State when a pooled sample covariance may be singular.
+
+## 4. Assessment {#question-4}
+
+Recompute all error rates from the original Default confusion matrix. Give a setting where 2.75% total error is a poor operational result. Choose a threshold using explicit error costs.
+
+## 5. Softmax and Bayes {#question-5}
+
+Prove softmax invariance to a common score shift. Normalize the two naïve Bayes scores in the original toy example, and distinguish a density from a probability mass.
+
+## 6. Counts and GLMs {#question-6}
+
+Explain why a Poisson mean is positive while a Poisson response can be zero. Interpret a log-mean coefficient as a ratio. Explain why the source’s overdispersion warning matters for inference.
+
+[Chapter route](index.qmd) · [Learning map](../teaching-map.qmd)

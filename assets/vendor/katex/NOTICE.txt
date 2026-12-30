@@ -1,0 +1,2 @@
+KaTeX 0.19.4, MIT license. Source: https://registry.npmjs.org/katex/-/katex-0.19.4.tgz
+Vendored for offline equation rendering. See LICENSE.txt.

@@ -1,0 +1,548 @@
+---
+title: Introduction to Statistical Learning
+subtitle: Chapter 1
+author: Laurent Najman
+include-after-body: navigation.html
+format:
+  revealjs:
+    theme: [default, theme.scss]
+    width: 1280
+    height: 720
+    margin: 0.08
+    center: false
+    slide-number: c/t
+    transition: none
+    auto-stretch: false
+    pdf-max-pages-per-slide: 1
+    pdf-separate-fragments: false
+    show-notes: false
+    html-math-method:
+      method: katex
+      url: ../assets/vendor/katex/
+---
+
+## From examples to a learning system {#intro-route data-source="1-4" data-topic="I01"}
+
+We will connect **data → model → learning → evaluation**.
+
+- Predict a response for a new observation.
+- Discover structure when responses are absent.
+- Use evidence to choose among plausible models.
+
+The original course references are *An Introduction to Statistical Learning* (R and Python editions) and *The Elements of Statistical Learning*.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 1–4</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 1A: Learning from examples.
+- Objectives: Distinguish supervised prediction from grouping unlabeled observations. Exhibit competing rules consistent with the initial number labels.
+- Discussion: What extra assumption allows a rule learned from five examples to predict a sixth?
+- [Notation and conventions](../notation.qmd) reconcile symbols, parameter counts, data roles, and uncertainty targets across chapters.
+
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 1–4.
+:::
+
+## Several rules can fit the same examples {#number-rules data-source="5-6" data-topic="I02"}
+
+| Number $x$ | 4 | 13 | 6 | 11 | 8 |
+|---|---:|---:|---:|---:|---:|
+| Label $y$ | 0 | 1 | 0 | 1 | 0 |
+
+What label would you give **7**?
+
+Parity (odd → 1), the rule $x>10$, and primality all fit these five observations. Adding $(2,1)$ rejects the first two rules. A finite sample still does not prove a universal rule.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 5–6</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 5–6.
+:::
+
+## What changes when labels are absent? {.plot #fruit-data data-source="7" data-topic="I02" data-original-figure="intro-fruit-unlabeled"}
+
+![Original fruit example: choose meaningful similarities before grouping the objects.](../assets/slides/source/intro-fruit-unlabeled.svg){fig-alt="Original fruit example: choose meaningful similarities before grouping the objects."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 7</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 7.
+- Original exhibit retained from Intro-statisticalLearning.pdf, physical PDF page 7. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Grouping also involves a modeling choice {.plot #fruit-groups data-source="8-9" data-topic="I02" data-original-figure="intro-fruit-grouped"}
+
+![Original grouping illustration. A grouping depends on the chosen representation, similarity, and number of groups.](../assets/slides/source/intro-fruit-grouped.svg){fig-alt="Original grouping illustration. A grouping depends on the chosen representation, similarity, and number of groups."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 8–9</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 8–9.
+- Original exhibit retained from Intro-statisticalLearning.pdf, physical PDF page 8. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Two learning settings, several tasks {#learning-types data-source="4 10" data-topic="I02"}
+
+**Supervised:** examples contain predictors $X$ and a response $Y$.
+
+- Classification: spam, diagnoses, fraud labels.
+- Regression: prices, demand, numeric outcomes.
+
+**Unsupervised:** examples contain $X$ without a designated response.
+
+- Clustering: groups of similar observations.
+- Dimension reduction: a smaller representation.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 4; 10</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 1A. Resume at #apartments-data. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 4; 10.
+:::
+
+## Can an apartment reveal its city? {.historical #apartments-data data-source="11-12" data-topic="I03"}
+
+| Altitude (m) | Year | Rooms | Area (m²) | Price | Price/m² | City |
+|---|---|---|---|---|---|---|
+| 10 | 2005 | 2 | 50 | 500,000 | 10,000 | NY |
+| 125 | 1998 | 1 | 45 | 600,000 | 13,000 | SF |
+
+These are the original illustrative records; reported price-per-area values are rounded. Predict **NY or SF** from the measured features.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 11–12</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 1B: Apartment decisions.
+- Objectives: Recompute the two apartment threshold accuracies from their confusion counts. Separate training fit from the reported performance on unseen apartments.
+- Discussion: Why does moving an altitude threshold change some errors but not others?
+- Recall: [1A](../teaching-map.qmd#block-1a).
+
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 11–12.
+:::
+
+## A first rule uses altitude {.plot #altitude-rule data-source="13" data-topic="I03" data-original-figure="intro-city-altitudes"}
+
+![Original altitude illustration: predict SF above 73 metres and NY otherwise.](../assets/slides/source/intro-city-altitudes.svg){fig-alt="Original altitude illustration: predict SF above 73 metres and NY otherwise."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 13</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 13.
+- Original exhibit retained from Intro-statisticalLearning.pdf, physical PDF page 13. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## A different threshold changes the errors {.historical #city-thresholds data-source="14-15" data-topic="I03"}
+
+Rows are predictions; columns are the observed cities.
+
+| Rule | Predicted city | Actual NY | Actual SF |
+|---|---|---:|---:|
+| 73 m | SF | 0 | 47 |
+| 73 m | NY | 111 | 92 |
+| 28 m | SF | 6 | 99 |
+| 28 m | NY | 105 | 40 |
+
+Accuracy rises from $158/250=63.2\%$ to $204/250=81.6\%$ **on these same records**. This comparison alone does not estimate new-data accuracy.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 14–15</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 14–15.
+:::
+
+## Several features create richer rules {#city-features data-source="16" data-topic="I03"}
+
+The original two-feature example combines **altitude** with **price per square metre**, illustrating thresholds at 73 m and 1776 in the plotted price-per-area units.
+
+Each added split makes the prediction depend on a smaller region of feature space. The tree can therefore express interactions between features.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 16</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 16.
+:::
+
+## A tree combines simple questions {.plot #city-shallow-tree data-source="17" data-topic="I03" data-original-figure="intro-shallow-tree"}
+
+![Original shallow tree: altitude 28 m, price/m² 1061, and total price 514000 define the displayed branches.](../assets/slides/source/intro-shallow-tree.svg){fig-alt="Original shallow tree: altitude 28 m, price/m² 1061, and total price 514000 define the displayed branches."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 17</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 17.
+- Original exhibit retained from Intro-statisticalLearning.pdf, physical PDF page 17. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## A deeper tree can fit finer distinctions {.plot #city-deep-tree data-source="18" data-topic="I03" data-original-figure="intro-deep-tree"}
+
+![Original deeper tree and its NY/SF leaves. More branches increase the set of patterns the model can fit.](../assets/slides/source/intro-deep-tree.svg){fig-alt="Original deeper tree and its NY/SF leaves. More branches increase the set of patterns the model can fit."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 18</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 18.
+- Original exhibit retained from Intro-statisticalLearning.pdf, physical PDF page 18. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Perfect training accuracy is not the target {#city-generalization data-source="19-20" data-topic="I03"}
+
+The original tree classifies all **250 training examples** correctly: 111 NY and 139 SF.
+
+On the separate illustrated sample, it gets **100/112 NY** and **117/130 SF** correct:
+
+$$\operatorname{accuracy}=\frac{217}{242}\approx89.7\%.$$
+
+The unseen sample, its sampling scheme, and its independence from model choice determine what this estimate tells us.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 19–20</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 1B. Resume at #data-table. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 19–20.
+:::
+
+## Represent observations consistently {.historical #data-table data-source="21-23" data-topic="I04"}
+
+| Size (ft²) | Bedrooms | Floors | Age | Price (USD 1000) |
+|---|---|---|---|---|
+| 2104 | 5 | 1 | 45 | 460 |
+| 1416 | 3 | 2 | 40 | 232 |
+| 1534 | 3 | 2 | 30 | 315 |
+| 852 | 2 | 1 | 36 | 178 |
+
+Each row is one observation. Features are available when making the prediction; the response is what we want to predict.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 21–23</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 1C: Data and task definitions.
+- Objectives: Identify an observation, its available features, and its response. Choose a response type and explain the role of a model family and its parameters.
+- Discussion: Which features would actually be available at prediction time?
+- Recall: [1A](../teaching-map.qmd#block-1a).
+
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 21–23.
+:::
+
+## A model is a family of functions {#model-parameters data-source="24-25" data-topic="I04"}
+
+For a scalar response, write
+
+$$f_\theta:\mathbb R^Q\longrightarrow\mathbb R.$$
+
+The model family and its parameters $\theta$ determine which functions can be learned. Given $N$ labeled observations $(x_i,y_i)$, a learning procedure selects $\hat\theta$ by optimizing a criterion.
+
+Representation and model family supply **inductive assumptions** beyond the observed examples.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 24–25</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 24–25.
+:::
+
+## Let the response define the task {#response-types data-source="26-27" data-topic="I05"}
+
+A **regression** response is numeric: house price, temperature, or the number of items sold next quarter.
+
+A **classification** response is a label: whether an account was hacked, a digit class, or a city.
+
+A count is numeric even though it takes integer values. Its distribution can call for a count model, introduced with Poisson regression in Chapter 4.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 26–27</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 26–27.
+:::
+
+## Learning offers many model families {.plot #algorithm-map data-source="28" data-topic="I05" data-original-figure="intro-method-families"}
+
+![Original map of learning algorithms. Our course develops the assumptions, fitting, and assessment needed to choose among them.](../assets/slides/source/intro-method-families.svg){fig-alt="Original map of learning algorithms. Our course develops the assumptions, fitting, and assessment needed to choose among them."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 28</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 1C. Resume at #house-question. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 28.
+- Original exhibit retained from Intro-statisticalLearning.pdf, physical PDF page 28. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Which house-price prediction is justified? {#house-question data-source="29-31" data-topic="I06"}
+
+For the same illustrated house of **750 ft²**, the original linear fit predicts about **USD 150000** and the quadratic fit about **USD 200000**.
+
+Both summarize observed data. A prediction depends on the chosen family and on how its parameters were estimated.
+
+What evidence would help choose between these fits?
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 29–31</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 1D: Model families and flexibility.
+- Objectives: Write the polynomial and square-root feature families shown in the original example. Explain how approximation error and sample sensitivity affect the housing fits.
+- Discussion: What evidence would distinguish approximation error from fitting sample noise?
+- Recall: [1B](../teaching-map.qmd#block-1b), [1C](../teaching-map.qmd#block-1c).
+
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 29–31.
+:::
+
+## The original fits give different predictions {.plot #house-models data-source="30-31" data-topic="I06" data-original-figure="intro-house-models"}
+
+![Original housing data and fitted alternatives; the vertical line marks the new house.](../assets/slides/source/intro-house-models.svg){fig-alt="Original housing data and fitted alternatives; the vertical line marks the new house."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 30–31</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 30–31.
+- Original exhibit retained from Intro-statisticalLearning.pdf, physical PDF page 31. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Shape assumptions enter through the model {.compact #model-families data-source="32" data-topic="I06"}
+
+Examples of possible families are
+
+$$f_\theta(x)=\theta_0+\theta_1x+\theta_2x^2,$$
+$$f_\theta(x)=\theta_0+\theta_1x+\theta_2x^2+\theta_3x^3,$$
+$$f_\theta(x)=\theta_0+\theta_1x+\theta_2\sqrt{x},\qquad x\geq0.$$
+
+The coefficients determine the direction and shape; these formulas do not by themselves force a particular increasing or decreasing pattern.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 32</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 32.
+:::
+
+## Compare the shapes on the original sample {.plot #shape-illustrations data-source="32" data-topic="I06" data-original-figure="intro-shape-choices"}
+
+![Original quadratic, cubic, and square-root illustrations. Their displayed curves are examples of the corresponding families.](../assets/slides/source/intro-shape-choices.svg){fig-alt="Original quadratic, cubic, and square-root illustrations. Their displayed curves are examples of the corresponding families."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 32</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 32.
+- Original exhibit retained from Intro-statisticalLearning.pdf, physical PDF page 32. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## A model can miss structure or fit noise {.plot #under-overfit data-source="33-34" data-topic="I06" data-original-figure="intro-under-overfit"}
+
+![Original underfitting and overfitting illustrations. Parameter count, sample size, noise, and constraints all affect generalization.](../assets/slides/source/intro-under-overfit.svg){fig-alt="Original underfitting and overfitting illustrations. Parameter count, sample size, noise, and constraints all affect generalization."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 33–34</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 33–34.
+- Original exhibit retained from Intro-statisticalLearning.pdf, physical PDF page 33. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Explain each fit before choosing one {.plot #fit-discussion data-source="35" data-topic="I06" data-original-figure="intro-fit-quiz"}
+
+![Original four-panel discussion: identify insufficient flexibility, plausible structure, and sensitivity to individual observations.](../assets/slides/source/intro-fit-quiz.svg){fig-alt="Original four-panel discussion: identify insufficient flexibility, plausible structure, and sensitivity to individual observations."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 35</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 1D. Resume at #training-loss. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 35.
+- Original exhibit retained from Intro-statisticalLearning.pdf, physical PDF page 35. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Training loss defines a fitting problem {#training-loss data-source="36-37" data-topic="I07"}
+
+For a loss function $c$, the empirical training objective is
+
+$$J_{\mathrm{train}}(\theta)=\frac1{N_{\mathrm{train}}}\sum_{i\in\mathrm{train}}c(f_\theta(x_i),y_i).$$
+
+Reducing this objective describes success on the data used to fit the model. It does not by itself measure performance on future observations.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 36–37</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 1E: A complete assessment procedure.
+- Objectives: Assign fitting, model choice, and final assessment to distinct data roles. Keep learned preprocessing inside the same training boundary as the model.
+- Discussion: Which data may choose a model and which data should assess the chosen procedure?
+- Recall: [1D](../teaching-map.qmd#block-1d).
+
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 36–37.
+:::
+
+## Give each data split a clear role {.compact #three-splits data-source="38" data-topic="I07"}
+
+**Training:** estimate parameters. **Validation:** choose settings or model families. **Test:** assess the selected procedure once choices are fixed.
+
+$$J_S=\frac1{N_S}\sum_{i\in S}c(f_{\hat\theta}(x_i),y_i),\quad S\in\{\mathrm{train,val,test}\}.$$
+
+The original 60% / 20% / 20% split is an illustration, not a universal prescription. Fit preprocessing on training data and reuse that transformation on other splits.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 38</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 38.
+:::
+
+## Keep every observation in its assigned role {.historical #split-records data-source="38" data-topic="I07"}
+
+| Size (ft²) | Price (USD 1000) | Size (ft²) | Price (USD 1000) |
+|---|---|---|---|
+| 2104 | 400 | 3000 | 540 |
+| 1600 | 330 | 1985 | 300 |
+| 2400 | 369 | 1534 | 315 |
+| 1416 | 232 | 1427 | 199 |
+
+The original split illustration uses these eight records. This is a separate toy table from the earlier feature example. Allocate whole observations before fitting or selecting a model.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 38</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 38.
+:::
+
+## Use validation to compare flexibility {.plot #validation-curves data-source="39" data-topic="I07" data-original-figure="intro-validation-curves"}
+
+![Original polynomial-degree illustration: compare training and validation error over the same candidate settings.](../assets/slides/source/intro-validation-curves.svg){fig-alt="Original polynomial-degree illustration: compare training and validation error over the same candidate settings."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 39</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 39.
+- Original exhibit retained from Intro-statisticalLearning.pdf, physical PDF page 39. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## What follows from low training error? {#low-error-question data-source="40" data-topic="I07"}
+
+Low training error is compatible with **low or high test error**.
+
+- A well-chosen model may capture a stable relationship.
+- A very flexible model may also fit sample-specific noise.
+
+Explain why low training error alone proves neither good generalization nor overfitting.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 40</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 40.
+:::
+
+## Evaluate the whole learning system {.compact #learning-system data-source="21 41" data-topic="I08"}
+
+1. Define the prediction task and collect relevant data.
+2. Reserve assessment data at the right observational unit.
+3. Fit preprocessing and the model inside the training boundary.
+4. Choose settings using validation or resampling.
+5. Freeze the procedure, assess it, and interpret its limits.
+
+Chapter 2 supplies the statistical framework behind these decisions.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 1, PDF pp. 21; 41</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 1E. Continue with the next chapter or review. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 1, Introduction to Statistical Learning, physical PDF pages 21; 41.
+:::
+

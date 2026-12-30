@@ -1,0 +1,133 @@
+---
+title: From a good fit to credible evidence
+subtitle: A companion to the resampling and model-selection slides.
+---
+
+<p class="eyebrow">Companion / Read alongside the slides</p>
+
+The slides develop the methods. This page connects their central argument: **a model can look good because it learned a useful relationship, because it adapted to noise, or because the evaluation gave it information it should not have had.** We need a workflow that distinguishes those possibilities.
+
+## Three different jobs {#three-jobs}
+
+Consider regression with observations $(x_i,y_i)$ and a fitted function $\widehat f$. Three jobs require different evidence:
+
+| Job | Question | Which data can answer it? |
+|---|---|---|
+| Fitting | What coefficients should this model use? | Its training observations |
+| Choosing | Which degree or modeling procedure should we use? | Validation observations or resampling within the development sample |
+| Evaluating | How well does the chosen, fitted model predict new observations? | A test sample excluded from fitting and choosing |
+
+“Development sample” means all observations available for fitting and choosing. Within that sample, the training and validation roles may change across folds. The final test observations stay outside those roles.
+
+The pilot reserves 40 of 160 observations first. Its remaining 120 observations support model development. This separation is a protocol you follow even though the simulated test labels are technically accessible.
+
+<details>
+<summary>Self-check: can a row be training data and validation data?</summary>
+
+Yes, in different CV fits. A row is held out once in five-fold CV and is used for fitting in four other folds. What matters is that its validation prediction comes from the fit that excluded its fold. It cannot be both training and validation for that same fit.
+
+</details>
+
+## What mean squared error measures
+
+For an evaluation set $S$ containing $m$ observations,
+
+$$
+\operatorname{MSE}_S(\widehat f)
+=\frac{1}{m}\sum_{i\in S}\left(y_i-\widehat f(x_i)\right)^2.
+$$
+
+The formula is the same for training and test MSE. Their interpretation differs because the training observations influenced $\widehat f$. Squaring gives more weight to large prediction errors; the result is in squared response units. Lower MSE is better for this specified loss.
+
+A useful reference is a model that always predicts the training response mean. In CV, that mean must be recomputed using each training fold. An improvement over a properly evaluated baseline is more informative than an isolated score.
+
+## Why training error rewards flexibility
+
+A degree-$d$ polynomial model has the form
+
+$$
+\widehat f_d(x)=\widehat\beta_0+\widehat\beta_1x+\cdots+\widehat\beta_dx^d.
+$$
+
+The degree-$d$ model class is contained in the degree-$(d+1)$ class: set the last coefficient to zero. With the same observations and unpenalized least-squares fitting, the minimum training residual sum of squares therefore cannot increase when degree increases, apart from numerical error.
+
+That argument concerns the data used for optimization. It gives no corresponding guarantee for new observations. Extra flexibility can absorb sample-specific noise, producing unstable predictions. A simple model can miss curvature; a very flexible one can react strongly to individual observations.
+
+The familiar bias–variance discussion explains this trade-off in repeated sampling under suitable assumptions. One plotted CV curve is a finite-sample observation, not a direct measurement of a universal bias–variance decomposition.
+
+## One validation split
+
+For the first comparison, split the 120 development rows into 90 fitting and 30 validation rows. Fit degrees 1, 2, and 12 on the 90 rows, then predict the same 30 validation responses for each candidate.
+
+Those validation errors compare predictions on observations excluded from each fit. The comparison still depends on which rows happened to enter each subset. A different split can change the errors or their ranking, especially with a small sample.
+
+The 40 reserved test rows have no role in this comparison. If you use them to pick the degree, they have become selection data and can no longer provide an untouched final evaluation.
+
+## Five-fold cross-validation {#cross-validation}
+
+Divide the development sample into disjoint folds $V_1,\ldots,V_K$. For a fixed degree $d$, fit the entire procedure on all folds except $V_k$, giving $\widehat f_d^{(-k)}$, and predict the omitted fold. For an observation $i$ in that omitted fold, the out-of-fold residual is
+
+$$
+r_i(d)=y_i-\widehat f_d^{(-k)}(x_i).
+$$
+
+Index the development observations from 1 to $n_{\mathrm{dev}}$. Average their squared out-of-fold residuals:
+
+$$
+\operatorname{CV}(d)=\frac{1}{n_{\mathrm{dev}}}
+\sum_{i=1}^{n_{\mathrm{dev}}}r_i(d)^2.
+$$
+
+Every development observation contributes one held-out prediction per candidate. Our five folds each contain 24 observations, so this expression equals the ordinary mean of the five fold MSEs. With unequal fold sizes, weight each fold MSE by its number of observations to obtain this pooled quantity.
+
+Using the same fold membership for all candidates controls one source of comparison noise: a model is not advantaged merely by receiving easier validation rows. CV remains variable because the data and partition are finite. Training sets overlap across folds, so fold errors are not independent replicates for a simple confidence interval.
+
+In this experiment, each CV fit uses 96 development observations. The final model will use all 120. The CV score therefore concerns the procedure fitted on smaller training samples; it need not equal the eventual test score.
+
+### Choosing changes the role of the CV score
+
+The lab chooses the degree with the smallest CV MSE. That is a legitimate selection rule. The reported minimum, however, has won a comparison across twelve candidates. Randomly favorable scores can help a candidate win.
+
+The selected CV minimum is therefore not an untouched final estimate. After selection, refit the chosen procedure on all development rows and evaluate the reserved test sample once. When no separate test sample is available, an outer resampling loop can evaluate a selection procedure whose tuning happens entirely inside each outer training set. That nested approach is an extension here.
+
+## What belongs inside each fit {#leakage}
+
+Any operation that learns from the sample belongs within the training portion of the relevant split. Examples include estimating imputation values, standardizing features, learning principal components, and selecting predictors using responses.
+
+Suppose you select the 15 predictors most correlated with $y$ using **all** development rows, and only then cross-validate the regression. Each validation response has already helped choose the predictors. Its prediction is held out from coefficient fitting but not from the full procedure. The evaluation has leaked information.
+
+The repair is to refit selection separately in each training fold. A scikit-learn pipeline packages the learned steps so CV can fit them together on the appropriate rows. The final test sample must also stay outside all those learned steps.
+
+Two nuances matter:
+
+- Expanding one known predictor into fixed powers does not estimate a population parameter. Choosing which powers to retain is a model-selection decision.
+- Scaling predictors in unpenalized least squares often leaves predictions essentially unchanged, apart from numerical effects. The pilot keeps scaling inside the pipeline as a sound general pattern; its [AI audit](ai-review.qmd) uses response-based feature selection to make the consequential leakage explicit.
+
+The [scikit-learn pitfalls guide](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage) gives further examples of this distinction.
+
+## What the final test result supports
+
+Once the degree and pipeline are frozen, fit on all development rows and compute test MSE. That gives an estimate of the fitted model's squared prediction error under sampling conditions represented by the reserved observations.
+
+It does not establish that the degree will win in every new sample, that deployment data will have the same distribution, or that the predictors cause the response. A fixed random seed makes an experiment reproducible; it does not establish those claims either.
+
+If the test score leads you to revise the model, that is another development step. You then need new independent evaluation evidence before describing a later result as untouched.
+
+## When ordinary shuffled folds are inappropriate
+
+Our synthetic observations are independent draws from a stable distribution. If the task is predicting future years, mixing future and past at random can answer the wrong question. If the task is predicting new countries or patients, allowing the same country or patient into both fitting and validation can give an overly favorable picture of that task.
+
+Choose the split to reflect what will actually be new. Temporal splits or group-aware splits may be needed. Grouping by country answers a different question from predicting a later observation for a country already represented in training. See the [cross-validation guide](https://scikit-learn.org/stable/modules/cross_validation.html) and [Practice 7](practice.qmd#practice-7).
+
+## Optional bridge: what about the bootstrap?
+
+<span class="label label-extension">Extension</span>
+
+Cross-validation here addresses prediction error and model choice. A bootstrap resamples observations with replacement to approximate the sampling variability of a chosen statistic, under assumptions suited to the sampling process.
+
+For example, you could repeatedly resample independent observed rows and refit a prespecified regression to explore coefficient variability. A bootstrap resample typically repeats some observations and omits others; it is not automatically an independent test sample. Dependence in panel or time-series data also changes which resampling scheme is appropriate. Continue with the [full bootstrap companion](../resampling/bootstrap.qmd) and its checked activity alongside the lecture material.
+
+## Before you move on
+
+Explain, without code, which observations influence each of these: a coefficient estimate, the chosen degree, a fold's response-based feature selection, and the final test score. Then attempt [Practice 1–4](practice.qmd).
+

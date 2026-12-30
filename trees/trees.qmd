@@ -1,0 +1,236 @@
+---
+title: Growing and pruning decision trees
+---
+
+Start with a single set of rules and follow its predictions, split loss, and validation.
+
+## Regression trees and recursive binary splitting {#topic-t01}
+
+### What a tree learns from the data {#tree-route}
+
+A tree segments the feature space into regions and assigns a simple prediction to each region. Read the prediction by following a path of tests.
+
+Small trees are easy to draw and explain. A single tree can be unstable and may predict less accurately than other approaches.
+
+This chapter develops regression and classification trees, then combines trees through bagging, random forests, boosting, and Bayesian additive regression trees (BART).
+
+Original teaching deck, physical PDF pages 1-3.
+
+### How would you group the Hitters data? {#hitters-data}
+
+![Original Hitters data. Color encodes salary from low (blue and green) to high (yellow and red). Years and Hits are the two predictors.](../assets/slides/source/hitters-cloud.svg){fig-alt="Original Hitters data. Color encodes salary from low (blue and green) to high (yellow and red). Years and Hits are the two predictors."}
+
+[Open the retained figure at full size](../assets/slides/source/hitters-cloud.svg)
+
+Original teaching deck, physical PDF pages 4.
+
+### Read a prediction along a branch {#hitters-tree}
+
+![Original tree for log salary. The three leaf predictions are 5.11, 6.00, and 6.74. A true split condition leads left.](../assets/slides/source/hitters-tree.svg){fig-alt="Original tree for log salary. The three leaf predictions are 5.11, 6.00, and 6.74. A true split condition leads left."}
+
+[Open the retained figure at full size](../assets/slides/source/hitters-tree.svg)
+
+Original teaching deck, physical PDF pages 5.
+
+### Years and Hits define three regions {#hitters-interpret}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Region | Rule | Mean log salary |
+|---|---|---:|
+| $R_1$ | Years < 4.5 | 5.11 |
+| $R_2$ | Years ≥ 4.5 and Hits < 117.5 | 6.00 |
+| $R_3$ | Years ≥ 4.5 and Hits ≥ 117.5 | 6.74 |
+
+:::
+
+The two tests are **internal nodes**. The three regions are **terminal nodes** or leaves. The first split uses Years. Hits changes the fitted prediction only on the branch for players with at least five years. This is a description of the fitted tree.
+
+Original teaching deck, physical PDF pages 6-9.
+
+### The leaves are regions of feature space {#hitters-boxes}
+
+![Original Hitters partition. The split in Hits only applies to observations on the experienced-player side of the Years split.](../assets/slides/source/hitters-regions.svg){fig-alt="Original Hitters partition. The split in Hits only applies to observations on the experienced-player side of the Years split."}
+
+[Open the retained figure at full size](../assets/slides/source/hitters-regions.svg)
+
+Original teaching deck, physical PDF pages 7.
+
+### Leaf means minimize squared error {#tree-rss}
+
+Divide the predictor space into $J$ disjoint regions $R_1,\ldots,R_J$. For a fixed region, its mean $\bar y_{R_j}$ minimizes the sum of squared discrepancies from a constant.
+
+$$
+\widehat f(x)=\bar y_{R_j}\quad(x\in R_j),\qquad
+\mathrm{RSS}=\sum_{j=1}^J\sum_{i:x_i\in R_j}(y_i-\bar y_{R_j})^2.
+$$
+
+Axis-aligned splits create rectangular regions in the feature space. Reuse the fitted rules and training-leaf means for new observations.
+
+Original teaching deck, physical PDF pages 10-11 14.
+
+### Grow the tree by recursive binary splitting {#greedy-split}
+
+At a current region $R$, try a predictor $j$ and a cut $s$. Split into
+$R_L=R\cap\{x_j<s\}$ and $R_R=R\cap\{x_j\ge s\}$.
+
+$$
+\Delta=\mathrm{RSS}(R)-\mathrm{RSS}(R_L)-\mathrm{RSS}(R_R).
+$$
+
+Choose an eligible split with the largest reduction. Repeat on the resulting regions until the stopping rule applies, such as a node size cutoff.
+
+The search starts at the root and optimizes one split at a time. A locally best split need not lead to the best tree of a given size.
+
+Original teaching deck, physical PDF pages 12-14.
+
+### A sequence of cuts limits the partitions {#partition-geometry}
+
+![Top left cannot be produced by recursive binary splitting. Top right shows a valid partition. The tree and piecewise-constant surface appear below.](../assets/slides/source/recursive-partitions.svg){fig-alt="Top left cannot be produced by recursive binary splitting. Top right shows a valid partition. The tree and piecewise-constant surface appear below."}
+
+[Open the retained figure at full size](../assets/slides/source/recursive-partitions.svg)
+
+Original teaching deck, physical PDF pages 15.
+
+### Calculate a split by hand {#split-check}
+
+For ordered inputs $x=(1,2,3,4)$ and responses $y=(2,4,8,10)$, the parent mean is $6$ and its RSS is $40$.
+
+The cut $x<2.5$ gives leaf means $3$ and $9$, and two child RSS values of $2$ each. The reduction is $40-4=36$.
+
+Draw both regions and compare the reduction with the cuts at $1.5$ and $3.5$. Explain why the same rule makes a constant prediction throughout each leaf.
+
+Original teaching deck, physical PDF pages 10-16.
+
+## Cost-complexity pruning {#topic-t02}
+
+### An early weak split can open a useful branch {#grow-then-prune}
+
+A large tree can fit sample noise. A smaller tree can reduce variance and make the rules easier to explain, at the cost of bias.
+
+A large minimum improvement at each split can stop the search before a useful descendant split. Grow a large eligible tree $T_0$ and compare subtrees obtained by pruning branches.
+
+Original teaching deck, physical PDF pages 17-18.
+
+### Put a cost on each terminal node {#pruning-objective}
+
+For each $\alpha\ge0$, choose a subtree $T$ of $T_0$ that minimizes
+
+$$
+\sum_{m=1}^{|T|}\sum_{i:x_i\in R_m}(y_i-\bar y_{R_m})^2
++\alpha|T|.
+$$
+
+$|T|$ counts terminal nodes. Larger $\alpha$ favors fewer leaves. Weakest-link pruning removes branches at the lowest increase in RSS per leaf saved.
+
+When software uses mean impurity, compare its penalty on that scale. For unweighted regression, dividing the whole objective by $n_{\rm train}$ gives $\texttt{ccp\_alpha}=\alpha/n_{\rm train}$.
+
+Original teaching deck, physical PDF pages 19-20.
+
+### Choose the pruning penalty by validation {#pruning-cv}
+
+1. Grow a large tree and compute its pruning path.
+2. In each of $K$ folds, grow and prune using the other folds. Evaluate held-out loss for the candidate penalties.
+3. Compare pooled validation losses, choose a penalty, and recover its subtree on the full development set.
+4. Assess the chosen tree on reserved observations.
+
+The original Hitters cut uses 132 training and 131 test observations, with six-fold CV on training data. Growth rules and the pruning penalty both influence tree size.
+
+Original teaching deck, physical PDF pages 20-22.
+
+### The original large Hitters tree {#hitters-grown}
+
+![Original grown tree, with split variables and 12 terminal log-salary predictions.](../assets/slides/source/hitters-full-tree.svg){fig-alt="Original grown tree, with split variables and 12 terminal log-salary predictions."}
+
+[Open the retained figure at full size](../assets/slides/source/hitters-full-tree.svg)
+
+Original teaching deck, physical PDF pages 23.
+
+### Read training, validation, and test curves {#hitters-cv}
+
+![Original Hitters MSE and error bars across tree sizes. Use development CV to select size. The separate test curve describes assessment in the source example.](../assets/slides/source/hitters-pruning.svg){fig-alt="Original Hitters MSE and error bars across tree sizes. Use development CV to select size. The separate test curve describes assessment in the source example."}
+
+[Open the retained figure at full size](../assets/slides/source/hitters-pruning.svg)
+
+Original teaching deck, physical PDF pages 24.
+
+## Classification trees and model boundaries {#topic-t03}
+
+### Class frequencies guide predictions {#leaf-classes}
+
+Let $\widehat p_{mk}=n_{mk}/n_m$ be the proportion of class $k$ in leaf $m$. Predict a class attaining $\max_k\widehat p_{mk}$, with a stated tie rule.
+
+$$
+E_m=1-\max_k\widehat p_{mk}.
+$$
+
+This is the leaf training misclassification rate. A split may change class proportions substantially while leaving the same predicted class on both sides. Use a more sensitive impurity measure when growing the tree.
+
+Original teaching deck, physical PDF pages 25-26.
+
+### Gini and entropy measure node impurity {#impurity}
+
+$$
+G_m=\sum_k\widehat p_{mk}(1-\widehat p_{mk})
+=1-\sum_k\widehat p_{mk}^2,\qquad
+D_m=-\sum_k\widehat p_{mk}\log\widehat p_{mk}.
+$$
+
+Use $0\log0=0$. Both are zero in a pure node and increase when class proportions spread. $D_m$ is node entropy, called cross-entropy in the source.
+
+For a parent with $n_m$ observations, compare its impurity with the child impurities weighted by $n_L/n_m$ and $n_R/n_m$. Multiplying by $n_m$ gives a total impurity decrease.
+
+Original teaching deck, physical PDF pages 26-28.
+
+### From leaf entropy to training deviance {#classification-deviance}
+
+If $n_{mk}$ counts class $k$ in terminal node $m$, the leaf-frequency likelihood gives
+
+$$
+-2\sum_m\sum_k n_{mk}\log\widehat p_{mk}
+=2\sum_m n_m D_m .
+$$
+
+This reports deviance relative to a saturated per-observation fit. A mean log-loss routine reports the total negative log likelihood divided by $n$, so multiply it by $2n$ to match this scale.
+
+For a categorical predictor, a split can partition its levels into two groups. The original Python lab encodes indicators, so its fitted tree tests individual encoded columns. Depth, node size, and tie handling affect the grown tree.
+
+Original teaching deck, physical PDF pages 25-28.
+
+### How the Heart tree is assessed {#heart-case}
+
+The original Heart data have 303 patients who presented with chest pain, 13 predictors, and an angiography-based Yes/No response.
+
+Compare the full tree, the CV path, and the six-leaf subtree selected by cross-validation. Follow a branch in the original display and interpret its terminal class.
+
+The Chapter 4 Western Cape case-control example uses a different source dataset and sampling design.
+
+Original teaching deck, physical PDF pages 29-30.
+
+### Pruning the original Heart tree {#heart-tree-figure}
+
+![Original Heart case. A large tree, the size-error curves with uncertainty, and the selected six-leaf subtree show the stages of pruning.](../assets/slides/source/heart-pruning.svg){fig-alt="Original Heart case. A large tree, the size-error curves with uncertainty, and the selected six-leaf subtree show the stages of pruning."}
+
+[Open the retained figure at full size](../assets/slides/source/heart-pruning.svg)
+
+Original teaching deck, physical PDF pages 30.
+
+### The shape of the boundary matters {#tree-linear-comparison}
+
+![Original comparison. Top row has a true linear boundary. Bottom row has a nonlinear boundary. Linear fit on the left, tree fit on the right.](../assets/slides/source/linear-tree-boundaries.svg){fig-alt="Original comparison. Top row has a true linear boundary. Bottom row has a nonlinear boundary. Linear fit on the left, tree fit on the right."}
+
+[Open the retained figure at full size](../assets/slides/source/linear-tree-boundaries.svg)
+
+Original teaching deck, physical PDF pages 31.
+
+### When a single tree is useful {#tree-tradeoffs}
+
+A short path of questions can communicate a decision clearly. A tree adapts its shape to the data and can express interactions through successive branches.
+
+Tree algorithms can split qualitative predictors directly when the implementation supports it. The original Python lab builds encoded design columns.
+
+Small trees give a compact description. Larger trees can be unstable. Averaging or combining many trees can improve prediction while making the combined rule harder to describe.
+
+Original teaching deck, physical PDF pages 1-2 32.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter8.qmd)

@@ -1,0 +1,24 @@
+---
+title: "Chapter 2: Statistical Learning"
+---
+
+Connect prediction to conditional expectations and probabilities, then study how flexibility, dimensionality, and estimation affect performance. Original Advertising, income, and nearest-neighbor illustrations are retained.
+
+[Lecture slides](../slides/chapter2.qmd) · [PDF](../downloads/chapter2-slides.pdf) · [Learning map](../teaching-map.qmd#chapter-2) · [Notation](../notation.qmd)
+
+## Reading blocks
+
+- [Prediction and regression functions](prediction.qmd)
+- [Prediction error and flexibility](assessment.qmd)
+- [Class probabilities and nearest neighbors](classification.qmd)
+
+## Learning objectives
+
+- Derive the conditional-mean predictor under squared loss.
+- Explain neighborhoods, dimensionality, and parametric approximations.
+- Decompose prediction error into bias, variance, and noise.
+- Use posterior probabilities, Bayes decisions, and KNN appropriately.
+
+[Practice](practice.qmd) · [Activities](../foundations/labs.qmd#chapter-2)
+
+The retained source figures show the original cases. New activity calculations are labeled synthetic. Source-page notes identify the original development, including overlays.

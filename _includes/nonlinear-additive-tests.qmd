@@ -1,0 +1,10 @@
+::: {.table-scroll tabindex="0" role="region" aria-label="Reference results"}
+
+| Term | Comparison | Added df | F | p-value |
+| --- | --- | --- | --- | --- |
+| year | absent vs linear | 1 | 16.8797 | 6.18e-05 |
+| year | linear vs nonlinear | 3 | 2.8005 | 0.0417 |
+| age | absent vs linear | 1 | 2.8151 | 0.0952 |
+| age | linear vs nonlinear | 3 | 27.8171 | 1.22e-14 |
+
+:::

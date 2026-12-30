@@ -1,0 +1,394 @@
+{
+  "chapter": 9,
+  "title": "Support Vector Machines",
+  "prefix": "S",
+  "pages": 34,
+  "source_file": "Ch9_Support_Vector_Machines.pdf",
+  "slug": "svm",
+  "introduction": "Use separating hyperplanes and soft margins to classify observations. Then derive the kernel score, compare radial and polynomial boundaries, and evaluate decisions using ROC curves and held-out data. The chapter includes the original Heart figures and Khan lab case.",
+  "objectives": [
+    "Calculate the distance from a point to a hyperplane and set up the hard-margin problem.",
+    "Read slack values and distinguish the lecture budget from the software penalty.",
+    "Evaluate a kernel and reconstruct the score from support vectors.",
+    "Compare tuning, ROC, multiclass voting, and the hinge and logistic objectives."
+  ],
+  "topics": [
+    "Hyperplanes and the maximal-margin classifier",
+    "Soft margins and support vector classifiers",
+    "Feature expansion and support-vector scores",
+    "Kernel functions and Gram matrices",
+    "Tuning and the Heart ROC comparisons",
+    "Multiclass SVMs, logistic regression, and lab cases"
+  ],
+  "reading_pages": [
+    {
+      "file": "margins",
+      "title": "Separating hyperplanes and soft margins",
+      "topics": [
+        1,
+        2
+      ],
+      "introduction": "Read a hyperplane in the original feature coordinates. Compute the margin and interpret each training point’s violation."
+    },
+    {
+      "file": "kernels",
+      "title": "Feature maps and kernels",
+      "topics": [
+        3,
+        4
+      ],
+      "introduction": "Use the same training inner products to calculate linear, polynomial, and radial decisions."
+    },
+    {
+      "file": "evaluation",
+      "title": "Tuning, ROC, and multiclass SVMs",
+      "topics": [
+        5,
+        6
+      ],
+      "introduction": "Compare scores on development and test data. Then extend binary decisions to several classes and compare hinge and logistic loss."
+    }
+  ],
+  "lab_link": "labs.qmd#activity-k",
+  "slides": [
+    {
+      "title": "Two ways to extend a linear separator",
+      "id": "svm-route",
+      "topic": 1,
+      "pages": "1",
+      "body": "**Start with a hyperplane.** Predict a class from the side on which an observation lies.\n\n**Allow violations.** A soft margin lets points cross the margin and, when necessary, the decision boundary.\n\n**Expand the feature space.** A hyperplane there can give a curved boundary in the original inputs."
+    },
+    {
+      "title": "A hyperplane is an affine set",
+      "id": "svm-hyperplane",
+      "topic": 1,
+      "pages": "2",
+      "body": "For $x\\in\\mathbb{R}^p$ and $\\beta\\ne0$, define\n$$\nf(x)=\\beta_0+\\beta^\\top x=\\beta_0+\\sum_{j=1}^p\\beta_jx_j.\n$$\nThe set $f(x)=0$ has dimension $p-1$. It is a line when $p=2$ and goes through the origin when $\\beta_0=0$.\n\nIf $u$ and $v$ lie on the plane, $\\beta^\\top(u-v)=0$. Thus $\\beta$ is normal to the plane."
+    },
+    {
+      "title": "Convert a score into signed distance",
+      "id": "svm-distance",
+      "topic": 1,
+      "pages": "3",
+      "body": "![Original coordinates and normal vector for the parallel lines with scores zero, 1.6, and minus 4.](../assets/slides/source/svm-normal.svg){height=342px fig-alt=\"Original coordinates and normal vector for the parallel lines with scores zero, 1.6, and minus 4.\"}\n\n$\\beta=(0.8,0.6)^\\top$, so $\\|\\beta\\|=1$. The signed distance to $f(x)=0$ is $f(x)/\\|\\beta\\|$. Here the score contours lie at signed distances $1.6$ and $-4$.",
+      "original_figure": "svm-normal"
+    },
+    {
+      "title": "Many hyperplanes can separate the classes",
+      "id": "svm-separation",
+      "topic": 1,
+      "pages": "4",
+      "body": "![Several separating lines in the left panel and one separator with class regions in the right panel.](../assets/slides/source/svm-separating-lines.svg){height=326px fig-alt=\"Several separating lines in the left panel and one separator with class regions in the right panel.\"}\n\nCode blue as $+1$ and mauve as $-1$. The two sides have $f(x)>0$ and $f(x)<0$. Every training pair satisfies $y_i f(x_i)>0$ for a strict separator.",
+      "original_figure": "svm-separating-lines",
+      "supplements": "concepts7-9:19-20"
+    },
+    {
+      "title": "The closest observations set the margin",
+      "id": "svm-margin-picture",
+      "topic": 1,
+      "pages": "5-6",
+      "body": "![Original maximal-margin line, two dashed margin lines and support vectors on the margin.](../assets/slides/source/svm-max-margin.svg){height=343px fig-alt=\"Original maximal-margin line, two dashed margin lines and support vectors on the margin.\"}\n\nThe two dashed lines are $M$ units from the boundary. Maximizing the nearest training distance maximizes the full gap $2M$. The points that meet those lines are the hard-margin support vectors.",
+      "original_figure": "svm-max-margin",
+      "supplements": "concepts7-9:19-20"
+    },
+    {
+      "title": "Maximize the nearest signed distance",
+      "id": "svm-maximize-margin",
+      "topic": 1,
+      "pages": "5-6",
+      "body": "With $\\|\\beta\\|=1$, $y_i f(x_i)$ is the signed distance measured toward the correct side.\n$$\n\\begin{aligned}\n\\max_{\\beta_0,\\beta,M}\\quad &M\\\\\n\\text{subject to}\\quad &\\sum_{j=1}^p\\beta_j^2=1,\\qquad\ny_i(\\beta_0+\\beta^\\top x_i)\\ge M,\\quad i=1,\\ldots,n.\n\\end{aligned}\n$$\nThe constraints give the minimum over the observations. A positive optimum requires strict separability."
+    },
+    {
+      "title": "An equivalent convex quadratic program",
+      "id": "svm-hard-qp",
+      "topic": 1,
+      "pages": "5-6",
+      "body": "When $M>0$, set $w=\\beta/M$ and $b=\\beta_0/M$.\n$$\n\\begin{aligned}\n\\min_{b,w}\\quad &\\tfrac12\\|w\\|^2\\\\\n\\text{subject to}\\quad &y_i(b+w^\\top x_i)\\ge1,\\quad i=1,\\ldots,n.\n\\end{aligned}\n$$\nNow the margin on each side is $1/\\|w\\|$. The original lecture points to R’s e1071 package and its svm function. A sufficiently large finite slack penalty can recover the hard-margin solution on separable data."
+    },
+    {
+      "title": "Some training data overlap",
+      "id": "svm-nonseparable",
+      "topic": 2,
+      "pages": "7",
+      "body": "![Overlapping two-class point plot with no separating line.](../assets/slides/source/svm-overlap.svg){height=327px fig-alt=\"Overlapping two-class point plot with no separating line.\"}\n\nAn affine separator can be easier to find when $p$ is large relative to $n$. For example, affinely independent inputs can interpolate arbitrary class scores when $p\\ge n-1$. Dimension alone gives no guarantee for an arbitrary design.",
+      "original_figure": "svm-overlap"
+    },
+    {
+      "title": "One noisy point can rotate a separator",
+      "id": "svm-noise",
+      "topic": 2,
+      "pages": "8-9",
+      "body": "![Two original panels showing the change in a separating line after the addition of a near-boundary point.](../assets/slides/source/svm-noisy.svg){height=325px fig-alt=\"Two original panels showing the change in a separating line after the addition of a near-boundary point.\"}\n\nThe dashed line recalls the earlier boundary. Forcing the new point onto the correct side can change the entire fit. A soft margin lets the model trade training violations against margin width.",
+      "original_figure": "svm-noisy",
+      "supplements": "concepts7-9:21-22"
+    },
+    {
+      "title": "Allow slack in the margin constraints",
+      "id": "svm-soft-budget",
+      "topic": 2,
+      "pages": "10-11",
+      "body": "Use the original lecture’s slack-budget formulation.\n$$\n\\begin{aligned}\n\\max_{\\beta_0,\\beta,M,\\epsilon}\\quad & M\\\\\n\\text{subject to}\\quad & \\|\\beta\\|^2=1,\\qquad y_i f(x_i)\\ge M(1-\\epsilon_i),\\\\\n&\\epsilon_i\\ge0,\\qquad\\sum_i\\epsilon_i\\le C_{\\mathrm{budget}}.\n\\end{aligned}\n$$\nWith $M>0$, dividing by $M$ gives constraints $y_i(b+w^\\top x_i)\\ge 1-\\epsilon_i$. A larger budget permits more total slack and can widen the best margin. Zero slack recovers the separable formulation."
+    },
+    {
+      "title": "Read violations from the margin lines",
+      "id": "svm-numbered-points",
+      "topic": 2,
+      "pages": "10",
+      "body": "![Original two-panel numbered support-vector plots with solid boundaries and dashed margin lines.](../assets/slides/source/svm-numbered-slack.svg){height=320px fig-alt=\"Original two-panel numbered support-vector plots with solid boundaries and dashed margin lines.\"}\n\nAt minimum slack, $\\epsilon_i=0$ on or outside the correct margin, $0<\\epsilon_i<1$ inside it on the correct side, $\\epsilon_i=1$ on the boundary, and $\\epsilon_i>1$ on the wrong side.",
+      "original_figure": "svm-numbered-slack"
+    },
+    {
+      "title": "Changing the budget changes the fit",
+      "id": "svm-budget-figure",
+      "topic": 2,
+      "pages": "11",
+      "body": "![Original four fitted separating lines and dashed soft margins at different regularization settings.](../assets/slides/source/svm-budget-path.svg){height=350px fig-alt=\"Original four fitted separating lines and dashed soft margins at different regularization settings.\"}\n\nCompare the widths of the dashed bands and count violations. The budget bounds the sum of their sizes, which can differ even for fits with the same number of training errors.",
+      "original_figure": "svm-budget-path"
+    },
+    {
+      "title": "Software C penalizes slack",
+      "id": "svm-penalty",
+      "topic": 2,
+      "pages": "10-11 33",
+      "body": "A common software formulation uses a penalty instead of a fixed slack budget.\n$$\n\\begin{aligned}\n\\min_{b,w,\\epsilon}\\quad &\\tfrac12\\|w\\|^2+C_{\\mathrm{pen}}\\sum_i\\epsilon_i\\\\\n\\text{subject to}\\quad &y_i(b+w^\\top x_i)\\ge 1-\\epsilon_i,\\qquad \\epsilon_i\\ge0.\n\\end{aligned}\n$$\nLarger $C_{\\mathrm{pen}}$ makes violations more costly. Smaller $C_{\\mathrm{pen}}$ favors a smaller norm and typically a wider margin. The software penalty and the lecture budget move the slack trade-off in opposite directions.",
+      "supplements": "concepts7-9:21-22;kernels:5"
+    },
+    {
+      "title": "A straight line can miss the class structure",
+      "id": "svm-linear-limits",
+      "topic": 3,
+      "pages": "12",
+      "body": "![Original oblique linear fit crossing the blue and mauve clusters.](../assets/slides/source/svm-linear-boundary.svg){height=355px fig-alt=\"Original oblique linear fit crossing the blue and mauve clusters.\"}\n\nChanging regularization can rotate the line or widen its margin. Extra features change the shapes the classifier can express.",
+      "original_figure": "svm-linear-boundary"
+    },
+    {
+      "title": "Lift the inputs into a larger feature space",
+      "id": "svm-quadratic-basis",
+      "topic": 3,
+      "pages": "13-14",
+      "body": "Products and powers such as $x_1^2$, $x_1^3$, $x_1x_2$ and $x_1x_2^2$ enlarge the input space from $p$ to $M>p$ features.\n\nFor two inputs, use $(x_1,x_2,x_1^2,x_2^2,x_1x_2)$. A linear support vector classifier in these five coordinates has the boundary\n$$\n\\beta_0+\\beta_1 x_1+\\beta_2 x_2+\\beta_3x_1^2+\\beta_4x_2^2+\\beta_5x_1x_2=0.\n$$\nThe quadratic boundary can be a conic section in the original plane."
+    },
+    {
+      "title": "A plane above the bowl becomes a circle",
+      "id": "svm-circle-lift",
+      "topic": 3,
+      "pages": "12-14 17",
+      "body": "![Exact geometric illustration of two rings separated by a circular boundary and by a horizontal plane in lifted coordinates.](../assets/svm/svm-lift.svg){height=310px fig-alt=\"Exact geometric illustration of two rings separated by a circular boundary and by a horizontal plane in lifted coordinates.\"}\n\nFor $\\phi(x_1,x_2)=(x_1,x_2,r^2)$ with $r^2=x_1^2+x_2^2$, the plane $r^2=t$ pulls back to a circle of radius $\\sqrt t$. Inner and outer rings separate along the third coordinate.",
+      "supplements": "kernels:2-3"
+    },
+    {
+      "title": "A cubic fit uses nine nonconstant features",
+      "id": "svm-cubic-boundary-fit",
+      "topic": 3,
+      "pages": "15-16",
+      "body": "![Original fitted cubic boundary with dashed margin contours and two classes.](../assets/slides/source/svm-cubic-boundary.svg){height=349px fig-alt=\"Original fitted cubic boundary with dashed margin contours and two classes.\"}\n\nIn the plotted fit, a plane in nine features becomes a curved boundary in the input plane.",
+      "original_figure": "svm-cubic-boundary"
+    },
+    {
+      "title": "Write the cubic boundary in input coordinates",
+      "id": "svm-cubic-equation",
+      "topic": 3,
+      "pages": "15-17",
+      "body": "$$\n\\begin{aligned}\n0={}&\\beta_0+\\beta_1x_1+\\beta_2x_2+\\beta_3x_1^2+\\beta_4x_2^2+\\beta_5x_1x_2\\\\\n  &+\\beta_6x_1^3+\\beta_7x_2^3+\\beta_8x_1x_2^2+\\beta_9x_1^2x_2.\n\\end{aligned}\n$$\nTwo linear, three quadratic, and four cubic terms give nine features plus the intercept. High-degree terms can create unstable behavior. Kernel methods compute inner products in a chosen feature representation."
+    },
+    {
+      "title": "An inner product determines the linear score",
+      "id": "svm-inner-products",
+      "topic": 3,
+      "pages": "18-21",
+      "body": "$$\n\\langle x_i,x_{i'}\\rangle=\\sum_{j=1}^p x_{ij}x_{i'j},\n\\qquad\nf(x)=b+\\sum_{i=1}^n \\alpha_i\\langle x,x_i\\rangle.\n$$\nThe slope $w=\\sum_i a_i y_i x_i$ lies in the span of the training observations. Here $a_i\\ge0$ is a dual multiplier and $\\alpha_i=a_i y_i$ is signed.\n\nThe Gram matrix has $\\binom n2$ unique off-diagonal products and $n$ self-products. These supply the inner products needed in fitting."
+    },
+    {
+      "title": "Only support vectors contribute to a prediction",
+      "id": "svm-support-score",
+      "topic": 3,
+      "pages": "20-21",
+      "body": "$$\nf(x)=b+\\sum_{i\\in S}\\alpha_i\\langle x,x_i\\rangle,\n\\qquad S=\\{i:a_i>0\\}=\\{i:\\alpha_i\\ne0\\}.\n$$\nA point strictly beyond its correct margin has $a_i=0$. Active support vectors can lie on the margin, inside it, or on the wrong side of the boundary.\n\nSome points on a margin can have zero multiplier in a degenerate fit. The score uses the nonzero coefficients from the fitted solution.",
+      "supplements": "concepts7-9:25-26;kernels:4"
+    },
+    {
+      "title": "A kernel evaluates an inner product directly",
+      "id": "svm-kernel-trick",
+      "topic": 4,
+      "pages": "22-25",
+      "body": "$$\nK(x,x')=\\langle\\phi(x),\\phi(x')\\rangle,\\qquad\nf(x)=b+\\sum_{i\\in S}\\alpha_iK(x,x_i).\n$$\nFit with the training inner products $K(x_i,x_j)$. Predict with the inner products between the new row and the support vectors.\n\nThe linear kernel $K(x,x')=x^\\top x'$ uses the original features. Polynomial and radial kernels give access to richer representations without storing their coordinates.",
+      "supplements": "concepts7-9:23-24;kernels:1 4-5 10-11"
+    },
+    {
+      "title": "The dual depends on the Gram matrix",
+      "id": "svm-kernel-dual",
+      "topic": 4,
+      "pages": "18-25",
+      "body": "For the soft-margin penalty, maximize\n$$\n\\sum_i a_i-\\tfrac12\\sum_{i,j} a_i a_j y_i y_j K(x_i,x_j),\n\\qquad 0\\le a_i\\le C_{\\mathrm{pen}},\\quad \\sum_i a_i y_i=0.\n$$\nThe quadratic term equals $\\|\\sum_i a_i y_i\\phi(x_i)\\|^2$ before multiplication by $-\\tfrac12$. With a valid kernel the objective is concave in $a$, so this is a convex optimization problem.",
+      "supplements": "kernels:4 6 8"
+    },
+    {
+      "title": "Which similarities are valid kernels?",
+      "id": "svm-kernel-psd",
+      "topic": 4,
+      "pages": "22-25",
+      "body": "For every finite set of inputs, the Gram matrix $G_{ij}=K(x_i,x_j)$ must be symmetric and positive semidefinite.\n$$\nc^\\top Gc = \\left\\|\\sum_i c_i\\phi(x_i)\\right\\|^2\\ge0\n\\quad\\text{for every }c\\in\\mathbb R^n.\n$$\nConversely, this condition guarantees an inner-product representation in a Hilbert space, which may be infinite-dimensional. Mercer’s spectral expansion is a version with additional analytic conditions.",
+      "supplements": "kernels:6-7 10-11"
+    },
+    {
+      "title": "Polynomial features have specific weights",
+      "id": "svm-poly-kernel",
+      "topic": 4,
+      "pages": "23-25",
+      "body": "$$\nK(x,x')=\\left(1+\\sum_{j=1}^p x_jx'_j\\right)^d\n$$\nFor integer $d\\ge1$, the feature map contains weighted monomials through total degree $d$. There are $\\binom{p+d}{d}$ terms including the constant.\n\nFor $p=2$ and $d=2$, use\n$$\n\\phi(x)=\\bigl(1,\\sqrt2 x_1,\\sqrt2 x_2,x_1^2,\\sqrt2 x_1x_2,x_2^2\\bigr).\n$$\nTake the dot product of two such vectors and expand the square to verify the weights.",
+      "supplements": "concepts7-9:23-24;kernels:5"
+    },
+    {
+      "title": "Radial similarity decays with distance",
+      "id": "svm-rbf-kernel",
+      "topic": 4,
+      "pages": "26",
+      "body": "$$\nK(x,x')=\\exp\\!\\left(-\\gamma\\sum_{j=1}^p (x_j-x'_j)^2\\right),\n\\qquad\\gamma>0.\n$$\nAt distance $r$ from a support vector its contribution is proportional to $\\exp(-\\gamma r^2)$. Equal-similarity contours are circles in two dimensions. Larger $\\gamma$ concentrates a contribution nearer its support vector.\n\nThe feature space can be infinite-dimensional. Expanding $\\exp(2\\gamma x^\\top x')$ leaves factorial weights by degree, with factors $\\exp(-\\gamma\\|x\\|^2)\\exp(-\\gamma\\|x'\\|^2)$.",
+      "supplements": "concepts7-9:23-24;kernels:5"
+    },
+    {
+      "title": "Read a radial Gram matrix",
+      "id": "svm-gram-image",
+      "topic": 4,
+      "pages": "22-26",
+      "body": "![Calculated Gram matrix for five equally spaced points. Diagonal entries are one and off-diagonal entries decay with distance.](../assets/svm/svm-gram.svg){height=325px fig-alt=\"Calculated Gram matrix for five equally spaced points. Diagonal entries are one and off-diagonal entries decay with distance.\"}\n\nA bright diagonal records self-similarity $K(x_i,x_i)=1$. Symmetry reflects the same pair in reverse order. Check positive semidefiniteness using the quadratic form or eigenvalues, since symmetry alone is insufficient.",
+      "supplements": "kernels:6-7"
+    },
+    {
+      "title": "A radial kernel gives a local boundary",
+      "id": "svm-radial-fit",
+      "topic": 4,
+      "pages": "26",
+      "body": "![Original radial SVM fitted around the mauve cluster with isolated blue points nearby.](../assets/slides/source/svm-radial-boundary.svg){height=346px fig-alt=\"Original radial SVM fitted around the mauve cluster with isolated blue points nearby.\"}\n\nThe boundary solves $b+\\sum_{i\\in S}\\alpha_iK(x,x_i)=0$. Each support vector’s signed contribution decays as the input moves away. Regularization controls the fitted score in this feature space.",
+      "original_figure": "svm-radial-boundary"
+    },
+    {
+      "title": "Choose the kernel and tune it together with C",
+      "id": "svm-tuning",
+      "topic": 5,
+      "pages": "11 16-17 23-28 34",
+      "body": "Use cross-validation to choose $C_{\\mathrm{pen}}$ and kernel settings such as polynomial degree $d$ or radial $\\gamma$. Large $C_{\\mathrm{pen}}$ and large $\\gamma$ can fit noise.\n\nFit scaling within each training fold. Compare a linear baseline with the radial kernel. A polynomial kernel can be useful when interactions of a known order are plausible.\n\nA dense Gram matrix uses $O(n^2)$ memory. Large datasets may benefit from approximate features or a linear solver.",
+      "supplements": "concepts7-9:27-28;kernels:5 8-9"
+    },
+    {
+      "title": "Sweep the decision threshold to trace ROC",
+      "id": "svm-roc-rule",
+      "topic": 5,
+      "pages": "27-28",
+      "body": "Predict the positive class when $\\widehat f(x)>t$. As $t$ varies, record\n$$\n\\mathrm{TPR}(t)=\\frac{\\mathrm{TP}(t)}{\\mathrm{TP}(t)+\\mathrm{FN}(t)},\\qquad\n\\mathrm{FPR}(t)=\\frac{\\mathrm{FP}(t)}{\\mathrm{FP}(t)+\\mathrm{TN}(t)}.\n$$\nThe original default threshold is $t=0$. The ROC curve uses the ordering of raw decision scores.\n\nChoose models within development data. Read the held-out ROC after choosing the fitting procedure.",
+      "lab": "ROC Curves"
+    },
+    {
+      "title": "Heart training ROC includes three radial settings",
+      "id": "svm-heart-train-roc",
+      "topic": 5,
+      "pages": "27",
+      "body": "![Original two Heart training ROC panels comparing a linear support vector classifier with LDA and radial SVM at three gamma settings.](../assets/slides/source/svm-heart-train.svg){height=374px fig-alt=\"Original two Heart training ROC panels comparing a linear support vector classifier with LDA and radial SVM at three gamma settings.\"}\n\nThe left panel compares linear SVC with LDA. The right compares it with radial SVM at $\\gamma=10^{-3},10^{-2},10^{-1}$. Training curves describe the sample used to fit.",
+      "original_figure": "svm-heart-train"
+    },
+    {
+      "title": "Heart test ROC checks performance on new rows",
+      "id": "svm-heart-test-roc",
+      "topic": 5,
+      "pages": "28",
+      "body": "![Original two Heart test ROC panels with the same LDA, linear SVC and three radial SVM settings.](../assets/slides/source/svm-heart-test.svg){height=374px fig-alt=\"Original two Heart test ROC panels with the same LDA, linear SVC and three radial SVM settings.\"}\n\nCompare these curves with the training panels. Look for changes in the relative advantage across the test thresholds. Each panel uses the original test partition.",
+      "original_figure": "svm-heart-test"
+    },
+    {
+      "title": "One versus all compares K scores",
+      "id": "svm-ova",
+      "topic": 6,
+      "pages": "29-32",
+      "body": "For $K>2$ classes, fit $K$ binary SVMs. Model $\\widehat f_k$ compares class $k$ with all the other labels combined.\n$$\n\\widehat y(x^*)=\\operatorname*{arg\\,max}_{k=1,\\ldots,K}\\widehat f_k(x^*).\n$$\nThis rule compares scores from separately trained classifiers. They can have different scales and class balances."
+    },
+    {
+      "title": "One versus one lets pairs vote",
+      "id": "svm-ovo",
+      "topic": 6,
+      "pages": "29-32",
+      "body": "Fit $\\binom K2$ classifiers $\\widehat f_{k\\ell}$, each trained on its two classes. Every pair casts one vote. Predict a class with the most votes and specify a tie rule.\n\nThe original lecture suggests one versus one when $K$ is modest. Libraries can expose pairwise scores or aggregate them by class. A true one-versus-all fit trains a separate classifier for each class.",
+      "lab": "SVM with Multiple Classes"
+    },
+    {
+      "title": "Eliminate the slack to get hinge loss",
+      "id": "svm-hinge-objective",
+      "topic": 6,
+      "pages": "10-11 33",
+      "body": "For $f(x)=b+w^\\top x$, the minimum feasible slack is $\\epsilon_i=\\max(0,1-y_i f(x_i))$. Substitute and divide by $C_{\\mathrm{pen}}>0$.\n$$\n\\min_{b,w}\\left\\{\\sum_{i=1}^n\\max(0,1-y_i f(x_i)) + \\lambda\\sum_{j=1}^p w_j^2\\right\\},\n\\qquad\n\\lambda=\\frac1{2C_{\\mathrm{pen}}}.\n$$\nHere losses are summed and the intercept is unpenalized. With average loss the corresponding $\\lambda$ is $1/(2nC_{\\mathrm{pen}})$."
+    },
+    {
+      "title": "Hinge and logistic loss use the same margin",
+      "id": "svm-loss-chart",
+      "topic": 6,
+      "pages": "33",
+      "body": "![Original hinge and logistic loss curves against signed score.](../assets/slides/source/svm-losses.svg){height=346px fig-alt=\"Original hinge and logistic loss curves against signed score.\"}\n\nAt signed score $u=y f(x)$, hinge loss is $\\max(0,1-u)$ and logistic negative log-likelihood is $\\log(1+e^{-u})$. Hinge loss is zero for $u\\ge1$. Logistic loss decreases smoothly toward zero.",
+      "original_figure": "svm-losses"
+    },
+    {
+      "title": "Compare classifiers for the task at hand",
+      "id": "svm-model-choice",
+      "topic": 6,
+      "pages": "34",
+      "body": "The original lecture favors SVMs near separation. A separable sample can send unpenalized logistic coefficients to infinity. LDA can also work well when its class assumptions fit. With overlapping classes, ridge logistic regression and a linear SVC often perform similarly.\n\nLogistic regression connects scores to class probabilities. A plain SVM supplies a decision score. Probability calibration needs its own validation.\n\nKernels can also be used with logistic regression and discriminant analysis. Compare computation and validation costs."
+    },
+    {
+      "title": "The original lab compares linear and radial fits",
+      "id": "svm-lab-linear-radial",
+      "topic": 6,
+      "pages": "9-12 26-28",
+      "body": "| Original simulation | Reported result |\n|---|---|\n| Linear, five-fold CV | $C_{\\mathrm{pen}}=1$, tied at 0.74 accuracy |\n| Linear, 20 new rows | 70% accuracy at $C_{\\mathrm{pen}}=1$, 60% at $0.001$ |\n| Radial, five-fold CV | $C_{\\mathrm{pen}}=1$, $\\gamma=0.5$, with ties |\n| Radial, 100 test rows | 12% test classification error |\n\nThe source also compares two fits on separable data, checks training and test ROC, and adds a third simulated class.",
+      "classes": ".compact",
+      "lab": "Support Vector Classifier and Support Vector Machine"
+    },
+    {
+      "title": "Khan gene expression uses a linear kernel",
+      "id": "svm-khan-lab",
+      "topic": 6,
+      "pages": "29-34",
+      "body": "In the original lab, 2,308 gene measurements describe four types of small round blue cell tumors. Use 63 samples for training and 20 for testing.\n\nA linear SVC with $C_{\\mathrm{pen}}=10$ gives zero training errors and two test errors. With many predictors and few samples, separation can occur even when accuracy on new samples is limited.\n\nThe lab also mentions the continuous-response analogue, support vector regression. In Python the estimator is called SVR.",
+      "lab": "Application to Gene Expression Data"
+    }
+  ],
+  "practice": [
+    {
+      "title": "Score and distance",
+      "prompt": "For $f(x)=0.8x_1+0.6x_2-6$, calculate the score and signed distance of $(8,2)$ and $(1,2)$. Explain how doubling every coefficient changes the boundary, scores, and distance."
+    },
+    {
+      "title": "Maximize the margin by hand",
+      "prompt": "Use points $(0,0),(0,2)$ with label $-1$ and $(4,0),(4,2)$ with label $+1$. Give the unit normal, intercept, margin $M$, and the rescaled canonical coefficients $b,w$. Identify the points on the margin."
+    },
+    {
+      "title": "Interpret a vector of slack values",
+      "prompt": "For canonical signed scores $1.4,1,0.3,0,-0.8$, compute each minimum slack, their sum, and which point is on the wrong side. Which of the settings $C_{\\mathrm{budget}}=1,4$ can accommodate this fitted score vector?"
+    },
+    {
+      "title": "Lift the circle",
+      "prompt": "Use the lift $\\phi(x_1,x_2)=(x_1,x_2,x_1^2+x_2^2)$. Find the lifted boundary for a circle of radius 2. Count the nonconstant monomials through degree three for $p=2$ and identify those omitted by the circle lift."
+    },
+    {
+      "title": "Verify the polynomial kernel",
+      "prompt": "Compute $(1+x^\\top z)^2$ for $x=(1,2)$ and $z=(3,-1)$. Recompute it from the six explicit weighted features. How many features, including the constant, are there for $p=3$ and $d=2$?"
+    },
+    {
+      "title": "Construct a radial score",
+      "prompt": "Two support vectors are 1 and 2 units from a new point. Their signed coefficients are $+0.8$ and $-0.5$, and $b=-0.2$. Use $\\gamma=0.5$ to calculate the score. Explain how increasing $\\gamma$ changes both weights."
+    },
+    {
+      "title": "Evaluate a threshold",
+      "prompt": "Two positives have scores $0.9,-0.1$ and two negatives have scores $0.4,-0.7$. Compute TPR and FPR at $t=0$ and $t=0.5$. Which part of the data should choose the threshold if the test set is reserved for final evaluation?"
+    },
+    {
+      "title": "Choose a tuning procedure",
+      "prompt": "One input is in dollars and another is a proportion. Describe a five-fold comparison of linear and Gaussian kernels with a reserved test sample. Explain where to fit scaling, choose $C_{\\mathrm{pen}}$ and $\\gamma$, and refit."
+    },
+    {
+      "title": "Count classifiers and votes",
+      "prompt": "For four classes, count the classifiers fitted by one versus all and one versus one. Suppose $A$ beats $B,C,D$, $B$ beats $C,D$, and $D$ beats $C$. Compute the vote counts and identify the winner."
+    },
+    {
+      "title": "Compare hinge and logistic loss",
+      "prompt": "At signed scores $-1,0,1,2$, calculate the hinge and logistic losses. Explain how a point with score 2 can contribute to a logistic fit even after it clears the SVM margin."
+    }
+  ]
+}

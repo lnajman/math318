@@ -1,0 +1,24 @@
+---
+title: "Chapter 3: Linear Regression"
+---
+
+Develop least squares from residuals to inference and multiple predictors, then extend the model with indicators, interactions, and nonlinear features. The instructor’s RSS response deck is integrated alongside the original Advertising, Credit, and Auto cases.
+
+[Lecture slides](../slides/chapter3.qmd) · [PDF](../downloads/chapter3-slides.pdf) · [Learning map](../teaching-map.qmd#chapter-3) · [Notation](../notation.qmd)
+
+## Reading blocks
+
+- [Least squares and uncertainty](least-squares.qmd)
+- [Multiple regression and model choice](multiple.qmd)
+- [Indicators, interactions, and nonlinear features](extensions.qmd)
+
+## Learning objectives
+
+- Derive simple OLS and the normal equations, including the RSS supplemental example.
+- Interpret standard errors, intervals, t tests, RSE, R², and F tests under their assumptions.
+- Explain conditional slopes, dummy coding, hierarchy, interactions, and polynomial terms.
+- Reproduce the regression workflow with an explicit design matrix and diagnostic checks.
+
+[Practice](practice.qmd) · [Activities](../foundations/labs.qmd#chapter-3)
+
+The retained source figures show the original cases. New activity calculations are labeled synthetic. Source-page notes identify the original development, including overlays.

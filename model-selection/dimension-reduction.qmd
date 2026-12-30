@@ -1,0 +1,116 @@
+---
+title: Regression in a smaller subspace
+subtitle: Linear combinations, principal-components regression, and partial least squares.
+---
+
+[Chapter 12 PCA](../unsupervised/pca.qmd) uses these directions to explore USArrests and choose a dimension. [Matrix completion](../unsupervised/completion.qmd) extends the low-rank approximation to missing entries.
+
+<p class="eyebrow">Chapter 6 / Reading block 5</p>
+
+## Change coordinates, retain a linear model {#linear-combinations}
+
+For centered (usually standardized) inputs, form $M<p$ components
+
+$$
+Z_m=\sum_{j=1}^p\phi_{jm}X_j,\qquad m=1,\ldots,M.
+$$
+
+Fit $Y=\theta_0+\sum_{m=1}^M\theta_m Z_m+\varepsilon$. Expanding gives
+
+$$
+Y=\theta_0+\sum_{j=1}^p\underbrace{\left(\sum_{m=1}^M\phi_{jm}\theta_m\right)}_{\beta_j}X_j+\varepsilon.
+$$
+
+Thus $\beta=\Phi_M\theta$: the coefficient vector is restricted to the span of the chosen loading vectors. This is still a linear model in the original predictors. Reducing $M$ trades flexibility and possible signal loss for fewer fitted directions and potentially lower variance. Unlike subset selection, a component usually involves many original variables and does not directly select a small named subset.
+
+## PCA: variance and perpendicular reconstruction {#pca}
+
+Write the centered design as $A$ to distinguish its columns from component scores. The first loading vector solves
+
+$$
+\phi_1=\arg\max_{\|\phi\|_2=1}\frac{\|A\phi\|_2^2}{n-1}.
+$$
+
+The normalization prevents arbitrary rescaling. Subsequent loadings maximize the same quantity subject to orthogonality to earlier loadings. Their training scores are uncorrelated because they diagonalize $A^TA$. Signs are arbitrary; tied eigenvalues can make the individual directions nonunique even when the relevant subspace is well defined.
+
+Equivalently, the first component minimizes squared **perpendicular** reconstruction distances from centered observations to a line through the origin. For a unit vector,
+
+$$
+\|A-A\phi\phi^T\|_F^2=\|A\|_F^2-\|A\phi\|_2^2.
+$$
+
+Maximizing captured variance therefore minimizes lost reconstruction energy. This is the original population/advertising-spending geometry for 100 cities. Scaling matters: using raw units lets high-variance measurements dominate; standardization instead gives each nonconstant column unit training variance.
+
+![Synthetic two-dimensional PCA geometry, with perpendicular projection segments onto the first component and response encoded by color.](../assets/model-selection/pca-geometry.svg){fig-alt="Synthetic two-dimensional PCA geometry, with perpendicular projection segments onto the first component and response encoded by color."}
+
+## Principal-components regression {#pcr}
+
+PCR computes PCA from training $X$, retains the first $M$ score columns, and regresses $y$ on those scores. The directions are chosen **without y**. For $A=UDV^T$, the loadings are columns of $V$, the scores are $UD$, and
+
+$$
+\hat\beta_{\mathrm{PCR},M}
+=V_M D_M^{-1}U_M^Ty_c,\qquad
+\hat y_c=U_MU_M^Ty_c.
+$$
+
+This expression assumes the retained singular values are positive. If the centered design has full column rank, retaining $M=p$ gives OLS. For a rank-deficient design, use its nonzero singular directions; individual original coefficients need not be uniquely identified. With standardized inputs, convert slopes and intercept back to original units as on the [ridge page](ridge.qmd#scaling).
+
+Ridge continuously shrinks singular directions by $d_\ell^2/(d_\ell^2+\lambda)$; PCR keeps the first $M$ directions at weight 1 and discards the others at weight 0. This comparison explains why a high-variance direction can be stable to estimate, but does not establish that it contains the response signal.
+
+### Explained predictor variance is not explained response variance {#x-versus-y}
+
+PCA's `explained_variance_ratio_` describes the fraction of **X variance** in each component. It does not describe variance explained in both predictors and response, as one sentence in the original lab suggests. A separate regression or response association is required for the latter.
+
+In Activity F's independent two-predictor example, shared variation is large but the response depends mainly on the low-variance difference. The first component captures most of X variation, while the second is strongly associated with y.
+
+![The first principal component explains most predictor variance, while the second has most of the response association.](../assets/model-selection/pca-response.svg){fig-alt="The first principal component explains most predictor variance, while the second has most of the response association."}
+
+{{< include ../_includes/model-low-variance.qmd >}}
+
+Explained-variance thresholds alone can therefore discard a useful predictive direction. Choose $M$ using response-based validation of the **whole PCR pipeline**, not by assuming “most X variance” means “most y signal.” PCA must also be fitted within each training fold, even though it is unsupervised, when evaluating a procedure intended for new observations.
+
+### PCR bias and variance {#pcr-risk}
+
+The original slides compare PCR across $M$ for dense and sparse signals. Activity E uses the same synthetic fixed designs and repeated response draws as its ridge/lasso comparison, preserving the $n=50,p=45$ setting and known noise variance 1.
+
+![Dense-signal PCR squared bias, variance, and MSE as the number of components grows.](../assets/model-selection/dense-pcr-risk.svg){fig-alt="Dense-signal PCR squared bias, variance, and MSE as the number of components grows."}
+
+![Sparse-signal PCR squared bias, variance, and MSE as the number of components grows.](../assets/model-selection/sparse-pcr-risk.svg){fig-alt="Sparse-signal PCR squared bias, variance, and MSE as the number of components grows."}
+
+The full-component endpoint is least squares; small $M$ can lose signal as well as reduce variance. These finite simulations illustrate a tradeoff rather than a universal ranking.
+
+## Partial least squares uses the response {#pls}
+
+PLS chooses response-guided combinations. With centered, equally scaled training columns, the first one-response PLS loading weight is proportional to $A^Ty_c$. Its $j$th entry is proportional to the slope from separately regressing y on standardized column $j$ (and hence to its correlation with y). Normalize the weight vector and form the first score. Subsequent directions are constructed after removing explained score contributions, so they use information left after earlier components.
+
+One explicit PLS1 deflation algorithm, checked in Activity F, starts with $E=A$ and $f=y_c$. At step $m$:
+
+$$
+\begin{aligned}
+w_m&=\frac{E^Tf}{\|E^Tf\|_2},&t_m&=Ew_m,\\
+p_m&=\frac{E^Tt_m}{t_m^Tt_m},&q_m&=\frac{f^Tt_m}{t_m^Tt_m},\\
+E&\leftarrow E-t_mp_m^T,&f&\leftarrow f-t_mq_m.
+\end{aligned}
+$$
+
+Stop if there is no remaining usable direction. For nondegenerate steps, collect $W=[w_m]$, $P=[p_m]$, and $q=(q_m)$; the original-coordinate standardized slope vector is
+
+$$
+\hat\beta_{\mathrm{PLS},M}=W(P^TW)^{-1}q.
+$$
+
+This distinguishes weights from the loadings used in reconstruction. Component signs may flip without changing predictions. PLS is supervised; PCR's PCA step is unsupervised. Supervision can target a predictive low-variance direction sooner, but can also overfit response noise. Choose $M$ by CV for **both**, rebuilding their complete transformations inside each fold. Neither is guaranteed better on every dataset.
+
+## Choose M and inspect original slopes {#choosing-m}
+
+Activity F includes a training-mean baseline $M=0$ and fits $M=1,\ldots,6$ for each method. The dotted lines are training MSE; solid lines are CV MSE. Selection uses the latter.
+
+![PCR and PLS development-only CV and training MSE across component counts.](../assets/model-selection/component-cv.svg){fig-alt="PCR and PLS development-only CV and training MSE across component counts."}
+
+![Original standardized predictor slopes implied by PCR and PLS at each component count.](../assets/model-selection/component-paths.svg){fig-alt="Original standardized predictor slopes implied by PCR and PLS at each component count."}
+
+{{< include ../_includes/model-components.qmd >}}
+
+The notebook reports minimum-CV and one-SE component counts separately, freezes its prespecified minimum-CV choice, refits, and evaluates one reserved sample. Its explicit PLS reconstruction agrees with [PLSRegression](https://scikit-learn.org/stable/modules/generated/sklearn.cross_decomposition.PLSRegression.html), using `scale=False` after a fold-specific `StandardScaler`. The library's default internal scaling would scale both X and y, so it must not be silently mixed with a different convention.
+
+Complete [Activity F](labs.qmd#activity-f) and [practice questions 13–18](practice.qmd#question-13).

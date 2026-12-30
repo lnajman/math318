@@ -1,0 +1,186 @@
+---
+title: Multiclass models, naïve Bayes, and GLMs
+---
+
+The extended original material remains in the core chapter, including mixed features, Poisson regression, and its overdispersion warning.
+
+## Multinomial logistic regression {#topic-c09}
+
+### Use softmax for multiple unordered classes {#multinomial-logit}
+
+For class scores $\eta_k(x)=\beta_{k0}+x^T\beta_k$,
+
+$$p_k(x)=\frac{e^{\eta_k(x)}}{\sum_{\ell=1}^Ke^{\eta_\ell(x)}}.$$
+
+Adding the same function to every score leaves the probabilities unchanged. Set one reference score to zero, or impose another identifying constraint; only $K-1$ score contrasts are needed.
+
+Fit by maximizing $\sum_i\log p_{y_i}(x_i)$, equivalently minimizing multiclass cross-entropy.
+
+Original teaching deck, physical PDF pages 26-28 71-75.
+
+## Naïve Bayes with mixed features {#topic-c10}
+
+### Choose a distribution for each feature type {#mixed-naive-bayes}
+
+Under conditional independence,
+
+$$P(Y=k\mid x)\propto\pi_k\prod_jf_{kj}(x_j).$$
+
+A feature’s model can be a Gaussian density, a histogram density, or a categorical probability mass. Fit each within class, using smoothing where needed for sparse categorical levels.
+
+Fewer joint-distribution parameters can reduce variance even when independence is an approximation.
+
+Original teaching deck, physical PDF pages 78-88.
+
+### Multiply the original one-feature contributions {#naive-bayes-toy}
+
+![Original mixed-feature naïve Bayes calculation at x* = (0.4, 1.5, 1), with equal class priors.](../assets/slides/source/classification-naive-bayes-toy.svg){fig-alt="Original mixed-feature naïve Bayes calculation at x* = (0.4, 1.5, 1), with equal class priors."}
+
+[Open the retained figure at full size](../assets/slides/source/classification-naive-bayes-toy.svg)
+
+Original teaching deck, physical PDF pages 89.
+
+### Normalize the class scores {#naive-bayes-normalization}
+
+The displayed factors give
+
+$$a_1=.5(.368)(.484)(.226),\quad a_2=.5(.030)(.130)(.616).$$
+
+Then $p_1=a_1/(a_1+a_2)\approx.944$ and $p_2\approx.056$.
+
+More generally,
+
+$$\log\frac{p_k(x)}{p_K(x)}=\log\frac{\pi_k}{\pi_K}+\sum_j\log\frac{f_{kj}(x_j)}{f_{Kj}(x_j)}.$$
+
+This is additive in the features, connecting to Chapter 7’s additive modeling perspective.
+
+Original teaching deck, physical PDF pages 89-90.
+
+## Poisson regression and GLMs {#topic-c11}
+
+### The response distribution guides the model {#glm-response}
+
+A binary response suggests a Bernoulli probability model. A nonnegative count suggests a count distribution rather than automatically using Gaussian errors.
+
+The original Bikeshare example models the number of bikes rented using month, hour, working-day status, temperature, and weather. A GLM combines a response distribution, a linear predictor, and a link for the conditional mean.
+
+Original teaching deck, physical PDF pages 91.
+
+### The original Gaussian Bikeshare fit {#bike-gaussian-table}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Term | Estimate | SE | t | p |
+|---|---|---|---|---|
+| Intercept | 73.60 | 5.13 | 14.34 | 0.00 |
+| workingday | 1.27 | 1.78 | 0.71 | 0.48 |
+| temp | 157.21 | 10.26 | 15.32 | 0.00 |
+| cloudy/misty | −12.89 | 1.96 | −6.56 | 0.00 |
+| light rain/snow | −66.49 | 2.97 | −22.43 | 0.00 |
+| heavy rain/snow | −109.75 | 76.67 | −1.43 | 0.15 |
+
+:::
+
+Original displayed subset of coefficients; month/hour effects appear in the figure. Values printed 0.00 are rounded source entries.
+
+Original teaching deck, physical PDF pages 92.
+
+### Inspect month and hour in the Gaussian fit {#bike-linear-effects}
+
+![Original Gaussian Bikeshare month and hour coefficient plots, using the source’s categorical contrasts.](../assets/slides/source/classification-bike-linear.svg){fig-alt="Original Gaussian Bikeshare month and hour coefficient plots, using the source’s categorical contrasts."}
+
+[Open the retained figure at full size](../assets/slides/source/classification-bike-linear.svg)
+
+Original teaching deck, physical PDF pages 92.
+
+### A Gaussian count fit can miss key structure {#count-problems}
+
+The original example reports **about 10% negative fitted values** under the Gaussian model. Count variance also changes with its mean.
+
+Logging the observed count is problematic at zero, and back-transforming an estimated mean of log counts does not directly estimate the mean count. The response distribution and link address a different modeling problem from simply transforming observations.
+
+Original teaching deck, physical PDF pages 93-95.
+
+### Mean and variance change across hours {#bike-variance}
+
+![Original raw-count and log-count hourly displays. Use the distributional evidence to question a constant-variance Gaussian model.](../assets/slides/source/classification-bike-variance.svg){fig-alt="Original raw-count and log-count hourly displays. Use the distributional evidence to question a constant-variance Gaussian model."}
+
+[Open the retained figure at full size](../assets/slides/source/classification-bike-variance.svg)
+
+Original teaching deck, physical PDF pages 93-95.
+
+### Model a nonnegative count with a positive mean {#poisson-model}
+
+For $Y\mid X=x\sim\operatorname{Poisson}(\lambda(x))$,
+
+$$P(Y=k\mid x)=\frac{e^{-\lambda(x)}\lambda(x)^k}{k!},\quad k=0,1,\ldots,$$
+$$E(Y\mid x)=\operatorname{Var}(Y\mid x)=\lambda(x).$$
+
+The log link uses $\log\lambda(x)=\beta_0+x^T\beta$, so $\lambda(x)=e^{\beta_0+x^T\beta}>0$. The **mean** is positive; the observed count can be zero.
+
+Original teaching deck, physical PDF pages 96-98.
+
+### The original Poisson Bikeshare fit {#poisson-table}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Term | Estimate | SE | z | p |
+|---|---|---|---|---|
+| Intercept | 4.12 | 0.01 | 683.96 | 0.00 |
+| workingday | 0.01 | 0.00 | 7.50 | 0.00 |
+| temp | 0.79 | 0.01 | 68.43 | 0.00 |
+| cloudy/misty | −0.08 | 0.00 | −34.53 | 0.00 |
+| light rain/snow | −0.58 | 0.00 | −141.91 | 0.00 |
+| heavy rain/snow | −0.93 | 0.17 | −5.55 | 0.00 |
+
+:::
+
+Original reported subset, including its rounding. The source warns that **overdispersion makes these Poisson p-values misleadingly small**. A printed SE of 0.00 does not mean zero uncertainty.
+
+Original teaching deck, physical PDF pages 99-100.
+
+### Compare effects on the log-mean scale {#bike-poisson-effects}
+
+![Original Poisson month/hour effects. A coefficient difference Δ corresponds to a conditional mean ratio exp(Δ).](../assets/slides/source/classification-bike-poisson.svg){fig-alt="Original Poisson month/hour effects. A coefficient difference Δ corresponds to a conditional mean ratio exp(Δ)."}
+
+[Open the retained figure at full size](../assets/slides/source/classification-bike-poisson.svg)
+
+Original teaching deck, physical PDF pages 100.
+
+### GLMs connect a mean to a linear predictor {#glm-family}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Response family | Mean link | Conditional variance |
+|---|---|---|
+| Gaussian | $\mu=\eta$ | $\sigma^2$ |
+| Bernoulli / binomial proportion | $\log[\mu/(1-\mu)]=\eta$ | $\mu(1-\mu)$ for one trial |
+| Poisson | $\log\mu=\eta$ | $\mu$ |
+
+:::
+
+Here $\eta=\beta_0+x^T\beta$. Fit distributional likelihoods numerically and check their assumptions. The original overview also names Gamma, negative-binomial, and inverse-Gaussian alternatives.
+
+Original teaching deck, physical PDF pages 101.
+
+## Computing and model comparison {#topic-c12}
+
+### Compare complete procedures fairly {#classification-lab}
+
+The original Python lab includes Smarket logistic/LDA/QDA/naïve-Bayes/KNN fits with a chronological holdout; Caravan rare-class prediction, scaling, and comparisons; and Bikeshare Gaussian/Poisson fits with categorical contrasts.
+
+The new synthetic activity preserves these operations: stratified or time-respecting assessment, training-fitted scaling, confusion/ROC metrics, multiclass probabilities, and count likelihoods. It does not label its simulated results as original dataset results.
+
+Original teaching deck, physical PDF pages 70 101.
+
+### Match assumptions, probabilities, and decisions {#classification-review}
+
+Explain the response type, fitted probability or mean, modeling assumptions, and decision rule for each method.
+
+Use shared assessment data to compare procedures, inspect rare-class errors, and distinguish **probability calibration** from **ranking** and **threshold choice**.
+
+Chapters 5–7 extend assessment, regularization, and flexibility while preserving these distinctions.
+
+Original teaching deck, physical PDF pages 101.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter4.qmd)

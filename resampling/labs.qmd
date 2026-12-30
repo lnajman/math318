@@ -1,0 +1,91 @@
+---
+title: Three resampling activities
+subtitle: Run a checked experiment, then explain which question it answers.
+---
+
+<p class="eyebrow">Chapter 5 / Guided computation</p>
+
+The three notebooks are self-contained and generate their own synthetic data. Each has a matching plain Python script, pause points, reference outputs, and an evidence folder. Use the instructor-selected sections alongside the original slides and companion readings; this is not a requirement to complete three full additional homework labs.
+
+The [software guide](../resources.qmd#software) gives installation instructions for the tested Python environment. In a notebook, restart the kernel and run cells in order. A script runs the same calculation in a fresh process. None of the experiments downloads a dataset or requires an AI account.
+
+## Activity A: CV, LOOCV, and classification {#activity-a}
+
+```{=html}
+<div class="download-row">
+<a href="../notebooks/cv-methods.ipynb" download>Download Activity A notebook</a>
+<a href="../code/cv_methods.py" download>Download Activity A script</a>
+</div>
+```
+
+**Read first:** [cross-validation](cross-validation.qmd). **Original lab bridge:** validation, LOOCV, and K-fold CV in the Auto example. The new regression observations and classification observations are independent synthetic examples.
+
+| Checkpoint | Notebook section | What to establish before continuing |
+|---|---|---|
+| A1 | 1. Fix the feature map | Explain why a fixed polynomial design is different from response-based selection |
+| A2 | 1–2. Compare LOO residuals | Explicit deletion and the leverage shortcut agree; explain the correction and its assumptions |
+| A3 | 3. Change the partition | Explain what varies across seeds and what does not |
+| A4 | 4. Classify held-out rows | Each row is predicted once; calculate the pooled and weighted fold error |
+| A5 | 5. Save and interpret | Separate model comparison from a final independent evaluation |
+
+The computation uses a QR factorization for leverage and explicit least-squares refitting for the independent comparison. Logistic regression in the pinned scikit-learn 1.10 environment uses a fixed `alpha=1`; you do not tune that setting in this activity.
+
+The evidence folder `outputs/cv-methods/` includes the CV table, leverage checks, partition sensitivity, classification fold counts, both synthetic datasets, a figure, and a JSON summary. The [published CV table](../data/resampling/cv-methods/cv-comparison.csv) and [classification counts](../data/resampling/cv-methods/classification-folds.csv) are available for review without running Python.
+
+**Exit prompt.** Explain why the shortcut can replace repeated fitting for a fixed least-squares model but cannot justify choosing predictors with all responses before validation.
+
+## Activity B: bootstrap uncertainty and overlap {#activity-b}
+
+```{=html}
+<div class="download-row">
+<a href="../notebooks/bootstrap-methods.ipynb" download>Download Activity B notebook</a>
+<a href="../code/bootstrap_methods.py" download>Download Activity B script</a>
+</div>
+```
+
+**Read first:** [the bootstrap](bootstrap.qmd). **Original lab bridge:** Portfolio allocation and bootstrap regression-coefficient accuracy. The original book examples remain in the lecture materials; these new observations are generated independently.
+
+| Checkpoint | Notebook section | What to establish before continuing |
+|---|---|---|
+| B1 | 1. Repeated population sampling | Identify the known population target and what the repeated-sampling SD estimates |
+| B2 | 2–3. Bootstrap one sample | Draw paired rows with replacement; calculate the SD of the resampled estimates and an approximate interval |
+| B3 | 4. Regression pairs | Keep predictor and response together; distinguish coefficient SE from prediction loss |
+| B4 | 5–6. Inspect overlap | Count omitted original rows and explain why training error is not test error |
+| B5 | 7. Save and interpret | State the sampling unit and what would change for dependent observations |
+
+There are 2,500 bootstrap repetitions. They improve Monte Carlo stability but do not increase the original sample size. The independent population-sampling experiment is feasible only because the population is simulated.
+
+The evidence folder `outputs/bootstrap-methods/` includes original synthetic rows, resampled statistics and coefficients, one resample's row indices, interval/SE summaries, omitted-row counts and losses, figures, and a JSON summary. Review the [allocation results](../data/resampling/bootstrap-methods/allocation-summary.csv), [regression results](../data/resampling/bootstrap-methods/regression-summary.csv), and [one resample's indices](../data/resampling/bootstrap-methods/one-resample.csv).
+
+**Exit prompt.** You double the number of bootstrap repetitions and report that the original sample now contains twice as much information. Identify the error, then state which approximation has actually improved.
+
+## Activity C: pre-validation and permutation {#activity-c}
+
+```{=html}
+<div class="download-row">
+<a href="../notebooks/prevalidation-permutation.ipynb" download>Download Activity C notebook</a>
+<a href="../code/prevalidation_permutation.py" download>Download Activity C script</a>
+</div>
+```
+
+**Read first:** [pre-validation](pre-validation.qmd) and [permutation](permutation.qmd). The original slide order discusses pre-validation before permutation; the standalone notebook presents its simple group-permutation calculation first, then builds the adaptive scores. You can read the notebook sections in either conceptual order, but execute the cells from the top for setup.
+
+| Checkpoint | Notebook section | What to establish before continuing |
+|---|---|---|
+| C1 | 2–3. Build adaptive scores | Describe every learned step and why each row's own response is excluded from its score construction |
+| C2 | 1. Group permutation | Name the common-distribution null, exchangeable labels, absolute statistic, and tail rule |
+| C3 | 5–6. Interpret and save | Explain why a null distribution differs from a bootstrap sampling distribution |
+| C4 · added extension | 4. Repeat the whole pipeline | State the global independence null and why it differs from conditional clinical added value |
+
+The complete notebook runs all cells, including the labelled computational extension. During class, the instructor may use its saved output rather than demonstrate that full loop live. The extension uses 199 permutations, so its p-values have coarse resolution; the group example uses 4,999.
+
+The evidence folder `outputs/prevalidation-permutation/` includes the two-group observations, permutation statistics, row-level prevalidated scores, figures, and a summary. Review the [prevalidated score vector](../data/resampling/prevalidation-permutation/prevalidated-scores.csv) and [summary of the two distinct tests](../data/resampling/prevalidation-permutation/summary.json).
+
+**Exit prompt.** A predictor has one out-of-fold score per row. Explain why that is useful, what it does not automatically establish about ordinary second-stage p-values, and why a global response shuffle does not answer every conditional question.
+
+## An explanation to keep with each output
+
+Write four short statements: the target, the eligible sampling or evaluation unit, the operations repeated, and one limit. Cite the relevant table or figure from the saved evidence. A numerical answer without these statements is incomplete statistical communication.
+
+For a shorter introduction to fitting, choosing, and evaluating, the [original pilot lab](../pilot/lab.qmd) remains available. It complements this chapter rather than replacing the topics above.
+

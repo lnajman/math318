@@ -1,0 +1,49 @@
+{
+  "schematic_training_below_test": true,
+  "allocation_sample_estimates": [
+    0.6539386282527432,
+    0.569557603235577,
+    0.5771816157167673,
+    0.5850198596740801
+  ],
+  "bootstrap_true_reference": 0.6,
+  "bootstrap_observed_reference": 0.5456919804714424,
+  "forward_one_se": {
+    "minimum_k": 6.0,
+    "one_se_k": 4.0,
+    "threshold": 0.4582419743466606
+  },
+  "ridge_chosen_lambda": 4.216965034285822,
+  "ridge_chosen_relative_norm": 0.9522445170666927,
+  "lasso_chosen_lambda": 7.498942093324558,
+  "lasso_chosen_relative_norm": 0.9563647600059534,
+  "pca_raw_loading": [
+    0.8905670242594366,
+    0.45485203671270086
+  ],
+  "pca_standardized_loading": [
+    0.7071067811865474,
+    0.7071067811865477
+  ],
+  "pca_score_covariance": [
+    [
+      1.9098596211810293,
+      -2.3238357672714024e-16
+    ],
+    [
+      -2.3238357672714024e-16,
+      0.09014037881897076
+    ]
+  ],
+  "discontinuous_jump": 0.3,
+  "ordinary_natural_dimensions": {
+    "ordinary": 7,
+    "natural": 5,
+    "interior_knots": 3
+  },
+  "equal_dimension_parameters": {
+    "polynomial": 15,
+    "natural": 15
+  },
+  "case_control_log_odds_shift": 1.0986122886681098
+}

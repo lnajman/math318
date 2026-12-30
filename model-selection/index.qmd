@@ -1,0 +1,72 @@
+---
+title: Linear model selection and regularization
+subtitle: A complete topic companion to the original Chapter 6 slides and lab.
+---
+
+[Present Chapter 6 slides](../slides/chapter6.qmd){.button-link}
+[Download slide PDF](../downloads/chapter6-slides.pdf){download="math318-chapter6-slides.pdf"}
+
+
+<p class="eyebrow">Chapter 6 / Search, shrink, or change coordinates</p>
+
+**How can a linear model predict more accurately, or be easier to interpret, than an unrestricted least-squares fit?**
+
+Use the original slides as the lecture reference. This companion preserves their sequence and mathematical content, with explanations, inspectable synthetic experiments, and practice alongside it. The original lab already uses Python; the new notebooks make the procedures self-contained and repeatable.
+
+## Why change least squares? {#motivation}
+
+The starting point is $Y=\beta_0+\sum_{j=1}^p\beta_jX_j+\varepsilon$. We change how its slopes are fitted or restricted while retaining linear predictions.
+
+Ordinary least squares minimizes training residual sum of squares (RSS). If the linear model is approximately right, there are many more observations than predictors, and the design is well conditioned, it can work very well. With few observations relative to the number of predictors, its coefficient variance can be large. Strongly correlated columns make individual slopes unstable. When the number of columns exceeds the available rank, a unique unrestricted coefficient vector cannot be identified. A long list of slopes can also obscure interpretation.
+
+The original chapter develops three responses:
+
+1. **Subset selection:** constrain some slopes to zero by searching predictor subsets.
+2. **Shrinkage:** penalize coefficient size; accept some bias to reduce variance. Lasso can also produce zeros.
+3. **Dimension reduction:** fit coefficients in a smaller span of linear combinations of predictors.
+
+All three still produce linear predictions in the original inputs. The task is to choose useful restrictions using development evidence and then evaluate the frozen procedure on separate observations.
+
+## Follow the original sequence
+
+| Reading block | Retained slide topics | Companion / activity |
+|---|---|---|
+| **1. Search predictor subsets** | Null model; best subset; forward and backward stepwise; computational cost and limitations | [Subset selection](subset-selection.qmd); Activity D §§1, 3–4 |
+| **2. Choose model size** | Cp, AIC, BIC, adjusted R²; validation and CV; one-standard-error rule | [Criteria and model size](criteria.qmd); Activity D §§2–3, 5–7 |
+| **3. Shrink coefficients** | Ridge objective; standardization; coefficient paths; bias and variance | [Ridge](ridge.qmd); Activity E §§1–3, 5 |
+| **4. Encourage sparsity** | Lasso objective; constrained geometry; paths; ridge/lasso comparison; tuning λ | [Lasso and tuning](lasso.qmd); Activity E §§1–6 |
+| **5. Fit a subspace** | Linear combinations; PCA and PCR; choosing M; supervised PLS | [Dimension reduction](dimension-reduction.qmd); Activity F and Activity E's PCR simulation |
+
+The [lab route](labs.qmd) selects checkpoints within the three notebooks. The [18-question practice bank](practice.qmd) includes calculations, derivations, and interpretation; the instructor selects work for class or follow-up.
+
+## Original cases and new experiments {#cases}
+
+The **Credit** example remains the reference for the cloud of all subset fits and its best-at-each-size frontier. A categorical variable can contribute several design columns: the original ten predictors become eleven columns after coding the three-level ethnicity variable. Keep the distinction between an original variable and a fitted column explicit.
+
+The original **Hitters** lab predicts salary using baseball variables. Its workflow examines missing Salary values, removes incomplete observations, codes categorical predictors, searches models, and fits ridge, lasso, PCR, and PLS. The design used there has nineteen predictor columns after coding. The original missing-data and encoding steps are part of interpreting that analysis; deleting rows is a choice that needs justification for real data.
+
+The **population/advertising-spending example for 100 cities** remains the original PCA illustration: a two-dimensional cloud is summarized by a high-variance direction and its perpendicular residuals.
+
+The calculations here use **new synthetic data**, not reconstructions of those datasets. Activities D, E, and F use different samples, so their test MSEs must not be used to rank the activities' methods against each other. Original cases remain in the unchanged supplied slides and lab.
+
+## Mathematical conventions {#notation}
+
+Let $n$ be the number of training observations and $p$ the available predictor **columns**. A candidate subset has $k$ slopes and an intercept, hence $d=k+1$ mean-model parameters. If a Gaussian likelihood also estimates its variance, its total parameter count is $q=d+1$. Stating these counts resolves the original formulas' different uses of $d$.
+
+Ridge and lasso use $\lambda$ in **RSS + λ × penalty**, with the intercept unpenalized. Software may divide RSS by the training sample size; the [conversion](lasso.qmd#software) is part of specifying the fit. Dimension reduction uses $M$ components. Standardization is learned on the current training rows and then applied to their held-out rows.
+
+## How to use the chapter
+
+<span class="label">Concepts</span> All five reading blocks retain original chapter topics. The more detailed Gaussian-likelihood derivation, lasso optimality calculation, and manual PLS verification explain and check the original ideas.
+
+<span class="label label-guided">Guided computation</span> Explain selected cells and their evidence rather than transcribing every line. Each activity includes a freeze-choice checkpoint before its test result.
+
+This complete chapter has no assumed two-session limit. Prerequisites are least squares, RSS and R², elementary matrix algebra, and Chapter 5's validation logic. The instructor places the five blocks within the existing teaching allocation. Learner/TA completion times remain to be measured; availability here creates no new deadline or assessment rule.
+
+Begin with [Subset selection](subset-selection.qmd).
+
+## Looking ahead {#beyond}
+
+The original chapter closes by emphasizing selection when many predictors are available and pointing ahead to further sparsity methods, including the elastic net, which combines L1 and L2 penalties. Its fuller treatment belongs to that later discussion. Here the central comparison remains subset search, ridge/lasso shrinkage, and PCR/PLS component regression, each selected and evaluated with an explicit data-use procedure.
+
+[Notation and conventions](../notation.qmd) · [Learning map](../teaching-map.qmd)

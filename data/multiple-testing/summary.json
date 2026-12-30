@@ -1,0 +1,12 @@
+{
+  "family_size": 80,
+  "replications": 16000,
+  "all_null_uncorrected_fwer_theory": 0.9834846256149864,
+  "all_null_uncorrected_fwer_simulated": 0.9844375,
+  "observed_statistic": -2.8751984315633563,
+  "exact_assignments": 70,
+  "exact_extreme": 4,
+  "exact_p_value": 0.05714285714285714,
+  "sampled_assignments": 4999,
+  "monte_carlo_plus_one_p_value": 0.0572
+}

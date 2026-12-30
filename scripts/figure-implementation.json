@@ -1,0 +1,617 @@
+[
+  {
+    "assessment_id": "5-01",
+    "chapter": 5,
+    "title": "Training error, test error, and flexibility",
+    "decision": "redraw",
+    "status": "implemented",
+    "anchors": [
+      "error-tradeoff-picture"
+    ],
+    "implementation": "Redrew the flexibility tradeoff, with an explicit schematic qualification."
+  },
+  {
+    "assessment_id": "5-02",
+    "chapter": 5,
+    "title": "Random validation partition",
+    "decision": "redraw",
+    "status": "implemented",
+    "anchors": [
+      "validation-split",
+      "validation-partition-picture"
+    ],
+    "implementation": "Kept the operations table and added randomized row allocation."
+  },
+  {
+    "assessment_id": "5-03",
+    "chapter": 5,
+    "title": "Auto validation: one split versus repeated splits",
+    "decision": "restore",
+    "status": "implemented",
+    "anchors": [
+      "auto-validation-source"
+    ],
+    "implementation": "Restored the original single/repeated-split Auto panels."
+  },
+  {
+    "assessment_id": "5-04",
+    "chapter": 5,
+    "title": "The K-fold partition",
+    "decision": "keep",
+    "status": "implemented",
+    "anchors": [
+      "fold-diagram"
+    ],
+    "implementation": "Retained the complete five-fold rotation table."
+  },
+  {
+    "assessment_id": "5-05",
+    "chapter": 5,
+    "title": "Auto LOOCV versus repeated ten-fold CV",
+    "decision": "restore",
+    "status": "implemented",
+    "anchors": [
+      "auto-cv-source"
+    ],
+    "implementation": "Restored the original Auto LOOCV and repeated-ten-fold comparison."
+  },
+  {
+    "assessment_id": "5-06",
+    "chapter": 5,
+    "title": "Known test MSE and estimated CV error in three regimes",
+    "decision": "redraw",
+    "status": "implemented",
+    "anchors": [
+      "known-test-error-source"
+    ],
+    "implementation": "Retained the intact original three-regime simulation rather than inventing its curves; added a verified color key."
+  },
+  {
+    "assessment_id": "5-07",
+    "chapter": 5,
+    "title": "Wrong and right boundaries for feature selection",
+    "decision": "redraw",
+    "status": "implemented",
+    "anchors": [
+      "selection-boundary-picture"
+    ],
+    "implementation": "Redrew the leaked and fold-contained procedures with explicit boundaries."
+  },
+  {
+    "assessment_id": "5-08",
+    "chapter": 5,
+    "title": "Four samples of paired investment returns",
+    "decision": "redraw",
+    "status": "implemented",
+    "anchors": [
+      "allocation-samples-picture"
+    ],
+    "implementation": "Generated four new paired samples under the original covariance model and computed their allocations."
+  },
+  {
+    "assessment_id": "5-09",
+    "chapter": 5,
+    "title": "Sampling and bootstrap allocation distributions",
+    "decision": "refine",
+    "status": "implemented",
+    "anchors": [
+      "bootstrap-distributions"
+    ],
+    "implementation": "Kept both histograms, labeled the true reference and the distinct observed estimate, and omitted the redundant boxplot."
+  },
+  {
+    "assessment_id": "5-10",
+    "chapter": 5,
+    "title": "Three observations resampled as whole rows",
+    "decision": "redraw",
+    "status": "implemented",
+    "anchors": [
+      "paired-row-picture",
+      "three-row-bootstrap"
+    ],
+    "implementation": "Displayed one copied resample beside the intact original three-row table."
+  },
+  {
+    "assessment_id": "5-11",
+    "chapter": 5,
+    "title": "Population world and empirical bootstrap world",
+    "decision": "redraw",
+    "status": "implemented",
+    "anchors": [
+      "bootstrap-worlds-picture"
+    ],
+    "implementation": "Redrew population and empirical-distribution sampling as parallel flows."
+  },
+  {
+    "assessment_id": "5-12",
+    "chapter": 5,
+    "title": "Reused versus pre-validated clinical results",
+    "decision": "table",
+    "status": "implemented",
+    "anchors": [
+      "clinical-reuse",
+      "clinical-prevalidated"
+    ],
+    "implementation": "Retained both complete editable clinical result tables."
+  },
+  {
+    "assessment_id": "5-13",
+    "chapter": 5,
+    "title": "Pre-validation and the second-stage model",
+    "decision": "redraw",
+    "status": "implemented",
+    "anchors": [
+      "prevalidation-flow-picture",
+      "prevalidation-vector"
+    ],
+    "implementation": "Linked omitted-fold scores to the second stage while preserving the inference qualification."
+  },
+  {
+    "assessment_id": "6-01",
+    "chapter": 6,
+    "title": "All subsets and the best training frontier",
+    "decision": "keep",
+    "status": "implemented",
+    "anchors": [
+      "subset-frontier"
+    ],
+    "implementation": "Kept the exact/greedy RSS cloud; omitted its redundant R-squared mirror."
+  },
+  {
+    "assessment_id": "6-02",
+    "chapter": 6,
+    "title": "Credit: best subsets versus forward choices",
+    "decision": "table",
+    "status": "implemented",
+    "anchors": [
+      "credit-paths"
+    ],
+    "implementation": "Kept the original named-variable Credit table."
+  },
+  {
+    "assessment_id": "6-03",
+    "chapter": 6,
+    "title": "Credit model sizes selected by Cp, BIC, and adjusted R-squared",
+    "decision": "restore",
+    "status": "implemented",
+    "anchors": [
+      "credit-criteria-source",
+      "criterion-plot",
+      "r2-plot"
+    ],
+    "implementation": "Restored the Credit comparison and added detail views to the separate synthetic criteria."
+  },
+  {
+    "assessment_id": "6-04",
+    "chapter": 6,
+    "title": "Credit: BIC, validation, and ten-fold CV",
+    "decision": "restore",
+    "status": "implemented",
+    "anchors": [
+      "credit-validation-source",
+      "one-se",
+      "subset-cv-plot"
+    ],
+    "implementation": "Restored Credit model-choice evidence and added a computed synthetic one-SE detail."
+  },
+  {
+    "assessment_id": "6-05",
+    "chapter": 6,
+    "title": "Credit ridge paths: lambda and relative norm",
+    "decision": "restore",
+    "status": "implemented",
+    "anchors": [
+      "credit-ridge-source",
+      "ridge-path",
+      "ridge-norm"
+    ],
+    "implementation": "Restored named Credit paths and retained generic explanatory paths."
+  },
+  {
+    "assessment_id": "6-06",
+    "chapter": 6,
+    "title": "Dense-signal ridge bias and variance",
+    "decision": "keep",
+    "status": "implemented",
+    "anchors": [
+      "ridge-risk",
+      "ridge-risk-norm"
+    ],
+    "implementation": "Retained the checked dense-signal risk decomposition and both indices."
+  },
+  {
+    "assessment_id": "6-07",
+    "chapter": 6,
+    "title": "Credit lasso paths and exact zeros",
+    "decision": "restore",
+    "status": "implemented",
+    "anchors": [
+      "credit-lasso-source",
+      "lasso-path",
+      "lasso-norm"
+    ],
+    "implementation": "Restored named Credit lasso paths alongside the same-data ridge source."
+  },
+  {
+    "assessment_id": "6-08",
+    "chapter": 6,
+    "title": "Ridge disk and lasso diamond",
+    "decision": "keep",
+    "status": "implemented",
+    "anchors": [
+      "ridge-geometry",
+      "lasso-geometry"
+    ],
+    "implementation": "Retained the mathematical disk/diamond redraws."
+  },
+  {
+    "assessment_id": "6-09",
+    "chapter": 6,
+    "title": "Dense signal: lasso risk and ridge comparison",
+    "decision": "keep",
+    "status": "implemented",
+    "anchors": [
+      "dense-lasso-risk",
+      "dense-common-fit"
+    ],
+    "implementation": "Retained the new dense-signal lasso/ridge comparison."
+  },
+  {
+    "assessment_id": "6-10",
+    "chapter": 6,
+    "title": "Sparse signal: lasso risk and ridge comparison",
+    "decision": "keep",
+    "status": "implemented",
+    "anchors": [
+      "sparse-lasso-risk",
+      "sparse-common-fit"
+    ],
+    "implementation": "Retained the matching new sparse-signal comparison."
+  },
+  {
+    "assessment_id": "6-11",
+    "chapter": 6,
+    "title": "Credit ridge tuning and selected coefficients",
+    "decision": "restore",
+    "status": "implemented",
+    "anchors": [
+      "credit-ridge-tuning-source"
+    ],
+    "implementation": "Restored the source CV/path pair with its common lambda marker."
+  },
+  {
+    "assessment_id": "6-12",
+    "chapter": 6,
+    "title": "Lasso CV indexed by relative L1 norm",
+    "decision": "refine",
+    "status": "implemented",
+    "anchors": [
+      "lasso-linked-selection",
+      "lasso-cv",
+      "lasso-cv-norm"
+    ],
+    "implementation": "Linked the synthetic CV choice and coefficient path with identical norm markers; magnified the CV minimum."
+  },
+  {
+    "assessment_id": "6-13",
+    "chapter": 6,
+    "title": "City PCA directions, projection, and rotation",
+    "decision": "refine",
+    "status": "implemented",
+    "anchors": [
+      "pca-picture",
+      "pca-projection-rotation",
+      "pca-scaling-matrices"
+    ],
+    "implementation": "Displayed the same city points under both metrics, followed by projection/rotation in standardized coordinates."
+  },
+  {
+    "assessment_id": "6-14",
+    "chapter": 6,
+    "title": "First PC scores versus the original variables",
+    "decision": "keep",
+    "status": "implemented",
+    "anchors": [
+      "pca-score-one"
+    ],
+    "implementation": "Retained the first-PC scatterplots and made the chosen standardization explicit."
+  },
+  {
+    "assessment_id": "6-15",
+    "chapter": 6,
+    "title": "Second PC scores versus the original variables",
+    "decision": "keep",
+    "status": "implemented",
+    "anchors": [
+      "pca-score-two"
+    ],
+    "implementation": "Retained the matching second-PC scatterplots with the same definitions."
+  },
+  {
+    "assessment_id": "6-16",
+    "chapter": 6,
+    "title": "PCR bias, variance, and risk for two signals",
+    "decision": "keep",
+    "status": "implemented",
+    "anchors": [
+      "pcr-dense",
+      "pcr-sparse"
+    ],
+    "implementation": "Retained the checked PCR simulations in the common risk framework."
+  },
+  {
+    "assessment_id": "6-17",
+    "chapter": 6,
+    "title": "Credit PCR coefficients and CV component count",
+    "decision": "restore",
+    "status": "implemented",
+    "anchors": [
+      "credit-pcr-source",
+      "pcr-paths",
+      "component-cv"
+    ],
+    "implementation": "Restored the Credit coefficient/CV pair; retained the separate synthetic PCR/PLS exercise."
+  },
+  {
+    "assessment_id": "7-01",
+    "chapter": 7,
+    "title": "Wage polynomial mean and high-earner probability",
+    "decision": "restore",
+    "status": "implemented",
+    "anchors": [
+      "wage-polynomial-source",
+      "interval-plot",
+      "logistic-plot"
+    ],
+    "implementation": "Restored both original Wage panels; retained separate simulated interval/probability experiments."
+  },
+  {
+    "assessment_id": "7-02",
+    "chapter": 7,
+    "title": "Wage step means and step probabilities",
+    "decision": "restore",
+    "status": "implemented",
+    "anchors": [
+      "wage-steps-source",
+      "step-plot"
+    ],
+    "implementation": "Restored Wage mean and probability steps, including their uncertainty."
+  },
+  {
+    "assessment_id": "7-03",
+    "chapter": 7,
+    "title": "Independent, continuous, cubic-spline, and linear pieces",
+    "decision": "refine",
+    "status": "implemented",
+    "anchors": [
+      "continuity-plot"
+    ],
+    "implementation": "Broke the discontinuous curve, marked one-sided values, and labeled the continuity contrast."
+  },
+  {
+    "assessment_id": "7-04",
+    "chapter": 7,
+    "title": "Linear hinge and its effect on a fitted function",
+    "decision": "refine",
+    "status": "implemented",
+    "anchors": [
+      "linear-hinge-build",
+      "linear-basis-plot"
+    ],
+    "implementation": "Added a single-hinge build and named terms/knots in the full basis; identified the omitted constant."
+  },
+  {
+    "assessment_id": "7-05",
+    "chapter": 7,
+    "title": "Truncated cubic and its effect on a fitted function",
+    "decision": "refine",
+    "status": "implemented",
+    "anchors": [
+      "cubic-hinge-build",
+      "cubic-basis-plot"
+    ],
+    "implementation": "Added the truncated-cubic build and named polynomial/hinge terms."
+  },
+  {
+    "assessment_id": "7-06",
+    "chapter": 7,
+    "title": "Ordinary versus natural spline boundaries and uncertainty",
+    "decision": "refine",
+    "status": "implemented",
+    "anchors": [
+      "natural-plot",
+      "natural-df"
+    ],
+    "implementation": "Added conditional pointwise intervals, knot/boundary markers, and explicit 7-versus-5 parameter counts."
+  },
+  {
+    "assessment_id": "7-07",
+    "chapter": 7,
+    "title": "Natural splines for Wage means and probabilities",
+    "decision": "restore",
+    "status": "implemented",
+    "anchors": [
+      "wage-natural-source"
+    ],
+    "implementation": "Restored the source natural-spline mean/probability pair and knots."
+  },
+  {
+    "assessment_id": "7-08",
+    "chapter": 7,
+    "title": "Polynomial and natural spline with fifteen parameters",
+    "decision": "refine",
+    "status": "implemented",
+    "anchors": [
+      "wage-equal-df-source",
+      "equal-dimension",
+      "equal-dimension-extrapolation"
+    ],
+    "implementation": "Restored the Wage anchor; separated the linear-scale observed-range comparison from the extrapolation extension."
+  },
+  {
+    "assessment_id": "7-09",
+    "chapter": 7,
+    "title": "Wage smoothing: sixteen df and the 6.8-df LOO choice",
+    "decision": "restore",
+    "status": "implemented",
+    "anchors": [
+      "wage-smoothing-source",
+      "smoothing-fit-plot"
+    ],
+    "implementation": "Restored the 16/6.8-df Wage comparison; kept the synthetic family within its observed range."
+  },
+  {
+    "assessment_id": "7-10",
+    "chapter": 7,
+    "title": "Sliding weighted local fits at two targets",
+    "decision": "keep",
+    "status": "implemented",
+    "anchors": [
+      "local-first-window",
+      "local-second-window"
+    ],
+    "implementation": "Kept the moving local fits and added weight scales and target fitted-value stars."
+  },
+  {
+    "assessment_id": "7-11",
+    "chapter": 7,
+    "title": "Wage Gaussian GAM components",
+    "decision": "restore",
+    "status": "implemented",
+    "anchors": [
+      "wage-gam-source",
+      "gam-age",
+      "gam-year",
+      "gam-education",
+      "gam-tests"
+    ],
+    "implementation": "Restored the source triptych with category labels; explicitly separated synthetic effects from source tests."
+  },
+  {
+    "assessment_id": "7-12",
+    "chapter": 7,
+    "title": "Wage logistic GAM and the restricted education population",
+    "decision": "restore",
+    "status": "implemented",
+    "anchors": [
+      "wage-logistic-gam-source",
+      "separation",
+      "logistic-gam-education"
+    ],
+    "implementation": "Restored the four-category restricted Wage analysis; labeled the separate five-category simulation."
+  },
+  {
+    "assessment_id": "S-01",
+    "chapter": 7,
+    "title": "Case\u2013control: equal slopes, shifted log odds",
+    "decision": "redraw",
+    "status": "implemented",
+    "anchors": [
+      "case-control-picture",
+      "case-control-shift",
+      "case-control-correction"
+    ],
+    "implementation": "Redrew parallel log-odds lines and their intercept shift beside the original argument."
+  },
+  {
+    "assessment_id": "S-02",
+    "chapter": 6,
+    "title": "RSS response deck: original three-point calculation",
+    "decision": "table",
+    "status": "implemented",
+    "anchors": [
+      "rss-numeric"
+    ],
+    "implementation": "Retained the original three-point RSS calculation unchanged."
+  },
+  {
+    "assessment_id": "S-03",
+    "chapter": 5,
+    "title": "Pre-validation response deck: comparison with LOOCV",
+    "decision": "table",
+    "status": "implemented",
+    "anchors": [
+      "prevalidation-purpose"
+    ],
+    "implementation": "Retained the improved LOOCV/pre-validation comparison and qualification."
+  },
+  {
+    "assessment_id": "A-01",
+    "chapter": 5,
+    "title": "Pairs-bootstrap coefficient distribution",
+    "decision": "addition",
+    "status": "implemented",
+    "anchors": [
+      "regression-bootstrap-plot"
+    ],
+    "implementation": "Kept the new coefficient distribution and labeled the bootstrap-mean reference."
+  },
+  {
+    "assessment_id": "A-02",
+    "chapter": 5,
+    "title": "Bootstrap training and omitted-row error distributions",
+    "decision": "addition",
+    "status": "implemented",
+    "anchors": [
+      "oob-plot"
+    ],
+    "implementation": "Kept the synthetic training/OOB comparison and its target qualification."
+  },
+  {
+    "assessment_id": "A-03",
+    "chapter": 5,
+    "title": "Permutation null distribution",
+    "decision": "addition",
+    "status": "implemented",
+    "anchors": [
+      "permutation-plot"
+    ],
+    "implementation": "Kept the simple group-null illustration and the distinction from conditional added-value testing."
+  },
+  {
+    "assessment_id": "A-04",
+    "chapter": 6,
+    "title": "Low predictor variance can carry response signal",
+    "decision": "addition",
+    "status": "implemented",
+    "anchors": [
+      "pca-response"
+    ],
+    "implementation": "Kept the low-variance-signal counterexample alongside restored Credit evidence."
+  },
+  {
+    "assessment_id": "A-05",
+    "chapter": 6,
+    "title": "PLS coefficient paths",
+    "decision": "addition",
+    "status": "implemented",
+    "anchors": [
+      "pls-paths"
+    ],
+    "implementation": "Kept the same-data PLS/PCR coefficient comparison."
+  },
+  {
+    "assessment_id": "A-06",
+    "chapter": 7,
+    "title": "Effective df, exact LOO, and GCV",
+    "decision": "addition",
+    "status": "implemented",
+    "anchors": [
+      "effective-df-plot",
+      "smoothing-cv"
+    ],
+    "implementation": "Kept the df, exact-LOO, and GCV additions with software conventions."
+  },
+  {
+    "assessment_id": "A-07",
+    "chapter": 7,
+    "title": "Local-regression span comparison",
+    "decision": "refine",
+    "status": "implemented",
+    "anchors": [
+      "local-span-plot",
+      "robust-lowess"
+    ],
+    "implementation": "Restricted the fixed-weight span comparison to the observed range and clarified the distinction from robust LOWESS."
+  }
+]

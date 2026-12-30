@@ -1,0 +1,11 @@
+{
+  "13": {
+    "title": "Multiple Hypothesis Testing",
+    "pages": 120,
+    "prefix": "H",
+    "topics": 5,
+    "source_file": "Ch13_Multiple_Testing.pdf",
+    "slug": "multiple-testing",
+    "slide_count": 29
+  }
+}

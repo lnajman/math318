@@ -1,0 +1,15 @@
+{
+  "n_development": 180,
+  "n_test": 60,
+  "selected_gaussian_specification": 9,
+  "selected_gaussian_kind": "penalized",
+  "selected_cv_mse": 636.1680643927382,
+  "test_mse": 632.9857018612585,
+  "selected_logistic_lambda": 0.01,
+  "selected_cv_log_loss": 0.5042825563801315,
+  "test_log_loss": 0.5335973198871744,
+  "backfit_max_difference": 7.219114195322618e-12,
+  "backfit_iterations": 13,
+  "display_total_edf": 12.999999999999996,
+  "separation_demo_ridge_max_gradient": 1.3784529073745944e-12
+}

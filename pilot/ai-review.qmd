@@ -1,0 +1,83 @@
+---
+title: The code runs. Does the claim follow?
+subtitle: Audit information flow in a plausible AI-written analysis.
+---
+
+<p class="eyebrow">AI review / Information before execution</p>
+
+<span class="label label-guided">Guided</span> A 14-minute audit in Meeting 2, followed by an eight-minute class discussion. No AI account is required.
+
+This example was written for the pilot to resemble a plausible AI response. It is **not a transcript from an AI system**. Its code runs, but the predictive claim is not supported by a valid evaluation.
+
+## The scenario
+
+You ask an assistant to identify promising predictors and estimate prediction error. It returns a workflow that selects features first and cross-validates the regression afterward.
+
+To expose the problem, use a separate simulation: **120 observations, 400 noise predictors, and an independently generated noise response**. No predictor contains population-level predictive signal. This dataset has no connection to the main lab's reserved test sample.
+
+```{=html}
+<div class="download-row"><a href="../code/ai_review.py" download>Download the flawed script</a></div>
+```
+
+## Read before running
+
+The setup imports `SelectKBest`, `f_regression`, `StandardScaler`, `Ridge`, and the CV utilities. The complete runnable setup is in the download. Its critical steps are:
+
+```python
+rng = np.random.default_rng(902)
+X = rng.normal(size=(120, 400))
+y = rng.normal(size=120)
+folds = list(KFold(n_splits=5, shuffle=True, random_state=14).split(X))
+
+selected = SelectKBest(score_func=f_regression, k=15).fit_transform(X, y)
+scaled = StandardScaler().fit_transform(selected)
+claimed_mse = -cross_val_score(
+    Ridge(alpha=10), scaled, y,
+    cv=folds, scoring="neg_mean_squared_error",
+    error_score="raise",
+).mean()
+```
+
+The illustrative conclusion says:
+
+> “The cross-validation error is below the mean-prediction baseline. The selected predictors successfully predict the response.”
+
+For this fixed sample, the script does report a lower apparent error than the baseline. Your job is to decide whether the workflow justifies the claim.
+
+## The audit: 14 minutes
+
+| Time | Task |
+|---|---|
+| 0–3 min | In pairs, trace which rows and responses influence the selected predictor list |
+| 3–6 min | Run the flawed script; explain why the numerical result is not enough |
+| 6–11 min | Sketch or write a repair that repeats every learned step inside each fold |
+| 11–14 min | Write a two-sentence verdict identifying the fault and the evidence needed |
+
+Use these questions to structure your verdict:
+
+1. Which exact line lets held-out responses affect the analysis before CV?
+2. Does calling `cross_val_score` later undo that influence?
+3. Which steps must be learned again in every training fold?
+4. After repair, what happens to the apparent advantage over the baseline?
+
+Ridge is used here only as a supplied regression estimator. You do not need its derivation to diagnose the information flow.
+
+## A repair checklist
+
+<details>
+<summary>Open after attempting the audit</summary>
+
+Put response-based feature selection, scaling, and regression in one pipeline. Send the original feature matrix and response to CV, so it can refit that complete pipeline inside each training fold. Use the same folds, the same prespecified settings, and the same scoring rule for a fair comparison.
+
+The feature list is allowed to vary across training folds: selection is part of the procedure being evaluated. If you also tune the number of selected predictors or the ridge penalty, that tuning needs its own selection layer. This exercise holds both settings fixed.
+
+Look for the apparent advantage to weaken when leakage is removed. Finite-sample scores still vary; a corrected model is not guaranteed to equal the baseline exactly, and a modest chance improvement would not prove signal. Because $y$ was generated independently of $X$, the known population prediction task contains no feature signal.
+
+</details>
+
+## Use AI as a reviewer, too
+
+If you choose to consult an AI assistant, ask it to trace information flow and explain why each operation uses only eligible training observations. Inspect that explanation against the code. Record a brief note stating what help you used and what you checked yourself; this is a pilot learning habit, not a replacement for the course's official integrity policy.
+
+An acceptable verdict identifies a concrete operation and its consequence. “The code looks suspicious” is not yet a statistical argument.
+

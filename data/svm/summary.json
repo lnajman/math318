@@ -1,0 +1,16 @@
+{
+  "quadratic_kernel_first_pair": 4,
+  "gram_minimum_eigenvalue": 0.002140201855551202,
+  "selected_parameters": {
+    "svc__C": 0.1,
+    "svc__coef0": 1,
+    "svc__degree": 2,
+    "svc__kernel": "poly"
+  },
+  "cv_accuracy": 0.9875,
+  "test_accuracy": 1.0,
+  "test_auc": 1.0,
+  "pair_classifiers": 6,
+  "one_vs_all_classifiers": 4,
+  "untied_vote_checks": 48
+}

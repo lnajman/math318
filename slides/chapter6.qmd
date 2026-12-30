@@ -1,0 +1,1919 @@
+---
+title: Model selection and regularization
+subtitle: Chapter 6
+author: Laurent Najman
+include-after-body: navigation.html
+format:
+  revealjs:
+    theme: [default, theme.scss]
+    width: 1280
+    height: 720
+    margin: 0.08
+    center: false
+    slide-number: c/t
+    transition: none
+    auto-stretch: false
+    pdf-max-pages-per-slide: 1
+    pdf-separate-fragments: false
+    show-notes: false
+    html-math-method:
+      method: katex
+      url: ../assets/vendor/katex/
+---
+
+## Why change least squares? {#motivation data-source="1-4" data-topic="M01"}
+
+$$
+Y=\beta_0+\sum_{j=1}^p\beta_jX_j+\varepsilon
+$$
+
+Linear models can predict well and remain interpretable.
+
+Limited observations, correlated columns, and large p can make unrestricted coefficients unstable or unidentifiable.
+
+This chapter changes how we fit or constrain the slopes. Chapter 7 changes their functional form.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 1–4</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 6A: Least squares as a projection.
+- Objectives: Derive normal equations and explain the fitted projection. State rank and error assumptions before using inverse formulas or estimator variances.
+- Discussion: Which part of the least-squares argument is algebra, and which part needs a sampling model?
+- Recall: [3A](../teaching-map.qmd#block-3a), [3B](../teaching-map.qmd#block-3b).
+- The full RSS derivation remains available as a refresher. Use the three-point residual check to decide how much to revisit before selection and shrinkage.
+- [Notation and conventions](../notation.qmd) reconcile symbols, parameter counts, data roles, and uncertainty targets across chapters.
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 1–4.
+:::
+
+## Three approaches {#three-approaches data-source="3-4" data-topic="M01"}
+
+| Approach | Restriction |
+|---|---|
+| Subset selection | Set selected slopes to zero |
+| Shrinkage | Penalize coefficient size |
+| Dimension reduction | Fit slopes in a smaller span |
+
+Restrictions can improve prediction when reduced variance offsets added bias.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 3–4</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 3–4.
+:::
+
+## Counts used throughout {#parameter-counts data-source="5 20-22" data-topic="M02 M04"}
+
+- p: available predictor columns
+- k: slopes in a candidate subset
+- $d=k+1$: mean-model coefficients including intercept
+- $q=d+1$: Gaussian parameters when variance is also fitted
+
+The original slides use d with different intercept conventions. These counts make the formulas consistent.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 5; 20–22</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 5; 20–22.
+:::
+
+## What does minimizing RSS do? {#rss-purpose data-source="1-6" data-topic="M01 M02" data-supplements="rss:1-4;discussion:8-9"}
+
+For a design X including an intercept column,
+
+$$
+\operatorname{RSS}(\beta)=\sum_i(y_i-x_i^T\beta)^2
+=(y-X\beta)^T(y-X\beta).
+$$
+
+RSS measures squared discrepancies between observations and predictions. Squaring gives larger residuals more weight.
+
+The objective is a convex quadratic surface in the coefficients. A zero gradient identifies a global minimum; full column rank makes it unique.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 1–6 · Najman, RSS derivation, pp. 1–4 · Najman, In-class discussion, pp. 8–9</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 1–6.
+- Laurent Najman, Optimal Linear Regression via RSS, physical PDF pages 1–4.
+- Laurent Najman, Concept Questions: Statistical Learning — In-class discussion, physical PDF pages 8–9.
+:::
+
+## Change one coefficient at a time {#rss-coordinate data-source="1-6" data-topic="M01 M02" data-supplements="rss:6-9"}
+
+Fix $\beta_0,\beta_2$ and write $a_i=y_i-\beta_0-\beta_2x_{i2}$.
+
+$$
+f(\beta_1)=\sum_i(a_i-\beta_1x_{i1})^2,
+\qquad
+f'(\beta_1)=-2\sum_i x_{i1}(a_i-\beta_1x_{i1}).
+$$
+
+At the minimum, this derivative is zero. Repeat for every coefficient, including the intercept.
+
+Residuals are orthogonal to every design column: **no residual linear trend remains along an included predictor**.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 1–6 · Najman, RSS derivation, pp. 6–9</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 1–6.
+- Laurent Najman, Optimal Linear Regression via RSS, physical PDF pages 6–9.
+:::
+
+## Derive the normal equations {#rss-normal-equations data-source="1-6" data-topic="M01 M02" data-supplements="rss:4-5 8"}
+
+Expand the quadratic:
+
+$$
+\operatorname{RSS}(\beta)=y^Ty-2\beta^TX^Ty+\beta^TX^TX\beta.
+$$
+
+Its gradient is
+
+$$
+\nabla_\beta\operatorname{RSS}=-2X^Ty+2X^TX\beta.
+$$
+
+Setting it to zero gives
+
+$$
+X^TX\widehat\beta=X^Ty,\qquad X^T(y-X\widehat\beta)=0.
+$$
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 1–6 · Najman, RSS derivation, pp. 4–5; 8</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 1–6.
+- Laurent Najman, Optimal Linear Regression via RSS, physical PDF pages 4–5; 8.
+:::
+
+## OLS is an orthogonal projection {#rss-solution data-source="1-6 28-29" data-topic="M01 M02 M06" data-supplements="rss:10 15-16"}
+
+When X has full column rank,
+
+$$
+\widehat\beta=(X^TX)^{-1}X^Ty,\qquad
+\widehat y=X\widehat\beta.
+$$
+
+The fitted vector is the orthogonal projection of y onto the column space of X.
+
+Use **QR or SVD** numerically. Collinearity calls for a rank-aware fit or regularization; ridge changes the criterion. Weighted/generalized least squares address nonconstant or correlated error covariance.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 1–6; 28–29 · Najman, RSS derivation, pp. 10; 15–16</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 1–6; 28–29.
+- Laurent Najman, Optimal Linear Regression via RSS, physical PDF pages 10; 15–16.
+:::
+
+## The simple-regression formulas {#rss-simple-regression data-source="1-6" data-topic="M01 M02" data-supplements="rss:11"}
+
+For $y_i=\beta_0+\beta_1x_i+\varepsilon_i$, solving the two normal equations yields
+
+$$
+\widehat\beta_1=
+\frac{\sum_i(x_i-\overline x)(y_i-\overline y)}
+{\sum_i(x_i-\overline x)^2},
+\qquad
+\widehat\beta_0=\overline y-\widehat\beta_1\overline x.
+$$
+
+The predictor must vary for the denominator to be positive.
+
+The fitted line passes through $(\overline x,\overline y)$. Subset, ridge, and component methods change the unrestricted least-squares fit.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 1–6 · Najman, RSS derivation, pp. 11</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 1–6.
+- Laurent Najman, Optimal Linear Regression via RSS, physical PDF pages 11.
+:::
+
+## Sampling properties require assumptions {#rss-properties data-source="1-4 20-22" data-topic="M01 M04" data-supplements="rss:3 12"}
+
+For fixed full-rank X with d columns, assume $E(\varepsilon\mid X)=0$ and $\operatorname{Cov}(\varepsilon\mid X)=\sigma^2I$.
+
+$$
+E(\widehat\beta\mid X)=\beta,\qquad
+\operatorname{Cov}(\widehat\beta\mid X)=\sigma^2(X^TX)^{-1}.
+$$
+
+For $n>d$, an unbiased variance estimate is
+
+$$
+\widehat\sigma^2=\frac{\operatorname{RSS}}{n-d}.
+$$
+
+Here d includes the intercept; the supplemental RSS deck calls this count p. Searching models first changes the inferential problem.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 1–4; 20–22 · Najman, RSS derivation, pp. 3; 12</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 1–4; 20–22.
+- Laurent Najman, Optimal Linear Regression via RSS, physical PDF pages 3; 12.
+:::
+
+## The original three-point calculation {#rss-numeric data-source="1-6" data-topic="M01 M02" data-supplements="rss:14"}
+
+| x | y | Fitted y |
+|---:|---:|---:|
+| 1 | 1 | 1.0833 |
+| 2 | 2 | 1.8333 |
+| 3 | 2.5 | 2.5833 |
+
+$$
+\widehat\beta_0=\frac13,\qquad
+\widehat\beta_1=\frac34,\qquad
+\operatorname{RSS}=\frac1{24}\approx0.04167.
+$$
+
+The table shows the original worked-example values, rounded. Its residuals sum to zero.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 1–6 · Najman, RSS derivation, pp. 14</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 6A. Resume at #subsets. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 1–6.
+- Laurent Najman, Optimal Linear Regression via RSS, physical PDF pages 14.
+:::
+
+## Subset selection {.divider #subsets data-source="5-8" data-topic="M02"}
+
+Find a useful predictor set and choose its size
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 5–8</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 6B: Exact and greedy subset paths.
+- Objectives: Count subset candidates and compare exact, forward, and backward searches. Separate original variables, encoded columns, size constraints, and penalties.
+- Discussion: Why can the best four-variable model discard a variable selected in the best three-variable model?
+- Recall: [6A](../teaching-map.qmd#block-6a).
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 5–8.
+:::
+
+## Best subset at a fixed size {#best-subset data-source="5-6" data-topic="M02"}
+
+For subset S, fit
+
+$$
+\operatorname{RSS}(S)=\min_{\beta_0,\beta_S}
+\sum_i\left(y_i-\beta_0-\sum_{j\in S}x_{ij}\beta_j\right)^2.
+$$
+
+1. Start with the intercept-only null model
+2. At each size k, fit all $\binom pk$ subsets
+3. Retain the smallest-RSS model at that size
+4. Choose a size using a criterion or validation
+
+The null model predicts $\bar y$ and has RSS = TSS.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 5–6</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 5–6.
+:::
+
+## Search cost grows exponentially {#subset-cost data-source="5-8" data-topic="M02"}
+
+$$
+\sum_{k=0}^p\binom pk=2^p.
+$$
+
+Seven columns give 128 candidates. Thirty give more than one billion.
+
+The original Credit diagram shows all fits and the best-at-each-size frontier.
+
+Training RSS decreases along that frontier. This alone does not choose predictive complexity.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 5–8</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 5–8.
+:::
+
+## Exact and greedy frontiers {.plot #subset-frontier data-source="6 12" data-topic="M02 M03" data-evidence="data/model-selection/subset-selection/subset-paths.csv"}
+
+![New synthetic subset cloud and exact, forward, and backward RSS paths](../assets/slides/subset-frontier.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 6; 12</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 6; 12.
+- New synthetic calculation: [data/model-selection/subset-selection/subset-paths.csv](../data/model-selection/subset-selection/subset-paths.csv).
+:::
+
+## Forward stepwise selection {#forward data-source="8-11" data-topic="M03"}
+
+Start at the null model.
+
+At size k, try each of the $p-k$ additions and retain the one producing the smallest RSS.
+
+Continue to a prescribed maximum size, then choose among the retained models.
+
+$$
+1+p+(p-1)+\cdots+1=1+\frac{p(p+1)}2
+$$
+
+The full path examines this many candidates, including its starting model.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 8–11</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 8–11.
+:::
+
+## A greedy path can miss the optimum {#credit-paths data-source="11-12" data-topic="M03"}
+
+Original Credit models:
+
+| k | Best subset | Forward stepwise |
+|---:|---|---|
+| 1 | rating | rating |
+| 2 | rating, income | rating, income |
+| 3 | rating, income, student | rating, income, student |
+| 4 | cards, income, student, limit | rating, income, student, limit |
+
+Forward cannot discard its earlier rating choice. Exact best subsets need not nest.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 11–12</p>
+
+::: {.notes}
+**Notes**
+
+- Point to the disappearing rating variable in the exact four-column model.
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 11–12.
+:::
+
+## Backward stepwise selection {#backward data-source="13-15" data-topic="M03"}
+
+Start with the full model.
+
+At size k, try each possible deletion and keep the smallest-RSS remaining model.
+
+The complete path examines $1+p(p+1)/2$ candidates.
+
+Backward needs $\operatorname{rank}[1,X]=p+1$. Estimating full-model noise variance also needs $n>p+1$. Forward can start when $p>n$, but must stop before rank is exhausted.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 13–15</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 13–15.
+:::
+
+## Variables, columns, and likelihoods {#columns data-source="6-7" data-topic="M02"}
+
+A categorical variable with L levels generally contributes $L-1$ dummy columns with an intercept.
+
+Credit's ten predictors become eleven design columns after coding the three-level ethnicity variable.
+
+For logistic selection, replace RSS ranking by deviance:
+
+$$
+D=-2\max_\beta\log L(\beta)
+$$
+
+up to a common saturated-model constant. Separation requires separate attention.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 6–7</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 6–7.
+:::
+
+## A size constraint and a size penalty {#l0 data-source="5-8" data-topic="M02"}
+
+Fixed-size search constrains the number of nonzero slopes.
+
+The penalized alternative is
+
+$$
+\min_{\beta_0,\beta}
+\{\operatorname{RSS}+\tau\|\beta\|_0\}.
+$$
+
+Minimize $\operatorname{RSS}(\mathcal M_k)+\tau k$ along an exact frontier.
+
+Changing $\tau$ can skip sizes. A branch-and-bound penalty-path index need not equal the number of retained columns.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 5–8</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 6B. Resume at #model-size. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 5–8.
+:::
+
+## Choosing model size {.divider #model-size data-source="16-19" data-topic="M04 M05"}
+
+Balance training fit against predictive complexity
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 16–19</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 6C: Choose model size.
+- Objectives: Use Cp/AIC/BIC and adjusted R-squared with consistent parameter counts. Apply validation and a qualified one-SE rule to the complete search.
+- Discussion: What must stay common for the displayed Cp and AIC rankings to be exactly equivalent?
+- Recall: [6B](../teaching-map.qmd#block-6b), [5C](../teaching-map.qmd#block-5c).
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 16–19.
+:::
+
+## Cp and the slide-scale BIC {#cp-bic data-source="18-21" data-topic="M04"}
+
+Using one common variance estimate,
+
+$$
+C_p=\frac{\operatorname{RSS}+2d\hat\sigma^2}{n},
+\qquad
+\operatorname{BIC}_{\rm error}
+=\frac{\operatorname{RSS}+\log(n)d\hat\sigma^2}{n}.
+$$
+
+Smaller values are preferred. For $n\ge8$, $\log n>2$, so BIC penalizes each coefficient more.
+
+A common choice is
+$\hat\sigma^2=\operatorname{RSS}_{\rm full}/(n-p-1)$, requiring full rank and positive residual df.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 18–21</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 18–21.
+:::
+
+## Likelihood criteria {#likelihood-criteria data-source="20-21" data-topic="M04"}
+
+For q fitted likelihood parameters,
+
+$$
+\operatorname{AIC}=-2\max\log L+2q,
+$$
+
+$$
+\operatorname{BIC}=-2\max\log L+\log(n)q.
+$$
+
+Compare candidates fitted to the same observations and response, using a consistent likelihood and parameter count.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 20–21</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 20–21.
+:::
+
+## Prove the Cp–AIC equivalence {#aic-proof data-source="20" data-topic="M04"}
+
+For independent Gaussian responses with one **common fixed variance**,
+
+$$
+-2\log L(\hat\beta)
+=n\log(2\pi\sigma^2)+\frac{\operatorname{RSS}}{\sigma^2}.
+$$
+
+With $q=d$,
+
+$$
+\operatorname{AIC}
+=C+\frac{\operatorname{RSS}}{\sigma^2}+2d.
+$$
+
+Multiplying by $\sigma^2/n$ and dropping the common constant gives Cp on its error scale.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 20</p>
+
+::: {.notes}
+**Notes**
+
+- Keep one common variance across candidates for this exact Cp–AIC ranking argument.
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 20.
+:::
+
+## Candidate-specific variance changes AIC {#profiled-aic data-source="20-21" data-topic="M04"}
+
+If each model estimates its own Gaussian variance,
+
+$$
+\hat\sigma^2_{\rm ML}=\operatorname{RSS}/n,\qquad q=d+1.
+$$
+
+Ignoring common constants,
+
+$$
+\operatorname{AIC}_{\rm prof}
+=n\log(\operatorname{RSS}/n)+2(d+1),
+$$
+
+$$
+\operatorname{BIC}_{\rm prof}
+=n\log(\operatorname{RSS}/n)+\log(n)(d+1).
+$$
+
+These are not algebraically identical to Cp using a common estimated variance.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 20–21</p>
+
+::: {.notes}
+**Notes**
+
+- Ask why estimating variance separately changes the likelihood expression even though its extra parameter adds a common penalty.
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 20–21.
+:::
+
+## Adjusted R squared {#adjusted-r2 data-source="22" data-topic="M04" data-supplements="rss:13"}
+
+With k slopes and an intercept,
+
+$$
+R^2=1-\frac{\operatorname{RSS}}{\operatorname{TSS}},
+$$
+
+$$
+R^2_{\rm adj}
+=1-\frac{\operatorname{RSS}/(n-k-1)}
+{\operatorname{TSS}/(n-1)}.
+$$
+
+Maximizing adjusted R² minimizes residual mean square.
+
+An added column must reduce RSS enough to compensate for the lost residual degree of freedom.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 22 · Najman, RSS derivation, pp. 13</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 22.
+- Laurent Najman, Optimal Linear Regression via RSS, physical PDF pages 13.
+:::
+
+## Credit: complexity criteria {.plot #credit-criteria-source data-source="19" data-topic="M04" data-figure-kind="source" data-original-figure="credit-criteria"}
+
+![Original Credit comparison: Cp and BIC are minimized, adjusted R² is maximized; crosses identify their preferred sizes.](../assets/slides/source/credit-criteria.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 19</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 19.
+- Original exhibit retained from Ch6_Model_Selection.pdf, physical PDF page 19. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Two complexity penalties {.plot #criterion-plot data-source="19-22" data-topic="M04" data-evidence="data/model-selection/subset-selection/criteria.csv"}
+
+![Cp and the slide-scale BIC on a new synthetic frontier](../assets/slides/criteria.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 19–22</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 19–22.
+- New synthetic calculation: [data/model-selection/subset-selection/criteria.csv](../data/model-selection/subset-selection/criteria.csv).
+:::
+
+## Training and adjusted R squared {.plot #r2-plot data-source="19-22" data-topic="M04" data-evidence="data/model-selection/subset-selection/criteria.csv"}
+
+![New synthetic training R squared and adjusted R squared across model sizes](../assets/slides/adjusted-r2.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 19–22</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 19–22.
+- New synthetic calculation: [data/model-selection/subset-selection/criteria.csv](../data/model-selection/subset-selection/criteria.csv).
+:::
+
+## Validate the search itself {#subset-validation data-source="23-26" data-topic="M05"}
+
+For every fold and candidate size:
+
+1. Rebuild the exact or stepwise path on training rows
+2. Fit that fold's selected columns
+3. Predict held-out rows
+4. Pool squared errors
+
+Choosing full-data columns before validating only their coefficient fit reuses validation outcomes.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 23–26</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 23–26.
+:::
+
+## Validation in the Credit example {#credit-validation data-source="25-26" data-topic="M05"}
+
+The source uses a three-quarter fitting split and ten-fold CV.
+
+Both select a six-variable model, while four-, five-, and six-variable models have similar estimated errors.
+
+The source also plots a square root of its positive BIC score. A monotone transformation preserves the minimizing size.
+
+Validation/CV avoid requiring a separate noise-variance estimate or a simple model-df formula.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 25–26</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 25–26.
+:::
+
+## Credit: criteria and held-out error {.plot #credit-validation-source data-source="25" data-topic="M05" data-figure-kind="source" data-original-figure="credit-validation"}
+
+![Original Credit results: BIC, validation, and ten-fold CV; the following one-SE rule requires a separately estimated error allowance.](../assets/slides/source/credit-validation.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 25</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 25.
+- Original exhibit retained from Ch6_Model_Selection.pdf, physical PDF page 25. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## The one-standard-error rule {#one-se data-source="26" data-topic="M05"}
+
+Let $k_*$ minimize estimated CV error.
+
+$$
+\widehat{\rm SE}(k_*)=
+\frac{s\{E_1(k_*),\ldots,E_K(k_*)\}}{\sqrt K}.
+$$
+
+Choose the smallest k satisfying
+
+$$
+\widehat E(k)\le
+\widehat E(k_*)+\widehat{\rm SE}(k_*).
+$$
+
+This favors parsimony within a heuristic allowance. Overlapping folds prevent a simple calibrated confidence interpretation.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 26</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 26.
+:::
+
+## New synthetic CV paths {.plot #subset-cv-plot data-source="23-26" data-topic="M05" data-evidence="data/model-selection/subset-selection/subset-cv.csv"}
+
+![New development-only CV: forward search minimizes at k=6; its heuristic one-SE rule selects k=4. Error bars show one fold-based SE, not calibrated confidence intervals.](../assets/slides/subset-cv.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 23–26</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 6C. Resume at #shrinkage. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 23–26.
+- New synthetic calculation: [data/model-selection/subset-selection/subset-cv.csv](../data/model-selection/subset-selection/subset-cv.csv).
+:::
+
+## Shrinkage {.divider #shrinkage data-source="27-29" data-topic="M06"}
+
+Reduce coefficient size to control variance
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 27–29</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 6D: Ridge objectives and risk.
+- Objectives: Derive ridge shrinkage in standardized coordinates. Read conditional bias, variance, and response risk against lambda or coefficient norm.
+- Discussion: Why does a change of measurement units alter an unstandardized ridge penalty?
+- Recall: [6A](../teaching-map.qmd#block-6a), [2D](../teaching-map.qmd#block-2d).
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 27–29.
+:::
+
+## Ridge objective {#ridge-objective data-source="28-29" data-topic="M06"}
+
+$$
+\min_{\beta_0,\beta}
+\left[
+\sum_i\left(y_i-\beta_0-\sum_jx_{ij}\beta_j\right)^2
++\lambda\sum_j\beta_j^2
+\right].
+$$
+
+- Intercept remains unpenalized
+- $\lambda=0$ gives OLS when identifiable
+- $\lambda\to\infty$ gives zero slopes and the training mean
+- Positive $\lambda$ gives unique slopes even when $p>n$
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 28–29</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 28–29.
+:::
+
+## Standardization and original units {#ridge-scaling data-source="32" data-topic="M06"}
+
+$$
+z_{ij}=\frac{x_{ij}-\mu_j}{s_j},\qquad
+s_j^2=\frac1n\sum_i(x_{ij}-\mu_j)^2.
+$$
+
+The source's scaling without explicit centering gives the same slope solution when the intercept absorbs centering.
+
+For standardized slopes b,
+
+$$
+\beta_j=b_j/s_j,\qquad
+\beta_0=\bar y-\sum_j\mu_j\beta_j.
+$$
+
+Fit means and scales inside each training fold.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 32</p>
+
+::: {.notes}
+**Notes**
+
+- Ask students to back-transform a standardized slope and explain the corresponding intercept adjustment.
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 32.
+:::
+
+## Ridge solution and rotated shrinkage {#ridge-solution data-source="28-33" data-topic="M06"}
+
+For centered response $y_c$ and standardized Z,
+
+$$
+\hat b_\lambda=(Z^TZ+\lambda I)^{-1}Z^Ty_c.
+$$
+
+If $Z=UDV^T$, then
+
+$$
+\hat y_c=
+U\operatorname{diag}
+\left(\frac{d_\ell^2}{d_\ell^2+\lambda}\right)U^Ty_c.
+$$
+
+Small-singular-value directions receive stronger shrinkage.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 28–33</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 28–33.
+:::
+
+## Ridge paths versus lambda {.plot #ridge-path data-source="30-31" data-topic="M06" data-evidence="data/model-selection/regularization-methods/coefficient-paths.csv"}
+
+![New synthetic standardized ridge coefficient paths. The dashed line identifies this example’s CV-selected fit.](../assets/slides/ridge-lambda.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 30–31</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 30–31.
+- New synthetic calculation: [data/model-selection/regularization-methods/coefficient-paths.csv](../data/model-selection/regularization-methods/coefficient-paths.csv).
+:::
+
+## Ridge paths versus relative norm {.plot #ridge-norm data-source="30-31" data-topic="M06" data-evidence="data/model-selection/regularization-methods/coefficient-paths.csv"}
+
+![The same paths indexed by relative Euclidean coefficient norm. The dashed line identifies this example’s CV-selected fit.](../assets/slides/ridge-norm.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 30–31</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 30–31.
+- New synthetic calculation: [data/model-selection/regularization-methods/coefficient-paths.csv](../data/model-selection/regularization-methods/coefficient-paths.csv).
+:::
+
+## Credit: ridge coefficient paths {.plot #credit-ridge-source data-source="30" data-topic="M06" data-figure-kind="source" data-original-figure="credit-ridge-paths"}
+
+![Original Credit coefficients indexed by lambda and relative L2 norm. Named variables connect the two parameterizations.](../assets/slides/source/credit-ridge-paths.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 30</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 30.
+- Original exhibit retained from Ch6_Model_Selection.pdf, physical PDF page 30. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Interpret norm shrinkage {#ridge-norm-meaning data-source="31-33" data-topic="M06"}
+
+$$
+\|b\|_2=\sqrt{\sum_jb_j^2},\qquad
+\frac{\|\hat b_\lambda\|_2}{\|\hat b_{\rm OLS}\|_2}.
+$$
+
+Use identical standardized coordinates for numerator and denominator.
+
+The aggregate norm decreases with $\lambda$. Individual correlated coefficients can increase or change sign.
+
+Ridge generally retains all columns, though special data can yield an exactly zero slope.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 31–33</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 31–33.
+:::
+
+## Bias, variance, and noise {#bias-variance data-source="33" data-topic="M06 M08"}
+
+At a fixed new input with independent noise,
+
+$$
+\mathbb E[(Y_0-\hat f(x_0))^2]
+=\operatorname{Bias}(\hat f)^2
++\operatorname{Var}(\hat f)+\sigma^2.
+$$
+
+The source's dense simulation uses n=50 and p=45 with all slopes nonzero.
+
+The new figures keep those dimensions, vary responses at fixed designs, and add known noise variance 1.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 33</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 33.
+:::
+
+## Ridge bias–variance tradeoff {.plot #ridge-risk data-source="33" data-topic="M06" data-evidence="data/model-selection/regularization-methods/bias-variance.csv"}
+
+![New synthetic dense-signal ridge squared bias, variance, and response MSE](../assets/slides/dense-ridge-risk.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 33</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 33.
+- New synthetic calculation: [data/model-selection/regularization-methods/bias-variance.csv](../data/model-selection/regularization-methods/bias-variance.csv).
+:::
+
+## Ridge risk versus coefficient norm {.plot #ridge-risk-norm data-source="33" data-topic="M06" data-evidence="data/model-selection/regularization-methods/bias-variance.csv"}
+
+![The same new dense-signal ridge risk indexed by mean relative L2 norm](../assets/slides/ridge-risk-norm.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 33</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 6D. Resume at #lasso-objective. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 33.
+- New synthetic calculation: [data/model-selection/regularization-methods/bias-variance.csv](../data/model-selection/regularization-methods/bias-variance.csv).
+:::
+
+## Lasso objective {#lasso-objective data-source="34-35" data-topic="M07"}
+
+$$
+\min_{\beta_0,\beta}
+\left[
+\sum_i\left(y_i-\beta_0-\sum_jz_{ij}\beta_j\right)^2
++\lambda\sum_j|\beta_j|
+\right].
+$$
+
+L1 penalization can set coefficients exactly to zero.
+
+Use training-only standardization and an unpenalized intercept. Select $\lambda$ using development evidence.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 34–35</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 6E: Lasso geometry and signal structure.
+- Objectives: Use constraint geometry, KKT conditions, and the orthogonal soft threshold to explain zeros. Compare dense and sparse simulations without claiming universal method rankings.
+- Discussion: Why can a diamond constraint select a zero coefficient where a smooth disk usually does not?
+- Recall: [6D](../teaching-map.qmd#block-6d).
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 34–35.
+:::
+
+## Equivalent coefficient constraints {#constraints data-source="37-39" data-topic="M07"}
+
+For corresponding data-dependent choices of s and $\lambda$:
+
+$$
+\text{Ridge: }\min\operatorname{RSS}
+\quad\text{subject to }\sum_j b_j^2\le s
+$$
+
+$$
+\text{Lasso: }\min\operatorname{RSS}
+\quad\text{subject to }\sum_j|b_j|\le s
+$$
+
+RSS contours first touch a smooth disk or an axis-cornered diamond. Those corners allow a zero coefficient.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 37–39</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 37–39.
+:::
+
+## Ridge constraint geometry {.plot #ridge-geometry data-source="37-39" data-topic="M07"}
+
+![Two-coefficient quadratic loss touching the unit Euclidean constraint](../assets/slides/ridge-geometry.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 37–39</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 37–39.
+:::
+
+## Lasso constraint geometry {.plot #lasso-geometry data-source="37-39" data-topic="M07"}
+
+![Two-coefficient quadratic loss touching an L1 diamond corner with one coefficient zero](../assets/slides/lasso-geometry.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 37–39</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 37–39.
+:::
+
+## The lasso optimality condition {#lasso-kkt data-source="34-39" data-topic="M07"}
+
+For centered y and Z,
+
+$$
+2Z^T(y_c-Z\hat b)=\lambda s,
+$$
+
+with
+
+$$
+s_j=\operatorname{sign}(\hat b_j)\ \text{if }\hat b_j\ne0,
+\qquad s_j\in[-1,1]\ \text{if }\hat b_j=0.
+$$
+
+At zero, an interval of residual correlations satisfies the condition. This is the analytic counterpart of the corner geometry.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 34–39</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 34–39.
+:::
+
+## Orthogonal-column comparison {#soft-threshold data-source="34-39" data-topic="M07"}
+
+When $Z^TZ=I$,
+
+$$
+\hat b_j^{\rm ridge}
+=\frac{\hat b_j^{\rm OLS}}{1+\lambda},
+$$
+
+$$
+\hat b_j^{\rm lasso}
+=\operatorname{sign}(\hat b_j^{\rm OLS})
+\left(|\hat b_j^{\rm OLS}|-\frac{\lambda}{2}\right)_+.
+$$
+
+The threshold is $\lambda/2$ under the stated RSS convention. Correlated columns couple the coordinates.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 34–39</p>
+
+::: {.notes}
+**Notes**
+
+- The factor one-half follows from the RSS-scale objective. Check the normalization before transferring this threshold to software.
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 34–39.
+:::
+
+## Lasso paths versus lambda {.plot #lasso-path data-source="36" data-topic="M07" data-evidence="data/model-selection/regularization-methods/coefficient-paths.csv"}
+
+![New synthetic lasso paths with exact zero coefficients. The dashed line identifies this example’s CV-selected fit.](../assets/slides/lasso-lambda.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 36</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 36.
+- New synthetic calculation: [data/model-selection/regularization-methods/coefficient-paths.csv](../data/model-selection/regularization-methods/coefficient-paths.csv).
+:::
+
+## Lasso paths versus relative norm {.plot #lasso-norm data-source="36" data-topic="M07" data-evidence="data/model-selection/regularization-methods/coefficient-paths.csv"}
+
+![The same lasso paths indexed by relative L1 norm. The dashed line identifies this example’s CV-selected fit.](../assets/slides/lasso-norm.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 36</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 36.
+- New synthetic calculation: [data/model-selection/regularization-methods/coefficient-paths.csv](../data/model-selection/regularization-methods/coefficient-paths.csv).
+:::
+
+## Credit: lasso coefficient paths {.plot #credit-lasso-source data-source="36" data-topic="M07" data-figure-kind="source" data-original-figure="credit-lasso-paths"}
+
+![Original Credit lasso paths indexed by lambda and relative L1 norm; compare the named variables with ridge.](../assets/slides/source/credit-lasso-paths.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 36</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 36.
+- Original exhibit retained from Ch6_Model_Selection.pdf, physical PDF page 36. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Ridge and lasso across signals {#ridge-lasso data-source="40-42" data-topic="M08"}
+
+**Dense signal:** many nonzero effects can favor ridge.
+
+**Sparse signal:** a few important effects can favor lasso.
+
+Correlations, signal strength, sample size, and tuning also affect the comparison.
+
+The source's sparse example has only two predictors related to the response. Neither method universally dominates.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 40–42</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 40–42.
+:::
+
+## Lasso with a dense signal {.plot #dense-lasso-risk data-source="40" data-topic="M08" data-evidence="data/model-selection/regularization-methods/bias-variance.csv"}
+
+![New synthetic dense-signal lasso bias, variance, and MSE](../assets/slides/dense-lasso-risk.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 40</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 40.
+- New synthetic calculation: [data/model-selection/regularization-methods/bias-variance.csv](../data/model-selection/regularization-methods/bias-variance.csv).
+:::
+
+## Lasso with a sparse signal {.plot #sparse-lasso-risk data-source="41" data-topic="M08" data-evidence="data/model-selection/regularization-methods/bias-variance.csv"}
+
+![New synthetic sparse-signal lasso bias, variance, and MSE](../assets/slides/sparse-lasso-risk.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 41</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 41.
+- New synthetic calculation: [data/model-selection/regularization-methods/bias-variance.csv](../data/model-selection/regularization-methods/bias-variance.csv).
+:::
+
+## A common training-fit index {.plot #dense-common-fit data-source="40" data-topic="M08" data-evidence="data/model-selection/regularization-methods/bias-variance.csv"}
+
+![New dense-signal ridge and lasso risks indexed by mean training R squared across response draws](../assets/slides/dense-common-r2.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 40</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 40.
+- New synthetic calculation: [data/model-selection/regularization-methods/bias-variance.csv](../data/model-selection/regularization-methods/bias-variance.csv).
+:::
+
+## The same comparison for sparse signal {.plot #sparse-common-fit data-source="41-42" data-topic="M08" data-evidence="data/model-selection/regularization-methods/bias-variance.csv"}
+
+![New sparse-signal ridge and lasso risks indexed by mean training R squared](../assets/slides/sparse-common-r2.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 41–42</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 6E. Resume at #tuning. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 41–42.
+- New synthetic calculation: [data/model-selection/regularization-methods/bias-variance.csv](../data/model-selection/regularization-methods/bias-variance.csv).
+:::
+
+## Choose lambda and refit {#tuning data-source="43-45" data-topic="M09"}
+
+1. Specify a penalty grid and a prediction loss
+2. Refit the complete pipeline inside each training fold
+3. Choose the minimum-CV setting or a prespecified parsimony rule
+4. Refit on all development observations
+5. Freeze and evaluate separately
+
+A grid-edge minimum calls for further development-only investigation before opening reserved outcomes.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 43–45</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 6F: Tune, refit, and match software conventions.
+- Objectives: Link a CV-selected penalty to the corresponding coefficient vector. Translate between mathematical penalties, software normalization, and original units.
+- Discussion: Can the same number passed to two software penalty parameters represent the same mathematical objective?
+- Recall: [6E](../teaching-map.qmd#block-6e), [5C](../teaching-map.qmd#block-5c).
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 43–45.
+:::
+
+## Credit: CV selects a ridge fit {.plot #credit-ridge-tuning-source data-source="44" data-topic="M09" data-figure-kind="source" data-original-figure="credit-ridge-tuning"}
+
+![Original Credit exhibit: the same dashed lambda line identifies the CV choice and its fitted coefficients in these two panels.](../assets/slides/source/credit-ridge-tuning.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 44</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 44.
+- Original exhibit retained from Ch6_Model_Selection.pdf, physical PDF page 44. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Ridge tuning by CV {.plot #ridge-cv data-source="43-44" data-topic="M09" data-evidence="data/model-selection/regularization-methods/penalty-cv.csv"}
+
+![New synthetic ridge CV curve](../assets/slides/ridge-cv.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 43–44</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 43–44.
+- New synthetic calculation: [data/model-selection/regularization-methods/penalty-cv.csv](../data/model-selection/regularization-methods/penalty-cv.csv).
+:::
+
+## Lasso tuning by CV {.plot #lasso-cv data-source="43-45" data-topic="M09" data-evidence="data/model-selection/regularization-methods/penalty-cv.csv"}
+
+![New synthetic lasso CV curve](../assets/slides/lasso-cv.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 43–45</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 43–45.
+- New synthetic calculation: [data/model-selection/regularization-methods/penalty-cv.csv](../data/model-selection/regularization-methods/penalty-cv.csv).
+:::
+
+## Lasso CV versus relative norm {.plot #lasso-cv-norm data-source="45" data-topic="M09" data-evidence="data/model-selection/regularization-methods/penalty-cv.csv"}
+
+![The same new synthetic lasso CV scores indexed by relative L1 norm](../assets/slides/lasso-cv-norm.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 45</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 45.
+- New synthetic calculation: [data/model-selection/regularization-methods/penalty-cv.csv](../data/model-selection/regularization-methods/penalty-cv.csv).
+:::
+
+## Connect CV to the coefficient path {.plot #lasso-linked-selection data-source="43-45" data-topic="M09" data-figure-kind="synthetic" data-evidence="data/model-selection/regularization-methods/penalty-cv.csv"}
+
+![New synthetic example: the same selected relative L1 norm marks the CV minimum and the corresponding full-development coefficient vector.](../assets/slides/lasso-tuning-linked.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 43–45</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 43–45.
+- New synthetic calculation: [data/model-selection/regularization-methods/penalty-cv.csv](../data/model-selection/regularization-methods/penalty-cv.csv).
+:::
+
+## Match the software objective {#software-penalty data-source="28-29 34-35 43" data-topic="M09"}
+
+| Estimator | Objective | Chapter convention |
+|---|---|---|
+| Ridge | $\mathrm{RSS}+\alpha\|b\|_2^2$ | $\alpha=\lambda$ |
+| Lasso | $\mathrm{RSS}/(2n_{\rm train})+\alpha\|b\|_1$ | $\alpha=\lambda/(2n_{\rm train})$ |
+
+The activity holds RSS-scale $\lambda$ fixed and updates the lasso conversion for each training size.
+
+A fast warm path and a general grid agree only when normalization, scaling, folds, and convergence criteria agree.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 28–29; 34–35; 43</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 28–29; 34–35; 43.
+:::
+
+## Original Hitters workflow {#hitters-lab data-source="5 27 43 55" data-topic="M02 M09 M11"}
+
+- Inspect missing Salary values and justify the row rule
+- Encode categorical variables, giving nineteen predictor columns
+- Distinguish path index, scoring, and stopping rule
+- Refit preprocessing inside validation
+- Separate a tuned fit from its final performance assessment
+
+Scaling before an estimator's internal CV differs from refitting the entire pipeline in each inner fold. Mean fold R² and pooled MSE can rank settings differently.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 5; 27; 43; 55</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 6F. Resume at #dimension-reduction. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 5; 27; 43; 55.
+:::
+
+## Dimension reduction {.divider #dimension-reduction data-source="46-48" data-topic="M10"}
+
+Regress on a smaller set of linear combinations
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 46–48</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 6G: PCA geometry and coordinate choices.
+- Objectives: Derive variance maximization and perpendicular reconstruction from the eigensystem. Distinguish covariance PCA from correlation PCA using the same observations.
+- Discussion: Does standardization merely change the drawing, or can it change the principal directions?
+- Recall: [6A](../teaching-map.qmd#block-6a).
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 46–48.
+:::
+
+## Expand the transformed regression {#linear-combinations data-source="47-48" data-topic="M10"}
+
+$$
+Z_m=\sum_j\phi_{jm}X_j,\qquad
+Y=\theta_0+\sum_{m=1}^M\theta_mZ_m+\varepsilon.
+$$
+
+Expanding gives
+
+$$
+\beta_j=\sum_{m=1}^M\phi_{jm}\theta_m,\qquad
+\beta=\Phi_M\theta.
+$$
+
+The model remains linear in the original inputs, with its slopes constrained to a smaller span.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 47–48</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 47–48.
+:::
+
+## Which matrix supplies the eigenvectors? {#pca-eigen-reminder data-source="49" data-topic="M11" data-supplements="pca:1-7"}
+
+An eigenvector v of a square matrix C satisfies
+
+$$
+Cv=\lambda v,\qquad v\ne0.
+$$
+
+The transformation preserves its direction, up to scaling and possibly reversal.
+
+PCA uses eigenvectors of a **covariance matrix**: either for centered inputs in their chosen units or for standardized inputs. The latter gives correlation PCA.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 49 · Najman, PCA and eigenvectors, pp. 1–7</p>
+
+::: {.notes}
+**Notes**
+
+- For a nonzero eigenvalue the vector retains its direction up to scale and sign. A zero eigenvalue maps the eigenvector to the zero vector, whose direction is undefined.
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 49.
+- Laurent Najman, PCA: Covariance vs Correlation — Relation with eigenvectors, physical PDF pages 1–7.
+:::
+
+## Variance maximization gives an eigenproblem {#pca-rayleigh data-source="49-51" data-topic="M11" data-supplements="pca:5-10"}
+
+For centered A, let $C=A^TA/(n-1)$. A unit loading vector has score variance
+
+$$
+\operatorname{Var}_{\rm sample}(A\phi)=\phi^TC\phi.
+$$
+
+The Lagrangian is $\phi^TC\phi-\lambda(\phi^T\phi-1)$, so stationarity gives
+
+$$
+C\phi=\lambda\phi.
+$$
+
+The first direction uses the largest eigenvalue. Later directions maximize variance subject to orthogonality.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 49–51 · Najman, PCA and eigenvectors, pp. 5–10</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 49–51.
+- Laurent Najman, PCA: Covariance vs Correlation — Relation with eigenvectors, physical PDF pages 5–10.
+:::
+
+## Eigenvalues measure score variance {#pca-eigen-variance data-source="49 54-55" data-topic="M11" data-supplements="pca:5-7"}
+
+For orthonormal eigenvectors $v_j$ and sorted eigenvalues $\lambda_j\ge0$,
+
+$$
+\operatorname{Var}_{\rm sample}(Av_j)=\lambda_j,\qquad
+\text{variance fraction}_j=\frac{\lambda_j}{\sum_\ell\lambda_\ell}.
+$$
+
+If $A=UDV^T$, then
+
+$$
+C=V\frac{D^2}{n-1}V^T.
+$$
+
+The right singular vectors and covariance eigenvectors give the same PCA directions. Signs are arbitrary; repeated eigenvalues allow rotations within the tied eigenspace.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 49; 54–55 · Najman, PCA and eigenvectors, pp. 5–7</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 49; 54–55.
+- Laurent Najman, PCA: Covariance vs Correlation — Relation with eigenvectors, physical PDF pages 5–7.
+:::
+
+## Covariance and correlation use different scales {#pca-scaling-matrices data-source="49-51" data-topic="M11" data-supplements="pca:8-14"}
+
+Let $D_s=\operatorname{diag}(s_1,\ldots,s_p)$ with $s_j^2=C_{jj}>0$.
+
+$$
+Z=AD_s^{-1},\qquad
+R=\frac{Z^TZ}{n-1}=D_s^{-1}CD_s^{-1}.
+$$
+
+Covariance PCA retains the chosen input units. Correlation PCA gives each nonconstant input unit marginal variance.
+
+An alternative covariance convention is $C_n=A^TA/n$. Since $C=\frac{n}{n-1}C_n$, the normalization changes eigenvalues, while preserving directions. Use the same variance convention when standardizing.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 49–51 · Najman, PCA and eigenvectors, pp. 8–14</p>
+
+::: {.notes}
+**Notes**
+
+- The supplement uses 1/n covariance normalization. The n−1 convention scales eigenvalues, not directions. Different covariance and correlation matrices can still share eigenvectors.
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 49–51.
+- Laurent Najman, PCA: Covariance vs Correlation — Relation with eigenvectors, physical PDF pages 8–14.
+:::
+
+## Do the two PCA choices share directions? {#pca-same-directions data-source="49-51" data-topic="M11" data-supplements="pca:15-21"}
+
+If the inputs already have unit variance, $C=R$ and the directions agree.
+
+If all standard deviations equal s,
+
+$$
+R=C/s^2,
+$$
+
+so directions also agree, up to ties and signs.
+
+Unequal scaling **can change** the directions. Different matrices need not have different eigenvectors; for example, diagonal matrices can share the coordinate axes.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 49–51 · Najman, PCA and eigenvectors, pp. 15–21</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 49–51.
+- Laurent Najman, PCA: Covariance vs Correlation — Relation with eigenvectors, physical PDF pages 15–21.
+:::
+
+## Units determine which variation receives weight {#pca-units-question data-source="49-51" data-topic="M11" data-supplements="pca:19-28"}
+
+Compare **height in cm** with **income in euros**. Suppose income has much larger numerical variance.
+
+- Covariance PCA can place its first direction close to the income axis
+- Correlation PCA rescales both marginal variances to one
+- Rescaling changes the geometry, rather than just relabeling an axis
+
+Common units can support covariance PCA; different units often motivate correlation PCA. The choice should reflect the scientific meaning of scale, not a mechanical rule.
+
+Fit means, scales, and PCA directions inside each training fold.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 49–51 · Najman, PCA and eigenvectors, pp. 19–28</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 49–51.
+- Laurent Najman, PCA: Covariance vs Correlation — Relation with eigenvectors, physical PDF pages 19–28.
+:::
+
+## Principal-component directions {#pca data-source="49" data-topic="M11"}
+
+For centered design A,
+
+$$
+\phi_1=\arg\max_{\|\phi\|_2=1}
+\frac{\|A\phi\|^2}{n-1}.
+$$
+
+Later directions maximize remaining variance subject to orthogonality.
+
+Their training scores are uncorrelated. Scaling changes the covariance matrix and therefore the directions.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 49</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 49.
+:::
+
+## PCA depends on the coordinate scale {.plot #pca-picture data-figure-kind="synthetic" data-source="50-51" data-topic="M11"}
+
+![The same new synthetic cities: centered original units at left, unit-variance standardization at right. Each panel uses equal coordinate aspect.](../assets/slides/pca-geometry.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 50–51</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 50–51.
+:::
+
+## Project and rotate the standardized cloud {.plot #pca-projection-rotation data-source="50-51" data-topic="M11" data-figure-kind="synthetic" data-evidence="data/slide-figure-revisions/cities.csv"}
+
+![New synthetic cities in standardized coordinates: perpendicular residuals at left, the same cloud in PC-score coordinates at right.](../assets/slides/pca-rotation.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 50–51</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 50–51.
+- New synthetic calculation: [data/slide-figure-revisions/cities.csv](../data/slide-figure-revisions/cities.csv).
+:::
+
+## Why perpendicular reconstruction works {#pca-reconstruction data-source="50-51" data-topic="M11"}
+
+For a unit loading vector,
+
+$$
+\|A-A\phi\phi^T\|_F^2
+=\|A\|_F^2-\|A\phi\|^2.
+$$
+
+Maximizing captured variance minimizes squared perpendicular reconstruction error.
+
+The original example uses population and advertising spending in 100 cities. The preceding graphic uses new synthetic cities and standardized coordinates.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 50–51</p>
+
+::: {.notes}
+**Notes**
+
+- Explain perpendicular projection in the chosen centered/scaled geometry before rotating axes.
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 50–51.
+:::
+
+## First-component score relationships {.plot #pca-score-one data-source="52" data-topic="M11"}
+
+![The same synthetic cities: first-component scores from standardized inputs versus population and advertising in their original units.](../assets/slides/pca-score-1.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 52</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 52.
+:::
+
+## Second-component score relationships {.plot #pca-score-two data-source="53" data-topic="M11"}
+
+![The same standardized-input PCA: second-component scores have weaker marginal relationships in this example.](../assets/slides/pca-score-2.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 53</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 6G. Resume at #pcr. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 53.
+:::
+
+## Principal-components regression {#pcr data-source="49 54-55" data-topic="M11"}
+
+For centered/scaled $A=UDV^T$, regress y on the first M score columns $U_MD_M$.
+
+$$
+\hat\beta_{\rm PCR,M}
+=V_MD_M^{-1}U_M^Ty_c.
+$$
+
+Retaining all nonzero directions gives OLS predictions. Full-rank M=p gives the unique OLS coefficient vector.
+
+PCR keeps or discards directions. Ridge continuously shrinks them.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 49; 54–55</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 6H: PCR, PLS, and predictive component choice.
+- Objectives: Contrast X-only PCR directions with response-aware PLS directions. Choose component count by eligible response validation.
+- Discussion: Why can a late principal component matter greatly for prediction even when it explains little X variation?
+- Recall: [6G](../teaching-map.qmd#block-6g), [6F](../teaching-map.qmd#block-6f).
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 49; 54–55.
+:::
+
+## PCR with dense signal {.plot #pcr-dense data-source="54" data-topic="M11" data-evidence="data/model-selection/regularization-methods/pcr-bias-variance.csv"}
+
+![New synthetic dense-signal PCR squared bias, variance, and response MSE](../assets/slides/dense-pcr-risk.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 54</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 54.
+- New synthetic calculation: [data/model-selection/regularization-methods/pcr-bias-variance.csv](../data/model-selection/regularization-methods/pcr-bias-variance.csv).
+:::
+
+## PCR with sparse signal {.plot #pcr-sparse data-source="54" data-topic="M11" data-evidence="data/model-selection/regularization-methods/pcr-bias-variance.csv"}
+
+![New synthetic sparse-signal PCR squared bias, variance, and response MSE](../assets/slides/sparse-pcr-risk.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 54</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 54.
+- New synthetic calculation: [data/model-selection/regularization-methods/pcr-bias-variance.csv](../data/model-selection/regularization-methods/pcr-bias-variance.csv).
+:::
+
+## Original-variable coefficients {.plot #pcr-paths data-source="55" data-topic="M11" data-evidence="data/model-selection/component-regression/component-coefficients.csv"}
+
+![New synthetic standardized predictor slopes implied by PCR as M changes](../assets/slides/pcr-components.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 55</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 55.
+- New synthetic calculation: [data/model-selection/component-regression/component-coefficients.csv](../data/model-selection/component-regression/component-coefficients.csv).
+:::
+
+## Credit: prediction can need many PCs {.plot #credit-pcr-source data-source="55" data-topic="M11" data-figure-kind="source" data-original-figure="credit-pcr"}
+
+![Original Credit coefficients and ten-fold CV: the sharp improvement after adding late components warns against choosing M by predictor variance alone.](../assets/slides/source/credit-pcr.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 55</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 55.
+- Original exhibit retained from Ch6_Model_Selection.pdf, physical PDF page 55. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Predictor variance and response signal {.plot #pca-response data-source="56" data-topic="M11 M12" data-evidence="data/model-selection/component-regression/low-variance-signal.csv"}
+
+![A new synthetic low-variance direction carries the response association](../assets/slides/pca-response.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 56</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 56.
+- New synthetic calculation: [data/model-selection/component-regression/low-variance-signal.csv](../data/model-selection/component-regression/low-variance-signal.csv).
+:::
+
+## What PCA does not optimize {#pca-response-meaning data-source="56" data-topic="M11 M12"}
+
+PCA chooses directions using X alone.
+
+Its explained-variance ratio describes **X variance**. It does not measure variance explained in both X and y.
+
+A low-variance direction can carry predictive signal. Choose the regression component count using response-based validation.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 56</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 56.
+:::
+
+## Partial least squares {#pls data-source="56-58" data-topic="M12"}
+
+PLS uses the response to construct components.
+
+For centered, equally scaled columns, the first weight vector satisfies
+
+$$
+w_1\propto A^Ty_c.
+$$
+
+Its entries are proportional to separate simple-regression slopes and to predictor–response correlations.
+
+Later directions repeat the construction on residual information.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 56–58</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 56–58.
+:::
+
+## One-response PLS deflation {#pls-deflation data-source="58" data-topic="M12"}
+
+Start with $E=A$ and $f=y_c$.
+
+$$
+w=\frac{E^Tf}{\|E^Tf\|},\quad t=Ew,
+\quad p=\frac{E^Tt}{t^Tt},\quad q=\frac{f^Tt}{t^Tt}.
+$$
+
+Update
+
+$$
+E\leftarrow E-tp^T,\qquad f\leftarrow f-tq.
+$$
+
+For nondegenerate steps,
+$\hat\beta=W(P^TW)^{-1}q$.
+Component signs can change without changing predictions.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 58</p>
+
+::: {.notes}
+**Notes**
+
+- Distinguish score weights from reconstruction loadings. Sign changes preserve predictions when the corresponding factors change together.
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 58.
+:::
+
+## Choose component count by CV {.plot #component-cv data-source="55-58" data-topic="M11 M12" data-evidence="data/model-selection/component-regression/component-cv.csv"}
+
+![New synthetic PCR and PLS development-only CV errors across component counts](../assets/slides/component-cv.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 55–58</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 55–58.
+- New synthetic calculation: [data/model-selection/component-regression/component-cv.csv](../data/model-selection/component-regression/component-cv.csv).
+:::
+
+## What changes with PLS components? {.plot #pls-paths data-source="57-58" data-topic="M12" data-evidence="data/model-selection/component-regression/component-coefficients.csv"}
+
+![New synthetic standardized slopes implied by PLS as M changes](../assets/slides/pls-components.svg)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 57–58</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 57–58.
+- New synthetic calculation: [data/model-selection/component-regression/component-coefficients.csv](../data/model-selection/component-regression/component-coefficients.csv).
+:::
+
+## Chapter review and activities {#review data-source="59" data-topic="M01 M09 M12"}
+
+- **Activity D:** subset search and selection criteria
+- **Activity E:** ridge, lasso, geometry, and risk
+- **Activity F:** PCR and supervised PLS
+
+Rebuild every learned step inside validation. Refit the selected procedure and assess it separately.
+
+The original chapter points ahead to further sparsity methods, including the elastic net.
+
+[Open the Chapter 6 activities](../model-selection/labs.qmd)
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 6, PDF pp. 59</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 6H. Continue with the next chapter or review. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 6, Linear Model Selection and Regularization, physical PDF pages 59.
+:::
+

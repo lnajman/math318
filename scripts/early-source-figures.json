@@ -1,0 +1,640 @@
+[
+  {
+    "chapter": 1,
+    "page": 7,
+    "id": "intro-fruit-unlabeled",
+    "box": [
+      130,
+      350,
+      1340,
+      995
+    ]
+  },
+  {
+    "chapter": 1,
+    "page": 8,
+    "id": "intro-fruit-grouped",
+    "box": [
+      130,
+      345,
+      1390,
+      995
+    ]
+  },
+  {
+    "chapter": 1,
+    "page": 13,
+    "id": "intro-city-altitudes",
+    "box": [
+      730,
+      245,
+      1410,
+      995
+    ]
+  },
+  {
+    "chapter": 1,
+    "page": 17,
+    "id": "intro-shallow-tree",
+    "box": [
+      60,
+      420,
+      1400,
+      995
+    ]
+  },
+  {
+    "chapter": 1,
+    "page": 18,
+    "id": "intro-deep-tree",
+    "box": [
+      55,
+      250,
+      1435,
+      955
+    ]
+  },
+  {
+    "chapter": 1,
+    "page": 28,
+    "id": "intro-method-families",
+    "box": [
+      65,
+      230,
+      1390,
+      995
+    ]
+  },
+  {
+    "chapter": 1,
+    "page": 31,
+    "id": "intro-house-models",
+    "box": [
+      710,
+      420,
+      1435,
+      800
+    ]
+  },
+  {
+    "chapter": 1,
+    "page": 32,
+    "id": "intro-shape-choices",
+    "box": [
+      0,
+      565,
+      1435,
+      990
+    ]
+  },
+  {
+    "chapter": 1,
+    "page": 33,
+    "id": "intro-under-overfit",
+    "box": [
+      0,
+      500,
+      1435,
+      1000
+    ]
+  },
+  {
+    "chapter": 1,
+    "page": 35,
+    "id": "intro-fit-quiz",
+    "box": [
+      130,
+      300,
+      1435,
+      1008
+    ]
+  },
+  {
+    "chapter": 1,
+    "page": 39,
+    "id": "intro-validation-curves",
+    "box": [
+      0,
+      420,
+      1440,
+      1005
+    ]
+  },
+  {
+    "chapter": 2,
+    "page": 1,
+    "id": "learning-advertising",
+    "box": [
+      95,
+      100,
+      1390,
+      675
+    ]
+  },
+  {
+    "chapter": 2,
+    "page": 4,
+    "id": "learning-conditional-mean",
+    "box": [
+      225,
+      100,
+      1260,
+      610
+    ]
+  },
+  {
+    "chapter": 2,
+    "page": 9,
+    "id": "learning-neighborhood",
+    "box": [
+      290,
+      570,
+      1210,
+      1025
+    ]
+  },
+  {
+    "chapter": 2,
+    "page": 12,
+    "id": "learning-dimensionality",
+    "box": [
+      85,
+      205,
+      1390,
+      1030
+    ]
+  },
+  {
+    "chapter": 2,
+    "page": 14,
+    "id": "learning-linear-fit",
+    "box": [
+      300,
+      175,
+      1270,
+      550
+    ]
+  },
+  {
+    "chapter": 2,
+    "page": 14,
+    "id": "learning-quadratic-fit",
+    "box": [
+      340,
+      625,
+      1235,
+      1025
+    ]
+  },
+  {
+    "chapter": 2,
+    "page": 15,
+    "id": "learning-income-truth",
+    "box": [
+      100,
+      0,
+      1340,
+      680
+    ]
+  },
+  {
+    "chapter": 2,
+    "page": 16,
+    "id": "learning-income-linear",
+    "box": [
+      100,
+      0,
+      1340,
+      680
+    ]
+  },
+  {
+    "chapter": 2,
+    "page": 17,
+    "id": "learning-income-smooth",
+    "box": [
+      100,
+      0,
+      1340,
+      680
+    ]
+  },
+  {
+    "chapter": 2,
+    "page": 18,
+    "id": "learning-income-interpolating",
+    "box": [
+      100,
+      0,
+      1340,
+      680
+    ]
+  },
+  {
+    "chapter": 2,
+    "page": 22,
+    "id": "learning-interpretability",
+    "box": [
+      100,
+      160,
+      1360,
+      1020
+    ]
+  },
+  {
+    "chapter": 2,
+    "page": 24,
+    "id": "learning-risk-curved",
+    "box": [
+      70,
+      100,
+      1410,
+      785
+    ]
+  },
+  {
+    "chapter": 2,
+    "page": 25,
+    "id": "learning-risk-linear",
+    "box": [
+      70,
+      100,
+      1410,
+      785
+    ]
+  },
+  {
+    "chapter": 2,
+    "page": 26,
+    "id": "learning-risk-wiggly",
+    "box": [
+      70,
+      100,
+      1410,
+      800
+    ]
+  },
+  {
+    "chapter": 2,
+    "page": 28,
+    "id": "learning-bias-variance",
+    "box": [
+      35,
+      150,
+      1435,
+      1010
+    ]
+  },
+  {
+    "chapter": 2,
+    "page": 30,
+    "id": "learning-bayes-probability",
+    "box": [
+      60,
+      45,
+      1380,
+      610
+    ]
+  },
+  {
+    "chapter": 2,
+    "page": 31,
+    "id": "learning-knn-probability",
+    "box": [
+      60,
+      170,
+      1400,
+      760
+    ]
+  },
+  {
+    "chapter": 2,
+    "page": 34,
+    "id": "learning-bayes-boundary",
+    "box": [
+      160,
+      160,
+      1330,
+      1030
+    ]
+  },
+  {
+    "chapter": 2,
+    "page": 35,
+    "id": "learning-knn-ten",
+    "box": [
+      160,
+      100,
+      1330,
+      1030
+    ]
+  },
+  {
+    "chapter": 2,
+    "page": 36,
+    "id": "learning-knn-one-hundred",
+    "box": [
+      70,
+      165,
+      1390,
+      1020
+    ]
+  },
+  {
+    "chapter": 2,
+    "page": 37,
+    "id": "learning-knn-errors",
+    "box": [
+      90,
+      100,
+      1370,
+      1015
+    ]
+  },
+  {
+    "chapter": 3,
+    "page": 3,
+    "id": "regression-linear-approximation",
+    "box": [
+      270,
+      440,
+      1260,
+      905
+    ]
+  },
+  {
+    "chapter": 3,
+    "page": 5,
+    "id": "regression-advertising",
+    "box": [
+      110,
+      300,
+      1380,
+      900
+    ]
+  },
+  {
+    "chapter": 3,
+    "page": 10,
+    "id": "regression-advertising-residuals",
+    "box": [
+      230,
+      235,
+      1290,
+      780
+    ]
+  },
+  {
+    "chapter": 3,
+    "page": 31,
+    "id": "regression-plane",
+    "box": [
+      240,
+      150,
+      1210,
+      1015
+    ]
+  },
+  {
+    "chapter": 3,
+    "page": 44,
+    "id": "regression-credit-matrix",
+    "box": [
+      80,
+      150,
+      1390,
+      1030
+    ]
+  },
+  {
+    "chapter": 3,
+    "page": 52,
+    "id": "regression-advertising-interaction",
+    "box": [
+      260,
+      200,
+      1250,
+      735
+    ]
+  },
+  {
+    "chapter": 3,
+    "page": 60,
+    "id": "regression-credit-interaction",
+    "box": [
+      75,
+      170,
+      1400,
+      700
+    ]
+  },
+  {
+    "chapter": 3,
+    "page": 61,
+    "id": "regression-auto-polynomial",
+    "box": [
+      80,
+      265,
+      1390,
+      1020
+    ]
+  },
+  {
+    "chapter": 4,
+    "page": 3,
+    "id": "classification-default",
+    "box": [
+      80,
+      260,
+      1380,
+      1030
+    ]
+  },
+  {
+    "chapter": 4,
+    "page": 7,
+    "id": "classification-linear-logistic",
+    "box": [
+      80,
+      175,
+      1400,
+      700
+    ]
+  },
+  {
+    "chapter": 4,
+    "page": 20,
+    "id": "classification-confounding",
+    "box": [
+      75,
+      170,
+      1410,
+      700
+    ]
+  },
+  {
+    "chapter": 4,
+    "page": 22,
+    "id": "classification-heart-matrix",
+    "box": [
+      70,
+      95,
+      950,
+      1030
+    ]
+  },
+  {
+    "chapter": 4,
+    "page": 25,
+    "id": "classification-control-ratio",
+    "box": [
+      90,
+      235,
+      980,
+      1030
+    ]
+  },
+  {
+    "chapter": 4,
+    "page": 33,
+    "id": "classification-priors",
+    "box": [
+      75,
+      170,
+      1400,
+      720
+    ]
+  },
+  {
+    "chapter": 4,
+    "page": 40,
+    "id": "classification-normal-estimation",
+    "box": [
+      65,
+      130,
+      1400,
+      675
+    ]
+  },
+  {
+    "chapter": 4,
+    "page": 44,
+    "id": "classification-gaussian-surfaces",
+    "box": [
+      110,
+      155,
+      1360,
+      635
+    ]
+  },
+  {
+    "chapter": 4,
+    "page": 45,
+    "id": "classification-three-classes",
+    "box": [
+      60,
+      170,
+      1410,
+      750
+    ]
+  },
+  {
+    "chapter": 4,
+    "page": 46,
+    "id": "classification-iris-matrix",
+    "box": [
+      510,
+      200,
+      1380,
+      1030
+    ]
+  },
+  {
+    "chapter": 4,
+    "page": 49,
+    "id": "classification-iris-discriminants",
+    "box": [
+      65,
+      200,
+      1410,
+      700
+    ]
+  },
+  {
+    "chapter": 4,
+    "page": 57,
+    "id": "classification-thresholds",
+    "box": [
+      65,
+      200,
+      1410,
+      920
+    ]
+  },
+  {
+    "chapter": 4,
+    "page": 59,
+    "id": "classification-roc",
+    "box": [
+      220,
+      120,
+      1250,
+      805
+    ]
+  },
+  {
+    "chapter": 4,
+    "page": 63,
+    "id": "classification-qda",
+    "box": [
+      60,
+      170,
+      1410,
+      805
+    ]
+  },
+  {
+    "chapter": 4,
+    "page": 89,
+    "id": "classification-naive-bayes-toy",
+    "box": [
+      80,
+      165,
+      1390,
+      1005
+    ]
+  },
+  {
+    "chapter": 4,
+    "page": 92,
+    "id": "classification-bike-linear",
+    "box": [
+      70,
+      565,
+      1380,
+      1030
+    ]
+  },
+  {
+    "chapter": 4,
+    "page": 95,
+    "id": "classification-bike-variance",
+    "box": [
+      100,
+      225,
+      1380,
+      695
+    ]
+  },
+  {
+    "chapter": 4,
+    "page": 100,
+    "id": "classification-bike-poisson",
+    "box": [
+      85,
+      445,
+      1330,
+      920
+    ]
+  }
+]

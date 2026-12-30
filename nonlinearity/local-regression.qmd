@@ -1,0 +1,51 @@
+---
+title: Local regression
+subtitle: Move a weighted least-squares fit across the input range.
+---
+
+<p class="eyebrow">Chapter 7 / Reading block 4</p>
+
+## A different line at each target {#weighted-fit}
+
+At a target $x_0$, choose nearby training inputs and weights that decrease with distance. Fit
+
+$$
+(\hat a,\hat b)=\arg\min_{a,b}\sum_iw_i(x_0)
+[y_i-a-b(x_i-x_0)]^2,\qquad \hat f(x_0)=\hat a.
+$$
+
+Move $x_0$ and repeat. The coefficient a is already the prediction at that target because the local input is centered there. This is the source's sliding weighted-least-squares construction. In matrix notation the local fit is
+$(A_0^TW_0A_0)^{-1}A_0^TW_0y$ when the weighted design is identifiable; a stable least-squares solver avoids forming the inverse in code.
+
+Activity H uses a nearest-neighbor span and tricube weights. If h is the distance to the selected outer neighbor,
+
+$$
+w_i(x_0)=\left[1-\left|\frac{x_i-x_0}{h}\right|^3\right]_+^3.
+$$
+
+![At two synthetic targets, nearby observations receive larger weights and determine different fitted local lines.](../assets/nonlinearity/local-windows.svg){fig-alt="At two synthetic targets, nearby observations receive larger weights and determine different fitted local lines."}
+
+## Span controls the neighborhood {#span}
+
+A span is the fraction of fitting observations used to set each neighborhood's size. Small spans allow more local variation and can have high variance; large spans produce smoother fits and can miss curvature. The original lab compares spans 0.2 and 0.5. Activity H retains those values on new data and also uses 0.8 as a development comparison.
+
+![Synthetic local fits with spans 0.2 and 0.5, together with a robust span-0.2 LOWESS fit.](../assets/nonlinearity/local-spans.svg){fig-alt="Synthetic local fits with spans 0.2 and 0.5, together with a robust span-0.2 LOWESS fit."}
+
+The same fraction does not imply a fixed width in input units: neighborhoods widen in sparse regions. At boundaries observations come mainly from one side. A local line can reduce some boundary bias compared with a local constant, but neither guarantees reliable extrapolation. Too few distinct weighted inputs make a local line unidentifiable. In multiple dimensions, sparse neighborhoods become a serious limitation.
+
+## Local least squares versus robust LOWESS {#robust-lowess}
+
+With neighborhoods and weights depending only on x and fixed span, fitted values are linear in y. Robust LOWESS adds iterations of residual-based weights, reducing the influence of large residuals. One common step uses bisquare weights
+$[1-(r_i/(6\operatorname{median}|r|))^2]_+^2$ multiplied by the distance weights.
+
+The original lab's `statsmodels.lowess()` defaults to three residual reweightings. Activity H implements both zero-iteration local least squares and three-iteration robust LOWESS, identifying each explicitly. The [official LOWESS documentation](https://www.statsmodels.org/stable/generated/statsmodels.nonparametric.smoothers_lowess.lowess.html) describes the tricube neighborhoods and robust iterations. Robust weights depend on y, so a single fixed smoothing matrix and the simple fixed-linear-smoother LOO formula do not automatically apply to the full robust procedure.
+
+## Validate the complete local rule {#validation}
+
+Choose span with development evidence. Inside each fold, calculate neighborhoods and weights using training inputs only, and predict the held-out targets. For robust fits, learn the residual weights using training responses as well. Do not smooth the full response sample first and then evaluate those reused fitted values as validation predictions.
+
+{{< include ../_includes/nonlinear-alternatives.qmd >}}
+
+The table compares regression-spline knot counts and **nonrobust** local spans using common five-fold splits. It is separate from Activity H's prespecified primary smoothing-spline LOO selection and does not alter that frozen rule after seeing test error. A GAM can also use local smoothers as component fitting operators, as in the original R example; the original Python lab notes that its `pygam` implementation does not provide that operator directly.
+
+Continue to [Additive models](additive-models.qmd).

@@ -1,0 +1,126 @@
+---
+title: Statistical Learning
+description: A MATH 318 companion to Chapters 1–9 and 12–13 on statistical learning, regression, classification, and inference.
+body-classes: home
+toc: false
+page-layout: full
+---
+
+```{=html}
+<section class="hero" aria-labelledby="hero-heading">
+  <div>
+    <p class="eyebrow">MATH 318 / Statistical Learning</p>
+    <h1 id="hero-heading">Learn the model.<br>Question the evidence.</h1>
+    <p class="hero-lead">Connect the mathematics to an experiment, then explain why its results deserve your trust.</p>
+    <div class="actions">
+      <a class="text-link" href="syllabus.html">Official syllabus</a>
+      <a class="button-link" href="introduction/index.html">Start Chapter 1 <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="weekly-plan.html">Open the weekly plan →</a>
+      <a class="text-link" href="multiple-testing/index.html">Open Chapter 13 →</a>
+    </div>
+  </div>
+  <figure class="hero-figure">
+    <p class="figure-kicker">Experiment 01 / Model complexity</p>
+    <h2>A better fit. A better prediction?</h2>
+    <img src="assets/hero-curve.svg" alt="Training error decreases as polynomial degree increases, while cross-validation error reaches its minimum at a lower degree and then rises." width="680" height="410">
+    <figcaption class="figure-note">One synthetic sample. Twelve candidate models. Training fit and held-out prediction tell different stories.</figcaption>
+  </figure>
+</section>
+
+<div class="unit-strip" aria-label="Course materials at a glance">
+  <div><strong>Chapters 1–9 and 12–13</strong><span>Learning methods and statistical inference</span></div>
+  <div><strong>37 reading blocks</strong><span>Follow the original chapter sequence</span></div>
+  <div><strong>18 checked notebooks</strong><span>Self-contained Python experiments</span></div>
+</div>
+```
+
+## Redesigned lecture slides
+
+[Open the slide decks](lecture-slides.qmd){.button-link}
+
+Full-screen presentations and downloadable PDFs cover Chapters 1–9 and 12–13, with all original topics and mathematical development. Each chapter page also links directly to its deck.
+
+## Chapters 1–4 · Build the foundations
+
+- [Chapter 1: Introduction to Statistical Learning](introduction/index.qmd)
+- [Chapter 2: Statistical Learning](statistical-learning/index.qmd)
+- [Chapter 3: Linear Regression](linear-regression/index.qmd)
+- [Chapter 4: Classification and Generalized Linear Models](classification/index.qmd)
+
+Each chapter connects the original cases and mathematics to redesigned slides, reading blocks, and practice. [Four synthetic activities](foundations/labs.qmd) develop Python skills, prediction, regression inference, classification, and GLMs. The [learning map](teaching-map.qmd) links objectives, discussion prompts, and flexible stop/resume points.
+
+## Chapter 5 · Four connected questions
+
+**What do repeated fits, resamples, and rearrangements let us learn?**
+
+Begin with the existing lecture slides. The companion follows their full resampling sequence, connects the mathematics to checked experiments, and asks you to explain what each result supports.
+
+```{=html}
+<div class="route-grid chapter-grid">
+  <section class="route-item">
+    <span class="route-number">01 / UNDERSTAND</span>
+    <h3>What was held out?</h3>
+    <p>Connect validation, K-fold CV, the least-squares leave-one-out shortcut, and classification error.</p>
+    <a href="resampling/cross-validation.html">Study cross-validation →</a>
+  </section>
+  <section class="route-item">
+    <span class="route-number">02 / EXPERIMENT</span>
+    <h3>What is uncertain?</h3>
+    <p>Resample paired observations, estimate standard errors, and interpret approximate intervals.</p>
+    <a href="resampling/bootstrap.html">Study the bootstrap →</a>
+  </section>
+  <section class="route-item">
+    <span class="route-number">03 / DEFEND</span>
+    <h3>What was learned?</h3>
+    <p>Construct a fairer version of an adaptive predictor and separate score construction from inference.</p>
+    <a href="resampling/pre-validation.html">Study pre-validation →</a>
+  </section>
+  <section class="route-item">
+    <span class="route-number">04 / SPECIFY</span>
+    <h3>What is the null?</h3>
+    <p>Distinguish a bootstrap sampling distribution from a justified permutation null distribution.</p>
+    <a href="resampling/permutation.html">Study permutation →</a>
+  </section>
+</div>
+```
+
+## Chapter 6 · Search, shrink, or change coordinates
+
+The [complete model-selection route](model-selection/index.qmd) follows the original Chapter 6 slides: best subset and stepwise selection; Cp, AIC, BIC, and adjusted R²; validation and the one-SE rule; ridge and lasso; PCR and PLS. Five reading blocks connect the mathematical development to [three checked activities](model-selection/labs.qmd) and an [18-question practice bank](model-selection/practice.qmd).
+
+Start with [subset selection](model-selection/subset-selection.qmd), compare [size criteria](model-selection/criteria.qmd), then study [ridge](model-selection/ridge.qmd), [lasso](model-selection/lasso.qmd), and [dimension reduction](model-selection/dimension-reduction.qmd). All numerical examples are explicitly synthetic; the original Credit, Hitters, and advertising cases remain identifiable lecture references.
+
+## Chapter 7 · Fit flexible functions
+
+The [complete nonlinearity route](nonlinearity/index.qmd) preserves polynomial and step models, linear/cubic/natural splines, smoothing splines and effective df, local regression, and Gaussian/logistic GAMs. Its [three activities](nonlinearity/labs.qmd) connect the mathematical development to checked synthetic experiments, and its [twenty practice questions](nonlinearity/practice.qmd) include derivations and interpretation.
+
+## Chapter 8 · Tree-based methods
+
+Follow a single tree from its split criterion to its predicted leaf, then compare bagging, random forests, boosting, and BART. The original Hitters, Heart, gene-expression, California Housing, and Spam cases are in the [Chapter 8 companion](trees/index.qmd). [Activity J](trees/labs.qmd) uses synthetic data to work through the calculations. [Weeks 10–11](weekly-plan.qmd#week-10)
+
+## Chapter 9 · Support vector machines
+
+Use margins and kernels to build linear and nonlinear classifiers. The [Chapter 9 companion](svm/index.qmd) follows the original Heart and Khan cases. [Activity K](svm/labs.qmd#activity-k) checks the feature maps and support-vector scores with synthetic data. [Weeks 12–13](weekly-plan.qmd#week-12)
+
+## Chapter 12 · Unsupervised learning
+
+Compare PCA geometries, read cluster assignments and dendrograms, and estimate missing entries with low-rank fits. The [Chapter 12 companion](unsupervised/index.qmd) follows the original USArrests and gene-expression examples. [Activity L](unsupervised/labs.qmd#activity-l) uses synthetic data. [Weeks 14–15](weekly-plan.qmd#week-14)
+
+## Chapter 13 · Multiple hypothesis testing
+
+This supplementary chapter follows the original examples to compare family-wise error control and false discovery rate, then revisits permutation tests. [Chapter 13 companion](multiple-testing/index.qmd) · [Activity M](multiple-testing/labs.qmd#activity-m)
+
+## Use alongside your slides
+
+All four reading blocks preserve original resampling topics. The [chapter route](resampling/index.qmd) connects each block to the corresponding slide headings.
+
+<span class="label label-guided">Guided computation</span> Work through the selected notebook checkpoints and explain their results. The instructor identifies which activities to complete in class or as follow-up.
+
+<span class="label label-extension">Added extension</span> A full-pipeline permutation experiment provides further computational depth. It is distinguished from the original chapter topics.
+
+The [practice bank](resampling/practice.qmd) and [three activities](resampling/labs.qmd) support the same chapter; they are not automatically separate additional assignments. The [original two-meeting pilot](pilot/index.qmd) remains available as a shorter introduction to fitting, choosing, and evaluating. Its two-session timing applies to that focused route, not this complete chapter.
+
+::: {.scope-note}
+This website develops Chapters 1–9 and 12–13 and includes the earlier focused pilot. Chapter 13 is supplementary. The [official syllabus](syllabus.qmd) gives scheduled topics, assessments, and policies.
+:::
+

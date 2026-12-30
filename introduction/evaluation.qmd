@@ -1,0 +1,135 @@
+---
+title: Models and generalization
+---
+
+Connect model flexibility, empirical loss, and the complete learning procedure.
+
+## Model choice and overfitting {#topic-i06}
+
+### Which house-price prediction is justified? {#house-question}
+
+For the same illustrated house of **750 ft²**, the original linear fit predicts about **USD 150000** and the quadratic fit about **USD 200000**.
+
+Both summarize observed data. A prediction depends on the chosen family and on how its parameters were estimated.
+
+What evidence would help choose between these fits?
+
+Original teaching deck, physical PDF pages 29-31.
+
+### The original fits give different predictions {#house-models}
+
+![Original housing data and fitted alternatives; the vertical line marks the new house.](../assets/slides/source/intro-house-models.svg){fig-alt="Original housing data and fitted alternatives; the vertical line marks the new house."}
+
+[Open the retained figure at full size](../assets/slides/source/intro-house-models.svg)
+
+Original teaching deck, physical PDF pages 30-31.
+
+### Shape assumptions enter through the model {#model-families}
+
+Examples of possible families are
+
+$$f_\theta(x)=\theta_0+\theta_1x+\theta_2x^2,$$
+$$f_\theta(x)=\theta_0+\theta_1x+\theta_2x^2+\theta_3x^3,$$
+$$f_\theta(x)=\theta_0+\theta_1x+\theta_2\sqrt{x},\qquad x\geq0.$$
+
+The coefficients determine the direction and shape; these formulas do not by themselves force a particular increasing or decreasing pattern.
+
+Original teaching deck, physical PDF pages 32.
+
+### Compare the shapes on the original sample {#shape-illustrations}
+
+![Original quadratic, cubic, and square-root illustrations. Their displayed curves are examples of the corresponding families.](../assets/slides/source/intro-shape-choices.svg){fig-alt="Original quadratic, cubic, and square-root illustrations. Their displayed curves are examples of the corresponding families."}
+
+[Open the retained figure at full size](../assets/slides/source/intro-shape-choices.svg)
+
+Original teaching deck, physical PDF pages 32.
+
+### A model can miss structure or fit noise {#under-overfit}
+
+![Original underfitting and overfitting illustrations. Parameter count, sample size, noise, and constraints all affect generalization.](../assets/slides/source/intro-under-overfit.svg){fig-alt="Original underfitting and overfitting illustrations. Parameter count, sample size, noise, and constraints all affect generalization."}
+
+[Open the retained figure at full size](../assets/slides/source/intro-under-overfit.svg)
+
+Original teaching deck, physical PDF pages 33-34.
+
+### Explain each fit before choosing one {#fit-discussion}
+
+![Original four-panel discussion: identify insufficient flexibility, plausible structure, and sensitivity to individual observations.](../assets/slides/source/intro-fit-quiz.svg){fig-alt="Original four-panel discussion: identify insufficient flexibility, plausible structure, and sensitivity to individual observations."}
+
+[Open the retained figure at full size](../assets/slides/source/intro-fit-quiz.svg)
+
+Original teaching deck, physical PDF pages 35.
+
+## Training, validation, and test sets {#topic-i07}
+
+### Training loss defines a fitting problem {#training-loss}
+
+For a loss function $c$, the empirical training objective is
+
+$$J_{\mathrm{train}}(\theta)=\frac1{N_{\mathrm{train}}}\sum_{i\in\mathrm{train}}c(f_\theta(x_i),y_i).$$
+
+Reducing this objective describes success on the data used to fit the model. It does not by itself measure performance on future observations.
+
+Original teaching deck, physical PDF pages 36-37.
+
+### Give each data split a clear role {#three-splits}
+
+**Training:** estimate parameters. **Validation:** choose settings or model families. **Test:** assess the selected procedure once choices are fixed.
+
+$$J_S=\frac1{N_S}\sum_{i\in S}c(f_{\hat\theta}(x_i),y_i),\quad S\in\{\mathrm{train,val,test}\}.$$
+
+The original 60% / 20% / 20% split is an illustration, not a universal prescription. Fit preprocessing on training data and reuse that transformation on other splits.
+
+Original teaching deck, physical PDF pages 38.
+
+### Keep every observation in its assigned role {#split-records}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Size (ft²) | Price (USD 1000) | Size (ft²) | Price (USD 1000) |
+|---|---|---|---|
+| 2104 | 400 | 3000 | 540 |
+| 1600 | 330 | 1985 | 300 |
+| 2400 | 369 | 1534 | 315 |
+| 1416 | 232 | 1427 | 199 |
+
+:::
+
+The original split illustration uses these eight records. This is a separate toy table from the earlier feature example. Allocate whole observations before fitting or selecting a model.
+
+Original teaching deck, physical PDF pages 38.
+
+### Use validation to compare flexibility {#validation-curves}
+
+![Original polynomial-degree illustration: compare training and validation error over the same candidate settings.](../assets/slides/source/intro-validation-curves.svg){fig-alt="Original polynomial-degree illustration: compare training and validation error over the same candidate settings."}
+
+[Open the retained figure at full size](../assets/slides/source/intro-validation-curves.svg)
+
+Original teaching deck, physical PDF pages 39.
+
+### What follows from low training error? {#low-error-question}
+
+Low training error is compatible with **low or high test error**.
+
+- A well-chosen model may capture a stable relationship.
+- A very flexible model may also fit sample-specific noise.
+
+Explain why low training error alone proves neither good generalization nor overfitting.
+
+Original teaching deck, physical PDF pages 40.
+
+## A complete learning system {#topic-i08}
+
+### Evaluate the whole learning system {#learning-system}
+
+1. Define the prediction task and collect relevant data.
+2. Reserve assessment data at the right observational unit.
+3. Fit preprocessing and the model inside the training boundary.
+4. Choose settings using validation or resampling.
+5. Freeze the procedure, assess it, and interpret its limits.
+
+Chapter 2 supplies the statistical framework behind these decisions.
+
+Original teaching deck, physical PDF pages 21 41.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter1.qmd)

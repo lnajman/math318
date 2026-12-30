@@ -1,0 +1,47 @@
+---
+title: "Chapter 8 practice"
+---
+
+Use these questions to explain the method and its assumptions. They are practice prompts, with no new grading or submission requirement.
+
+## 1. Trace a Hitters leaf {#question-1}
+
+Find the original prediction for Years = 7 and Hits = 100. Explain what happens at the split boundary.
+
+## 2. Measure the RSS gain {#question-2}
+
+Calculate all three eligible cuts for the four-point example and verify which cut wins.
+
+## 3. Compare two subtrees {#question-3}
+
+A four-leaf tree has RSS 21 and its two-leaf subtree has RSS 33. At what penalty do these candidates tie? Which is preferred on each side?
+
+## 4. Compare impurities {#question-4}
+
+A node has six positives and four negatives. A split gives children with (4,1) and (2,3) counts. Compare the parent and weighted-child classification error, Gini and entropy.
+
+## 5. Construct an OOB estimate {#question-5}
+
+Given three bootstrap samples and four training rows, identify the eligible trees for each row. Describe how to handle a row with no eligible predictions.
+
+## 6. Read the forest tradeoff {#question-6}
+
+Explain the effect of reducing the number of split candidates on tree correlation and possible bias. Use the original Heart and gene-expression figures to describe two comparisons.
+
+## 7. Do a boosting update {#question-7}
+
+At one row, y = 10, the current fit is 6 and the next tree predicts 3 on the residual scale. With learning rate 0.1, compute the new fit and residual.
+
+## 8. Interpret importance {#question-8}
+
+Explain how a feature earns Gini importance. What happens to the interpretation if a nearly duplicate feature is added?
+
+## 9. Compute a BART partial residual {#question-9}
+
+For y = 8, update tree 2 of 3. Tree 1 has new prediction 2 and tree 3 has old prediction 3. Compute the partial residual and explain which prediction you omitted.
+
+## 10. Summarize BART draws {#question-10}
+
+With one burn-in sweep and retained ensemble predictions 2, 4 and 6, compute the posterior mean estimate. Explain what must be added to construct a future-response interval.
+
+[Chapter route](index.qmd) · [Learning map](../teaching-map.qmd)

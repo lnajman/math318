@@ -1,0 +1,12 @@
+::: {.table-scroll tabindex="0" role="region" aria-label="Reference results"}
+
+| Quantity | Value |
+| --- | --- |
+| population_alpha | 0.6000 |
+| observed_alpha | 0.5457 |
+| sampling_se | 0.0811 |
+| bootstrap_se | 0.0815 |
+| percentile_90_lower | 0.4123 |
+| percentile_90_upper | 0.6806 |
+
+:::

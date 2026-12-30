@@ -1,0 +1,92 @@
+---
+title: Ridge regression
+subtitle: Trade some coefficient bias for lower prediction variance.
+---
+
+<p class="eyebrow">Chapter 6 / Reading block 3</p>
+
+## Penalize the slopes {#objective}
+
+Ridge minimizes
+
+$$
+\sum_{i=1}^n\left(y_i-\beta_0-\sum_{j=1}^p x_{ij}\beta_j\right)^2
++\lambda\sum_{j=1}^p\beta_j^2,\qquad \lambda\ge0.
+$$
+
+The first term rewards training fit; the second discourages large slopes. The intercept is **unpenalized**: shifting the response origin should not change the amount of slope shrinkage. At $\lambda=0$ the problem is least squares; for full-rank design its solution is OLS. As $\lambda\to\infty$, the slopes tend to zero and the prediction tends to the training mean. For finite positive $\lambda$, ridge generally retains all columns and does not perform sparse variable selection, although special data can give an exactly zero coefficient.
+
+## Standardize before comparing coefficient sizes {#scaling}
+
+If income is measured in dollars instead of thousands of dollars, the same prediction uses a slope one thousandth as large, changing its penalty. Define training means $\mu_j$ and scales
+
+$$
+s_j=\sqrt{\frac1n\sum_i(x_{ij}-\mu_j)^2},\qquad
+z_{ij}=\frac{x_{ij}-\mu_j}{s_j}.
+$$
+
+The slides' $x_{ij}/s_j$ scaling has the same slopes when an unpenalized intercept absorbs centering. Constant columns need removal or explicit treatment; these activities use nonconstant columns. Standardization makes the penalty operate on comparable predictor scales. Fit the means and scales **inside each CV training fold** and use those values to transform its validation rows.
+
+If the fitted standardized slopes are $b_j$, then
+
+$$
+\beta_j=b_j/s_j,\qquad
+\beta_0=\bar y-\sum_j\mu_j\beta_j.
+$$
+
+The intercept formula uses centered predictors. Activity E verifies that back-transformed coefficients reproduce the pipeline's predictions. Standardized coefficients and original-unit coefficients answer different interpretation questions.
+
+## Closed form and shrinkage directions {#closed-form}
+
+For centered response $y_c=y-\bar y\mathbf1$ and standardized design $Z$, differentiate the objective:
+
+$$
+-2Z^T(y_c-Zb)+2\lambda b=0
+\quad\Longrightarrow\quad
+\hat b_\lambda=(Z^TZ+\lambda I)^{-1}Z^Ty_c.
+$$
+
+For $\lambda>0$, the matrix is positive definite even if $p>n$ or columns are dependent, so the slopes are unique. With a thin SVD $Z=UDV^T$, the fitted centered response is
+
+$$
+\hat y_c=U\operatorname{diag}\!\left(\frac{d_\ell^2}{d_\ell^2+\lambda}\right)U^Ty_c.
+$$
+
+Small-singular-value directions are shrunk most strongly. They are precisely the directions in which least-squares coefficient estimates can be unstable. Ridge therefore shrinks along rotated design directions, rather than multiplying every original coefficient by the same factor. With orthonormal columns, $Z^TZ=I$, each slope is $\hat b^{\mathrm{OLS}}_j/(1+\lambda)$.
+
+## Read both coefficient-path scales {#paths}
+
+The original chapter indexes ridge paths by $\lambda$ and by
+
+$$
+\frac{\|\hat b_\lambda\|_2}{\|\hat b^{\mathrm{OLS}}\|_2},\qquad
+\|b\|_2=\sqrt{\sum_j b_j^2}.
+$$
+
+The denominator uses the same standardized coordinates and is assumed nonzero. Increasing $\lambda$ decreases the aggregate norm, but an individual coefficient with correlated predictors can change nonmonotonically or switch sign.
+
+![Ridge standardized coefficients plotted against the penalty multiplier.](../assets/model-selection/ridge-path-lambda.svg){fig-alt="Ridge standardized coefficients plotted against the penalty multiplier."}
+
+![The same ridge coefficient path indexed by the relative Euclidean coefficient norm.](../assets/model-selection/ridge-path-norm.svg){fig-alt="The same ridge coefficient path indexed by the relative Euclidean coefficient norm."}
+
+## Bias and variance {#bias-variance}
+
+At a fixed new input with independent mean-zero response noise of variance $\sigma^2$,
+
+$$
+\mathbb E[(Y_0-\hat f(x_0))^2]
+=\operatorname{Bias}\{\hat f(x_0)\}^2
++\operatorname{Var}\{\hat f(x_0)\}+\sigma^2.
+$$
+
+Increasing shrinkage introduces bias but can greatly reduce variance, especially when $p$ is close to $n$. The original slides illustrate a dense signal with $n=50$, $p=45$. Activity E keeps those dimensions and compares dense and sparse synthetic signals of equal coefficient L2 norm. It fixes the training and evaluation inputs and repeatedly generates responses, estimating **conditional response-sampling** bias and variance; it does not average over every possible predictor sample.
+
+![Dense-signal squared bias, prediction variance, and response MSE for ridge and lasso. The known noise variance is one.](../assets/model-selection/dense-bias-variance.svg){fig-alt="Dense-signal squared bias, prediction variance, and response MSE for ridge and lasso. The known noise variance is one."}
+
+The displayed response MSE is the empirical squared prediction error against the known mean plus the known noise variance 1. It is an oracle teaching calculation on separate simulated inputs, not another opening of the main activity's reserved test set. The finite-repeat bias–variance decomposition is checked exactly using variance denominator $R$, where $R=60$ response draws.
+
+As in the original ridge illustration, the same risk quantities can be indexed by the relative L2 coefficient norm. In this repeated-response experiment the horizontal coordinate averages that ratio across response draws; the fit norms and risk still come from the same fitted path.
+
+![Dense-signal ridge squared bias, variance, and response MSE indexed by the mean relative L2 coefficient norm.](../assets/model-selection/dense-ridge-risk-norm.svg){fig-alt="Dense-signal ridge squared bias, variance, and response MSE indexed by the mean relative L2 coefficient norm."}
+
+The useful $\lambda$ is not known from the training RSS or from a generic bias–variance diagram. Continue to [Lasso, comparison, and tuning](lasso.qmd).

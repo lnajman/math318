@@ -1,0 +1,8 @@
+::: {.table-scroll tabindex="0" role="region" aria-label="Reference results"}
+
+| Method | λ in RSS objective | Software α (n=120) | CV MSE | Active slopes |
+| --- | --- | --- | --- | --- |
+| Lasso | 7.4989 | 0.0312 | 1.2989 | 5 |
+| Ridge | 4.2170 | 4.2170 | 1.2943 | 7 |
+
+:::

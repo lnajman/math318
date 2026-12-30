@@ -1,0 +1,24 @@
+---
+title: "Chapter 13: Multiple Hypothesis Testing"
+---
+
+This supplementary chapter uses the original coin, fund manager, and gene-expression examples to move from one hypothesis test to a family. Compare Bonferroni, Holm, and Benjamini–Hochberg, then construct a permutation reference for a two-sample statistic.
+
+[Lecture slides](../slides/chapter13.qmd) · [PDF](../downloads/chapter13-slides.pdf) · [Learning map](../teaching-map.qmd#chapter-13) · [Notation](../notation.qmd)
+
+## Reading blocks
+
+- [Testing, family-wise error, and Holm](familywise.qmd)
+- [False discovery rate and step-up testing](discovery.qmd)
+- [Permutation nulls and multiple testing](permutation.qmd)
+
+## Learning objectives
+
+- Distinguish a marginal Type I error rate from a family-wise error rate.
+- Apply Bonferroni, Holm, and Benjamini–Hochberg and state the target of each rule.
+- Distinguish a realized false discovery proportion from its expectation.
+- Choose a valid relabeling scheme and compute exact and Monte Carlo p-values.
+
+[Practice](practice.qmd) · [Activities](labs.qmd#activity-m)
+
+The retained source figures show the original cases. New activity calculations are labeled synthetic. Source-page notes identify the original development, including overlays.

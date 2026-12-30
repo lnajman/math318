@@ -1,0 +1,7 @@
+{
+  "chosen_k": 31,
+  "logistic_test_auc": 0.8226621240601504,
+  "chronological_test_error": 0.14333333333333334,
+  "poisson_pearson_dispersion": 1.0204667838707746,
+  "poisson_gradient_max": 4.2923462117983036e-07
+}

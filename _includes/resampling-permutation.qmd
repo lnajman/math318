@@ -1,0 +1,1 @@
+Observed absolute group mean difference: **0.4699**. Of 4,999 random permutations, **503** are at least as extreme; the adjusted Monte Carlo p-value is **0.1008**.

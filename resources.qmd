@@ -1,0 +1,165 @@
+---
+title: Everything you need to run the activities
+subtitle: Downloads, software, and references for Chapters 1–9 and 12–13.
+---
+
+<p class="eyebrow">Resources / A reproducible toolkit</p>
+
+[Notation and conventions across Chapters 1–7](notation.qmd) · [Learning map](teaching-map.qmd)
+
+## Official syllabus
+
+[Read the syllabus](syllabus.qmd) · [15-week teaching plan](weekly-plan.qmd) · [Download the original PDF](downloads/math318-official-syllabus-ucc-oct-2026.pdf)
+
+## Lecture slides
+
+| Chapter | Present online | PDF |
+|---|---|---|
+| 1 · Introduction to Statistical Learning | [Chapter 1 deck](slides/chapter1.qmd) | [Download](downloads/chapter1-slides.pdf) |
+| 2 · Statistical Learning | [Chapter 2 deck](slides/chapter2.qmd) | [Download](downloads/chapter2-slides.pdf) |
+| 3 · Linear Regression | [Chapter 3 deck](slides/chapter3.qmd) | [Download](downloads/chapter3-slides.pdf) |
+| 4 · Classification and Generalized Linear Models | [Chapter 4 deck](slides/chapter4.qmd) | [Download](downloads/chapter4-slides.pdf) |
+| 5 · Resampling | [Chapter 5 deck](slides/chapter5.qmd) | [Download](downloads/chapter5-slides.pdf) |
+| 6 · Model selection | [Chapter 6 deck](slides/chapter6.qmd) | [Download](downloads/chapter6-slides.pdf) |
+| 7 · Nonlinearity | [Chapter 7 deck](slides/chapter7.qmd) | [Download](downloads/chapter7-slides.pdf) |
+| 8 · Tree-based methods | [Chapter 8 deck](slides/chapter8.qmd) | [Download](downloads/chapter8-slides.pdf) |
+| 9 · Support vector machines | [Chapter 9 deck](slides/chapter9.qmd) | [Download](downloads/chapter9-slides.pdf) |
+| 12 · Unsupervised learning | [Chapter 12 deck](slides/chapter12.qmd) | [Download](downloads/chapter12-slides.pdf) |
+| 13 · Multiple hypothesis testing | [Chapter 13 deck](slides/chapter13.qmd) | [Download](downloads/chapter13-slides.pdf) |
+
+The [slide hub](lecture-slides.qmd) explains navigation and presenter mode.
+
+## Downloads
+
+### Foundations for Chapters 1–4
+
+[Activity route](foundations/labs.qmd) · [Learning and teaching map](teaching-map.qmd)
+
+| Activity | Notebook | Script |
+|---|---|---|
+| Foundations 1 | [Notebook](notebooks/foundations-basics.ipynb) | [Python](code/foundations_basics.py) |
+| Foundations 2 | [Notebook](notebooks/foundations-learning.ipynb) | [Python](code/foundations_learning.py) |
+| Foundations 3 | [Notebook](notebooks/foundations-regression.ipynb) | [Python](code/foundations_regression.py) |
+| Foundations 4 | [Notebook](notebooks/foundations-classification.ipynb) | [Python](code/foundations_classification.py) |
+
+### Complete resampling unit
+
+| Activity | Notebook | Matching script |
+|---|---|---|
+| CV, LOOCV, and classification | [Activity A](notebooks/cv-methods.ipynb) | [CV methods](code/cv_methods.py) |
+| Bootstrap uncertainty and overlap | [Activity B](notebooks/bootstrap-methods.ipynb) | [Bootstrap methods](code/bootstrap_methods.py) |
+| Pre-validation and permutation | [Activity C](notebooks/prevalidation-permutation.ipynb) | [Pre-validation and permutation](code/prevalidation_permutation.py) |
+
+The [lab route](resampling/labs.qmd) links each checkpoint to the original chapter and its generated data tables. Every dataset is synthetic, and every notebook runs without a data download.
+
+### Complete model-selection unit
+
+| Activity | Notebook | Matching script |
+|---|---|---|
+| Subset search and size criteria | [Activity D](notebooks/subset-selection.ipynb) | [Subset selection](code/subset_selection.py) |
+| Ridge, lasso, and bias–variance | [Activity E](notebooks/regularization-methods.ipynb) | [Regularization methods](code/regularization_methods.py) |
+| PCR and PLS | [Activity F](notebooks/component-regression.ipynb) | [Component regression](code/component_regression.py) |
+
+The [Chapter 6 lab route](model-selection/labs.qmd) links the original methods to fold-specific searches, explicit objective normalizations, and generated synthetic evidence. Each activity has its own sample and reserved evaluation.
+
+### Complete nonlinearity unit
+
+| Activity | Notebook | Matching script |
+|---|---|---|
+| Polynomials, intervals, nested tests, steps | [Activity G](notebooks/polynomial-steps.ipynb) | [Polynomials and steps](code/polynomial_steps.py) |
+| Regression/smoothing splines and local fits | [Activity H](notebooks/splines-local.ipynb) | [Splines and local regression](code/splines_local.py) |
+| Gaussian and logistic GAMs | [Activity I](notebooks/additive-models.ipynb) | [Additive models](code/additive_models.py) |
+
+The [Chapter 7 lab route](nonlinearity/labs.qmd) retains the original Wage questions while making every new observation synthetic. These examples use the same installed NumPy/SciPy stack and need no additional GAM package or downloaded dataset.
+
+### Tree-based methods
+
+[Activity J notebook](notebooks/tree-methods.ipynb) · [Matching Python script](code/tree_methods.py) · [Chapter 8 lab](trees/labs.qmd)
+
+### Support vector machines
+
+[Activity K notebook](notebooks/support-vectors.ipynb) · [Matching Python script](code/support_vectors.py) · [Chapter 9 lab](svm/labs.qmd)
+
+### Unsupervised learning
+
+[Activity L notebook](notebooks/unsupervised-methods.ipynb) · [Matching Python script](code/unsupervised_methods.py) · [Chapter 12 activity](unsupervised/labs.qmd)
+
+### Multiple hypothesis testing
+
+[Activity M notebook](notebooks/multiple-testing.ipynb) · [Matching Python script](code/multiple_testing.py) · [Chapter 13 activity](multiple-testing/labs.qmd)
+
+### Original focused pilot
+
+| Resource | Use it for |
+|---|---|
+| [Python notebook](notebooks/resampling-lab.ipynb) | The complete guided experiment with checked outputs and pause points |
+| [Python script](code/resampling_lab.py) | The same code in a plain-text format |
+| [Synthetic observations](data/synthetic-observations.csv) | Reproducing the sample, row identifiers, and development/test split |
+| [CV comparison](data/cv-results.csv) | Inspecting the twelve candidate degrees and their per-fold losses |
+| [Single-split comparison](data/holdout-results.csv) | Revisiting the first meeting's three-model experiment |
+| [Python requirements](requirements.txt) | Installing the tested package versions |
+| [Intentionally flawed analysis](code/ai_review.py) | The separate AI-review exercise |
+
+All downloadable activity observations were generated for teaching. Retained lecture figures and reported tables remain evidence from the original cases. They do not describe real people, countries, or experiments. The original pilot dataset includes test labels for reproducibility; use them only at its final evaluation checkpoint.
+
+## Software {#software}
+
+The experiments were checked with **Python 3.12** and the package versions in `requirements.txt`. Opening this website does not require Python.
+
+For the notebook, use your preferred notebook editor with a Python environment containing these packages. Download the notebook and requirements file into one folder. A local terminal setup is:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+On Windows, use `py -3.12 -m venv .venv` and activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell. Select that environment as your editor's notebook kernel.
+
+If you use JupyterLab, install its interface in the same environment and open the notebook:
+
+```bash
+python -m pip install jupyterlab
+python -m jupyter lab cv-methods.ipynb
+```
+
+Alternatively, download and run the plain script:
+
+```bash
+python cv_methods.py
+```
+
+Substitute the name of the activity you downloaded. Notebook users should restart the kernel and run all cells in order. Script users should run the whole file in a fresh Python process. Figures are saved even if your environment cannot open a plot window. The nine chapter activities write separate evidence folders under `outputs/` in the current working folder; the original pilot writes its bundle directly to `outputs/`.
+
+### Setup check
+
+```python
+import numpy, pandas, matplotlib, sklearn
+print("Pilot imports passed; scikit-learn", sklearn.__version__)
+```
+
+If the imports work but the notebook does not, check that the selected notebook kernel uses the environment in which you installed the packages. The script provides the same calculation while you resolve an editor issue.
+
+## Alongside the existing course
+
+Use the instructor-supplied Chapter 5 (*Resampling Methods*) slides with the complete resampling companion. The original focused pilot also connects to selected Chapter 6 (*Model Selection*) slides. The website introduces no new course-wide software requirement, assessment weight, deadline, or submission rule.
+
+Use the original Chapter 6 slides and Hitters lab with the [complete model-selection companion](model-selection/index.qmd). Its explanations retain all source topic groups while the computational illustrations use new synthetic data.
+
+## References
+
+- James, Witten, Hastie, Tibshirani, and Taylor, *An Introduction to Statistical Learning, with Applications in Python* (2023). See the [official book site](https://www.statlearning.com/) and the resampling and model-selection chapters.
+- Scikit-learn: [Cross-validation and choosing an evaluation split](https://scikit-learn.org/stable/modules/cross_validation.html).
+- Scikit-learn: [Data leakage and common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage).
+- Scikit-learn: [Pipelines and composite estimators](https://scikit-learn.org/stable/modules/compose.html).
+- Scikit-learn: [Linear model objectives](https://scikit-learn.org/stable/modules/linear_model.html), [Ridge](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html), [Lasso](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Lasso.html), and [PLSRegression](https://scikit-learn.org/stable/modules/generated/sklearn.cross_decomposition.PLSRegression.html).
+- Jupyter: [Installing the notebook interface](https://jupyter.org/install).
+- Bengio and Grandvalet (2004): [No unbiased estimator of the variance of K-fold cross-validation](https://www.jmlr.org/papers/v5/grandvalet04a.html).
+- Tibshirani and Efron (2002): [Pre-validation and inference in microarrays](https://pubmed.ncbi.nlm.nih.gov/16646777/).
+- Höfling and Tibshirani (2008): [A study of pre-validation](https://arxiv.org/abs/0807.4105).
+- SciPy: [Bootstrap intervals](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html) and [permutation tests](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html).
+
+The site structure takes inspiration from the instructor's [Math 346 course](https://github.com/lnajman/math346). Text, code, simulated data, and figures were prepared for Math 318 with AI assistance and checked through executable and rendered review. The [AI review](pilot/ai-review.qmd) explains the verification habits students will practice.
+
+
+Chapter 7 implementation references: [SciPy classical smoothing spline](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.make_smoothing_spline.html), [natural boundary conditions and extrapolation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html), [LOWESS](https://www.statsmodels.org/stable/generated/statsmodels.nonparametric.smoothers_lowess.lowess.html), and [pyGAM inference/search guidance](https://pygam.readthedocs.io/en/latest/notebooks/quick_start.html). The relevant distinctions are explained beside their formulas in the companion.

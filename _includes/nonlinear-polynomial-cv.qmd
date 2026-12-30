@@ -1,0 +1,15 @@
+::: {.table-scroll tabindex="0" role="region" aria-label="Reference results"}
+
+| Family | Degree or bins | CV MSE |
+| --- | --- | --- |
+| polynomial | 1 | 1056.3781 |
+| polynomial | 2 | 1059.8508 |
+| polynomial | 3 | 1081.2855 |
+| polynomial | 4 | 1087.6681 |
+| polynomial | 5 | 1108.7426 |
+| polynomial | 6 | 1114.9921 |
+| quantile steps | 2 | 1163.3657 |
+| quantile steps | 4 | 1107.0533 |
+| quantile steps | 6 | 1106.9825 |
+
+:::

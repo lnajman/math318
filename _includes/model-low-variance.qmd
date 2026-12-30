@@ -1,0 +1,8 @@
+::: {.table-scroll tabindex="0" role="region" aria-label="Reference results"}
+
+| Component | Fraction of X variance | Squared correlation with y |
+| --- | --- | --- |
+| 1 | 0.9418 | 0.0000 |
+| 2 | 0.0582 | 0.9831 |
+
+:::

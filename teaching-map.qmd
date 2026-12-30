@@ -1,0 +1,1436 @@
+---
+title: Learning and teaching map
+subtitle: Objectives, activities, and suggested stopping points
+toc: true
+toc-depth: 2
+---
+
+Use these blocks to move between the lecture slides, companion explanations, and activities. A block may span several classes, and shorter blocks may share a class. The stopping points preserve the complete chapter sequence.
+
+Begin with the linked slide, work toward the objectives, and use the discussion question to check understanding. The practice links provide follow-up. Use saved notebook outputs when a full calculation would interrupt the discussion.
+
+[Open all lecture decks and PDF downloads](lecture-slides.qmd) · [Notation and conventions](notation.qmd) · [15-week teaching plan](weekly-plan.qmd)
+
+The recall links point to earlier explanations you can revisit. They describe the learning sequence and do not add formal course prerequisites. Activity checkpoints select parts of the existing notebooks; a link does not assign the entire notebook again for every block.
+
+## Chapter 1: Introduction to Statistical Learning {#chapter-1}
+
+| Block | Slides | Stop after | Resume |
+|---|---|---|---|
+| [1A: Learning from examples](slides/chapter1.qmd#/intro-route) | 2–6 | Two learning settings, several tasks | [Next block](slides/chapter1.qmd#/apartments-data) |
+| [1B: Apartment decisions](slides/chapter1.qmd#/apartments-data) | 7–13 | Perfect training accuracy is not the target | [Next block](slides/chapter1.qmd#/data-table) |
+| [1C: Data and task definitions](slides/chapter1.qmd#/data-table) | 14–17 | Learning offers many model families | [Next block](slides/chapter1.qmd#/house-question) |
+| [1D: Model families and flexibility](slides/chapter1.qmd#/house-question) | 18–23 | Explain each fit before choosing one | [Next block](slides/chapter1.qmd#/training-loss) |
+| [1E: A complete assessment procedure](slides/chapter1.qmd#/training-loss) | 24–29 | Evaluate the whole learning system | Chapter review completed |
+
+### 1A: Learning from examples {#block-1a}
+
+[Start at slide 2](slides/chapter1.qmd#/intro-route) · Stop after slide 6, “Two learning settings, several tasks.”
+
+**After this block, you should be able to:**
+
+- Distinguish supervised prediction from grouping unlabeled observations.
+- Exhibit competing rules consistent with the initial number labels.
+
+**Discuss:** What extra assumption allows a rule learned from five examples to predict a sixth?
+
+**Read:** [Learning from examples](introduction/concepts.qmd)
+
+**Activity:** [Foundations 1](foundations/labs.qmd#chapter-1). Use the selected script cells and saved model-choice plot; explain the fitting, validation, and test roles.
+
+**Practice:** [Question 1](introduction/practice.qmd#question-1).
+
+### 1B: Apartment decisions {#block-1b}
+
+[Start at slide 7](slides/chapter1.qmd#/apartments-data) · Stop after slide 13, “Perfect training accuracy is not the target.”
+
+**After this block, you should be able to:**
+
+- Recompute the two apartment threshold accuracies from their confusion counts.
+- Separate training fit from the reported performance on unseen apartments.
+
+**Recall:** [1A](#block-1a).
+
+**Discuss:** Why does moving an altitude threshold change some errors but not others?
+
+**Read:** [Learning from examples](introduction/concepts.qmd)
+
+**Activity:** [Foundations 1](foundations/labs.qmd#chapter-1). Use the selected script cells and saved model-choice plot; explain the fitting, validation, and test roles.
+
+**Practice:** [Question 2](introduction/practice.qmd#question-2).
+
+### 1C: Data and task definitions {#block-1c}
+
+[Start at slide 14](slides/chapter1.qmd#/data-table) · Stop after slide 17, “Learning offers many model families.”
+
+**After this block, you should be able to:**
+
+- Identify an observation, its available features, and its response.
+- Choose a response type and explain the role of a model family and its parameters.
+
+**Recall:** [1A](#block-1a).
+
+**Discuss:** Which features would actually be available at prediction time?
+
+**Read:** [Learning from examples](introduction/concepts.qmd)
+
+**Activity:** [Foundations 1](foundations/labs.qmd#chapter-1). Use the selected script cells and saved model-choice plot; explain the fitting, validation, and test roles.
+
+**Practice:** [Question 3](introduction/practice.qmd#question-3).
+
+### 1D: Model families and flexibility {#block-1d}
+
+[Start at slide 18](slides/chapter1.qmd#/house-question) · Stop after slide 23, “Explain each fit before choosing one.”
+
+**After this block, you should be able to:**
+
+- Write the polynomial and square-root feature families shown in the original example.
+- Explain how approximation error and sample sensitivity affect the housing fits.
+
+**Recall:** [1B](#block-1b), [1C](#block-1c).
+
+**Discuss:** What evidence would distinguish approximation error from fitting sample noise?
+
+**Read:** [Models and generalization](introduction/evaluation.qmd)
+
+**Activity:** [Foundations 1](foundations/labs.qmd#chapter-1). Use the selected script cells and saved model-choice plot; explain the fitting, validation, and test roles.
+
+**Practice:** [Question 4](introduction/practice.qmd#question-4).
+
+### 1E: A complete assessment procedure {#block-1e}
+
+[Start at slide 24](slides/chapter1.qmd#/training-loss) · Stop after slide 29, “Evaluate the whole learning system.”
+
+**After this block, you should be able to:**
+
+- Assign fitting, model choice, and final assessment to distinct data roles.
+- Keep learned preprocessing inside the same training boundary as the model.
+
+**Recall:** [1D](#block-1d).
+
+**Discuss:** Which data may choose a model and which data should assess the chosen procedure?
+
+**Read:** [Models and generalization](introduction/evaluation.qmd)
+
+**Activity:** [Foundations 1](foundations/labs.qmd#chapter-1). Use the selected script cells and saved model-choice plot; explain the fitting, validation, and test roles.
+
+**Practice:** [Question 4](introduction/practice.qmd#question-4), [Question 5](introduction/practice.qmd#question-5).
+
+## Chapter 2: Statistical Learning {#chapter-2}
+
+| Block | Slides | Stop after | Resume |
+|---|---|---|---|
+| [2A: Conditional prediction targets](slides/chapter2.qmd#/advertising) | 2–5 | Squared error selects a conditional mean | [Next block](slides/chapter2.qmd#/neighborhood-mean) |
+| [2B: Neighborhoods and dimension](slides/chapter2.qmd#/neighborhood-mean) | 6–9 | Dimension changes the amount of local evidence | [Next block](slides/chapter2.qmd#/parametric-linear) |
+| [2C: Parametric and flexible approximations](slides/chapter2.qmd#/parametric-linear) | 10–18 | Compare the original method landscape | [Next block](slides/chapter2.qmd#/train-test-mse) |
+| [2D: Prediction risk, bias, and variance](slides/chapter2.qmd#/train-test-mse) | 19–24 | The balance changes across the three cases | [Next block](slides/chapter2.qmd#/class-probabilities) |
+| [2E: Probabilities and KNN](slides/chapter2.qmd#/class-probabilities) | 25–33 | Training and test errors select different K | [Next block](slides/chapter2.qmd#/computing-foundations) |
+| [2F: Computing foundations](slides/chapter2.qmd#/computing-foundations) | 34–34 | Turn the definitions into reproducible code | Chapter review completed |
+
+### 2A: Conditional prediction targets {#block-2a}
+
+[Start at slide 2](slides/chapter2.qmd#/advertising) · Stop after slide 5, “Squared error selects a conditional mean.”
+
+**After this block, you should be able to:**
+
+- Derive the conditional-mean predictor by expanding squared loss.
+- Distinguish reducible prediction error from conditional response noise.
+
+**Recall:** [1C](#block-1c), [1E](#block-1e).
+
+**Discuss:** Why is the conditional mean the squared-error target?
+
+**Read:** [Prediction and regression functions](statistical-learning/prediction.qmd)
+
+**Activity:** [Foundations 2](foundations/labs.qmd#chapter-2). Inspect the known-target bias/variance table or KNN table relevant to this block, then explain its sampling setup.
+
+**Practice:** [Question 1](statistical-learning/practice.qmd#question-1).
+
+### 2B: Neighborhoods and dimension {#block-2b}
+
+[Start at slide 6](slides/chapter2.qmd#/neighborhood-mean) · Stop after slide 9, “Dimension changes the amount of local evidence.”
+
+**After this block, you should be able to:**
+
+- Define a local average and explain how distance and scale determine its neighbors.
+- Use the hypercube volume calculation to explain sparse neighborhoods in high dimension.
+
+**Recall:** [2A](#block-2a).
+
+**Discuss:** How does adding dimensions change what counts as a local neighborhood?
+
+**Read:** [Prediction and regression functions](statistical-learning/prediction.qmd)
+
+**Activity:** [Foundations 2](foundations/labs.qmd#chapter-2). Inspect the known-target bias/variance table or KNN table relevant to this block, then explain its sampling setup.
+
+**Practice:** [Question 2](statistical-learning/practice.qmd#question-2).
+
+### 2C: Parametric and flexible approximations {#block-2c}
+
+[Start at slide 10](slides/chapter2.qmd#/parametric-linear) · Stop after slide 18, “Compare the original method landscape.”
+
+**After this block, you should be able to:**
+
+- Contrast a parametric linear family with flexible surface estimates.
+- Explain what the four original income surfaces reveal about flexibility and interpretation.
+
+**Recall:** [2A](#block-2a), [2B](#block-2b).
+
+**Discuss:** What is gained and lost by replacing an unrestricted surface with a small family?
+
+**Read:** [Prediction and regression functions](statistical-learning/prediction.qmd)
+
+**Activity:** [Foundations 2](foundations/labs.qmd#chapter-2). Inspect the known-target bias/variance table or KNN table relevant to this block, then explain its sampling setup.
+
+**Practice:** [Question 3](statistical-learning/practice.qmd#question-3).
+
+### 2D: Prediction risk, bias, and variance {#block-2d}
+
+[Start at slide 19](slides/chapter2.qmd#/train-test-mse) · Stop after slide 24, “The balance changes across the three cases.”
+
+**After this block, you should be able to:**
+
+- Distinguish empirical training/test MSE from expected prediction risk.
+- Identify which randomness contributes bias, estimation variance, and response noise.
+
+**Recall:** [2C](#block-2c).
+
+**Discuss:** Which expectation in the decomposition averages over training samples?
+
+**Read:** [Prediction error and flexibility](statistical-learning/assessment.qmd)
+
+**Activity:** [Foundations 2](foundations/labs.qmd#chapter-2). Inspect the known-target bias/variance table or KNN table relevant to this block, then explain its sampling setup.
+
+**Practice:** [Question 3](statistical-learning/practice.qmd#question-3).
+
+### 2E: Probabilities and KNN {#block-2e}
+
+[Start at slide 25](slides/chapter2.qmd#/class-probabilities) · Stop after slide 33, “Training and test errors select different K.”
+
+**After this block, you should be able to:**
+
+- Derive the equal-cost Bayes decision from class probabilities.
+- Construct KNN probability estimates and explain the effect of changing the neighbor count.
+
+**Recall:** [1A](#block-1a), [2A](#block-2a), [2B](#block-2b).
+
+**Discuss:** How can class decisions remain stable while estimated probabilities change?
+
+**Read:** [Class probabilities and nearest neighbors](statistical-learning/classification.qmd)
+
+**Activity:** [Foundations 2](foundations/labs.qmd#chapter-2). Inspect the known-target bias/variance table or KNN table relevant to this block, then explain its sampling setup.
+
+**Practice:** [Question 4](statistical-learning/practice.qmd#question-4).
+
+### 2F: Computing foundations {#block-2f}
+
+[Start at slide 34](slides/chapter2.qmd#/computing-foundations) · Stop after slide 34, “Turn the definitions into reproducible code.”
+
+**After this block, you should be able to:**
+
+- Select array rows, columns, and submatrices using slices or Boolean conditions.
+- Import and summarize a table, distinguish loc from iloc, and plot selected columns.
+
+**Discuss:** What is the difference between a row label and its position?
+
+**Read:** [Class probabilities and nearest neighbors](statistical-learning/classification.qmd)
+
+**Activity:** [Foundations 2](foundations/labs.qmd#chapter-2). Inspect the known-target bias/variance table or KNN table relevant to this block, then explain its sampling setup.
+
+**Practice:** [Question 5](statistical-learning/practice.qmd#question-5).
+
+## Chapter 3: Linear Regression {#chapter-3}
+
+| Block | Slides | Stop after | Resume |
+|---|---|---|---|
+| [3A: OLS and the RSS derivation](slides/chapter3.qmd#/linear-route) | 2–9 | Check the projection on three observations | [Next block](slides/chapter3.qmd#/standard-errors) |
+| [3B: Uncertainty and fit summaries](slides/chapter3.qmd#/standard-errors) | 10–15 | Connect simple regression and correlation | [Next block](slides/chapter3.qmd#/multiple-model) |
+| [3C: Conditional slopes and model choice](slides/chapter3.qmd#/multiple-model) | 16–23 | Model selection searches a collection of fits | [Next block](slides/chapter3.qmd#/qualitative-variables) |
+| [3D: Qualitative predictors](slides/chapter3.qmd#/qualitative-variables) | 24–27 | Use two contrasts for three levels | [Next block](slides/chapter3.qmd#/interaction-model) |
+| [3E: Interactions and hierarchy](slides/chapter3.qmd#/interaction-model) | 28–33 | Compare parallel lines and different slopes | [Next block](slides/chapter3.qmd#/auto-polynomial) |
+| [3F: Nonlinear features and diagnostics](slides/chapter3.qmd#/auto-polynomial) | 34–38 | The linear-model framework extends further | Chapter review completed |
+
+### 3A: OLS and the RSS derivation {#block-3a}
+
+[Start at slide 2](slides/chapter3.qmd#/linear-route) · Stop after slide 9, “Check the projection on three observations.”
+
+**After this block, you should be able to:**
+
+- Derive simple OLS coefficients and the matrix normal equations.
+- Verify residual orthogonality and RSS in the original three-point example.
+
+**Recall:** [2A](#block-2a), [2C](#block-2c).
+
+**Discuss:** Why are least-squares residuals orthogonal to every fitted design column?
+
+**Read:** [Least squares and uncertainty](linear-regression/least-squares.qmd)
+
+**Activity:** [Foundations 3](foundations/labs.qmd#chapter-3). Inspect the design columns, coefficients, or residual calculation relevant to this block before interpreting a result.
+
+**Practice:** [Question 1](linear-regression/practice.qmd#question-1).
+
+### 3B: Uncertainty and fit summaries {#block-3b}
+
+[Start at slide 10](slides/chapter3.qmd#/standard-errors) · Stop after slide 15, “Connect simple regression and correlation.”
+
+**After this block, you should be able to:**
+
+- State the sampling assumptions behind OLS SEs, confidence intervals, and t tests.
+- Interpret RSE, R-squared, and the simple-regression correlation identity.
+
+**Recall:** [3A](#block-3a).
+
+**Discuss:** Which assumptions justify an exact t reference rather than only a fitted coefficient?
+
+**Read:** [Least squares and uncertainty](linear-regression/least-squares.qmd)
+
+**Activity:** [Foundations 3](foundations/labs.qmd#chapter-3). Inspect the design columns, coefficients, or residual calculation relevant to this block before interpreting a result.
+
+**Practice:** [Question 2](linear-regression/practice.qmd#question-2).
+
+### 3C: Conditional slopes and model choice {#block-3c}
+
+[Start at slide 16](slides/chapter3.qmd#/multiple-model) · Stop after slide 23, “Model selection searches a collection of fits.”
+
+**After this block, you should be able to:**
+
+- Interpret a multiple-regression slope conditional on the included predictors.
+- Distinguish a global F test, subset search, fit assessment, and prediction uncertainty.
+
+**Recall:** [3A](#block-3a), [3B](#block-3b).
+
+**Discuss:** Why can a conditional slope differ from a marginal association?
+
+**Read:** [Multiple regression and model choice](linear-regression/multiple.qmd)
+
+**Activity:** [Foundations 3](foundations/labs.qmd#chapter-3). Inspect the design columns, coefficients, or residual calculation relevant to this block before interpreting a result.
+
+**Practice:** [Question 3](linear-regression/practice.qmd#question-3), [Question 4](linear-regression/practice.qmd#question-4).
+
+### 3D: Qualitative predictors {#block-3d}
+
+[Start at slide 24](slides/chapter3.qmd#/qualitative-variables) · Stop after slide 27, “Use two contrasts for three levels.”
+
+**After this block, you should be able to:**
+
+- Construct reference-coded indicators for two or three categories.
+- Recover fitted group means and explain what changes under a different reference level.
+
+**Recall:** [3C](#block-3c).
+
+**Discuss:** Which predictions stay unchanged when the reference category changes?
+
+**Read:** [Indicators, interactions, and nonlinear features](linear-regression/extensions.qmd)
+
+**Activity:** [Foundations 3](foundations/labs.qmd#chapter-3). Inspect the design columns, coefficients, or residual calculation relevant to this block before interpreting a result.
+
+**Practice:** [Question 5](linear-regression/practice.qmd#question-5).
+
+### 3E: Interactions and hierarchy {#block-3e}
+
+[Start at slide 28](slides/chapter3.qmd#/interaction-model) · Stop after slide 33, “Compare parallel lines and different slopes.”
+
+**After this block, you should be able to:**
+
+- Derive context-dependent slopes from a product interaction.
+- Explain indicator interactions and the coding rationale for retaining main effects.
+
+**Recall:** [3D](#block-3d).
+
+**Discuss:** How does the slope change when a product term is included?
+
+**Read:** [Indicators, interactions, and nonlinear features](linear-regression/extensions.qmd)
+
+**Activity:** [Foundations 3](foundations/labs.qmd#chapter-3). Inspect the design columns, coefficients, or residual calculation relevant to this block before interpreting a result.
+
+**Practice:** [Question 5](linear-regression/practice.qmd#question-5).
+
+### 3F: Nonlinear features and diagnostics {#block-3f}
+
+[Start at slide 34](slides/chapter3.qmd#/auto-polynomial) · Stop after slide 38, “The linear-model framework extends further.”
+
+**After this block, you should be able to:**
+
+- Construct a nonlinear feature while keeping linear coefficient estimation.
+- Distinguish residual patterns, response outliers, leverage, and influence.
+
+**Recall:** [3E](#block-3e), [1E](#block-1e).
+
+**Discuss:** Which patterns would prompt you to question the mean or variance model?
+
+**Read:** [Indicators, interactions, and nonlinear features](linear-regression/extensions.qmd)
+
+**Activity:** [Foundations 3](foundations/labs.qmd#chapter-3). Inspect the design columns, coefficients, or residual calculation relevant to this block before interpreting a result.
+
+**Practice:** [Question 6](linear-regression/practice.qmd#question-6).
+
+## Chapter 4: Classification and Generalized Linear Models {#chapter-4}
+
+| Block | Slides | Stop after | Resume |
+|---|---|---|---|
+| [4A: Binary probability models](slides/chapter4.qmd#/classification-route) | 2–9 | Read the original balance model | [Next block](slides/chapter4.qmd#/student-logit) |
+| [4B: Marginal and conditional associations](slides/chapter4.qmd#/student-logit) | 10–13 | Opposite signs can describe different questions | [Next block](slides/chapter4.qmd#/heart-design) |
+| [4C: Case-control design and correction](slides/chapter4.qmd#/heart-design) | 14–19 | More controls can yield diminishing precision gains | [Next block](slides/chapter4.qmd#/generative-bayes) |
+| [4D: Generative Bayes and LDA](slides/chapter4.qmd#/generative-bayes) | 20–31 | Convert discriminant scores to probabilities | [Next block](slides/chapter4.qmd#/default-confusion) |
+| [4E: Thresholds and assessment](slides/chapter4.qmd#/default-confusion) | 32–36 | AUC summarizes ranking across thresholds | [Next block](slides/chapter4.qmd#/generative-alternatives) |
+| [4F: QDA, multiclass, and naïve Bayes](slides/chapter4.qmd#/generative-alternatives) | 37–45 | Normalize the class scores | [Next block](slides/chapter4.qmd#/glm-response) |
+| [4G: Counts and the GLM framework](slides/chapter4.qmd#/glm-response) | 46–56 | Match assumptions, probabilities, and decisions | Chapter review completed |
+
+### 4A: Binary probability models {#block-4a}
+
+[Start at slide 2](slides/chapter4.qmd#/classification-route) · Stop after slide 9, “Read the original balance model.”
+
+**After this block, you should be able to:**
+
+- Convert between a linear logit, odds, and probability.
+- Write the Bernoulli likelihood and explain why binary OLS has different constraints.
+
+**Recall:** [2E](#block-2e), [3A](#block-3a).
+
+**Discuss:** Why does a logistic curve remain in the probability range?
+
+**Read:** [Logistic regression and sampling](classification/logistic.qmd)
+
+**Activity:** [Foundations 4](foundations/labs.qmd#chapter-4). Inspect the probability, confusion-rate, or count-model result relevant to this block and state its assumptions.
+
+**Practice:** [Question 1](classification/practice.qmd#question-1).
+
+### 4B: Marginal and conditional associations {#block-4b}
+
+[Start at slide 10](slides/chapter4.qmd#/student-logit) · Stop after slide 13, “Opposite signs can describe different questions.”
+
+**After this block, you should be able to:**
+
+- Distinguish marginal from conditional student comparisons in the Default case.
+- Explain a coefficient-sign change without interpreting it as a causal effect.
+
+**Recall:** [4A](#block-4a), [3C](#block-3c).
+
+**Discuss:** How can the student coefficient change sign after including balance?
+
+**Read:** [Logistic regression and sampling](classification/logistic.qmd)
+
+**Activity:** [Foundations 4](foundations/labs.qmd#chapter-4). Inspect the probability, confusion-rate, or count-model result relevant to this block and state its assumptions.
+
+**Practice:** [Question 2](classification/practice.qmd#question-2).
+
+### 4C: Case-control design and correction {#block-4c}
+
+[Start at slide 14](slides/chapter4.qmd#/heart-design) · Stop after slide 19, “More controls can yield diminishing precision gains.”
+
+**After this block, you should be able to:**
+
+- Derive the outcome-only sampling odds identity using Bayes’ rule.
+- Correct the population intercept using consistent sample and target prevalences.
+
+**Recall:** [4A](#block-4a).
+
+**Discuss:** Why does outcome-only sampling alter log odds by a constant?
+
+**Read:** [Logistic regression and sampling](classification/logistic.qmd)
+
+**Activity:** [Foundations 4](foundations/labs.qmd#chapter-4). Inspect the probability, confusion-rate, or count-model result relevant to this block and state its assumptions.
+
+**Practice:** [Question 2](classification/practice.qmd#question-2).
+
+### 4D: Generative Bayes and LDA {#block-4d}
+
+[Start at slide 20](slides/chapter4.qmd#/generative-bayes) · Stop after slide 31, “Convert discriminant scores to probabilities.”
+
+**After this block, you should be able to:**
+
+- Compute class posteriors from priors and class-conditional densities.
+- Derive the LDA score and state its covariance and discriminant-rank conditions.
+
+**Recall:** [2E](#block-2e), [4A](#block-4a).
+
+**Discuss:** Which quadratic terms cancel in LDA and which assumptions allow this?
+
+**Read:** [Discriminant analysis and assessment](classification/discriminant.qmd)
+
+**Activity:** [Foundations 4](foundations/labs.qmd#chapter-4). Inspect the probability, confusion-rate, or count-model result relevant to this block and state its assumptions.
+
+**Practice:** [Question 3](classification/practice.qmd#question-3).
+
+### 4E: Thresholds and assessment {#block-4e}
+
+[Start at slide 32](slides/chapter4.qmd#/default-confusion) · Stop after slide 36, “AUC summarizes ranking across thresholds.”
+
+**After this block, you should be able to:**
+
+- Compute overall error, FPR, and FNR from the original Default matrix.
+- Choose an error-cost threshold and distinguish ROC ranking from calibration.
+
+**Recall:** [4D](#block-4d).
+
+**Discuss:** When can a small overall error hide a costly decision rule?
+
+**Read:** [Discriminant analysis and assessment](classification/discriminant.qmd)
+
+**Activity:** [Foundations 4](foundations/labs.qmd#chapter-4). Inspect the probability, confusion-rate, or count-model result relevant to this block and state its assumptions.
+
+**Practice:** [Question 4](classification/practice.qmd#question-4).
+
+### 4F: QDA, multiclass, and naïve Bayes {#block-4f}
+
+[Start at slide 37](slides/chapter4.qmd#/generative-alternatives) · Stop after slide 45, “Normalize the class scores.”
+
+**After this block, you should be able to:**
+
+- Compare QDA covariance assumptions with conditional-independence assumptions.
+- Identify softmax contrasts and normalize the original mixed-feature naïve Bayes scores.
+
+**Recall:** [4A](#block-4a), [4D](#block-4d).
+
+**Discuss:** What differs between a joint Gaussian density and a product of one-feature models?
+
+**Read:** [Multiclass models, naïve Bayes, and GLMs](classification/multiclass-counts.qmd)
+
+**Activity:** [Foundations 4](foundations/labs.qmd#chapter-4). Inspect the probability, confusion-rate, or count-model result relevant to this block and state its assumptions.
+
+**Practice:** [Question 5](classification/practice.qmd#question-5).
+
+**Also read:** [QDA, Gaussian naïve Bayes, and generative versus conditional models](classification/discriminant.qmd#topic-c08).
+
+### 4G: Counts and the GLM framework {#block-4g}
+
+[Start at slide 46](slides/chapter4.qmd#/glm-response) · Stop after slide 56, “Match assumptions, probabilities, and decisions.”
+
+**After this block, you should be able to:**
+
+- Specify Gaussian, binary, and Poisson mean links for the response type.
+- Interpret log-mean effects and explain the original overdispersion warning.
+
+**Recall:** [4A](#block-4a), [3D](#block-3d).
+
+**Discuss:** Which part of the Poisson model fails when conditional variance exceeds its mean?
+
+**Read:** [Multiclass models, naïve Bayes, and GLMs](classification/multiclass-counts.qmd)
+
+**Activity:** [Foundations 4](foundations/labs.qmd#chapter-4). Inspect the probability, confusion-rate, or count-model result relevant to this block and state its assumptions.
+
+**Practice:** [Question 6](classification/practice.qmd#question-6).
+
+## Chapter 5: Resampling Methods {#chapter-5}
+
+| Block | Slides | Stop after | Resume |
+|---|---|---|---|
+| [5A: Prediction error and K-fold validation](slides/chapter5.qmd#/chapter-route) | 2–14 | Weight unequal folds correctly | [Next block](slides/chapter5.qmd#/loocv) |
+| [5B: LOOCV, leverage, and classification error](slides/chapter5.qmd#/loocv) | 15–23 | A numerical weighting check | [Next block](slides/chapter5.qmd#/selection-leakage) |
+| [5C: Validate the complete selection procedure](slides/chapter5.qmd#/selection-leakage) | 24–27 | Selection and final assessment | [Next block](slides/chapter5.qmd#/bootstrap) |
+| [5D: Bootstrap uncertainty and overlap](slides/chapter5.qmd#/bootstrap) | 28–47 | Training and omitted-row losses | [Next block](slides/chapter5.qmd#/prevalidation) |
+| [5E: Pre-validation and the second stage](slides/chapter5.qmd#/prevalidation) | 48–58 | Prediction and added-value inference | [Next block](slides/chapter5.qmd#/permutation) |
+| [5F: Permutation references and multiplicity](slides/chapter5.qmd#/permutation) | 59–65 | Activities and chapter review | Chapter review completed |
+
+### 5A: Prediction error and K-fold validation {#block-5a}
+
+[Start at slide 2](slides/chapter5.qmd#/chapter-route) · Stop after slide 14, “Weight unequal folds correctly.”
+
+**After this block, you should be able to:**
+
+- Distinguish fitting loss from error on independent observations.
+- Construct a random split and a correctly weighted K-fold estimate.
+
+**Recall:** [1E](#block-1e), [2D](#block-2d).
+
+**Discuss:** Which observations may learn a preprocessing transformation, and which may only evaluate it?
+
+**Read:** [Prediction error and K-fold validation](resampling/cross-validation.qmd)
+
+**Activity:** [Activity A](resampling/labs.qmd#activity-a). Inspect split variation and compare pooled loss with a mean of unequal-fold rates.
+
+**Practice:** [Question 1](resampling/practice.qmd#question-1), [Question 2](resampling/practice.qmd#question-2).
+
+### 5B: LOOCV, leverage, and classification error {#block-5b}
+
+[Start at slide 15](slides/chapter5.qmd#/loocv) · Stop after slide 23, “A numerical weighting check.”
+
+**After this block, you should be able to:**
+
+- Derive the least-squares deleted-residual identity under its assumptions.
+- Compare Auto partition variability and compute classification loss for unequal folds.
+
+**Recall:** [5A](#block-5a), [3A](#block-3a).
+
+**Discuss:** When can a leverage formula replace explicit refitting, and when must the complete learning procedure be repeated?
+
+**Read:** [LOOCV, leverage, and classification error](resampling/cross-validation.qmd)
+
+**Activity:** [Activity A](resampling/labs.qmd#activity-a). Compare the explicit LOO fits with the shortcut, then calculate the 153-row classification error.
+
+**Practice:** [Question 3](resampling/practice.qmd#question-3), [Question 4](resampling/practice.qmd#question-4).
+
+### 5C: Validate the complete selection procedure {#block-5c}
+
+[Start at slide 24](slides/chapter5.qmd#/selection-leakage) · Stop after slide 27, “Selection and final assessment.”
+
+**After this block, you should be able to:**
+
+- Draw the boundary around all outcome-dependent selection.
+- Separate model choice from final performance assessment.
+
+**Recall:** [5A](#block-5a).
+
+**Discuss:** Why can completely uninformative predictors appear predictive after full-data screening?
+
+**Read:** [Validate the complete selection procedure](resampling/cross-validation.qmd)
+
+**Activity:** [Activity A](resampling/labs.qmd#activity-a). Use the wrong/right process drawing and the saved noise-screening output.
+
+**Practice:** [Question 5](resampling/practice.qmd#question-5).
+
+### 5D: Bootstrap uncertainty and overlap {#block-5d}
+
+[Start at slide 28](slides/chapter5.qmd#/bootstrap) · Stop after slide 47, “Training and omitted-row losses.”
+
+**After this block, you should be able to:**
+
+- Derive the paired-return allocation statistic and distinguish sampling SE from Monte Carlo error.
+- Construct paired resamples and explain bootstrap training/OOB overlap.
+
+**Recall:** [3B](#block-3b), [5A](#block-5a).
+
+**Discuss:** What improves when B increases, and what remains limited by the original sample?
+
+**Read:** [Bootstrap uncertainty and overlap](resampling/bootstrap.qmd)
+
+**Activity:** [Activity B](resampling/labs.qmd#activity-b). Copy the three-row sample, interpret the two distribution centers, and inspect omitted-row counts.
+
+**Practice:** [Question 6](resampling/practice.qmd#question-6), [Question 7](resampling/practice.qmd#question-7), [Question 8](resampling/practice.qmd#question-8), [Question 9](resampling/practice.qmd#question-9).
+
+### 5E: Pre-validation and the second stage {#block-5e}
+
+[Start at slide 48](slides/chapter5.qmd#/prevalidation) · Stop after slide 58, “Prediction and added-value inference.”
+
+**After this block, you should be able to:**
+
+- Construct one omitted-fold adaptive score per observation.
+- Distinguish prediction evaluation from testing added predictor value.
+
+**Recall:** [5C](#block-5c), [4A](#block-4a).
+
+**Discuss:** Does withholding each observation’s own outcome automatically justify an ordinary second-stage p-value?
+
+**Read:** [Pre-validation and the second stage](resampling/pre-validation.qmd)
+
+**Activity:** [Activity C](resampling/labs.qmd#activity-c). Trace one score through selection, fitting, omission, and the clinical comparison; inspect the retained source tables.
+
+**Practice:** [Question 10](resampling/practice.qmd#question-10), [Question 13](resampling/practice.qmd#question-13).
+
+### 5F: Permutation references and multiplicity {#block-5f}
+
+[Start at slide 59](slides/chapter5.qmd#/permutation) · Stop after slide 65, “Activities and chapter review.”
+
+**After this block, you should be able to:**
+
+- Specify a null, exchangeable unit, statistic, and Monte Carlo tail rule.
+- Distinguish a sampling distribution from a null reference and recognize multiplicity.
+
+**Recall:** [5D](#block-5d), [5E](#block-5e).
+
+**Discuss:** Which parts of an adaptive statistic must be repeated after labels are permuted?
+
+**Read:** [Permutation references and multiplicity](resampling/permutation.qmd)
+
+**Activity:** [Activity C](resampling/labs.qmd#activity-c). Use the simple group-null histogram first; discuss the full-pipeline global-null extension separately.
+
+**Practice:** [Question 11](resampling/practice.qmd#question-11), [Question 12](resampling/practice.qmd#question-12), [Question 13](resampling/practice.qmd#question-13).
+
+## Chapter 6: Linear Model Selection and Regularization {#chapter-6}
+
+| Block | Slides | Stop after | Resume |
+|---|---|---|---|
+| [6A: Least squares as a projection](slides/chapter6.qmd#/motivation) | 2–11 | The original three-point calculation | [Next block](slides/chapter6.qmd#/subsets) |
+| [6B: Exact and greedy subset paths](slides/chapter6.qmd#/subsets) | 12–20 | A size constraint and a size penalty | [Next block](slides/chapter6.qmd#/model-size) |
+| [6C: Choose model size](slides/chapter6.qmd#/model-size) | 21–34 | New synthetic CV paths | [Next block](slides/chapter6.qmd#/shrinkage) |
+| [6D: Ridge objectives and risk](slides/chapter6.qmd#/shrinkage) | 35–45 | Ridge risk versus coefficient norm | [Next block](slides/chapter6.qmd#/lasso-objective) |
+| [6E: Lasso geometry and signal structure](slides/chapter6.qmd#/lasso-objective) | 46–59 | The same comparison for sparse signal | [Next block](slides/chapter6.qmd#/tuning) |
+| [6F: Tune, refit, and match software conventions](slides/chapter6.qmd#/tuning) | 60–67 | Original Hitters workflow | [Next block](slides/chapter6.qmd#/dimension-reduction) |
+| [6G: PCA geometry and coordinate choices](slides/chapter6.qmd#/dimension-reduction) | 68–81 | Second-component score relationships | [Next block](slides/chapter6.qmd#/pcr) |
+| [6H: PCR, PLS, and predictive component choice](slides/chapter6.qmd#/pcr) | 82–93 | Chapter review and activities | Chapter review completed |
+
+### 6A: Least squares as a projection {#block-6a}
+
+[Start at slide 2](slides/chapter6.qmd#/motivation) · Stop after slide 11, “The original three-point calculation.”
+
+**After this block, you should be able to:**
+
+- Derive normal equations and explain the fitted projection.
+- State rank and error assumptions before using inverse formulas or estimator variances.
+
+**Recall:** [3A](#block-3a), [3B](#block-3b).
+
+The full RSS derivation remains available as a refresher. Use the three-point residual check to decide how much to revisit before selection and shrinkage.
+
+**Discuss:** Which part of the least-squares argument is algebra, and which part needs a sampling model?
+
+**Read:** [Recall: normal equations and the three-point RSS example](linear-regression/least-squares.qmd#normal-equations)
+
+**Activity:** [Foundations 3: explicit design and orthogonality](foundations/labs.qmd#chapter-3). Work through the original three-point RSS calculation; connect it to the later regularized objective.
+
+**Practice:** [Question 1](linear-regression/practice.qmd#question-1).
+
+**Also read:** [Next: how a ridge penalty changes the OLS objective](model-selection/ridge.qmd#objective).
+
+**Related practice:** [Chapter 6, Question 8: ridge comparison](model-selection/practice.qmd#question-8).
+
+### 6B: Exact and greedy subset paths {#block-6b}
+
+[Start at slide 12](slides/chapter6.qmd#/subsets) · Stop after slide 20, “A size constraint and a size penalty.”
+
+**After this block, you should be able to:**
+
+- Count subset candidates and compare exact, forward, and backward searches.
+- Separate original variables, encoded columns, size constraints, and penalties.
+
+**Recall:** [6A](#block-6a).
+
+**Discuss:** Why can the best four-variable model discard a variable selected in the best three-variable model?
+
+**Read:** [Exact and greedy subset paths](model-selection/subset-selection.qmd)
+
+**Activity:** [Activity D](model-selection/labs.qmd#activity-d). Compare the source Credit table and the new exact/greedy frontier.
+
+**Practice:** [Question 2](model-selection/practice.qmd#question-2), [Question 3](model-selection/practice.qmd#question-3).
+
+### 6C: Choose model size {#block-6c}
+
+[Start at slide 21](slides/chapter6.qmd#/model-size) · Stop after slide 34, “New synthetic CV paths.”
+
+**After this block, you should be able to:**
+
+- Use Cp/AIC/BIC and adjusted R-squared with consistent parameter counts.
+- Apply validation and a qualified one-SE rule to the complete search.
+
+**Recall:** [6B](#block-6b), [5C](#block-5c).
+
+**Discuss:** What must stay common for the displayed Cp and AIC rankings to be exactly equivalent?
+
+**Read:** [Choose model size](model-selection/criteria.qmd)
+
+**Activity:** [Activity D](model-selection/labs.qmd#activity-d). Read the original Credit panels and the synthetic forward-path one-SE detail.
+
+**Practice:** [Question 4](model-selection/practice.qmd#question-4), [Question 5](model-selection/practice.qmd#question-5), [Question 6](model-selection/practice.qmd#question-6), [Question 7](model-selection/practice.qmd#question-7).
+
+### 6D: Ridge objectives and risk {#block-6d}
+
+[Start at slide 35](slides/chapter6.qmd#/shrinkage) · Stop after slide 45, “Ridge risk versus coefficient norm.”
+
+**After this block, you should be able to:**
+
+- Derive ridge shrinkage in standardized coordinates.
+- Read conditional bias, variance, and response risk against lambda or coefficient norm.
+
+**Recall:** [6A](#block-6a), [2D](#block-2d).
+
+**Discuss:** Why does a change of measurement units alter an unstandardized ridge penalty?
+
+**Read:** [Ridge objectives and risk](model-selection/ridge.qmd)
+
+**Activity:** [Activity E](model-selection/labs.qmd#activity-e). Inspect a standardized path and its original-unit back-transformation, then the dense-signal risk decomposition.
+
+**Practice:** [Question 8](model-selection/practice.qmd#question-8), [Question 9](model-selection/practice.qmd#question-9).
+
+### 6E: Lasso geometry and signal structure {#block-6e}
+
+[Start at slide 46](slides/chapter6.qmd#/lasso-objective) · Stop after slide 59, “The same comparison for sparse signal.”
+
+**After this block, you should be able to:**
+
+- Use constraint geometry, KKT conditions, and the orthogonal soft threshold to explain zeros.
+- Compare dense and sparse simulations without claiming universal method rankings.
+
+**Recall:** [6D](#block-6d).
+
+**Discuss:** Why can a diamond constraint select a zero coefficient where a smooth disk usually does not?
+
+**Read:** [Lasso geometry and signal structure](model-selection/lasso.qmd)
+
+**Activity:** [Activity E](model-selection/labs.qmd#activity-e). Compare the source Credit paths, disk/diamond contacts, and dense/sparse common-fit plots.
+
+**Practice:** [Question 10](model-selection/practice.qmd#question-10), [Question 12](model-selection/practice.qmd#question-12).
+
+### 6F: Tune, refit, and match software conventions {#block-6f}
+
+[Start at slide 60](slides/chapter6.qmd#/tuning) · Stop after slide 67, “Original Hitters workflow.”
+
+**After this block, you should be able to:**
+
+- Link a CV-selected penalty to the corresponding coefficient vector.
+- Translate between mathematical penalties, software normalization, and original units.
+
+**Recall:** [6E](#block-6e), [5C](#block-5c).
+
+**Discuss:** Can the same number passed to two software penalty parameters represent the same mathematical objective?
+
+**Read:** [Tune, refit, and match software conventions](model-selection/lasso.qmd)
+
+**Activity:** [Activity E](model-selection/labs.qmd#activity-e). Use the linked CV/path marker and the original Hitters workflow description; retain a frozen final assessment.
+
+**Practice:** [Question 11](model-selection/practice.qmd#question-11), [Question 18](model-selection/practice.qmd#question-18).
+
+### 6G: PCA geometry and coordinate choices {#block-6g}
+
+[Start at slide 68](slides/chapter6.qmd#/dimension-reduction) · Stop after slide 81, “Second-component score relationships.”
+
+**After this block, you should be able to:**
+
+- Derive variance maximization and perpendicular reconstruction from the eigensystem.
+- Distinguish covariance PCA from correlation PCA using the same observations.
+
+**Recall:** [6A](#block-6a).
+
+**Discuss:** Does standardization merely change the drawing, or can it change the principal directions?
+
+**Read:** [PCA geometry and coordinate choices](model-selection/dimension-reduction.qmd)
+
+**Activity:** [Activity F](model-selection/labs.qmd#activity-f). Compare the raw-unit and standardized city clouds, then projection/rotation and score relationships.
+
+**Practice:** [Question 13](model-selection/practice.qmd#question-13), [Question 14](model-selection/practice.qmd#question-14).
+
+### 6H: PCR, PLS, and predictive component choice {#block-6h}
+
+[Start at slide 82](slides/chapter6.qmd#/pcr) · Stop after slide 93, “Chapter review and activities.”
+
+**After this block, you should be able to:**
+
+- Contrast X-only PCR directions with response-aware PLS directions.
+- Choose component count by eligible response validation.
+
+**Recall:** [6G](#block-6g), [6F](#block-6f).
+
+**Discuss:** Why can a late principal component matter greatly for prediction even when it explains little X variation?
+
+**Read:** [PCR, PLS, and predictive component choice](model-selection/dimension-reduction.qmd)
+
+**Activity:** [Activity F](model-selection/labs.qmd#activity-f). Read the original Credit PCR result and the low-variance-signal counterexample before comparing PCR/PLS CV.
+
+**Practice:** [Question 15](model-selection/practice.qmd#question-15), [Question 16](model-selection/practice.qmd#question-16), [Question 17](model-selection/practice.qmd#question-17).
+
+## Chapter 7: Moving Beyond Linearity {#chapter-7}
+
+| Block | Slides | Stop after | Resume |
+|---|---|---|---|
+| [7A: Polynomial mean and probability models](slides/chapter7.qmd#/motivation) | 2–18 | Why choose a low-degree polynomial? | [Next block](slides/chapter7.qmd#/steps) |
+| [7B: Steps, coding, and grouped slopes](slides/chapter7.qmd#/steps) | 19–26 | What do step functions trade away? | [Next block](slides/chapter7.qmd#/regression-splines) |
+| [7C: Regression splines and natural boundaries](slides/chapter7.qmd#/regression-splines) | 27–44 | Extrapolation at the same dimension | [Next block](slides/chapter7.qmd#/smoothing) |
+| [7D: Smoothing penalties and effective df](slides/chapter7.qmd#/smoothing) | 45–56 | Why use splines rather than one high degree? | [Next block](slides/chapter7.qmd#/local) |
+| [7E: Local weighted regression](slides/chapter7.qmd#/local) | 57–63 | Local regression and GAMs answer different needs | [Next block](slides/chapter7.qmd#/gams) |
+| [7F: Additive effects, uncertainty, and interactions](slides/chapter7.qmd#/gams) | 64–76 | Component choices and interactions | [Next block](slides/chapter7.qmd#/logistic-gam) |
+| [7G: Logistic GAMs and the target population](slides/chapter7.qmd#/logistic-gam) | 77–88 | Activities and chapter review | Chapter review completed |
+
+### 7A: Polynomial mean and probability models {#block-7a}
+
+[Start at slide 2](slides/chapter7.qmd#/motivation) · Stop after slide 18, “Why choose a low-degree polynomial?.”
+
+**After this block, you should be able to:**
+
+- Build a polynomial design and distinguish linearity in coefficients from curvature in inputs.
+- Distinguish mean/prediction intervals, nested F tests, and logit-transformed probability intervals.
+
+**Recall:** [3A](#block-3a), [3B](#block-3b), [4A](#block-4a), [5C](#block-5c).
+
+**Discuss:** What uncertainty target changes when an individual prediction interval replaces a fitted-mean interval?
+
+**Read:** [Polynomial mean and probability models](nonlinearity/polynomials.qmd)
+
+**Activity:** [Activity G](nonlinearity/labs.qmd#activity-g). Compare the original Wage mean/probability panels with the separate synthetic interval example.
+
+**Practice:** [Question 1](nonlinearity/practice.qmd#question-1), [Question 2](nonlinearity/practice.qmd#question-2), [Question 3](nonlinearity/practice.qmd#question-3), [Question 4](nonlinearity/practice.qmd#question-4), [Question 5](nonlinearity/practice.qmd#question-5).
+
+### 7B: Steps, coding, and grouped slopes {#block-7b}
+
+[Start at slide 19](slides/chapter7.qmd#/steps) · Stop after slide 26, “What do step functions trade away?.”
+
+**After this block, you should be able to:**
+
+- Construct nonoverlapping indicator bins and interpret reference coding.
+- Explain cutpoint ties, one-class bins, and group-specific slopes.
+
+**Recall:** [3D](#block-3d), [7A](#block-7a).
+
+**Discuss:** Why do all bin indicators together with a separate intercept create a rank problem?
+
+**Read:** [Steps, coding, and grouped slopes](nonlinearity/steps-bases.qmd)
+
+**Activity:** [Activity G](nonlinearity/labs.qmd#activity-g). Read both original Wage step panels, then calculate a bin mean and inspect the exact-tie convention.
+
+**Practice:** [Question 6](nonlinearity/practice.qmd#question-6), [Question 7](nonlinearity/practice.qmd#question-7).
+
+### 7C: Regression splines and natural boundaries {#block-7c}
+
+[Start at slide 27](slides/chapter7.qmd#/regression-splines) · Stop after slide 44, “Extrapolation at the same dimension.”
+
+**After this block, you should be able to:**
+
+- Count continuity constraints and build linear/cubic hinge spaces.
+- Reconcile interior/boundary knots, constant conventions, equal dimension, and extrapolation.
+
+**Recall:** [7A](#block-7a), [7B](#block-7b).
+
+**Discuss:** How can two natural-spline df formulas both be correct while counting different knot or intercept conventions?
+
+**Read:** [Regression splines and natural boundaries](nonlinearity/splines.qmd)
+
+**Activity:** [Activity H](nonlinearity/labs.qmd#activity-h). Use single-hinge builds and the ordinary/natural interval comparison; keep observed-range and extrapolation panels separate.
+
+**Practice:** [Question 8](nonlinearity/practice.qmd#question-8), [Question 9](nonlinearity/practice.qmd#question-9), [Question 10](nonlinearity/practice.qmd#question-10), [Question 11](nonlinearity/practice.qmd#question-11).
+
+### 7D: Smoothing penalties and effective df {#block-7d}
+
+[Start at slide 45](slides/chapter7.qmd#/smoothing) · Stop after slide 56, “Why use splines rather than one high degree?.”
+
+**After this block, you should be able to:**
+
+- Connect integrated curvature, the smoother matrix, and trace-defined effective df.
+- Compare exact LOO, GCV, and software smoothness choices.
+
+**Recall:** [7C](#block-7c), [6D](#block-6d), [5B](#block-5b).
+
+**Discuss:** How can a smoother use one basis direction per observation yet have a noninteger effective df?
+
+**Read:** [Smoothing penalties and effective df](nonlinearity/smoothing-splines.qmd)
+
+**Activity:** [Activity H](nonlinearity/labs.qmd#activity-h). Read the source 16-versus-6.8-df Wage fit, then the new df and LOO/GCV plots.
+
+**Practice:** [Question 12](nonlinearity/practice.qmd#question-12), [Question 13](nonlinearity/practice.qmd#question-13), [Question 14](nonlinearity/practice.qmd#question-14), [Question 15](nonlinearity/practice.qmd#question-15).
+
+### 7E: Local weighted regression {#block-7e}
+
+[Start at slide 57](slides/chapter7.qmd#/local) · Stop after slide 63, “Local regression and GAMs answer different needs.”
+
+**After this block, you should be able to:**
+
+- Fit a weighted line at one target and explain the moving neighborhood.
+- Distinguish fixed-weight local fitting from robust response-dependent LOWESS.
+
+**Recall:** [2B](#block-2b), [7C](#block-7c).
+
+**Discuss:** Which weights change when only the prediction target moves, and which can change after observing residuals?
+
+**Read:** [Local weighted regression](nonlinearity/local-regression.qmd)
+
+**Activity:** [Activity H](nonlinearity/labs.qmd#activity-h). Move between the two weighted-window panels, then compare spans on the observed range.
+
+**Practice:** [Question 16](nonlinearity/practice.qmd#question-16), [Question 17](nonlinearity/practice.qmd#question-17).
+
+### 7F: Additive effects, uncertainty, and interactions {#block-7f}
+
+[Start at slide 64](slides/chapter7.qmd#/gams) · Stop after slide 76, “Component choices and interactions.”
+
+**After this block, you should be able to:**
+
+- Identify centered component functions and propagate uncertainty for centered contrasts.
+- Compare absent, linear, and nonlinear terms and explain low-order interactions.
+
+**Recall:** [3E](#block-3e), [7C](#block-7c), [7D](#block-7d).
+
+**Discuss:** Why must an estimated centering contrast be included when calculating a component interval?
+
+**Read:** [Additive effects, uncertainty, and interactions](nonlinearity/additive-models.qmd)
+
+**Activity:** [Activity I](nonlinearity/labs.qmd#activity-i). Compare source Wage components with the separately labeled synthetic effects and original-case tests.
+
+**Practice:** [Question 18](nonlinearity/practice.qmd#question-18), [Question 19](nonlinearity/practice.qmd#question-19).
+
+### 7G: Logistic GAMs and the target population {#block-7g}
+
+[Start at slide 77](slides/chapter7.qmd#/logistic-gam) · Stop after slide 88, “Activities and chapter review.”
+
+**After this block, you should be able to:**
+
+- Interpret additive components on the log-odds scale and combine them before inverse-link prediction.
+- Explain outcome-only sampling, separation, category exclusion, and probability-scale evaluation.
+
+**Recall:** [4C](#block-4c), [7F](#block-7f).
+
+Recall the case-control derivation in block 4C, then check which claims still apply to additive log odds and penalized finite fits.
+
+**Discuss:** What changes when a no-event education category is removed from the analysis?
+
+**Read:** [Logistic GAMs and the target population](nonlinearity/additive-models.qmd)
+
+**Activity:** [Activity I](nonlinearity/labs.qmd#activity-i). Use the case–control parallel lines and the original restricted four-category Wage figure alongside the separate five-category simulation.
+
+**Practice:** [Question 20](nonlinearity/practice.qmd#question-20).
+
+## Chapter 8: Tree-Based Methods {#chapter-8}
+
+| Block | Slides | Stop after | Resume |
+|---|---|---|---|
+| [8A: Grow a regression tree](slides/chapter8.qmd#/tree-route) | 2–10 | Calculate a split by hand | [Next block](slides/chapter8.qmd#/grow-then-prune) |
+| [8B: Prune and validate a subtree](slides/chapter8.qmd#/grow-then-prune) | 11–15 | Read training, validation, and test curves | [Next block](slides/chapter8.qmd#/leaf-classes) |
+| [8C: Grow a classification tree](slides/chapter8.qmd#/leaf-classes) | 16–22 | When a single tree is useful | [Next block](slides/chapter8.qmd#/bag-mean) |
+| [8D: Bagging and random forests](slides/chapter8.qmd#/bag-mean) | 23–28 | Gene expression and split-candidate counts | [Next block](slides/chapter8.qmd#/boosting-update) |
+| [8E: Boosting and variable importance](slides/chapter8.qmd#/boosting-update) | 29–36 | Which variables split the Heart data? | [Next block](slides/chapter8.qmd#/bart-model) |
+| [8F: Bayesian additive regression trees](slides/chapter8.qmd#/bart-model) | 37–46 | Keep the original lab cases in view | Chapter review completed |
+
+### 8A: Grow a regression tree {#block-8a}
+
+[Start at slide 2](slides/chapter8.qmd#/tree-route) · Stop after slide 10, “Calculate a split by hand.”
+
+**After this block, you should be able to:**
+
+- Trace a Hitters leaf and identify its fixed region.
+- Calculate the RSS gain for a candidate binary split.
+
+**Recall:** [1B](#block-1b), [3A](#block-3a).
+
+**Discuss:** Why can the best immediate split fail to produce the best small tree?
+
+**Read:** [Grow a regression tree](trees/trees.qmd#hitters-tree)
+
+**Activity:** [Activity J](trees/labs.qmd#activity-j). Calculate the four-point split and trace a Hitters prediction.
+
+**Practice:** [Question 1](trees/practice.qmd#question-1), [Question 2](trees/practice.qmd#question-2).
+
+### 8B: Prune and validate a subtree {#block-8b}
+
+[Start at slide 11](slides/chapter8.qmd#/grow-then-prune) · Stop after slide 15, “Read training, validation, and test curves.”
+
+**After this block, you should be able to:**
+
+- Compare trees using RSS plus a penalty per leaf.
+- Build paths inside the eligible folds and explain the selected subtree.
+
+**Recall:** [8A](#block-8a), [5A](#block-5a).
+
+**Discuss:** When do two subtrees tie under cost-complexity pruning?
+
+**Read:** [Prune and validate a subtree](trees/trees.qmd#pruning-objective)
+
+**Activity:** [Activity J](trees/labs.qmd#activity-j). Read the training, CV, and test curves in the original Hitters comparison.
+
+**Practice:** [Question 3](trees/practice.qmd#question-3).
+
+### 8C: Grow a classification tree {#block-8c}
+
+[Start at slide 16](slides/chapter8.qmd#/leaf-classes) · Stop after slide 22, “When a single tree is useful.”
+
+**After this block, you should be able to:**
+
+- Compute weighted Gini or entropy after splitting a node.
+- Explain why classification error can miss improvements in purity.
+
+**Recall:** [8B](#block-8b), [4E](#block-4e).
+
+**Discuss:** Can a split improve entropy without reducing the misclassification count?
+
+**Read:** [Grow a classification tree](trees/trees.qmd#impurity)
+
+**Activity:** [Activity J](trees/labs.qmd#activity-j). Calculate node impurity and inspect the classification tree and its confusion matrix.
+
+**Practice:** [Question 4](trees/practice.qmd#question-4).
+
+### 8D: Bagging and random forests {#block-8d}
+
+[Start at slide 23](slides/chapter8.qmd#/bag-mean) · Stop after slide 28, “Gene expression and split-candidate counts.”
+
+**After this block, you should be able to:**
+
+- Construct an out-of-bag prediction from eligible trees.
+- Explain the effect of predictor subsampling on correlation and ensemble error.
+
+**Recall:** [8C](#block-8c), [5D](#block-5d).
+
+**Discuss:** Which fitted trees can predict a row without having trained on it?
+
+**Read:** [Bagging and random forests](trees/ensembles.qmd#oob-predict)
+
+**Activity:** [Activity J](trees/labs.qmd#activity-j). Use the OOB loop and read the original Heart comparison.
+
+**Practice:** [Question 5](trees/practice.qmd#question-5), [Question 6](trees/practice.qmd#question-6).
+
+### 8E: Boosting and variable importance {#block-8e}
+
+[Start at slide 29](slides/chapter8.qmd#/boosting-update) · Stop after slide 36, “Which variables split the Heart data?.”
+
+**After this block, you should be able to:**
+
+- Update a squared-loss fit and its residual with one shrunken tree.
+- Explain the stage selection and interpret split-based importance.
+
+**Recall:** [8D](#block-8d), [5C](#block-5c).
+
+**Discuss:** What makes the next boosted tree depend on the earlier fits?
+
+**Read:** [Boosting and variable importance](trees/ensembles.qmd#boosting-update)
+
+**Activity:** [Activity J](trees/labs.qmd#activity-j). Trace one residual update and read the internal validation error by stage.
+
+**Practice:** [Question 7](trees/practice.qmd#question-7), [Question 8](trees/practice.qmd#question-8).
+
+### 8F: Bayesian additive regression trees {#block-8f}
+
+[Start at slide 37](slides/chapter8.qmd#/bart-model) · Stop after slide 46, “Keep the original lab cases in view.”
+
+**After this block, you should be able to:**
+
+- Calculate the partial residual using the latest available trees.
+- Summarize retained ensemble draws and state the interval target.
+
+**Recall:** [8E](#block-8e), [3B](#block-3b).
+
+**Discuss:** How does the partial residual change as a BART sweep moves from one tree to the next?
+
+**Read:** [Bayesian additive regression trees](trees/bart.qmd#bart-partial-residual)
+
+**Activity:** [Activity J](trees/labs.qmd#activity-j). Calculate a three-tree update and inspect the restricted Bayesian example.
+
+**Practice:** [Question 9](trees/practice.qmd#question-9), [Question 10](trees/practice.qmd#question-10).
+
+## Chapter 9: Support Vector Machines {#chapter-9}
+
+| Block | Slides | Stop after | Resume |
+|---|---|---|---|
+| [9A: Separating hyperplanes and maximal margin](slides/chapter9.qmd#/svm-route) | 2–8 | An equivalent convex quadratic program | [Next block](slides/chapter9.qmd#/svm-nonseparable) |
+| [9B: Soft margins and regularization](slides/chapter9.qmd#/svm-nonseparable) | 9–14 | Software C penalizes slack | [Next block](slides/chapter9.qmd#/svm-linear-limits) |
+| [9C: Feature expansions and support vectors](slides/chapter9.qmd#/svm-linear-limits) | 15–21 | Only support vectors contribute to a prediction | [Next block](slides/chapter9.qmd#/svm-kernel-trick) |
+| [9D: Kernel functions and Gram matrices](slides/chapter9.qmd#/svm-kernel-trick) | 22–28 | A radial kernel gives a local boundary | [Next block](slides/chapter9.qmd#/svm-tuning) |
+| [9E: Tuning and Heart ROC](slides/chapter9.qmd#/svm-tuning) | 29–32 | Heart test ROC checks performance on new rows | [Next block](slides/chapter9.qmd#/svm-ova) |
+| [9F: Multiclass decisions and loss functions](slides/chapter9.qmd#/svm-ova) | 33–39 | Khan gene expression uses a linear kernel | Chapter review completed |
+
+### 9A: Separating hyperplanes and maximal margin {#block-9a}
+
+[Start at slide 2](slides/chapter9.qmd#/svm-route) · Stop after slide 8, “An equivalent convex quadratic program.”
+
+**After this block, you should be able to:**
+
+- Determine the signed distance to a hyperplane.
+- Derive the canonical quadratic program and find the nearest training points.
+
+**Recall:** [4D](#block-4d), [8C](#block-8c).
+
+**Discuss:** If we double every coefficient in the score, what happens to the hyperplane, the distance, and the margin?
+
+**Read:** [Separating hyperplanes and maximal margin](svm/margins.qmd#svm-hyperplane)
+
+**Activity:** [Activity K](svm/labs.qmd#margin-checkpoint). Compute signed distance in the two-coordinate example, then read the support-vector plot.
+
+**Practice:** [Question 1](svm/practice.qmd#question-1), [Question 2](svm/practice.qmd#question-2).
+
+### 9B: Soft margins and regularization {#block-9b}
+
+[Start at slide 9](slides/chapter9.qmd#/svm-nonseparable) · Stop after slide 14, “Software C penalizes slack.”
+
+**After this block, you should be able to:**
+
+- Compute minimal slack from signed scores.
+- Distinguish how the budget and software penalty act on margin violations.
+
+**Recall:** [9A](#block-9a), [6D](#block-6d).
+
+**Discuss:** Which slack values put a point inside the margin, on the boundary, and on the wrong side?
+
+**Read:** [Soft margins and regularization](svm/margins.qmd#svm-soft-budget)
+
+**Activity:** [Activity K](svm/labs.qmd#margin-checkpoint). Calculate slack for three points and compare the fitted margins at three software penalties.
+
+**Practice:** [Question 3](svm/practice.qmd#question-3).
+
+### 9C: Feature expansions and support vectors {#block-9c}
+
+[Start at slide 15](slides/chapter9.qmd#/svm-linear-limits) · Stop after slide 21, “Only support vectors contribute to a prediction.”
+
+**After this block, you should be able to:**
+
+- Express the circle and the cubic boundary in expanded features.
+- Determine which coefficients contribute to a support-vector prediction.
+
+**Recall:** [9A](#block-9a), [7B](#block-7b).
+
+**Discuss:** How can a plane in lifted coordinates have a curved boundary in the original plane?
+
+**Read:** [Feature expansions and support vectors](svm/kernels.qmd#svm-circle-lift)
+
+**Activity:** [Activity K](svm/labs.qmd#kernel-checkpoint). Set the lifted third coordinate to one and locate the boundary in the original plane.
+
+**Practice:** [Question 4](svm/practice.qmd#question-4).
+
+### 9D: Kernel functions and Gram matrices {#block-9d}
+
+[Start at slide 22](slides/chapter9.qmd#/svm-kernel-trick) · Stop after slide 28, “A radial kernel gives a local boundary.”
+
+**After this block, you should be able to:**
+
+- Rebuild a polynomial kernel using weighted monomials.
+- Explain the symmetry and positive semidefiniteness of a Gram matrix.
+
+**Recall:** [9C](#block-9c), [6G](#block-6g).
+
+**Discuss:** What weights give exactly the square of one plus a dot product for two predictors?
+
+**Read:** [Kernel functions and Gram matrices](svm/kernels.qmd#svm-poly-kernel)
+
+**Activity:** [Activity K](svm/labs.qmd#kernel-checkpoint). Compute one quadratic-kernel entry two ways. Relate two radial matrix entries to their pairwise distances.
+
+**Practice:** [Question 5](svm/practice.qmd#question-5), [Question 6](svm/practice.qmd#question-6).
+
+### 9E: Tuning and Heart ROC {#block-9e}
+
+[Start at slide 29](slides/chapter9.qmd#/svm-tuning) · Stop after slide 32, “Heart test ROC checks performance on new rows.”
+
+**After this block, you should be able to:**
+
+- Tune scaling, the kernel, and the penalty within development folds.
+- Compute TPR and FPR and distinguish training ROC from test ROC.
+
+**Recall:** [5C](#block-5c), [4E](#block-4e), [9D](#block-9d).
+
+**Discuss:** What changes in the prediction when the model is fixed and the ROC threshold moves?
+
+**Read:** [Tuning and Heart ROC](svm/evaluation.qmd#svm-roc-rule)
+
+**Activity:** [Activity K](svm/labs.qmd#tuning-checkpoint). Read the CV table, calculate two ROC points, then compare the Heart training and test exhibits.
+
+**Practice:** [Question 7](svm/practice.qmd#question-7), [Question 8](svm/practice.qmd#question-8).
+
+### 9F: Multiclass decisions and loss functions {#block-9f}
+
+[Start at slide 33](slides/chapter9.qmd#/svm-ova) · Stop after slide 39, “Khan gene expression uses a linear kernel.”
+
+**After this block, you should be able to:**
+
+- Explain one-versus-all score comparison and one-versus-one voting.
+- Derive hinge loss and compare it with logistic loss.
+
+**Recall:** [9B](#block-9b), [9E](#block-9e), [4F](#block-4f).
+
+**Discuss:** At signed score 2, how much do the hinge and logistic losses contribute?
+
+**Read:** [Multiclass decisions and loss functions](svm/evaluation.qmd#svm-hinge-objective)
+
+**Activity:** [Activity K](svm/labs.qmd#multiclass-checkpoint). Tally the six pairwise votes for four classes and compare the losses at signed scores 0, 1, and 2.
+
+**Practice:** [Question 9](svm/practice.qmd#question-9), [Question 10](svm/practice.qmd#question-10).
+
+## Chapter 12: Unsupervised Learning {#chapter-12}
+
+| Block | Slides | Stop after | Resume |
+|---|---|---|---|
+| [12A: Unsupervised goals and PCA directions](slides/chapter12.qmd#/unsup-route) | 2–7 | Later scores are mutually uncorrelated | [Next block](slides/chapter12.qmd#/unsup-arrests-data) |
+| [12B: Projection and covariance versus correlation](slides/chapter12.qmd#/unsup-arrests-data) | 8–15 | Scaling changes the USArrests interpretation | [Next block](slides/chapter12.qmd#/unsup-pve) |
+| [12C: Variance explained and choosing dimension](slides/chapter12.qmd#/unsup-pve) | 16–18 | Choose a dimension for a stated task | [Next block](slides/chapter12.qmd#/unsup-clustering-goal) |
+| [12D: K-means partitions and local solutions](slides/chapter12.qmd#/unsup-clustering-goal) | 19–26 | Cluster count needs its own criterion | [Next block](slides/chapter12.qmd#/unsup-hierarchy-start) |
+| [12E: Hierarchical clustering and choice of dissimilarity](slides/chapter12.qmd#/unsup-hierarchy-start) | 27–39 | Interpret an unsupervised result in context | [Next block](slides/chapter12.qmd#/unsup-missing-target) |
+| [12F: Low-rank completion and masked validation](slides/chapter12.qmd#/unsup-missing-target) | 40–47 | Validate rank using intentionally hidden entries | Chapter review completed |
+
+### 12A: Unsupervised goals and PCA directions {#block-12a}
+
+[Start at slide 2](slides/chapter12.qmd#/unsup-route) · Stop after slide 7, “Later scores are mutually uncorrelated.”
+
+**After this block, you should be able to:**
+
+- Explain the different roles of a score, loading and eigenvalue.
+- Connect the first direction to variance maximization.
+
+**Recall:** [6G](#block-6g).
+
+**Discuss:** What prevents us from doubling every loading to make its score variance larger?
+
+**Read:** [Unsupervised goals and PCA directions](unsupervised/pca.qmd#unsup-pca-first)
+
+**Activity:** [Activity L](unsupervised/labs.qmd#pca-checkpoint). Compute the first score by hand and compare it with a projection onto a unit vector.
+
+**Practice:** [Question 1](unsupervised/practice.qmd#question-1).
+
+### 12B: Projection and covariance versus correlation {#block-12b}
+
+[Start at slide 8](slides/chapter12.qmd#/unsup-arrests-data) · Stop after slide 15, “Scaling changes the USArrests interpretation.”
+
+**After this block, you should be able to:**
+
+- Read a biplot using the score and loading axes.
+- Explain when standardization can change principal directions and reconstruction.
+
+**Recall:** [12A](#block-12a).
+
+**Discuss:** Which matrix gives the loadings after we give every column unit variance?
+
+**Read:** [Projection and covariance versus correlation](unsupervised/pca.qmd#unsup-pca-scaling)
+
+**Activity:** [Activity L](unsupervised/labs.qmd#pca-checkpoint). Compare the covariance and correlation leading directions before reading the USArrests plots.
+
+**Practice:** [Question 2](unsupervised/practice.qmd#question-2), [Question 3](unsupervised/practice.qmd#question-3).
+
+### 12C: Variance explained and choosing dimension {#block-12c}
+
+[Start at slide 16](slides/chapter12.qmd#/unsup-pve) · Stop after slide 18, “Choose a dimension for a stated task.”
+
+**After this block, you should be able to:**
+
+- Calculate marginal and cumulative explained variance.
+- Choose dimension using an interpretation or a measurable validation objective.
+
+**Recall:** [12A](#block-12a), [5C](#block-5c).
+
+**Discuss:** Why does training reconstruction error alone tend to favor the largest available rank?
+
+**Read:** [Variance explained and choosing dimension](unsupervised/pca.qmd#unsup-pve)
+
+**Activity:** [Activity L](unsupervised/labs.qmd#pca-checkpoint). Compute the discarded variance from the synthetic PCA results and compare it with reconstruction error.
+
+**Practice:** [Question 4](unsupervised/practice.qmd#question-4).
+
+### 12D: K-means partitions and local solutions {#block-12d}
+
+[Start at slide 19](slides/chapter12.qmd#/unsup-clustering-goal) · Stop after slide 26, “Cluster count needs its own criterion.”
+
+**After this block, you should be able to:**
+
+- Derive the equality between ordered-pair WCV and twice inertia.
+- Explain why alternating updates can reach different solutions.
+
+**Recall:** [12B](#block-12b), [8A](#block-8a).
+
+**Discuss:** Why can each K-means step lower inertia while different starts still finish at different values?
+
+**Read:** [K-means partitions and local solutions](unsupervised/clustering.qmd#unsup-kmeans-identity)
+
+**Activity:** [Activity L](unsupervised/labs.qmd#clustering-checkpoint). Compute the next assignments for the practice sample and compare the synthetic starting costs.
+
+**Practice:** [Question 5](unsupervised/practice.qmd#question-5), [Question 6](unsupervised/practice.qmd#question-6).
+
+### 12E: Hierarchical clustering and choice of dissimilarity {#block-12e}
+
+[Start at slide 27](slides/chapter12.qmd#/unsup-hierarchy-start) · Stop after slide 39, “Interpret an unsupervised result in context.”
+
+**After this block, you should be able to:**
+
+- Compute single, complete, average, and centroid linkage.
+- Interpret a dendrogram cut and evaluate scale and feature choices.
+
+**Recall:** [12D](#block-12d), [12B](#block-12b).
+
+**Discuss:** Why can a cut at one height give different groups under two linkage rules?
+
+**Read:** [Hierarchical clustering and choice of dissimilarity](unsupervised/clustering.qmd#unsup-linkage-definitions)
+
+**Activity:** [Activity L](unsupervised/labs.qmd#clustering-checkpoint). Compare the cuts on the same rows. Read the original tumor heatmap after discussing the representation.
+
+**Practice:** [Question 7](unsupervised/practice.qmd#question-7), [Question 8](unsupervised/practice.qmd#question-8), [Question 9](unsupervised/practice.qmd#question-9).
+
+### 12F: Low-rank completion and masked validation {#block-12f}
+
+[Start at slide 40](slides/chapter12.qmd#/unsup-missing-target) · Stop after slide 47, “Validate rank using intentionally hidden entries.”
+
+**After this block, you should be able to:**
+
+- Fit rank-M approximations with an observed-entry objective.
+- Explain the iterative replacement step and select rank on masked entries.
+
+**Recall:** [12B](#block-12b), [12C](#block-12c), [5B](#block-5b).
+
+**Discuss:** Which cells may influence the fit when some known values are deliberately masked for validation?
+
+**Read:** [Low-rank completion and masked validation](unsupervised/completion.qmd#unsup-completion-algorithm)
+
+**Activity:** [Activity L](unsupervised/labs.qmd#completion-checkpoint). Compare candidate ranks and open the reserved test entries only after choosing rank.
+
+**Practice:** [Question 10](unsupervised/practice.qmd#question-10), [Question 11](unsupervised/practice.qmd#question-11).
+
+## Chapter 13: Multiple Hypothesis Testing {#chapter-13}
+
+| Block | Slides | Stop after | Resume |
+|---|---|---|---|
+| [13A: One test and its possible errors](slides/chapter13.qmd#/testing-route) | 2–5 | Decisions and errors for one test | [Next block](slides/chapter13.qmd#/testing-fair-coins) |
+| [13B: From marginal error to family-wise error](slides/chapter13.qmd#/testing-fair-coins) | 6–10 | Bonferroni divides the family error budget | [Next block](slides/chapter13.qmd#/testing-fund-table) |
+| [13C: Holm and structured comparisons](slides/chapter13.qmd#/testing-fund-table) | 11–17 | Use specialized procedures for structured families | [Next block](slides/chapter13.qmd#/testing-fdr-definition) |
+| [13D: False discovery rate and step-up testing](slides/chapter13.qmd#/testing-fdr-definition) | 18–22 | The same five p-values yield different decisions | [Next block](slides/chapter13.qmd#/testing-null-reference) |
+| [13E: Permutation references and selection](slides/chapter13.qmd#/testing-null-reference) | 23–29 | Specify the family and the error target | Chapter review completed |
+
+### 13A: One test and its possible errors {#block-13a}
+
+[Start at slide 2](slides/chapter13.qmd#/testing-route) · Stop after slide 5, “Decisions and errors for one test.”
+
+**After this block, you should be able to:**
+
+- Specify the null, alternative, statistic, and reference distribution.
+- Distinguish Type I error, Type II error, and power.
+
+**Recall:** [3B](#block-3b).
+
+**Discuss:** What random quantity is in the tail probability defining a p-value?
+
+**Read:** [One test and its possible errors](multiple-testing/familywise.qmd#testing-pvalue-tail)
+
+**Activity:** [Activity M](multiple-testing/labs.qmd#rules-checkpoint). Calculate the two-sided area at 2.33 and identify the corresponding cell in the decision table.
+
+**Practice:** [Question 1](multiple-testing/practice.qmd#question-1).
+
+### 13B: From marginal error to family-wise error {#block-13b}
+
+[Start at slide 6](slides/chapter13.qmd#/testing-fair-coins) · Stop after slide 10, “Bonferroni divides the family error budget.”
+
+**After this block, you should be able to:**
+
+- Distinguish the expected false-rejection count from the chance of any false rejection.
+- Derive Bonferroni from the union bound.
+
+**Recall:** [13A](#block-13a).
+
+**Discuss:** How can the expected number of false rejections stay the same when dependence changes?
+
+**Read:** [From marginal error to family-wise error](multiple-testing/familywise.qmd#testing-fwer-definition)
+
+**Activity:** [Activity M](multiple-testing/labs.qmd#error-checkpoint). Use the coin experiment and compare the simulated raw FWER with its independent-test formula.
+
+**Practice:** [Question 2](multiple-testing/practice.qmd#question-2), [Question 3](multiple-testing/practice.qmd#question-3).
+
+### 13C: Holm and structured comparisons {#block-13c}
+
+[Start at slide 11](slides/chapter13.qmd#/testing-fund-table) · Stop after slide 17, “Use specialized procedures for structured families.”
+
+**After this block, you should be able to:**
+
+- Apply Holm in increasing p-value order and check the first failed rank.
+- Explain the relation between general and structured simultaneous procedures.
+
+**Recall:** [13B](#block-13b).
+
+**Discuss:** What happens to the remaining hypotheses after the first failed Holm comparison?
+
+**Read:** [Holm and structured comparisons](multiple-testing/familywise.qmd#testing-holm-fund)
+
+**Activity:** [Activity M](multiple-testing/labs.qmd#rules-checkpoint). Compare the first three cutoffs for the original fund-manager values.
+
+**Practice:** [Question 4](multiple-testing/practice.qmd#question-4).
+
+### 13D: False discovery rate and step-up testing {#block-13d}
+
+[Start at slide 18](slides/chapter13.qmd#/testing-fdr-definition) · Stop after slide 22, “The same five p-values yield different decisions.”
+
+**After this block, you should be able to:**
+
+- Compute false discovery proportions, including runs with zero rejections.
+- Apply BH and state the dependence conditions of its guarantee.
+
+**Recall:** [13B](#block-13b), [13C](#block-13c).
+
+**Discuss:** Can a p-value above its own BH cutoff still be in the rejected set?
+
+**Read:** [False discovery rate and step-up testing](multiple-testing/discovery.qmd#testing-bh-rule)
+
+**Activity:** [Activity M](multiple-testing/labs.qmd#error-checkpoint). Find the last passing rank in the four-value example. Then compare estimated FDP and FWER across repetitions.
+
+**Practice:** [Question 5](multiple-testing/practice.qmd#question-5), [Question 6](multiple-testing/practice.qmd#question-6), [Question 7](multiple-testing/practice.qmd#question-7).
+
+### 13E: Permutation references and selection {#block-13e}
+
+[Start at slide 23](slides/chapter13.qmd#/testing-null-reference) · Stop after slide 29, “Specify the family and the error target.”
+
+**After this block, you should be able to:**
+
+- Construct an exchangeable two-sample shuffle and count the two-sided tail.
+- Distinguish a global reshuffle from a conditional added-value null.
+
+**Recall:** [5F](#block-5f), [13D](#block-13d).
+
+**Discuss:** Which steps need to be rerun when screening uses the labels?
+
+**Read:** [Permutation references and selection](multiple-testing/permutation.qmd#testing-permute-pvalue)
+
+**Activity:** [Activity M](multiple-testing/labs.qmd#permutation-checkpoint). Enumerate the 70 label assignments, then reproduce the sampled plus-one rule.
+
+**Practice:** [Question 8](multiple-testing/practice.qmd#question-8), [Question 9](multiple-testing/practice.qmd#question-9).
+

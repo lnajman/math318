@@ -1,0 +1,7 @@
+quantity,value
+population_alpha,0.6
+observed_alpha,0.5456919804714424
+sampling_se,0.0811280772971071
+bootstrap_se,0.08146873005546942
+percentile_90_lower,0.41226450795229974
+percentile_90_upper,0.6805613029297233

@@ -1,0 +1,125 @@
+---
+title: Lecture slides
+subtitle: Redesigned decks for Chapters 1–9 and 12–13
+format: html
+toc: false
+search: true
+---
+
+<p class="eyebrow">MATH 318 / Present, read, and review</p>
+
+[Learning and teaching map](teaching-map.qmd){.button-link}
+[Notation and conventions](notation.qmd) · [Official syllabus](syllabus.qmd) · [Weekly plan](weekly-plan.qmd)
+
+Open a deck for full-screen teaching, or download its PDF for printing and annotation. The decks retain the original topics and mathematical development, including the relevant instructor explanations written in response to student questions. Original Auto, Credit, and Wage comparisons accompany the explanations; fresh diagrams and clearly labeled synthetic experiments develop the mathematical ideas.
+
+## Chapter 1 · Introduction to Statistical Learning
+
+Begin with the decisions behind a learning system: what is observed, what is predicted, what is learned, and how performance is assessed. The original number, fruit, apartment, and housing examples remain part of the route.
+
+[Present Chapter 1](slides/chapter1.qmd){.button-link}
+[Download Chapter 1 PDF](downloads/chapter1-slides.pdf){download="math318-chapter1-slides.pdf"}
+
+29 slides. [Chapter companion](introduction/index.qmd) · [Foundations 1 activity](foundations/labs.qmd#chapter-1)
+
+## Chapter 2 · Statistical Learning
+
+Connect prediction to conditional expectations and probabilities, then study how flexibility, dimensionality, and estimation affect performance. Original Advertising, income, and nearest-neighbor illustrations are retained.
+
+[Present Chapter 2](slides/chapter2.qmd){.button-link}
+[Download Chapter 2 PDF](downloads/chapter2-slides.pdf){download="math318-chapter2-slides.pdf"}
+
+34 slides. [Chapter companion](statistical-learning/index.qmd) · [Foundations 2 activity](foundations/labs.qmd#chapter-2)
+
+## Chapter 3 · Linear Regression
+
+Develop least squares from residuals to inference and multiple predictors, then extend the model with indicators, interactions, and nonlinear features. The instructor’s RSS response deck is integrated alongside the original Advertising, Credit, and Auto cases.
+
+[Present Chapter 3](slides/chapter3.qmd){.button-link}
+[Download Chapter 3 PDF](downloads/chapter3-slides.pdf){download="math318-chapter3-slides.pdf"}
+
+38 slides. [Chapter companion](linear-regression/index.qmd) · [Foundations 3 activity](foundations/labs.qmd#chapter-3)
+
+## Chapter 4 · Classification and Generalized Linear Models
+
+Develop logistic regression, case-control correction, LDA, QDA, and naïve Bayes, then retain the original extended material on multinomial models, mixed-feature Bayes, and count-response GLMs. Reported Default, heart, Iris, and Bikeshare cases remain identifiable.
+
+[Present Chapter 4](slides/chapter4.qmd){.button-link}
+[Download Chapter 4 PDF](downloads/chapter4-slides.pdf){download="math318-chapter4-slides.pdf"}
+
+56 slides. [Chapter companion](classification/index.qmd) · [Foundations 4 activity](foundations/labs.qmd#chapter-4)
+
+## Chapter 5 · Resampling methods
+
+Validation and cross-validation, the least-squares LOO derivation, bootstrap uncertainty, prediction-error overlap, pre-validation, and permutation tests.
+
+[Present Chapter 5](slides/chapter5.qmd){.button-link}
+[Download Chapter 5 PDF](downloads/chapter5-slides.pdf){download="math318-chapter5-slides.pdf"}
+
+65 slides. [Chapter companion](resampling/index.qmd) · [Activities A–C](resampling/labs.qmd)
+
+## Chapter 6 · Model selection and regularization
+
+Exact and stepwise subset search, Cp/AIC/BIC and adjusted R², validation and the one-SE rule, ridge and lasso, PCR, and PLS.
+
+[Present Chapter 6](slides/chapter6.qmd){.button-link}
+[Download Chapter 6 PDF](downloads/chapter6-slides.pdf){download="math318-chapter6-slides.pdf"}
+
+93 slides. [Chapter companion](model-selection/index.qmd) · [Activities D–F](model-selection/labs.qmd)
+
+## Chapter 7 · Moving beyond linearity
+
+Polynomial and step models, regression and smoothing splines, local regression, Gaussian and logistic GAMs, and their uncertainty and validation.
+
+[Present Chapter 7](slides/chapter7.qmd){.button-link}
+[Download Chapter 7 PDF](downloads/chapter7-slides.pdf){download="math318-chapter7-slides.pdf"}
+
+88 slides. [Chapter companion](nonlinearity/index.qmd) · [Activities G–I](nonlinearity/labs.qmd)
+
+## Chapter 8 · Tree-based methods
+
+Regression and classification trees, pruning, bagging, out-of-bag error, random forests, boosting, variable importance, and Bayesian additive regression trees.
+
+[Present Chapter 8](slides/chapter8.qmd){.button-link}
+[Download Chapter 8 PDF](downloads/chapter8-slides.pdf){download="math318-chapter8-slides.pdf"}
+
+46 slides. [Chapter companion](trees/index.qmd) · [Activity J](trees/labs.qmd#activity-j) · [Weeks 10–11](weekly-plan.qmd#week-10)
+
+## Chapter 9 · Support vector machines
+
+Separating hyperplanes, maximal and soft margins, feature expansions, polynomial and radial kernels, Heart ROC curves, multiclass decisions, and hinge and logistic loss.
+
+[Present Chapter 9](slides/chapter9.qmd){.button-link}
+[Download Chapter 9 PDF](downloads/chapter9-slides.pdf){download="math318-chapter9-slides.pdf"}
+
+39 slides. [Chapter companion](svm/index.qmd) · [Activity K](svm/labs.qmd#activity-k) · [Weeks 12–13](weekly-plan.qmd#week-12)
+
+## Chapter 12 · Unsupervised learning
+
+PCA scores and loadings, scaling and explained variance, K-means, hierarchical clustering, and low-rank matrix completion.
+
+[Present Chapter 12](slides/chapter12.qmd){.button-link}
+[Download Chapter 12 PDF](downloads/chapter12-slides.pdf){download="math318-chapter12-slides.pdf"}
+
+47 slides. [Chapter companion](unsupervised/index.qmd) · [Activity L](unsupervised/labs.qmd#activity-l) · [Weeks 14–15](weekly-plan.qmd#week-14)
+
+## Chapter 13 · Multiple hypothesis testing
+
+Supplementary material on family-wise error, Bonferroni and Holm, false discovery rate, Benjamini–Hochberg, and two-sample permutation tests.
+
+[Present Chapter 13](slides/chapter13.qmd){.button-link}
+[Download Chapter 13 PDF](downloads/chapter13-slides.pdf){download="math318-chapter13-slides.pdf"}
+
+29 slides. [Chapter companion](multiple-testing/index.qmd) · [Activity M](multiple-testing/labs.qmd#activity-m)
+
+## Presenting and navigating
+
+- Use the arrow keys or Space to move through the deck
+- Press F for full screen and Esc for the slide overview
+- Press S for presenter view, including source notes
+- Press E for print view, or use the prepared PDF
+- Use “Course slides” at the top right to return here
+
+The HTML decks use local figures, fonts, equations, and presentation libraries. They work from the served student-site folder without external runtime resources. Speaker notes contain public teaching cues and source locators; worked practice keys remain in the separate instructor material.
+
+Each chapter deck can span multiple class sessions. Use the section dividers and slide menu to pause and resume within the course timetable. The chapter companions provide longer explanations and runnable activities alongside them.

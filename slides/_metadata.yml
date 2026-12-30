@@ -1,0 +1,6 @@
+format: revealjs
+toc: false
+search: false
+execute:
+  enabled: false
+

@@ -1,0 +1,32 @@
+---
+title: Tree methods in Python
+subtitle: Activity J and the original Chapter 8 lab cases
+---
+
+## Activity J · Fit, prune, and combine trees {#activity-j}
+
+[Download the executed notebook](../notebooks/tree-methods.ipynb){download="tree-methods.ipynb"} · [Python script](../code/tree_methods.py){download="tree_methods.py"} · [Recorded results](../data/trees/summary.json)
+
+The activity uses synthetic data. It follows the original lab’s sequence through classification, regression, bagging and forests, boosting, and a Bayesian tree update. The Bayesian example restricts each tree to a root or stump and fixes the noise variance so you can calculate the conditional update directly.
+
+| Checkpoint | What to inspect |
+|---|---|
+| Grow and prune | Read the tree and its rules. Check the penalty scale, fold-specific fit, leaf count, and held-out confusion matrix. |
+| Bagging and forests | Compare the two predictor counts at splits. Rebuild each forest OOB prediction from its actual omitted rows. |
+| Boosting | Follow internal validation error by stage. Explain why the selected tree count depends on the learning rate and tree complexity. |
+| Bayesian backfitting | Track which trees contribute to the partial residual. Compare retained-draw mean uncertainty with future-response uncertainty. |
+
+![Synthetic pruning CV and staged validation error for boosting.](../assets/trees/tree-selection.svg){fig-alt="Pruning penalty versus cross-validation error and boosting stage versus internal validation error."}
+
+![Synthetic posterior mean and pointwise mean interval from the restricted Bayesian tree example.](../assets/trees/bayesian-stumps.svg){fig-alt="Synthetic data points with a stepped posterior mean curve and a 90 percent pointwise interval."}
+
+## Original lab cases {#original-lab-cases}
+
+The supplied Python lab uses ISLP data and fits. The values below describe its examples and settings. Use the synthetic notebook for a separately reproducible calculation with the course packages. [Course setup](../resources.qmd#software)
+
+- **Carseats.** Code High as Yes when Sales exceeds 8. Exclude Sales from the predictor matrix and keep feature names for the tree display. Inspect entropy, depth, minimum split size, branch conditions, and leaf class counts. The source reports 21% training error for its displayed fit and 68.5% accuracy in the separate 200-row validation split. The pruning example uses a half split, entropy, and ten-fold CV. The selected tree has 30 leaves and reported CV accuracy of 68.5%, followed by 72.0% held-out accuracy. The original full tree has 35 leaves. The [deviance derivation](trees.qmd#classification-deviance) distinguishes total deviance from mean log loss.
+- **Boston regression.** The source reserves 30% of the data, fits a depth-three tree, then uses five-fold CV to select a pruning penalty. A reported leaf with rm < 6.8, lstat > 14.4, and crim > 5.8 predicts about USD 12,042. The pruned tree’s test MSE is 28.07 in squared thousands of dollars. Its RMSE is about USD 5,300.
+- **Boston ensembles.** Bagging with all 12 predictors at each split gives reported test MSE 14.63. Increasing from 100 to 500 trees changes the result little in the source discussion. The forest with six candidates per split gives 20.04 in that comparison. The source identifies lstat and rm as leading variables by impurity importance. Its boosted fit uses 5,000 trees, maximum depth three, and learning rate 0.001, with test MSE 14.48. It also illustrates learning rate 0.2 and reports a similar test MSE. Use internal validation to choose a stage. The source test curves illustrate performance over a sequence.
+- **Boston BART.** The source fits a quantitative model with ISLP.bart.BART using random_state=0, burnin=5, and ndraw=15. It predicts the held-out observations after casting features to float32, computes test MSE, and averages variable_inclusion_ across draws. The source describes test error similar to the forest. These short settings illustrate the workflow. A posterior analysis needs suitable prior choices and investigation of the chain.
+
+[Chapter 8 route](index.qmd) · [Practice](practice.qmd)

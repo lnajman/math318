@@ -1,0 +1,96 @@
+---
+title: Matrix completion and missing values
+---
+
+Build low-rank approximations when only part of a matrix is observed, and select the rank through deliberate masking.
+
+## Matrix completion, missing values, and rank selection {#topic-u06}
+
+### Missing entries can themselves be the target {#unsup-missing-target}
+
+An NA is an unobserved value. Some regression and GLM workflows need a complete feature matrix. Recommenders instead use the missing entries as the prediction targets.
+
+Column-mean imputation uses only the observed values in that column. A low-rank approach can borrow information from relationships across columns.
+
+The lecture assumes **missing at random**. Conditional on observed information, missingness is taken to be independent of the unseen value. Selective movie ratings can violate that assumption.
+
+Original teaching deck, physical PDF pages 59-64.
+
+### Recommend movies from a sparse rating table {#unsup-movie-ratings}
+
+![Original movie ratings table with customers in rows, movies in columns, and mostly blank entries.](../assets/slides/source/completion-ratings.svg){fig-alt="Original movie ratings table with customers in rows, movies in columns, and mostly blank entries."}
+
+Only a small fraction of customer–movie pairs have a rating. Predicting an unobserved rating allows a recommender to order titles a customer might like.
+
+[Open the retained figure at full size](../assets/slides/source/completion-ratings.svg)
+
+Original teaching deck, physical PDF pages 65.
+
+### A complete matrix has a best rank-M approximation {#unsup-full-matrix}
+
+Use a score matrix $A\in\mathbb R^{n\times M}$ and a loading matrix $B\in\mathbb R^{p\times M}$.
+$$
+\min_{A,B}\sum_{i=1}^n\sum_{j=1}^p
+\left(x_{ij}-\sum_{m=1}^M a_{im}b_{jm}\right)^2
+=\min_{\operatorname{rank}(L)\le M}\|X-L\|_F^2.
+$$
+In centered coordinates, a solution uses $a_{im}=z_{im}$ and $b_{jm}=\phi_{jm}$. These are the scores and loadings of the first $M$ components. Add the column means back for reconstruction in the raw coordinates.
+
+Original teaching deck, physical PDF pages 17-18 66.
+
+### Fit the low-rank model on observed entries {#unsup-observed-loss}
+
+Let $\mathcal O$ be the set of row and column pairs with observed entries. The completion criterion is
+$$
+\min_{A,B}\ \sum_{(i,j)\in\mathcal O}
+\left(x_{ij}-\sum_{m=1}^{M}a_{im}b_{jm}\right)^2.
+$$
+Predict a missing cell with $\widehat x_{ij}=\sum_m\widehat a_{im}\widehat b_{jm}$. Under appropriate structure and coverage, the estimated subspace can approximate the PCA obtained from complete data. Factors can be rotated without changing their product.
+
+Original teaching deck, physical PDF pages 67-69.
+
+### Alternate a low-rank fit with filling the blanks {#unsup-completion-algorithm}
+
+1. Initialize a filled matrix $\widetilde X$ by inserting observed column means into its blank cells.
+2. Find the best rank-$M$ approximation to $\widetilde X$ in the working coordinates. Use a truncated SVD for the displayed squared-error objective.
+3. Replace only missing entries in $\widetilde X$ with their fitted values. Keep observed entries pinned.
+4. Monitor the squared error on $\mathcal O$. Stop when it no longer decreases appreciably, then return the filled missing entries.
+
+Original teaching deck, physical PDF pages 70.
+
+### Why the observed error is nonincreasing {#unsup-completion-descent}
+
+Let $L_t$ be the current low-rank approximation and form $\widetilde X_t$ using $X$ on $\mathcal O$ and $L_t$ everywhere else.
+$$
+\begin{aligned}
+\|P_{\mathcal O}(X-L_{t+1})\|_F^2
+&\le \|\widetilde X_t-L_{t+1}\|_F^2\\
+&\le \|\widetilde X_t-L_t\|_F^2\\
+&=\|P_{\mathcal O}(X-L_t)\|_F^2 .
+\end{aligned}
+$$
+Here $P_{\mathcal O}$ sets unobserved entries to zero. An improving objective alone gives no guarantee of the global minimum or accurate recovery.
+
+Original teaching deck, physical PDF pages 67-70.
+
+### USArrests holds out 20 known entries {#unsup-arrests-completion}
+
+![Original observed-versus-imputed USArrests plot, with state abbreviations, four feature colors, and the equality line.](../assets/slides/source/completion-arrests.svg){fig-alt="Original observed-versus-imputed USArrests plot, with state abbreviations, four feature colors, and the equality line."}
+
+The source chooses 20 of 50 states at random and hides one of four values in each chosen row. A rank-one fit gives correlation 0.63 between those original and imputed values. The diagonal marks exact recovery.
+
+[Open the retained figure at full size](../assets/slides/source/completion-arrests.svg)
+
+Original teaching deck, physical PDF pages 71-74.
+
+### Validate rank using intentionally hidden entries {#unsup-choose-rank}
+
+With four features, the source uses one component and hides at most one entry per state. Each affected row still has three observed features.
+
+Choose rank $M$ by temporarily hiding a subset of the known entries and comparing their predictions. Use masks that reflect the missingness you expect to face. Refit at the chosen rank when restoring the validation entries.
+
+The original lecture mentions the R package softImpute for large sparse rating matrices. It offers related regularized completion algorithms.
+
+Original teaching deck, physical PDF pages 74-76.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter12.qmd)

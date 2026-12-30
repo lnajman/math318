@@ -1,0 +1,68 @@
+---
+title: Regression splines
+subtitle: Join low-degree polynomials and count the continuity constraints.
+---
+
+<p class="eyebrow">Chapter 7 / Reading block 3</p>
+
+## Piecewise polynomials and continuity {#piecewise}
+
+Instead of one polynomial over the whole domain, fit different polynomials in regions separated by knots. With one knot $c$, an unrestricted piecewise cubic has one set of four coefficients for $x<c$ and another for $x\ge c$, for eight parameters. Requiring continuity of the function removes one degree of freedom; matching its first and second derivatives removes two more, leaving five.
+
+More generally, $m$ interior knots define $m+1$ cubic pieces with $4(m+1)$ initial coefficients. Three continuity conditions at each knot give
+$4(m+1)-3m=m+4$ parameters. Cubic splines with simple knots are $C^2$: their third derivative may jump. This is the source's maximum-smoothness description for ordinary degree-three pieces; demanding continuity of the third derivative too would collapse adjacent pieces into one global cubic. Repeated knots can intentionally reduce smoothness.
+
+## Linear hinges {#linear}
+
+Let $(u)_+=\max(u,0)$. A continuous piecewise-linear spline with interior knots $\xi_1,\ldots,\xi_m$ can be written
+
+$$
+f(x)=\beta_0+\beta_1x+\sum_{k=1}^m\gamma_k(x-\xi_k)_+.
+$$
+
+Each hinge is zero to the left and a line to the right. Its coefficient changes the slope after its knot. There are $m+2$ parameters including the intercept. The function is continuous, while its slope may jump.
+
+![A synthetic continuous piecewise-linear function and the linear/hinge basis functions used to construct it.](../assets/nonlinearity/basis-degree-1.svg){fig-alt="A synthetic continuous piecewise-linear function and the linear/hinge basis functions used to construct it."}
+
+## Cubic truncated powers {#cubic}
+
+A cubic spline has the basis
+
+$$
+f(x)=\beta_0+\beta_1x+\beta_2x^2+\beta_3x^3
++\sum_{k=1}^m\gamma_k(x-\xi_k)_+^3.
+$$
+
+At its knot, the cubic hinge and its first two derivatives equal zero on both sides. Its third derivative jumps by 6. Consequently every such linear combination is $C^2$, with $m+4$ coefficients as counted above.
+
+![A synthetic cubic spline and its polynomial/truncated-cubic basis functions.](../assets/nonlinearity/basis-degree-3.svg){fig-alt="A synthetic cubic spline and its polynomial/truncated-cubic basis functions."}
+
+Truncated powers expose the mathematics; B-spline bases provide another, often better-conditioned, coordinate system for the same space. The original lab's cubic B-spline with three interior knots has seven columns if it includes the constant direction; omitting one basis column and adding an intercept gives six spline columns plus that intercept. Degree-zero B-splines yield step functions. Fitted functions, rather than individual basis coefficients, are the objects to compare.
+
+## Natural boundaries and degrees of freedom {#natural-counts}
+
+A natural cubic spline is cubic between its boundary knots $a,b$, has zero second derivative at each boundary, and is continued **linearly** outside them. With $m$ interior knots, the cubic space on $[a,b]$ has dimension $m+4$; the two endpoint conditions reduce it to $m+2$.
+
+The slides also describe **four** constraints and a natural space with **K** degrees of freedom. This uses a different counting frame: regard the two boundaries as knots too, so $K=m+2$ knots divide the entire real line, including its two outside pieces. An unrestricted cubic spline on that enlarged domain has $K+4$ coefficients; requiring the quadratic and cubic terms of both outside pieces to vanish removes four, leaving $K=m+2$. Distinguish interior knots from total knots before comparing counts.
+
+| Convention | Total mean-model dimension, including constant |
+|---|---:|
+| Cubic spline, m interior knots on [a,b] | m+4 |
+| Natural cubic spline, same m interior knots | m+2 |
+| Natural spline, K knots counting both boundaries | K |
+
+Software `df` may exclude the intercept. The original lab's `ns(..., df=5)` supplies five nonconstant columns alongside an intercept; do not label that total dimension as five. These are basis dimensions, before any smoothing penalty.
+
+![Ordinary and natural cubic fits using the same three synthetic interior knots; the natural fit has linear tails and two fewer parameters.](../assets/nonlinearity/regression-splines.svg){fig-alt="Ordinary and natural cubic fits using the same three synthetic interior knots; the natural fit has linear tails and two fewer parameters."}
+
+SciPy's `CubicSpline(..., bc_type="natural")` sets endpoint second derivatives to zero, but its default extrapolation continues the outer **cubic pieces**. It does not itself enforce globally linear tails. Activity H implements the linear extensions explicitly, consistent with the statistical natural-spline definition. See the [boundary/extrapolation documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html).
+
+## Knot placement and equal-dimension comparison {#equal-dimension}
+
+Choose the number of interior knots, place them at suitable training-input quantiles, then choose complexity by validation. The original slides compare a degree-14 polynomial with a natural spline, each with **15 total parameters**. Activity H retains that comparison using 13 interior knots for the natural spline, so $13+2=15$.
+
+![Degree-14 polynomial and natural spline with fifteen total parameters on new synthetic data. The extrapolation panel uses a symmetric log response scale to display large polynomial excursions.](../assets/nonlinearity/equal-df-extrapolation.svg){fig-alt="Degree-14 polynomial and natural spline with fifteen total parameters on new synthetic data. The extrapolation panel uses a symmetric log response scale to display large polynomial excursions."}
+
+Equal dimension does not imply equal boundary behavior or identical prediction error. Natural tails restrain the functional form, but linear extrapolation can still be wrong. Regression-spline bases can also enter a logistic likelihood as in the original natural-spline high-earner plot; transform logit intervals as on the [polynomial page](polynomials.qmd#logistic).
+
+Continue to [Smoothing splines](smoothing-splines.qmd).

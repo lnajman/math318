@@ -1,0 +1,746 @@
+---
+title: Linear Regression
+subtitle: Chapter 3
+author: Laurent Najman
+include-after-body: navigation.html
+format:
+  revealjs:
+    theme: [default, theme.scss]
+    width: 1280
+    height: 720
+    margin: 0.08
+    center: false
+    slide-number: c/t
+    transition: none
+    auto-stretch: false
+    pdf-max-pages-per-slide: 1
+    pdf-separate-fragments: false
+    show-notes: false
+    html-math-method:
+      method: katex
+      url: ../assets/vendor/katex/
+---
+
+## What can a linear model tell us? {#linear-route data-source="1-4" data-topic="L01"}
+
+The Advertising case asks whether advertising relates to sales, which media matter, how accurately sales can be predicted, and whether media interact.
+
+A linear model can be a useful approximation even when the underlying relationship is more complex. We will separate **fitting**, **uncertainty**, **interpretation**, and **prediction**.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 1–4</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 3A: OLS and the RSS derivation.
+- Objectives: Derive simple OLS coefficients and the matrix normal equations. Verify residual orthogonality and RSS in the original three-point example.
+- Discussion: Why are least-squares residuals orthogonal to every fitted design column?
+- Recall: [2A](../teaching-map.qmd#block-2a), [2C](../teaching-map.qmd#block-2c).
+- [Notation and conventions](../notation.qmd) reconcile symbols, parameter counts, data roles, and uncertainty targets across chapters.
+
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 1–4.
+:::
+
+## A simple approximation can still be useful {.plot #linear-approximation data-source="3" data-topic="L01" data-original-figure="regression-linear-approximation"}
+
+![Original comparison between a nonlinear relationship and a linear approximation.](../assets/slides/source/regression-linear-approximation.svg){fig-alt="Original comparison between a nonlinear relationship and a linear approximation."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 3</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 3.
+- Original exhibit retained from Ch3_Linear_Regression.pdf, physical PDF page 3. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Three views of the same sales response {.plot #regression-advertising data-source="5" data-topic="L01" data-original-figure="regression-advertising"}
+
+![Original Advertising plots. A separate simple regression answers a different question from a joint multiple regression.](../assets/slides/source/regression-advertising.svg){fig-alt="Original Advertising plots. A separate simple regression answers a different question from a joint multiple regression."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 5</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 5.
+- Original exhibit retained from Ch3_Linear_Regression.pdf, physical PDF page 5. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Start with one predictor {#simple-model data-source="6" data-topic="L02"}
+
+Write
+
+$$Y=\beta_0+\beta_1X+\varepsilon,\qquad E(\varepsilon\mid X)=0.$$
+
+A fitted model predicts $\hat y=\hat\beta_0+\hat\beta_1x$. The intercept is the fitted response at $x=0$; the slope is the fitted change in response per unit change in $x$.
+
+Interpret these units and whether zero lies in the observed predictor range.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 6</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 6.
+:::
+
+## Choose coefficients by minimizing RSS {.compact #least-squares data-source="7-9" data-topic="L02"}
+
+For $e_i=y_i-\hat\beta_0-\hat\beta_1x_i$,
+
+$$\operatorname{RSS}=\sum_{i=1}^ne_i^2.$$
+
+With $S_{xx}=\sum_i(x_i-\bar x)^2>0$,
+
+$$\hat\beta_1=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{S_{xx}},\qquad\hat\beta_0=\bar y-\hat\beta_1\bar x.$$
+
+The fitted line passes through $(\bar x,\bar y)$.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 7–9</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 7–9.
+:::
+
+## Residuals measure vertical discrepancies {.plot #simple-residuals data-source="10" data-topic="L02" data-original-figure="regression-advertising-residuals"}
+
+![Original TV-sales fit and its residual segments. Squared vertical distances determine RSS.](../assets/slides/source/regression-advertising-residuals.svg){fig-alt="Original TV-sales fit and its residual segments. Squared vertical distances determine RSS."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 10</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 10.
+- Original exhibit retained from Ch3_Linear_Regression.pdf, physical PDF page 10. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Least squares is also a projection {.compact #normal-equations data-source="7-9 30" data-topic="L02" data-supplements="rss:1-13"}
+
+Let $X$ include an intercept column. Then
+
+$$\operatorname{RSS}(b)=(y-Xb)^T(y-Xb),$$
+$$\nabla_b\operatorname{RSS}=-2X^T(y-Xb)=0.$$
+
+If $X$ has full column rank,
+
+$$\hat\beta=(X^TX)^{-1}X^Ty,\quad \hat y=H y,\quad H=X(X^TX)^{-1}X^T.$$
+
+Residuals are orthogonal to the column space: $X^T(y-\hat y)=0$. Compute fits with QR or SVD rather than explicitly forming an inverse.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 7–9; 30 · Najman, RSS derivation, pp. 1–13</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 7–9; 30.
+- Laurent Najman, Optimal Linear Regression via RSS, physical PDF pages 1–13.
+:::
+
+## Check the projection on three observations {.compact #rss-example data-source="7-9" data-topic="L02" data-supplements="rss:14-16"}
+
+For $x=(1,2,3)$ and $y=(1,2,2.5)$,
+
+$$\hat\beta_0=\frac13,\qquad\hat\beta_1=\frac34,$$
+$$\hat y=\left(\frac{13}{12},\frac{11}{6},\frac{31}{12}\right),\quad e=\left(-\frac1{12},\frac16,-\frac1{12}\right).$$
+
+Thus $\sum e_i=\sum x_ie_i=0$ and $\operatorname{RSS}=1/24$. This example from the RSS supplement makes the normal equations directly checkable.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 7–9 · Najman, RSS derivation, pp. 14–16</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 3A. Resume at #standard-errors. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 7–9.
+- Laurent Najman, Optimal Linear Regression via RSS, physical PDF pages 14–16.
+:::
+
+## Quantify coefficient variation across samples {.compact #standard-errors data-source="11-12" data-topic="L03"}
+
+For fixed $x_i$, independent errors with common variance $\sigma^2$ give
+
+$$\operatorname{Var}(\hat\beta_1)=\frac{\sigma^2}{S_{xx}},\qquad\operatorname{Var}(\hat\beta_0)=\sigma^2\left(\frac1n+\frac{\bar x^2}{S_{xx}}\right).$$
+
+Estimate $\sigma^2$ by $s^2=\operatorname{RSS}/(n-2)$ for simple regression. Standard errors are square roots of the estimated variances. Gaussian errors provide the exact finite-sample $t$ reference.
+
+More generally, $\operatorname{Cov}(\hat\beta\mid X)=\sigma^2(X^TX)^{-1}$ for a full-rank fixed design.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 11–12</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 3B: Uncertainty and fit summaries.
+- Objectives: State the sampling assumptions behind OLS SEs, confidence intervals, and t tests. Interpret RSE, R-squared, and the simple-regression correlation identity.
+- Discussion: Which assumptions justify an exact t reference rather than only a fitted coefficient?
+- Recall: [3A](../teaching-map.qmd#block-3a).
+
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 11–12.
+:::
+
+## A confidence interval needs a sampling model {#confidence-intervals data-source="13-14" data-topic="L03"}
+
+An approximate 95% interval is $\hat\beta_j\pm2\operatorname{SE}(\hat\beta_j)$.
+
+Under the Gaussian model, use the exact form
+
+$$\hat\beta_j\pm t_{n-2,\,0.975}\operatorname{SE}(\hat\beta_j).$$
+
+The original TV slope interval is **[0.042, 0.053]**. Coverage concerns repeated datasets under the assumptions; it does not assign 95% probability to a fixed coefficient after observing this interval.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 13–14</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 13–14.
+:::
+
+## Test whether a slope is zero {#slope-test data-source="15-17" data-topic="L03"}
+
+For $H_0:\beta_1=0$ against $H_A:\beta_1\ne0$,
+
+$$t=\frac{\hat\beta_1}{\operatorname{SE}(\hat\beta_1)}.$$
+
+Under the Gaussian null this has a $t_{n-2}$ distribution. The two-sided p-value is $2P(t_{n-2}\geq|t_{\rm obs}|)$.
+
+A p-value measures incompatibility with a specified null model; it does not measure effect size or establish causation.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 15–17</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 15–17.
+:::
+
+## Read the original simple-regression results {.historical #tv-table data-source="18" data-topic="L03"}
+
+| Term | Estimate | SE | t | p |
+|---|---|---|---|---|
+| Intercept | 7.0325 | 0.4578 | 15.36 | <0.0001 |
+| TV | 0.0475 | 0.0027 | 17.67 | <0.0001 |
+
+Reported Advertising results, with the original rounding. Sales are measured in thousands of units; TV spending in thousands of dollars. The fitted increase is about 47.5 sales units per additional USD 1000 of TV spending.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 18</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 18.
+:::
+
+## Summarize residual scale and explained variation {.compact #rse-rsquared data-source="19-21" data-topic="L04"}
+
+For simple regression with an intercept,
+
+$$\operatorname{RSE}=\sqrt{\frac{\operatorname{RSS}}{n-2}},\quad\operatorname{TSS}=\sum_i(y_i-\bar y)^2,$$
+$$R^2=1-\frac{\operatorname{RSS}}{\operatorname{TSS}}.$$
+
+RSE has response units; $R^2$ is a unitless training-fit summary. Neither replaces an independent prediction assessment.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 19–21</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 19–21.
+:::
+
+## Connect simple regression and correlation {.compact #correlation data-source="21-22" data-topic="L04"}
+
+Sample correlation is
+
+$$r=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum_i(x_i-\bar x)^2\sum_i(y_i-\bar y)^2}}.$$
+
+In simple least squares **with an intercept**, $R^2=r^2$.
+
+The original TV-only fit reports **RSE = 3.26**, **$R^2=0.612$**, and **F = 312.1**. These numbers describe the reported original fit, not a new simulation.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 21–22</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 3B. Resume at #multiple-model. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 21–22.
+:::
+
+## Include predictors jointly {#multiple-model data-source="23-24 30" data-topic="L05"}
+
+The multiple linear model is
+
+$$Y=\beta_0+\sum_{j=1}^p\beta_jX_j+\varepsilon.$$
+
+Estimate coefficients by minimizing $\sum_i(y_i-\beta_0-\sum_j\beta_jx_{ij})^2$. Predict with the same feature definition.
+
+A slope describes a fitted change **holding the other included predictors fixed**. Marginal and conditional associations can differ in sign.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 23–24; 30</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 3C: Conditional slopes and model choice.
+- Objectives: Interpret a multiple-regression slope conditional on the included predictors. Distinguish a global F test, subset search, fit assessment, and prediction uncertainty.
+- Discussion: Why can a conditional slope differ from a marginal association?
+- Recall: [3A](../teaching-map.qmd#block-3a), [3B](../teaching-map.qmd#block-3b).
+
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 23–24; 30.
+:::
+
+## “Holding fixed” changes the comparison {#conditional-examples data-source="25-29" data-topic="L05"}
+
+**Coins:** more coins can mean more money. At a fixed total number of coins, more pennies, nickels, and dimes can mean fewer quarters and less money.
+
+**Football:** the original fitted equation uses weight $W$ and height $H$:
+
+$$\hat Y=b_0+0.50W-0.10H.$$
+
+The height coefficient compares players of the same weight. Observational regression summarizes conditional association; an intervention requires further causal assumptions.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 25–29</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 25–29.
+:::
+
+## The fitted mean is now a plane {.plot #regression-plane data-source="31" data-topic="L05" data-original-figure="regression-plane"}
+
+![Original two-predictor plane and residuals. Each slope follows a coordinate direction while the other predictor stays fixed.](../assets/slides/source/regression-plane.svg){fig-alt="Original two-predictor plane and residuals. Each slope follows a coordinate direction while the other predictor stays fixed."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 31</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 31.
+- Original exhibit retained from Ch3_Linear_Regression.pdf, physical PDF page 31. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Read coefficients conditional on the other media {.historical #multiple-table data-source="32" data-topic="L05"}
+
+| Term | Estimate | SE | t | p |
+|---|---|---|---|---|
+| Intercept | 2.939 | 0.3119 | 9.42 | <0.0001 |
+| TV | 0.046 | 0.0014 | 32.81 | <0.0001 |
+| radio | 0.189 | 0.0086 | 21.89 | <0.0001 |
+| newspaper | −0.001 | 0.0059 | −0.18 | 0.8599 |
+
+Original Advertising multiple-regression table. Newspaper’s marginal relationship with sales does not become an equally strong conditional relationship after including the other media.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 32</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 32.
+:::
+
+## Correlated predictors change attribution {.historical #advertising-correlations data-source="32" data-topic="L05"}
+
+|  | TV | radio | newspaper | sales |
+|---|---|---|---|---|
+| TV | 1 | 0.0548 | 0.0567 | 0.7822 |
+| radio | 0.0548 | 1 | 0.3541 | 0.5762 |
+| newspaper | 0.0567 | 0.3541 | 1 | 0.2283 |
+| sales | 0.7822 | 0.5762 | 0.2283 | 1 |
+
+Original correlations. Radio and newspaper are positively associated; omitting radio changes what the newspaper slope summarizes.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 32</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 32.
+:::
+
+## Ask four distinct regression questions {#four-questions data-source="33-36" data-topic="L06"}
+
+1. Is there evidence that any predictor relates to the response?
+2. Which predictors should the model include?
+3. How well does the model fit, and where does it fail?
+4. How uncertain is a mean estimate or a new prediction?
+
+A confidence interval for a mean and a prediction interval for a new response differ because a new response contains additional noise.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 33–36</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 33–36.
+:::
+
+## Test all slopes together {#global-f data-source="37" data-topic="L06"}
+
+For $H_0:\beta_1=\cdots=\beta_p=0$,
+
+$$F=\frac{(\operatorname{TSS}-\operatorname{RSS})/p}{\operatorname{RSS}/(n-p-1)}.$$
+
+Under the fixed-design Gaussian null with full rank, compare with $F_{p,n-p-1}$.
+
+The original three-media fit reports **RSE = 1.69**, **$R^2=0.897$**, **F = 570**. A global rejection does not show that every individual slope is nonzero.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 37</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 37.
+:::
+
+## Model selection searches a collection of fits {.compact #model-selection-preview data-source="38-42" data-topic="L06"}
+
+Best subset examines $2^p$ predictor subsets; with $p=40$ there are over a trillion.
+
+Forward selection adds predictors. Backward selection removes them from an estimable full model; p-value removal is one historical heuristic.
+
+Training RSS favors larger nested models. Adjusted $R^2$, $C_p$, AIC, BIC, and cross-validation account for model size or assess prediction. Chapter 6 develops their assumptions and tuning.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 38–42</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 3C. Resume at #qualitative-variables. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 38–42.
+:::
+
+## A category needs a representation {#qualitative-variables data-source="43-45" data-topic="L07"}
+
+The original Credit case has seven quantitative predictors and qualitative variables including gender, student status, and ethnicity.
+
+For a two-level predictor, use $D=1$ for one level and $D=0$ for the reference:
+
+$$Y=\beta_0+\beta_1D+\varepsilon.$$
+
+The fitted means are $\beta_0$ and $\beta_0+\beta_1$. The indicator coefficient is their difference under the chosen coding.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 43–45</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 3D: Qualitative predictors.
+- Objectives: Construct reference-coded indicators for two or three categories. Recover fitted group means and explain what changes under a different reference level.
+- Discussion: Which predictions stay unchanged when the reference category changes?
+- Recall: [3C](../teaching-map.qmd#block-3c).
+
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 43–45.
+:::
+
+## Inspect the original quantitative relationships {.plot #credit-matrix data-source="44" data-topic="L07" data-original-figure="regression-credit-matrix"}
+
+![Original Credit scatterplot matrix: balance, age, cards, education, income, limit, and rating.](../assets/slides/source/regression-credit-matrix.svg){fig-alt="Original Credit scatterplot matrix: balance, age, cards, education, income, limit, and rating."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 44</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 44.
+- Original exhibit retained from Ch3_Linear_Regression.pdf, physical PDF page 44. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## A reported difference also has uncertainty {.historical #credit-gender data-source="46" data-topic="L07"}
+
+| Term | Estimate | SE | t | p |
+|---|---|---|---|---|
+| Intercept | 509.80 | 33.13 | 15.389 | <0.0001 |
+| genderFemale | 19.73 | 46.05 | 0.429 | 0.6690 |
+
+Original Credit coding and reported table. The reference mean is 509.80 and the fitted difference is 19.73. These observational associations do not establish a causal group effect.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 46</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 46.
+:::
+
+## Use two contrasts for three levels {.historical #three-levels data-source="47-49" data-topic="L07"}
+
+With the original African-American reference category, let $D_A=1$ for Asian and $D_C=1$ for Caucasian:
+
+$$Y=\beta_0+\beta_AD_A+\beta_CD_C+\varepsilon.$$
+
+| Term | Estimate | SE | t | p |
+|---|---:|---:|---:|---:|
+| Intercept | 531.00 | 46.32 | 11.464 | <0.0001 |
+| Asian | −18.69 | 65.02 | −0.287 | 0.7740 |
+| Caucasian | −12.50 | 56.68 | −0.221 | 0.8260 |
+
+The original labels identify the historical coding. Changing the reference changes coefficients while preserving fitted group means.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 47–49</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 3D. Resume at #interaction-model. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 47–49.
+:::
+
+## An interaction allows one slope to depend on another {#interaction-model data-source="50-53" data-topic="L08"}
+
+For TV $T$ and radio $R$,
+
+$$Y=\beta_0+\beta_1T+\beta_2R+\beta_3TR+\varepsilon.$$
+
+The fitted TV slope at radio level $R$ is $\beta_1+\beta_3R$; the radio slope at TV level $T$ is $\beta_2+\beta_3T$.
+
+Additivity assumes the same TV slope at every radio level. The product term relaxes that assumption.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 50–53</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 3E: Interactions and hierarchy.
+- Objectives: Derive context-dependent slopes from a product interaction. Explain indicator interactions and the coding rationale for retaining main effects.
+- Discussion: How does the slope change when a product term is included?
+- Recall: [3D](../teaching-map.qmd#block-3d).
+
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 50–53.
+:::
+
+## The original case motivates a joint effect {.plot #advertising-interaction data-source="52" data-topic="L08" data-original-figure="regression-advertising-interaction"}
+
+![Original Advertising surface and residual illustration, motivating a departure from an additive plane.](../assets/slides/source/regression-advertising-interaction.svg){fig-alt="Original Advertising surface and residual illustration, motivating a departure from an additive plane."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 52</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 52.
+- Original exhibit retained from Ch3_Linear_Regression.pdf, physical PDF page 52. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## The original interaction fit {.historical #interaction-table data-source="53-55" data-topic="L08"}
+
+| Term | Estimate | SE | t | p |
+|---|---|---|---|---|
+| Intercept | 6.7502 | 0.248 | 27.23 | <0.0001 |
+| TV | 0.0191 | 0.002 | 12.7 | <0.0001 |
+| radio | 0.0289 | 0.009 | 3.24 | 0.0014 |
+| TV × radio | 0.0011 | 0.000 | 20.73 | <0.0001 |
+
+SE 0.000 is the source’s rounded display, not zero uncertainty. $R^2$ increases from 0.897 to 0.968, recovering $(.968-.897)/(1-.897)\approx69\%$ of the previously unexplained training variation.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 53–55</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 53–55.
+:::
+
+## Report the slope at a stated context {#interaction-interpretation data-source="54-57" data-topic="L08"}
+
+In the original units, an additional USD 1000 of TV spending changes fitted sales by approximately **$19+1.1R$ units**; an additional USD 1000 of radio spending by **$29+1.1T$ units**.
+
+The hierarchy principle retains main effects when a product term is included. This supports interpretation and invariance to shifting the predictors’ origins. It is a modeling convention with useful properties, not an algebraic necessity for every possible model.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 54–57</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 54–57.
+:::
+
+## Indicators can change an intercept or a slope {.compact #indicator-interaction data-source="58-59" data-topic="L08"}
+
+Let $S$ indicate student status and $I$ denote income.
+
+Without an interaction:
+$$E(Y\mid I,S)=\beta_0+\beta_1I+\beta_2S.$$
+
+With an interaction:
+$$E(Y\mid I,S)=\beta_0+\beta_1I+\beta_2S+\beta_3IS.$$
+
+The group difference is $\beta_2$ in the first model and $\beta_2+\beta_3I$ in the second.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 58–59</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 58–59.
+:::
+
+## Compare parallel lines and different slopes {.plot #credit-interaction data-source="60" data-topic="L08" data-original-figure="regression-credit-interaction"}
+
+![Original Credit illustration: additive income/student effects on the left and an interaction on the right.](../assets/slides/source/regression-credit-interaction.svg){fig-alt="Original Credit illustration: additive income/student effects on the left and an interaction on the right."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 60</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 3E. Resume at #auto-polynomial. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 60.
+- Original exhibit retained from Ch3_Linear_Regression.pdf, physical PDF page 60. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Transform features to capture curvature {.plot #auto-polynomial data-source="61" data-topic="L09" data-original-figure="regression-auto-polynomial"}
+
+![Original Auto MPG-versus-horsepower comparison: linear, quadratic, and degree-five polynomial fits.](../assets/slides/source/regression-auto-polynomial.svg){fig-alt="Original Auto MPG-versus-horsepower comparison: linear, quadratic, and degree-five polynomial fits."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 61</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 3F: Nonlinear features and diagnostics.
+- Objectives: Construct a nonlinear feature while keeping linear coefficient estimation. Distinguish residual patterns, response outliers, leverage, and influence.
+- Discussion: Which patterns would prompt you to question the mean or variance model?
+- Recall: [3E](../teaching-map.qmd#block-3e), [1E](../teaching-map.qmd#block-1e).
+
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 61.
+- Original exhibit retained from Ch3_Linear_Regression.pdf, physical PDF page 61. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## A quadratic is linear in its coefficients {.historical #quadratic-auto data-source="62" data-topic="L09"}
+
+$$\operatorname{mpg}=\beta_0+\beta_1h+\beta_2h^2+\varepsilon.$$
+
+| Term | Estimate | SE | t | p |
+|---|---:|---:|---:|---:|
+| Intercept | 56.9001 | 1.8004 | 31.6 | <0.0001 |
+| horsepower | −0.4662 | 0.0311 | −15.0 | <0.0001 |
+| horsepower² | 0.0012 | 0.0001 | 10.1 | <0.0001 |
+
+Original Auto results. The local slope is $\beta_1+2\beta_2h$; a polynomial fitted over an observed range can extrapolate poorly.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 62</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 62.
+:::
+
+## Check what the fitted equation leaves behind {#regression-diagnostics data-source="63" data-topic="L09"}
+
+Inspect residuals for nonlinearity and unequal variance; examine outliers, high-leverage observations, and correlated predictors.
+
+An unusual response is not the same as an unusual feature vector. Leverage concerns the latter; influence concerns how the fit changes when an observation changes.
+
+The original chapter flags these issues for further study. The activity provides a short diagnostic example without treating a plot as proof of all assumptions.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 63</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 63.
+:::
+
+## Build and inspect the design matrix {.compact #regression-lab data-source="64" data-topic="L10"}
+
+The original Python lab includes simple and multiple OLS, reusable functions, design specifications, multivariable F/ANOVA comparisons, list comprehensions, interactions, nonlinear terms, and qualitative predictors.
+
+The new synthetic activity follows that workflow: construct $X$, inspect columns and rank, fit by least squares, compute uncertainty, and compare nested models. Boston is the original lab’s named data case; no new results are attributed to it.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 64</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 64.
+:::
+
+## The linear-model framework extends further {#linear-next data-source="64" data-topic="L10"}
+
+Changing the response model leads to **classification** and generalized linear models. Changing features or penalties leads to **smoothing**, **regularization**, and component methods.
+
+Trees and ensembles supply different function families. Keep the same questions: what is fitted, under which assumptions, and how is it assessed?
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 3, PDF pp. 64</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 3F. Continue with the next chapter or review. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 3, Linear Regression, physical PDF pages 64.
+:::
+

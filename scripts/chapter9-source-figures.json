@@ -1,0 +1,145 @@
+[
+  {
+    "chapter": 9,
+    "page": 3,
+    "id": "svm-normal",
+    "box": [
+      240,
+      167,
+      1204,
+      1055
+    ]
+  },
+  {
+    "chapter": 9,
+    "page": 4,
+    "id": "svm-separating-lines",
+    "box": [
+      149,
+      167,
+      1269,
+      724
+    ]
+  },
+  {
+    "chapter": 9,
+    "page": 6,
+    "id": "svm-max-margin",
+    "box": [
+      102,
+      258,
+      720,
+      855
+    ]
+  },
+  {
+    "chapter": 9,
+    "page": 7,
+    "id": "svm-overlap",
+    "box": [
+      175,
+      298,
+      753,
+      855
+    ]
+  },
+  {
+    "chapter": 9,
+    "page": 9,
+    "id": "svm-noisy",
+    "box": [
+      105,
+      255,
+      1305,
+      749
+    ]
+  },
+  {
+    "chapter": 9,
+    "page": 10,
+    "id": "svm-numbered-slack",
+    "box": [
+      109,
+      211,
+      1218,
+      691
+    ]
+  },
+  {
+    "chapter": 9,
+    "page": 11,
+    "id": "svm-budget-path",
+    "box": [
+      284,
+      145,
+      1233,
+      1051
+    ]
+  },
+  {
+    "chapter": 9,
+    "page": 12,
+    "id": "svm-linear-boundary",
+    "box": [
+      160,
+      218,
+      822,
+      935
+    ]
+  },
+  {
+    "chapter": 9,
+    "page": 16,
+    "id": "svm-cubic-boundary",
+    "box": [
+      615,
+      145,
+      1353,
+      869
+    ]
+  },
+  {
+    "chapter": 9,
+    "page": 26,
+    "id": "svm-radial-boundary",
+    "box": [
+      105,
+      367,
+      822,
+      1076
+    ]
+  },
+  {
+    "chapter": 9,
+    "page": 27,
+    "id": "svm-heart-train",
+    "box": [
+      105,
+      200,
+      1327,
+      807
+    ]
+  },
+  {
+    "chapter": 9,
+    "page": 28,
+    "id": "svm-heart-test",
+    "box": [
+      98,
+      269,
+      1335,
+      895
+    ]
+  },
+  {
+    "chapter": 9,
+    "page": 33,
+    "id": "svm-losses",
+    "box": [
+      167,
+      538,
+      735,
+      1069
+    ]
+  }
+]

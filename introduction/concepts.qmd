@@ -1,0 +1,200 @@
+---
+title: Learning from examples
+---
+
+Work through the original tasks before choosing an algorithm.
+
+## Course questions and references {#topic-i01}
+
+### From examples to a learning system {#intro-route}
+
+We will connect **data → model → learning → evaluation**.
+
+- Predict a response for a new observation.
+- Discover structure when responses are absent.
+- Use evidence to choose among plausible models.
+
+The original course references are *An Introduction to Statistical Learning* (R and Python editions) and *The Elements of Statistical Learning*.
+
+Original teaching deck, physical PDF pages 1-4.
+
+## Supervised and unsupervised learning {#topic-i02}
+
+### Several rules can fit the same examples {#number-rules}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Number $x$ | 4 | 13 | 6 | 11 | 8 |
+|---|---:|---:|---:|---:|---:|
+| Label $y$ | 0 | 1 | 0 | 1 | 0 |
+
+:::
+
+What label would you give **7**?
+
+Parity (odd → 1), the rule $x>10$, and primality all fit these five observations. Adding $(2,1)$ rejects the first two rules. A finite sample still does not prove a universal rule.
+
+Original teaching deck, physical PDF pages 5-6.
+
+### What changes when labels are absent? {#fruit-data}
+
+![Original fruit example: choose meaningful similarities before grouping the objects.](../assets/slides/source/intro-fruit-unlabeled.svg){fig-alt="Original fruit example: choose meaningful similarities before grouping the objects."}
+
+[Open the retained figure at full size](../assets/slides/source/intro-fruit-unlabeled.svg)
+
+Original teaching deck, physical PDF pages 7.
+
+### Grouping also involves a modeling choice {#fruit-groups}
+
+![Original grouping illustration. A grouping depends on the chosen representation, similarity, and number of groups.](../assets/slides/source/intro-fruit-grouped.svg){fig-alt="Original grouping illustration. A grouping depends on the chosen representation, similarity, and number of groups."}
+
+[Open the retained figure at full size](../assets/slides/source/intro-fruit-grouped.svg)
+
+Original teaching deck, physical PDF pages 8-9.
+
+### Two learning settings, several tasks {#learning-types}
+
+**Supervised:** examples contain predictors $X$ and a response $Y$.
+
+- Classification: spam, diagnoses, fraud labels.
+- Regression: prices, demand, numeric outcomes.
+
+**Unsupervised:** examples contain $X$ without a designated response.
+
+- Clustering: groups of similar observations.
+- Dimension reduction: a smaller representation.
+
+Original teaching deck, physical PDF pages 4 10.
+
+## The apartment classification case {#topic-i03}
+
+### Can an apartment reveal its city? {#apartments-data}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Altitude (m) | Year | Rooms | Area (m²) | Price | Price/m² | City |
+|---|---|---|---|---|---|---|
+| 10 | 2005 | 2 | 50 | 500,000 | 10,000 | NY |
+| 125 | 1998 | 1 | 45 | 600,000 | 13,000 | SF |
+
+:::
+
+These are the original illustrative records; reported price-per-area values are rounded. Predict **NY or SF** from the measured features.
+
+Original teaching deck, physical PDF pages 11-12.
+
+### A first rule uses altitude {#altitude-rule}
+
+![Original altitude illustration: predict SF above 73 metres and NY otherwise.](../assets/slides/source/intro-city-altitudes.svg){fig-alt="Original altitude illustration: predict SF above 73 metres and NY otherwise."}
+
+[Open the retained figure at full size](../assets/slides/source/intro-city-altitudes.svg)
+
+Original teaching deck, physical PDF pages 13.
+
+### A different threshold changes the errors {#city-thresholds}
+
+Rows are predictions; columns are the observed cities.
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Rule | Predicted city | Actual NY | Actual SF |
+|---|---|---:|---:|
+| 73 m | SF | 0 | 47 |
+| 73 m | NY | 111 | 92 |
+| 28 m | SF | 6 | 99 |
+| 28 m | NY | 105 | 40 |
+
+:::
+
+Accuracy rises from $158/250=63.2\%$ to $204/250=81.6\%$ **on these same records**. This comparison alone does not estimate new-data accuracy.
+
+Original teaching deck, physical PDF pages 14-15.
+
+### Several features create richer rules {#city-features}
+
+The original two-feature example combines **altitude** with **price per square metre**, illustrating thresholds at 73 m and 1776 in the plotted price-per-area units.
+
+Each added split makes the prediction depend on a smaller region of feature space. The tree can therefore express interactions between features.
+
+Original teaching deck, physical PDF pages 16.
+
+### A tree combines simple questions {#city-shallow-tree}
+
+![Original shallow tree: altitude 28 m, price/m² 1061, and total price 514000 define the displayed branches.](../assets/slides/source/intro-shallow-tree.svg){fig-alt="Original shallow tree: altitude 28 m, price/m² 1061, and total price 514000 define the displayed branches."}
+
+[Open the retained figure at full size](../assets/slides/source/intro-shallow-tree.svg)
+
+Original teaching deck, physical PDF pages 17.
+
+### A deeper tree can fit finer distinctions {#city-deep-tree}
+
+![Original deeper tree and its NY/SF leaves. More branches increase the set of patterns the model can fit.](../assets/slides/source/intro-deep-tree.svg){fig-alt="Original deeper tree and its NY/SF leaves. More branches increase the set of patterns the model can fit."}
+
+[Open the retained figure at full size](../assets/slides/source/intro-deep-tree.svg)
+
+Original teaching deck, physical PDF pages 18.
+
+### Perfect training accuracy is not the target {#city-generalization}
+
+The original tree classifies all **250 training examples** correctly: 111 NY and 139 SF.
+
+On the separate illustrated sample, it gets **100/112 NY** and **117/130 SF** correct:
+
+$$\operatorname{accuracy}=\frac{217}{242}\approx89.7\%.$$
+
+The unseen sample, its sampling scheme, and its independence from model choice determine what this estimate tells us.
+
+Original teaching deck, physical PDF pages 19-20.
+
+## Data, models, and learning {#topic-i04}
+
+### Represent observations consistently {#data-table}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Size (ft²) | Bedrooms | Floors | Age | Price (USD 1000) |
+|---|---|---|---|---|
+| 2104 | 5 | 1 | 45 | 460 |
+| 1416 | 3 | 2 | 40 | 232 |
+| 1534 | 3 | 2 | 30 | 315 |
+| 852 | 2 | 1 | 36 | 178 |
+
+:::
+
+Each row is one observation. Features are available when making the prediction; the response is what we want to predict.
+
+Original teaching deck, physical PDF pages 21-23.
+
+### A model is a family of functions {#model-parameters}
+
+For a scalar response, write
+
+$$f_\theta:\mathbb R^Q\longrightarrow\mathbb R.$$
+
+The model family and its parameters $\theta$ determine which functions can be learned. Given $N$ labeled observations $(x_i,y_i)$, a learning procedure selects $\hat\theta$ by optimizing a criterion.
+
+Representation and model family supply **inductive assumptions** beyond the observed examples.
+
+Original teaching deck, physical PDF pages 24-25.
+
+## Responses and algorithm families {#topic-i05}
+
+### Let the response define the task {#response-types}
+
+A **regression** response is numeric: house price, temperature, or the number of items sold next quarter.
+
+A **classification** response is a label: whether an account was hacked, a digit class, or a city.
+
+A count is numeric even though it takes integer values. Its distribution can call for a count model, introduced with Poisson regression in Chapter 4.
+
+Original teaching deck, physical PDF pages 26-27.
+
+### Learning offers many model families {#algorithm-map}
+
+![Original map of learning algorithms. Our course develops the assumptions, fitting, and assessment needed to choose among them.](../assets/slides/source/intro-method-families.svg){fig-alt="Original map of learning algorithms. Our course develops the assumptions, fitting, and assessment needed to choose among them."}
+
+[Open the retained figure at full size](../assets/slides/source/intro-method-families.svg)
+
+Original teaching deck, physical PDF pages 28.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter1.qmd)

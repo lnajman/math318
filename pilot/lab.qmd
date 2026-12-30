@@ -1,0 +1,155 @@
+---
+title: Fit, compare, then test
+subtitle: A guided Python experiment with a protected evaluation step.
+---
+
+<p class="eyebrow">Lab / Predict before you run</p>
+
+<span class="label">Core</span> Run the notebook sections selected in each meeting. The browser explorer below is a quick way to build intuition; the notebook supplies the reproducible calculation.
+
+```{=html}
+<div class="download-row">
+  <a href="../notebooks/resampling-lab.ipynb" download>Download notebook (.ipynb)</a>
+  <a href="../code/resampling_lab.py" download>Download Python script</a>
+  <a href="../data/synthetic-observations.csv" download>Synthetic dataset (.csv)</a>
+</div>
+```
+
+Use the [software guide](../resources.qmd#software) if you need to check your setup. The notebook generates its own data and runs from top to bottom without downloading a dataset. Its code matches the script.
+
+## First, change the complexity
+
+Move the slider and compare the fit with the two errors. The curve is fitted on the 120 development rows; CV error comes from five separate fits on their training folds. **No test-set scores are shown.**
+
+```{=html}
+<figure class="model-explorer" data-model-explorer aria-labelledby="explorer-title">
+  <div class="explorer-top">
+    <label id="explorer-title" for="degree-slider">Polynomial degree: <output id="degree-value" for="degree-slider">1</output></label>
+    <div class="explorer-readout" aria-live="polite" aria-atomic="true">
+      <span>Training MSE<strong data-training-value>Loading</strong></span>
+      <span>Five-fold CV MSE<strong data-cv-value>Loading</strong></span>
+    </div>
+  </div>
+  <input id="degree-slider" type="range" min="1" max="12" value="1" step="1" aria-describedby="explorer-caption">
+  <svg viewBox="0 0 740 370" role="img" aria-label="Synthetic development observations and the selected polynomial fit">
+    <defs><clipPath id="plot-clip"><rect x="66" y="16" width="650" height="300" /></clipPath></defs>
+    <g data-axis></g>
+    <g data-points clip-path="url(#plot-clip)"></g>
+    <path data-curve clip-path="url(#plot-clip)" fill="none" stroke="#00695c" stroke-width="3.5"></path>
+    <text x="390" y="360" text-anchor="middle" fill="#53676d" font-size="14">Predictor x · synthetic units</text>
+    <text x="17" y="166" transform="rotate(-90 17 166)" text-anchor="middle" fill="#53676d" font-size="14">Response y · synthetic units</text>
+  </svg>
+  <figcaption id="explorer-caption" class="explorer-status">The points and fitted curves use development observations only. The reserved test sample stays outside this explorer.</figcaption>
+  <noscript>The interactive view needs JavaScript. Use the notebook or the reference tables below for the same experiment.</noscript>
+</figure>
+<script src="../assets/explorer-data.js" defer></script>
+<script src="../assets/explorer.js" defer></script>
+```
+
+**Try degrees 1, 2, 9, and 12.** Which differences are substantial? Which look like a near tie? A smooth-looking line and a small training error are not sufficient selection criteria.
+
+## Meeting 1: a validation split
+
+### Checkpoint 1 — state the prediction task
+
+We want to predict the response for another independent draw from the same synthetic process. The relationship is curved and observations include noise. This is a simulation about regression, not evidence about a real population.
+
+Run notebook section 1. Identify the predictor, response, and random noise. What makes the experiment reproducible? Why does reproducibility alone not imply that the modeling conclusion is correct?
+
+### Checkpoint 2 — protect the test sample
+
+Run section 2. Confirm **120 development rows**, **40 test rows**, and no shared row identifiers. These roles are assigned before model comparison. Do not run section 6 yet.
+
+The model pipeline first expands the predictor into polynomial terms, then estimates scaling values, then fits a least-squares regression. Every fit learns its scaling and coefficients from its own training rows.
+
+### Checkpoint 3 — predict, then compare
+
+Run section 3. Within development data, use 90 fitting rows and 30 validation rows. The candidates are degrees 1, 2, and 12. Predict the training-error ranking before running the loop.
+
+<details>
+<summary>Reference output: the single-split comparison</summary>
+
+{{< include ../_includes/holdout.qmd >}}
+
+These errors concern the 90/30 development split. They contain no reserved-test result. Identify a model that gains little useful validation performance from its extra complexity.
+
+</details>
+
+**Explain one row:** which observations estimated the coefficients, and which observations supplied the validation residuals?
+
+## Meeting 2: cross-validate the procedure
+
+### Checkpoint 4 — fit the complete pipeline in each fold
+
+Run section 4. The same five folds are used for all twelve candidate degrees. Each fit uses 96 development rows and predicts the other 24. Each row supplies one held-out prediction per degree.
+
+The main scoring call is:
+
+```python
+fold_mse = -cross_val_score(
+    candidate, X_dev, y_dev,
+    cv=folds,
+    scoring="neg_mean_squared_error",
+    error_score="raise",
+)
+```
+
+`candidate` is the whole pipeline. Scikit-learn's scorer returns negative MSE, so the minus sign recovers positive losses. Here the folds have equal size; their mean MSE is also the pooled out-of-fold MSE.
+
+### Checkpoint 5 — freeze the decision
+
+Run section 5. Examine the curve and compare the selected candidate with nearby scores. The degree is selected using the smallest CV MSE, with the smaller degree winning an exact tie.
+
+<details>
+<summary>Reference output: selected rows of the CV comparison</summary>
+
+{{< include ../_includes/cv.qmd >}}
+
+The notebook contains all twelve rows. The very close scores for degrees 2 and 9 do not establish a meaningful performance difference. The rule identifies a winner in this experiment; another sample or partition can change it.
+
+</details>
+
+Write these down **before** the next checkpoint:
+
+- The selected polynomial degree.
+- The entire fitted pipeline, including preprocessing.
+- The scoring rule and the observations reserved for final evaluation.
+
+### Checkpoint 6 — evaluate once
+
+Run sections 6–7. Refit the selected pipeline on all 120 development observations and compute its MSE on the 40 reserved test observations.
+
+<details>
+<summary>Reference output: open after freezing your choice</summary>
+
+{{< include ../_includes/final.qmd >}}
+
+The numerical difference between CV and test MSE is expected to vary across samples. CV trained on 96 observations per fold; the final fit used 120, and the test sample has its own random noise. This one comparison does not isolate the contribution of each source.
+
+</details>
+
+If you change the model in response to that score, the test sample has become part of development. A later performance claim then needs new independent evaluation evidence.
+
+## Your evidence bundle
+
+The notebook writes these files to a local `outputs/` folder:
+
+| File | What it records |
+|---|---|
+| `holdout-results.csv` | The 90/30 development comparison |
+| `cv-results.csv` | Training MSE and each fold MSE for every degree |
+| `model-selection.svg` | The development-only error curve |
+| `synthetic-observations.csv` | Original rows and the reserved split |
+| `summary.json` | The frozen degree, final result, and software versions |
+
+The dataset is also downloadable above. All observations are invented. Saving test labels is necessary for reproducibility; it does not authorize using them for selection.
+
+## Write four sentences
+
+1. Define what is being predicted and for which sampling conditions.
+2. Justify the chosen model using development evidence, acknowledging close alternatives.
+3. Report the reserved-test result and its metric.
+4. State one limitation that the experiment does not resolve.
+
+Then attempt [Practice 1–4](practice.qmd). In class, continue with the [AI review](ai-review.qmd).
+

@@ -1,0 +1,67 @@
+---
+title: Prediction error and flexibility
+---
+
+Compare independent test error with training error and interpret the bias–variance decomposition.
+
+## Training and test error {#topic-s06}
+
+### Measure error on the appropriate observations {#train-test-mse}
+
+For fitted $\hat f$,
+
+$$\mathrm{MSE}_{\rm train}=\frac1n\sum_{i=1}^n(y_i-\hat f(x_i))^2.$$
+
+For an independent test set of size $m$,
+
+$$\mathrm{MSE}_{\rm test}=\frac1m\sum_{i=1}^m(y_i^{\rm test}-\hat f(x_i^{\rm test}))^2.$$
+
+Training error helps fit the model; independent assessment estimates prediction error for the selected procedure.
+
+Original teaching deck, physical PDF pages 23.
+
+### The best flexibility depends on the signal {#risk-curved}
+
+![Original curved-truth example: truth is black; right-panel test MSE is red and training MSE is grey.](../assets/slides/source/learning-risk-curved.svg){fig-alt="Original curved-truth example: truth is black; right-panel test MSE is red and training MSE is grey."}
+
+[Open the retained figure at full size](../assets/slides/source/learning-risk-curved.svg)
+
+Original teaching deck, physical PDF pages 24.
+
+### A nearly linear truth can favor a simple fit {#risk-linear}
+
+![Original nearly linear example. Colored fits correspond to the matching test-error markers.](../assets/slides/source/learning-risk-linear.svg){fig-alt="Original nearly linear example. Colored fits correspond to the matching test-error markers."}
+
+[Open the retained figure at full size](../assets/slides/source/learning-risk-linear.svg)
+
+Original teaching deck, physical PDF pages 25.
+
+### A wiggly truth can reward flexibility {#risk-wiggly}
+
+![Original more complex signal example. Compare the test-error minimum with the earlier two cases.](../assets/slides/source/learning-risk-wiggly.svg){fig-alt="Original more complex signal example. Compare the test-error minimum with the earlier two cases."}
+
+[Open the retained figure at full size](../assets/slides/source/learning-risk-wiggly.svg)
+
+Original teaching deck, physical PDF pages 26.
+
+## Bias and variance {#topic-s07}
+
+### Average over possible training samples {#bias-variance}
+
+At a fixed $x_0$, with a new independent response $Y_0$,
+
+$$\begin{aligned}E[(Y_0-\hat f(x_0))^2]&=\operatorname{Var}_{\rm train}(\hat f(x_0))\\&\quad+[E_{\rm train}\hat f(x_0)-f(x_0)]^2+\sigma^2(x_0).\end{aligned}$$
+
+The terms are estimation **variance**, squared **bias**, and response **noise**. The expectation includes repeated training data and the new response, under the stated sampling setup.
+
+Original teaching deck, physical PDF pages 27.
+
+### The balance changes across the three cases {#bias-variance-cases}
+
+![Original MSE (red), squared bias (cyan), variance (orange), and noise references for the preceding examples.](../assets/slides/source/learning-bias-variance.svg){fig-alt="Original MSE (red), squared bias (cyan), variance (orange), and noise references for the preceding examples."}
+
+[Open the retained figure at full size](../assets/slides/source/learning-bias-variance.svg)
+
+Original teaching deck, physical PDF pages 28.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter2.qmd)

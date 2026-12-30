@@ -1,0 +1,329 @@
+[
+  {
+    "id": "N01",
+    "original_heading": "Motivation and basis-function view",
+    "source_pdf_physical_pages": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "source_lab_sections": [
+      "Non-Linear Modeling"
+    ],
+    "destinations": [
+      "nonlinearity/index.html#conventions",
+      "nonlinearity/steps-bases.html#basis"
+    ],
+    "math_items": [
+      "linear approximation",
+      "nonlinear inputs, linear coefficients",
+      "five method classes"
+    ]
+  },
+  {
+    "id": "N02",
+    "original_heading": "Polynomial regression and pointwise inference",
+    "source_pdf_physical_pages": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "source_lab_sections": [
+      "Polynomial Regression and Step Functions"
+    ],
+    "destinations": [
+      "nonlinearity/polynomials.html#polynomial-space",
+      "nonlinearity/polynomials.html#pointwise",
+      "nonlinearity/polynomials.html#nested-tests"
+    ],
+    "math_items": [
+      "degree d+1 parameters",
+      "new-input prediction",
+      "coefficient covariance",
+      "mean versus prediction intervals",
+      "pointwise versus simultaneous",
+      "orthogonal/raw spaces",
+      "nested F and t-squared variance conventions",
+      "education controls",
+      "CV degree choice"
+    ]
+  },
+  {
+    "id": "N03",
+    "original_heading": "Polynomial logistic regression",
+    "source_pdf_physical_pages": [
+      10,
+      11,
+      12
+    ],
+    "source_lab_sections": [
+      "Polynomial Regression and Step Functions"
+    ],
+    "destinations": [
+      "nonlinearity/polynomials.html#logistic",
+      "nonlinearity/polynomials.html#degree-selection"
+    ],
+    "math_items": [
+      "Bernoulli likelihood",
+      "logit inverse link",
+      "logit interval endpoints",
+      "multiple transformed predictors",
+      "extrapolation"
+    ]
+  },
+  {
+    "id": "N04",
+    "original_heading": "Steps, cutpoints, coding, interactions",
+    "source_pdf_physical_pages": [
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "source_lab_sections": [
+      "Polynomial Regression and Step Functions"
+    ],
+    "destinations": [
+      "nonlinearity/steps-bases.html#bins",
+      "nonlinearity/steps-bases.html#cutpoints",
+      "nonlinearity/steps-bases.html#interactions"
+    ],
+    "math_items": [
+      "bin indicators and means",
+      "reference-level increments",
+      "intercept rank",
+      "quantile/fixed cuts",
+      "boundary membership",
+      "year-group age interactions"
+    ]
+  },
+  {
+    "id": "N05",
+    "original_heading": "Piecewise polynomial continuity",
+    "source_pdf_physical_pages": [
+      18,
+      19
+    ],
+    "source_lab_sections": [
+      "Splines"
+    ],
+    "destinations": [
+      "nonlinearity/splines.html#piecewise"
+    ],
+    "math_items": [
+      "unrestricted cubic pieces",
+      "C0 versus C2 constraints",
+      "maximum simple-knot smoothness"
+    ]
+  },
+  {
+    "id": "N06",
+    "original_heading": "Linear and cubic spline bases",
+    "source_pdf_physical_pages": [
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "source_lab_sections": [
+      "Splines"
+    ],
+    "destinations": [
+      "nonlinearity/splines.html#linear",
+      "nonlinearity/splines.html#cubic"
+    ],
+    "math_items": [
+      "positive-part hinges",
+      "cubic hinge derivatives",
+      "m+2 linear / m+4 cubic",
+      "basis-function plots",
+      "B-spline equivalence",
+      "degree-zero splines"
+    ]
+  },
+  {
+    "id": "N07",
+    "original_heading": "Natural splines, knot placement, df",
+    "source_pdf_physical_pages": [
+      25,
+      26,
+      27,
+      28
+    ],
+    "source_lab_sections": [
+      "Splines"
+    ],
+    "destinations": [
+      "nonlinearity/splines.html#natural-counts",
+      "nonlinearity/splines.html#equal-dimension"
+    ],
+    "math_items": [
+      "linear tails",
+      "interior/boundary counts",
+      "four-constraint interpretation",
+      "intercept convention",
+      "quantile knots",
+      "15-parameter polynomial/natural comparison",
+      "natural-spline logistic fitting"
+    ]
+  },
+  {
+    "id": "N08",
+    "original_heading": "Smoothing criterion and natural solution",
+    "source_pdf_physical_pages": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "source_lab_sections": [
+      "Smoothing Splines and GAMs"
+    ],
+    "destinations": [
+      "nonlinearity/smoothing-splines.html#criterion",
+      "nonlinearity/smoothing-splines.html#implementation"
+    ],
+    "math_items": [
+      "RSS + lambda integrated curvature",
+      "natural knots at distinct inputs",
+      "interpolation and linear limits",
+      "ties and null space",
+      "classical versus finite-basis penalized smooths"
+    ]
+  },
+  {
+    "id": "N09",
+    "original_heading": "Smoothing matrix, trace df, tuning, LOO",
+    "source_pdf_physical_pages": [
+      37,
+      38,
+      39,
+      40
+    ],
+    "source_lab_sections": [
+      "Smoothing Splines and GAMs"
+    ],
+    "destinations": [
+      "nonlinearity/smoothing-splines.html#smoother-matrix",
+      "nonlinearity/smoothing-splines.html#choosing-lambda"
+    ],
+    "math_items": [
+      "g_hat=S y",
+      "trace effective df",
+      "choose df or lambda",
+      "LOO residual shortcut",
+      "RSS versus MSE",
+      "fixed lambda qualification",
+      "explicit refits",
+      "GCV/UBRE search distinction"
+    ]
+  },
+  {
+    "id": "N10",
+    "original_heading": "Local regression",
+    "source_pdf_physical_pages": [
+      41
+    ],
+    "source_lab_sections": [
+      "Local Regression"
+    ],
+    "destinations": [
+      "nonlinearity/local-regression.html#weighted-fit",
+      "nonlinearity/local-regression.html#span",
+      "nonlinearity/local-regression.html#robust-lowess",
+      "nonlinearity/local-regression.html#validation"
+    ],
+    "math_items": [
+      "sliding weighted lines",
+      "tricube weights",
+      "spans .2/.5",
+      "boundary behavior",
+      "robust LOWESS iterations",
+      "fold-specific neighborhoods"
+    ]
+  },
+  {
+    "id": "N11",
+    "original_heading": "Gaussian GAMs and term inference",
+    "source_pdf_physical_pages": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "source_lab_sections": [
+      "Additive Models with Several Terms",
+      "ANOVA Tests for Additive Models"
+    ],
+    "destinations": [
+      "nonlinearity/additive-models.html#gaussian",
+      "nonlinearity/additive-models.html#centering",
+      "nonlinearity/additive-models.html#penalized",
+      "nonlinearity/additive-models.html#term-tests"
+    ],
+    "math_items": [
+      "sum of functions",
+      "year age education",
+      "manual natural-spline and factor design",
+      "identifiability/centering",
+      "partial component contrasts and covariance",
+      "mixed linear/smooth terms",
+      "penalties and df",
+      "absent/linear/nonlinear comparisons",
+      "post-tuning inference qualifications"
+    ]
+  },
+  {
+    "id": "N12",
+    "original_heading": "GAM component alternatives and interactions",
+    "source_pdf_physical_pages": [
+      47
+    ],
+    "source_lab_sections": [
+      "Additive Models with Several Terms"
+    ],
+    "destinations": [
+      "nonlinearity/additive-models.html#interactions"
+    ],
+    "math_items": [
+      "local or smoothing operators",
+      "bivariate smooths",
+      "tensor-product basis interactions",
+      "main-effect constraints"
+    ]
+  },
+  {
+    "id": "N13",
+    "original_heading": "Logistic GAMs and sparse categories",
+    "source_pdf_physical_pages": [
+      48
+    ],
+    "source_lab_sections": [
+      "ANOVA Tests for Additive Models"
+    ],
+    "destinations": [
+      "nonlinearity/additive-models.html#logistic",
+      "nonlinearity/additive-models.html#separation"
+    ],
+    "math_items": [
+      "logit sum of functions",
+      "Bernoulli penalized fitting",
+      "component log-odds interpretation",
+      "probability averaging",
+      "zero-event category separation",
+      "exclusion changes population",
+      "historical recoding",
+      "refit and reserved evaluation"
+    ]
+  }
+]

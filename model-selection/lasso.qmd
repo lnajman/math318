@@ -1,0 +1,114 @@
+---
+title: Lasso, geometry, and tuning
+subtitle: When can shrinkage also set coefficients to zero?
+---
+
+<p class="eyebrow">Chapter 6 / Reading block 4</p>
+
+## Replace the squared penalty by absolute values {#objective}
+
+The lasso solves
+
+$$
+\min_{\beta_0,\beta}\left\{
+\sum_i\left(y_i-\beta_0-\sum_jz_{ij}\beta_j\right)^2
++\lambda\sum_j|\beta_j|\right\}.
+$$
+
+Here $Z$ is standardized using training rows; the intercept remains unpenalized. The L1 norm is $\|\beta\|_1=\sum_j|\beta_j|$, while ridge uses $\|\beta\|_2^2$. At $\lambda=0$, the problem is least squares. Increasing $\lambda$ can set slopes exactly to zero; sufficiently large $\lambda$ gives an intercept-only fit. With centered $Z$ and $y_c$, $b=0$ is optimal when $\lambda\ge2\|Z^Ty_c\|_\infty$. The coefficients need not be unique for a rank-deficient design, although the fitted training vector is unique. The activities use full-rank designs.
+
+## Equivalent constraints and their geometry {#geometry}
+
+For corresponding choices of penalty and constraint size, ridge and lasso can be written
+
+$$
+\begin{array}{ll}
+\text{Ridge:}&\min\operatorname{RSS}\quad\text{subject to }\sum_j b_j^2\le s,\\
+\text{Lasso:}&\min\operatorname{RSS}\quad\text{subject to }\sum_j|b_j|\le s.
+\end{array}
+$$
+
+The correspondence between $s$ and $\lambda$ depends on the data and can have flat parts; they are not interchangeable numerical settings. Larger $\lambda$ corresponds to a tighter effective constraint.
+
+In two coefficient dimensions, RSS contours are ellipses centered on the OLS solution. The first contour to touch the feasible region gives the constrained fit. The ridge region is a smooth disk of radius $\sqrt s$. The lasso region is a diamond with axis-aligned corners; contact at a corner gives a zero coefficient. These are **coefficient-space** pictures, distinct from PCA's observation-space projection picture.
+
+![Ridge RSS contours touch a smooth circular coefficient constraint.](../assets/model-selection/ridge-geometry.svg){fig-alt="Ridge RSS contours touch a smooth circular coefficient constraint."}
+
+![Lasso RSS contours touch a diamond corner, giving one exactly zero coefficient.](../assets/model-selection/lasso-geometry.svg){fig-alt="Lasso RSS contours touch a diamond corner, giving one exactly zero coefficient."}
+
+## Why zero is possible {#soft-threshold}
+
+The absolute-value function has a corner at zero. A more precise version of the geometric argument uses the optimality conditions
+
+$$
+2Z^T(y_c-Z\hat b)=\lambda s,\qquad
+s_j=\begin{cases}\operatorname{sign}(\hat b_j),&\hat b_j\ne0,\\
+\text{a value in }[-1,1],&\hat b_j=0.
+\end{cases}
+$$
+
+If $Z^TZ=I$, minimize each coordinate separately to obtain soft thresholding:
+
+$$
+\hat b_j^{\mathrm{lasso}}=\operatorname{sign}(\hat b_j^{\mathrm{OLS}})
+\left(|\hat b_j^{\mathrm{OLS}}|-\lambda/2\right)_+,
+\qquad (a)_+=\max(a,0).
+$$
+
+By comparison, ridge gives $\hat b_j^{\mathrm{OLS}}/(1+\lambda)$ under the same orthonormal convention. The threshold is $\lambda/2$ because the mathematical objective uses **RSS**, without a factor of $1/2$. Correlated designs couple the coordinates; this one-coordinate formula then no longer directly solves the full problem.
+
+## Coefficient paths {#paths}
+
+The chapter displays lasso paths against $\lambda$ and against
+$\|\hat b_\lambda\|_1/\|\hat b^{\mathrm{OLS}}\|_1$, using the same standardized coordinates and a nonzero reference norm.
+
+![Lasso standardized coefficients become exactly zero as the penalty increases.](../assets/model-selection/lasso-path-lambda.svg){fig-alt="Lasso standardized coefficients become exactly zero as the penalty increases."}
+
+![The same lasso paths indexed by the relative L1 coefficient norm.](../assets/model-selection/lasso-path-norm.svg){fig-alt="The same lasso paths indexed by the relative L1 coefficient norm."}
+
+The aggregate L1 norm is nonincreasing as the penalty increases. For correlated predictors, individual paths and the number of active variables need not be monotone. A selected nonzero slope is not, by itself, a significance test or a stable scientific discovery; correlated columns can substitute for one another.
+
+## Ridge versus lasso {#comparison}
+
+Ridge often works well when many predictors have small or moderate effects; lasso can work well when the signal is sparse and its zeros approximate reality. Signal strength, correlations, sample size, and tuning also matter. Neither method is universally better.
+
+![Sparse-signal squared bias, prediction variance, and response MSE for ridge and lasso.](../assets/model-selection/sparse-bias-variance.svg){fig-alt="Sparse-signal squared bias, prediction variance, and response MSE for ridge and lasso."}
+
+The original comparison also uses training R² as a common measure of fit complexity because the two penalties have different units. Activity E plots prediction MSE against each method's training R² for both signal patterns; R² here indexes fits rather than choosing them.
+
+![Ridge and lasso squared bias, variance, and oracle prediction MSE indexed by training R squared for a dense signal.](../assets/model-selection/dense-ridge-lasso.svg){fig-alt="Ridge and lasso squared bias, variance, and oracle prediction MSE indexed by training R squared for a dense signal."}
+
+![The corresponding comparison for a sparse signal.](../assets/model-selection/sparse-ridge-lasso.svg){fig-alt="The corresponding comparison for a sparse signal."}
+
+## Choose λ and then refit {#tuning}
+
+Specify a candidate grid and a primary prediction loss. For each $\lambda$, refit the entire standardization-plus-regression procedure in every training fold and pool held-out squared errors. Choose the minimum-CV setting (or prespecify a parsimony rule), fit it on all development rows, freeze it, and only then evaluate its reserved test sample. If a minimum lies at a grid edge, revise the grid using development evidence before opening test responses.
+
+![Development-only ridge CV error versus lambda.](../assets/model-selection/ridge-cv.svg){fig-alt="Development-only ridge CV error versus lambda."}
+
+![Development-only lasso CV error versus lambda.](../assets/model-selection/lasso-cv.svg){fig-alt="Development-only lasso CV error versus lambda."}
+
+The original lasso tuning picture uses the relative L1 norm as its horizontal coordinate. Reindexing the same development fits gives:
+
+![The same lasso CV scores indexed by relative L1 norm, with the minimum-CV fit marked.](../assets/model-selection/lasso-cv-norm.svg){fig-alt="The same lasso CV scores indexed by relative L1 norm, with the minimum-CV fit marked."}
+
+{{< include ../_includes/model-penalties.qmd >}}
+
+These minima compare two methods on Activity E's common development sample. Their CV differences do not establish a general ranking. The notebook's primary rule chooses among both methods and their candidate penalties; its single final test evaluation concerns that frozen choice.
+
+## Mathematical λ and software α {#software}
+
+For the library conventions used in the checked environment:
+
+| Estimator | Minimized objective | Conversion from this chapter's λ |
+|---|---|---|
+| Ridge | $\operatorname{RSS}+\alpha\|b\|_2^2$ | $\alpha=\lambda$ |
+| Lasso | $\operatorname{RSS}/(2n_{\mathrm{train}})+\alpha\|b\|_1$ | $\alpha=\lambda/(2n_{\mathrm{train}})$ |
+
+See the official [Ridge](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html) and [Lasso](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Lasso.html) objectives. Activity E keeps the mathematical $\lambda$ fixed and recomputes the lasso conversion for each training fold; its full-development fit uses $n=120$, while each CV fit uses $n=96$. Holding software $\alpha$ fixed across sample sizes would instead hold a per-observation penalty convention fixed. Either can be specified consistently; the numbers should not be silently conflated.
+
+The original lab compares a fast regularization path with a general grid search and uses `ElasticNetCV` with L1 ratio 1 for lasso. A warm path reuses neighboring solutions to reduce computation. Activity E verifies `lasso_path` against separate lasso fits on its fixed-design simulation. Numerical agreement requires the same data, centering, scaling, objective normalization, and convergence tolerance.
+
+A scaler outside an estimator's internal CV is fitted before that internal split. Consequently, `Pipeline(StandardScaler(), LassoCV(...))` does not refit the scaler independently inside those internal folds. The original lab acknowledges this distinction. Our explicit fold loop fits the scaler using training rows only. A pipeline evaluated by an outer grid search can do the same. Also distinguish mean fold R² from pooled MSE: fold-specific response denominators can give different rankings. Activity E saves both but selects by prespecified MSE.
+
+Continue to [Dimension reduction](dimension-reduction.qmd), or complete [Activity E](labs.qmd#activity-e).

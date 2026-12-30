@@ -1,0 +1,6 @@
+{
+  "chosen_k": 101,
+  "test_error": 0.19333333333333333,
+  "noise_variance": 0.25,
+  "n_repetitions": 500
+}

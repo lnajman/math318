@@ -1,0 +1,47 @@
+---
+title: "Chapter 9 practice"
+---
+
+Use these questions to explain the method and its assumptions. They are practice prompts, with no new grading or submission requirement.
+
+## 1. Score and distance {#question-1}
+
+For $f(x)=0.8x_1+0.6x_2-6$, calculate the score and signed distance of $(8,2)$ and $(1,2)$. Explain how doubling every coefficient changes the boundary, scores, and distance.
+
+## 2. Maximize the margin by hand {#question-2}
+
+Use points $(0,0),(0,2)$ with label $-1$ and $(4,0),(4,2)$ with label $+1$. Give the unit normal, intercept, margin $M$, and the rescaled canonical coefficients $b,w$. Identify the points on the margin.
+
+## 3. Interpret a vector of slack values {#question-3}
+
+For canonical signed scores $1.4,1,0.3,0,-0.8$, compute each minimum slack, their sum, and which point is on the wrong side. Which of the settings $C_{\mathrm{budget}}=1,4$ can accommodate this fitted score vector?
+
+## 4. Lift the circle {#question-4}
+
+Use the lift $\phi(x_1,x_2)=(x_1,x_2,x_1^2+x_2^2)$. Find the lifted boundary for a circle of radius 2. Count the nonconstant monomials through degree three for $p=2$ and identify those omitted by the circle lift.
+
+## 5. Verify the polynomial kernel {#question-5}
+
+Compute $(1+x^\top z)^2$ for $x=(1,2)$ and $z=(3,-1)$. Recompute it from the six explicit weighted features. How many features, including the constant, are there for $p=3$ and $d=2$?
+
+## 6. Construct a radial score {#question-6}
+
+Two support vectors are 1 and 2 units from a new point. Their signed coefficients are $+0.8$ and $-0.5$, and $b=-0.2$. Use $\gamma=0.5$ to calculate the score. Explain how increasing $\gamma$ changes both weights.
+
+## 7. Evaluate a threshold {#question-7}
+
+Two positives have scores $0.9,-0.1$ and two negatives have scores $0.4,-0.7$. Compute TPR and FPR at $t=0$ and $t=0.5$. Which part of the data should choose the threshold if the test set is reserved for final evaluation?
+
+## 8. Choose a tuning procedure {#question-8}
+
+One input is in dollars and another is a proportion. Describe a five-fold comparison of linear and Gaussian kernels with a reserved test sample. Explain where to fit scaling, choose $C_{\mathrm{pen}}$ and $\gamma$, and refit.
+
+## 9. Count classifiers and votes {#question-9}
+
+For four classes, count the classifiers fitted by one versus all and one versus one. Suppose $A$ beats $B,C,D$, $B$ beats $C,D$, and $D$ beats $C$. Compute the vote counts and identify the winner.
+
+## 10. Compare hinge and logistic loss {#question-10}
+
+At signed scores $-1,0,1,2$, calculate the hinge and logistic losses. Explain how a point with score 2 can contribute to a logistic fit even after it clears the SVM margin.
+
+[Chapter route](index.qmd) · [Learning map](../teaching-map.qmd)

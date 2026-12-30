@@ -1,0 +1,191 @@
+[
+  {
+    "chapter": 12,
+    "page": 7,
+    "id": "pca-city-directions",
+    "box": [
+      262,
+      244,
+      1127,
+      756
+    ]
+  },
+  {
+    "chapter": 12,
+    "page": 14,
+    "id": "pca-arrests-biplot",
+    "box": [
+      284,
+      175,
+      1156,
+      1040
+    ]
+  },
+  {
+    "chapter": 12,
+    "page": 17,
+    "id": "pca-plane-projection",
+    "box": [
+      73,
+      280,
+      1349,
+      924
+    ]
+  },
+  {
+    "chapter": 12,
+    "page": 19,
+    "id": "pca-arrests-scaling",
+    "box": [
+      149,
+      451,
+      1295,
+      1044
+    ]
+  },
+  {
+    "chapter": 12,
+    "page": 21,
+    "id": "pca-arrests-scree",
+    "box": [
+      196,
+      585,
+      1215,
+      1069
+    ]
+  },
+  {
+    "chapter": 12,
+    "page": 29,
+    "id": "kmeans-cluster-count",
+    "box": [
+      273,
+      167,
+      1167,
+      578
+    ]
+  },
+  {
+    "chapter": 12,
+    "page": 36,
+    "id": "kmeans-iterations",
+    "box": [
+      284,
+      160,
+      1160,
+      1025
+    ]
+  },
+  {
+    "chapter": 12,
+    "page": 38,
+    "id": "kmeans-starts",
+    "box": [
+      255,
+      149,
+      1182,
+      1062
+    ]
+  },
+  {
+    "chapter": 12,
+    "page": 45,
+    "id": "hierarchy-five-overlay",
+    "box": [
+      313,
+      255,
+      1131,
+      1051
+    ]
+  },
+  {
+    "chapter": 12,
+    "page": 47,
+    "id": "hierarchy-five-tree",
+    "box": [
+      280,
+      436,
+      1193,
+      1015
+    ]
+  },
+  {
+    "chapter": 12,
+    "page": 48,
+    "id": "hierarchy-45-points",
+    "box": [
+      407,
+      215,
+      1011,
+      749
+    ]
+  },
+  {
+    "chapter": 12,
+    "page": 49,
+    "id": "hierarchy-cut-levels",
+    "box": [
+      80,
+      229,
+      1342,
+      902
+    ]
+  },
+  {
+    "chapter": 12,
+    "page": 53,
+    "id": "clustering-profile-distance",
+    "box": [
+      349,
+      593,
+      1102,
+      1080
+    ]
+  },
+  {
+    "chapter": 12,
+    "page": 56,
+    "id": "clustering-tumor-heatmap",
+    "box": [
+      255,
+      84,
+      1160,
+      1029
+    ],
+    "raster": true
+  },
+  {
+    "chapter": 12,
+    "page": 57,
+    "id": "clustering-tumor-survival",
+    "box": [
+      324,
+      222,
+      1047,
+      804
+    ],
+    "raster": true
+  },
+  {
+    "chapter": 12,
+    "page": 65,
+    "id": "completion-ratings",
+    "box": [
+      211,
+      149,
+      1240,
+      731
+    ]
+  },
+  {
+    "chapter": 12,
+    "page": 73,
+    "id": "completion-arrests",
+    "box": [
+      95,
+      171,
+      905,
+      942
+    ]
+  }
+]

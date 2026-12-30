@@ -1,0 +1,15 @@
+[
+  {"id":"R01","original_heading":"Training error versus test error","destinations":["resampling/cross-validation.html#fitting-choosing-and-evaluating"]},
+  {"id":"R02","original_heading":"Validation-set approach; Auto example; drawbacks","destinations":["resampling/cross-validation.html#one-validation-split"]},
+  {"id":"R03","original_heading":"K-fold cross-validation and weighted error","destinations":["resampling/cross-validation.html#k-fold"]},
+  {"id":"R04","original_heading":"LOOCV and the least-squares shortcut","destinations":["resampling/cross-validation.html#loocv"]},
+  {"id":"R05","original_heading":"Other issues with cross-validation","destinations":["resampling/cross-validation.html#choosing-k-and-interpreting-variability"]},
+  {"id":"R06","original_heading":"Cross-validation for classification","destinations":["resampling/cross-validation.html#classification"]},
+  {"id":"R07","original_heading":"Cross-validation: right and wrong","destinations":["resampling/cross-validation.html#right-and-wrong"]},
+  {"id":"R08","original_heading":"Bootstrap mechanism and allocation example","destinations":["resampling/bootstrap.html#allocation","resampling/bootstrap.html#resample-rows-with-replacement"]},
+  {"id":"R09","original_heading":"Bootstrap standard errors and intervals","destinations":["resampling/bootstrap.html#standard-error","resampling/bootstrap.html#intervals"]},
+  {"id":"R10","original_heading":"Bootstrap accuracy of regression coefficients","destinations":["resampling/bootstrap.html#regression"]},
+  {"id":"R11","original_heading":"Bootstrap prediction error and removing overlap","destinations":["resampling/bootstrap.html#overlap"]},
+  {"id":"R12","original_heading":"Pre-validation and adaptive predictors","destinations":["resampling/pre-validation.html#construction","resampling/pre-validation.html#inference"]},
+  {"id":"R13","original_heading":"Bootstrap versus permutation tests","destinations":["resampling/permutation.html#groups","resampling/permutation.html#adaptive-procedure"]}
+]

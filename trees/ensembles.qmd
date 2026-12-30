@@ -1,0 +1,159 @@
+---
+title: Bagging, random forests, and boosting
+---
+
+Compare averaging independent bootstrap fits conditional on the sample with sequential residual fitting.
+
+## Bagging, OOB error and random forests {#topic-t04}
+
+### Bagging averages predictions from bootstrap fits {#bag-mean}
+
+If $Z_1,\ldots,Z_n$ are independent with common variance $\sigma^2$, then $\operatorname{Var}(\bar Z)=\sigma^2/n$.
+
+Draw $B$ resamples of the training data and fit a tree $\widehat f^{*b}$ to each.
+
+$$
+\widehat f_{\rm bag}(x)=\frac1B\sum_{b=1}^B\widehat f^{*b}(x).
+$$
+
+For classification, the original rule takes the most common predicted class. Averaging leaf probabilities and then choosing a class is another aggregation rule and can give a different decision.
+
+Original teaching deck, physical PDF pages 33-35.
+
+### Predict each training case using eligible trees {#oob-predict}
+
+Let $\mathcal B_i$ contain the trees whose bootstrap samples omit row $i$. For regression,
+
+$$
+\widehat y_i^{\rm OOB}=\frac1{|\mathcal B_i|}
+\sum_{b\in\mathcal B_i}\widehat f^{*b}(x_i).
+$$
+
+Use votes for the original classification version. Each resample omits a row with probability $(1-1/n)^n\to e^{-1}$. Expect roughly $B/3$ eligible predictions per row. Track rows with no eligible trees.
+
+In spirit this is a leave-one-out assessment of bagging. It uses omitted bootstrap draws instead of ordinary leave-one-out refits of a fixed full ensemble.
+
+Original teaching deck, physical PDF pages 38.
+
+### Random forests redraw the split candidates {#forest-splits}
+
+At **each split**, draw $m$ candidate predictors from $p$, then choose the best eligible split among them. Bagging considers $m=p$. The source often uses $m\approx\sqrt p$, with four of thirteen predictors in its Heart example.
+
+For $B$ predictions with common variance $\sigma^2$ and pairwise correlation $\rho$,
+
+$$
+\operatorname{Var}(\text{average})=\sigma^2\left[\rho+\frac{1-\rho}{B}\right].
+$$
+
+Restricting candidates can reduce correlation between trees. The choice also changes individual trees and can affect bias. Treat $m$ as a tuning choice.
+
+Original teaching deck, physical PDF pages 39.
+
+### Heart test error and OOB error {#heart-ensemble-curves}
+
+![Original Heart bagging and random-forest error curves. The dashed reference is the single-tree test error. OOB and test curves describe different assessments.](../assets/slides/source/heart-bagging.svg){fig-alt="Original Heart bagging and random-forest error curves. The dashed reference is the single-tree test error. OOB and test curves describe different assessments."}
+
+[Open the retained figure at full size](../assets/slides/source/heart-bagging.svg)
+
+Original teaching deck, physical PDF pages 36.
+
+### Compare forest settings on the gene data {#gene-forest-case}
+
+The original example uses 349 tissue samples, 4,718 expression measurements, and 15 labels (normal and 14 cancer types). It retains the 500 genes with largest **training** variance.
+
+The source compares $m=p$, $m=p/2$, and $m\approx\sqrt p$. A single tree has 45.7% test error. Predictor subsampling gives a modest improvement over bagging in this example.
+
+The OOB curves in the earlier Heart comparison are lower than its held-out test curves. Their ordering depends on the data and the assessment split.
+
+Original teaching deck, physical PDF pages 37 40-42.
+
+### Gene expression and split-candidate counts {#gene-forest-curves}
+
+![Original fifteen-class test error by number of trees and three choices of m.](../assets/slides/source/genes-forest.svg){fig-alt="Original fifteen-class test error by number of trees and three choices of m."}
+
+[Open the retained figure at full size](../assets/slides/source/genes-forest.svg)
+
+Original teaching deck, physical PDF pages 41.
+
+## Boosting and variable importance {#topic-t05}
+
+### Add a small tree to the residual fit {#boosting-update}
+
+Initialize $\widehat f(x)=0$ and $r_i=y_i$. For $b=1,\ldots,B$, fit a tree $\widehat f^b$ with $d$ splits and $d+1$ leaves to $(X,r)$, then update
+
+$$
+\widehat f(x)\leftarrow \widehat f(x)+\lambda\widehat f^b(x),
+\qquad r_i\leftarrow r_i-\lambda\widehat f^b(x_i).
+$$
+
+The resulting predictor is $\sum_{b=1}^B\lambda\widehat f^b(x)$. Each new tree depends on the current residuals. A small tree and a small positive learning rate allow gradual adjustment.
+
+Original teaching deck, physical PDF pages 43-45.
+
+### Tune the rate, tree size, and stopping stage {#boosting-tuning}
+
+- **Number of trees $B$.** A long sequence can overfit. Choose the stage on development data.
+- **Learning rate $\lambda$.** The source gives 0.01 and 0.001 as examples. Smaller values can require more trees.
+- **Complexity $d$.** A stump has one split, so a sum of stumps is additive in individual features. Larger trees can express interactions along paths.
+
+The source counts splits. Software can also control maximum path depth. Classification uses a suitable loss, such as Bernoulli log loss. The original notes point to ESL Chapter 10 and the R package gbm.
+
+Original teaching deck, physical PDF pages 46 49-51.
+
+### Read the size of the observed differences {#gene-boosting-case}
+
+For cancer versus normal, the source compares depth-one and depth-two boosting with a random forest. It uses $\lambda=0.01$ for both boosted fits.
+
+Depth one is slightly better than depth two and both have lower displayed test error than the forest in this split. The source reports SEs around 0.02 and treats the differences as inconclusive. The single-tree test error is 24%.
+
+The response in this comparison is binary. The earlier forest example used all 15 labels.
+
+Original teaching deck, physical PDF pages 47-48.
+
+### Boosting for cancer versus normal {#gene-boosting-curves}
+
+![Original binary test-error curves for depth-one and depth-two boosting and the random forest.](../assets/slides/source/genes-boosting.svg){fig-alt="Original binary test-error curves for depth-one and depth-two boosting and the random forest."}
+
+[Open the retained figure at full size](../assets/slides/source/genes-boosting.svg)
+
+Original teaching deck, physical PDF pages 47.
+
+### California Housing uses absolute error {#housing-ensemble-curves}
+
+![Original California Housing comparison from ESL Chapter 15. Read mean absolute test error for RF m = 2 or 6 and GBM depth 4 or 6.](../assets/slides/source/housing-ensembles.svg){fig-alt="Original California Housing comparison from ESL Chapter 15. Read mean absolute test error for RF m = 2 or 6 and GBM depth 4 or 6."}
+
+[Open the retained figure at full size](../assets/slides/source/housing-ensembles.svg)
+
+Original teaching deck, physical PDF pages 52.
+
+### Spam classifiers use classification error {#spam-ensemble-curves}
+
+![Original Spam comparison from ESL Chapter 15. Bagging, random forest and five-node gradient boosting have separate test-error traces.](../assets/slides/source/spam-ensembles.svg){fig-alt="Original Spam comparison from ESL Chapter 15. Bagging, random forest and five-node gradient boosting have separate test-error traces."}
+
+[Open the retained figure at full size](../assets/slides/source/spam-ensembles.svg)
+
+Original teaching deck, physical PDF pages 53.
+
+### Attribute impurity reductions to split variables {#tree-importance}
+
+For each variable, add the reductions at splits that use it. Average this total over trees.
+
+$$
+I_j=\frac1B\sum_{b=1}^B\sum_{t:\,j(t)=j}\Delta_t.
+$$
+
+For regression, $\Delta_t$ is the decrease in node RSS. For classification, use the parent count times the decrease in weighted Gini. Software may normalize the resulting vector.
+
+A large value describes how the fitted ensemble used that variable. Correlated variables can share credit and variables with many candidate cuts can receive more opportunities.
+
+Original teaching deck, physical PDF pages 54-55.
+
+### Which variables split the Heart data? {#heart-importance-figure}
+
+![Original Heart variable-importance ranking. Thal, Ca, and ChestPain are the leading variables in this fitted ensemble.](../assets/slides/source/heart-importance.svg){fig-alt="Original Heart variable-importance ranking. Thal, Ca, and ChestPain are the leading variables in this fitted ensemble."}
+
+[Open the retained figure at full size](../assets/slides/source/heart-importance.svg)
+
+Original teaching deck, physical PDF pages 54.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter8.qmd)

@@ -1,0 +1,51 @@
+---
+title: "Chapter 12 practice"
+---
+
+Use these questions to explain the method and its assumptions. They are practice prompts, with no new grading or submission requirement.
+
+## 1. Project a centered row {#question-1}
+
+Project $x=(3,1)$ onto $\phi_1=(1,1)^\top/\sqrt2$. Give the score, fitted vector, and squared projection error. Repeat the score with the sign of $\phi_1$ reversed.
+
+## 2. PCA using covariance or correlation {#question-2}
+
+Let $S=\left(\begin{smallmatrix}4&1\\1&1\end{smallmatrix}\right)$. Build $D$ and $R=D^{-1}SD^{-1}$. Compare the leading directions. Explain why equal diagonal entries would change the conclusion.
+
+## 3. Read the USArrests table {#question-3}
+
+Use the exact loadings to calculate both scores for a standardized state with measurements $(1,1,0,1)$ in the order Murder, Assault, UrbanPop, Rape. Identify which loading accounts for most of the second component when only UrbanPop changes.
+
+## 4. Variance fractions and reconstruction {#question-4}
+
+Centered scores have variances $6,2,1,1$. Compute the PVE for each component and cumulative PVE at $M=2$. Compute the average squared residual length after rank two.
+
+## 5. Count the K-means pairs {#question-5}
+
+A one-dimensional cluster contains $0,2,4$. Compute the centroid sum of squares and the original ordered-pair WCV. What happens to both if the point 4 moves to a singleton group?
+
+## 6. Make one K-means update {#question-6}
+
+Use initial centers 0 and 5 for observations $0,1,3,4,8$. Assign points to their nearest center, update the centers, and compute inertia with the updated centers. Check the next assignment.
+
+## 7. Calculate four linkages {#question-7}
+
+For Euclidean distance on a line, take $A=\{0,2\}$ and $B=\{5,8\}$. Find the single, complete, average, and centroid linkage dissimilarities.
+
+## 8. Cut a dendrogram {#question-8}
+
+In the original 45-point complete-linkage dendrogram, compare the cuts at 9 and 5. Explain why the colors at a cut should not be used as training labels, and why rotating the branches keeps cluster memberships.
+
+## 9. Compare shape and level {#question-9}
+
+Calculate Euclidean distance and $1-r$ for $(1,2,3)$ and $(11,12,13)$. Which distance measures separation in level? What goes wrong when a profile is constant?
+
+## 10. Recover a missing entry at rank one {#question-10}
+
+The first row of a $2\times2$ matrix is $(1,2)$ and the second row is $(2,\text{NA})$. What missing entry gives a rank-one matrix? Could column-mean imputation recover that entry from the observed second column alone?
+
+## 11. Separate fitting and validation cells {#question-11}
+
+Explain how to choose among ranks 1, 2, and 3 when some cells of a rating matrix are already missing. Identify which cells establish the initial means, which enter the validation loss, and what changes in the final refit.
+
+[Chapter route](index.qmd) · [Learning map](../teaching-map.qmd)

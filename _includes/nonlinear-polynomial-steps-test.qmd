@@ -1,0 +1,1 @@
+The frozen procedure gives reserved-test MSE **1497.7489** on 60 observations. This is one finite test sample, not a guarantee or a further tuning criterion.

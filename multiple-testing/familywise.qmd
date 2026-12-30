@@ -1,0 +1,211 @@
+---
+title: Testing, family-wise error, and Holm
+---
+
+Start with the single-test decision table. Then calculate how false positives accumulate and apply two procedures for family-wise error.
+
+## Single hypothesis tests and error types {#topic-h01}
+
+### From one null hypothesis to a family {#testing-route}
+
+A single hypothesis asks whether two groups have the same expected blood pressure, or whether a regression coefficient is zero. Use a null $H_0$ and an alternative $H_a$.
+
+In a family $H_{01},\ldots,H_{0m}$, each hypothesis may test a separate group difference. A small per-test error rate can still yield several false rejections across the family.
+
+Define the hypotheses, construct the statistics, compute the p-values, and choose a decision rule suited to the family.
+
+Original teaching deck, physical PDF pages 1-11.
+
+### Standardize the observed difference {#testing-two-means}
+
+For the blood-pressure comparison, use $H_0:\mu_t=\mu_c$ and $H_a:\mu_t\ne\mu_c$. The original pooled statistic is
+$$
+T=\frac{\bar X_t-\bar X_c}{s_p\sqrt{1/n_t+1/n_c}},
+\qquad
+s_p^2=\frac{(n_t-1)s_t^2+(n_c-1)s_c^2}{n_t+n_c-2}.
+$$
+Under independent normal samples with a common variance, the null reference is $t_{n_t+n_c-2}$. With large degrees of freedom, a standard normal reference can approximate it.
+
+Original teaching deck, physical PDF pages 10-14.
+
+### Read a two-sided probability under the null {#testing-pvalue-tail}
+
+![Original standard normal curve with the observed value 2.33 marked.](../assets/slides/source/testing-normal-reference.svg){fig-alt="Original standard normal curve with the observed value 2.33 marked."}
+
+For the lecture’s normal approximation, compare $|T|$ to $2.33$. Adding both tail areas gives $2[1-\Phi(2.33)]\approx0.020$. The blue line marks the positive cutoff.
+
+[Open the retained figure at full size](../assets/slides/source/testing-normal-reference.svg)
+
+Original teaching deck, physical PDF pages 15-23.
+
+### Decisions and errors for one test {#testing-single-errors}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Decision | Null holds | Alternative holds |
+|---|---|---|
+| Reject $H_0$ | Type I error | Correct rejection |
+| Do not reject $H_0$ | Correct decision | Type II error |
+
+:::
+
+A valid null p-value satisfies $\Pr(P\le a)\le a$. Choosing a cutoff $\alpha$ therefore bounds the Type I error probability by $\alpha$.
+
+At a specified alternative, power is the probability of rejection and equals one minus the Type II error probability. The p-value measures tail extremeness under the null.
+
+Original teaching deck, physical PDF pages 20-31.
+
+## Multiplicity, family-wise error, and Bonferroni {#topic-h02}
+
+### Many fair coins produce extreme sequences {#testing-fair-coins}
+
+Flip each of 1,024 fair coins ten times. For one coin,
+$$
+\Pr(0\ \text{heads})=2^{-10},\qquad
+\Pr(0\ \text{or}\ 10\ \text{heads})=2\cdot 2^{-10}.
+$$
+Expect one all-tail sequence across the experiment. Such a sequence has a two-sided p-value of approximately 0.00195 when considered as one test.
+
+If the coins are independent, the chance of finding at least one all-tail sequence is $1-(1-2^{-10})^{1024}\approx0.632$.
+
+Original teaching deck, physical PDF pages 32-40.
+
+### Count expected false rejections {#testing-expected-v}
+
+Test $m=10{,}000$ true nulls using $p\le0.01$. With exactly uniform null p-values the expected number of false rejections is $0.01m=100$. Linearity of expectation gives this result even when tests are dependent.
+
+A single low p-value can occur in a large search. The original lecture illustrates the selection problem with [xkcd’s jelly-bean example](https://xkcd.com/882/).
+
+Original teaching deck, physical PDF pages 41-45.
+
+### The family-wise error rate counts any false rejection {#testing-fwer-definition}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Decision | True nulls | False nulls | Total |
+|---|---:|---:|---:|
+| Reject | $V$ | $S$ | $R$ |
+| Do not reject | $U$ | $W$ | $m-R$ |
+| Total | $m_0$ | $m-m_0$ | $m$ |
+
+:::
+
+$V$ counts false rejections. The family-wise error rate is $\Pr(V\ge1)$, the probability that at least one false rejection occurs in a run of the procedure.
+
+Original teaching deck, physical PDF pages 46-49.
+
+### Independent tests multiply the chance of no errors {#testing-fwer-growth}
+
+![Original curves of family-wise error versus number of independent true-null tests at three cutoffs.](../assets/slides/source/testing-familywise-growth.svg){fig-alt="Original curves of family-wise error versus number of independent true-null tests at three cutoffs."}
+
+If all $m$ nulls are true and tests are independent, each has rejection probability $\alpha$. Then $\Pr(V\ge1)=1-(1-\alpha)^m$. At $\alpha=0.05$ and $m=20$, this is about 0.642.
+
+[Open the retained figure at full size](../assets/slides/source/testing-familywise-growth.svg)
+
+Original teaching deck, physical PDF pages 48-50.
+
+### Bonferroni divides the family error budget {#testing-bonferroni}
+
+For each hypothesis, let $A_j$ be the event of a false rejection. Reject $H_{0j}$ when $p_j\le\alpha/m$. The union bound gives
+$$
+\Pr(V\ge1)=\Pr\!\left(\bigcup_{j=1}^{m}A_j\right)
+\le\sum_{j=1}^m\Pr(A_j)
+\le m_0\frac{\alpha}{m}\le\alpha .
+$$
+A false null contributes zero to this sum. The bound accommodates dependence and any configuration of the true nulls, provided their marginal p-values are valid.
+
+Original teaching deck, physical PDF pages 51-52.
+
+## Holm step-down testing and structured families {#topic-h03}
+
+### Five managers give one family of tests {#testing-fund-table}
+
+Each $H_{0j}$ says the manager’s expected excess return equals zero. Values are as reported in the source.
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Manager | Mean | $s$ | $t$ statistic | p-value |
+|---|---:|---:|---:|---:|
+| One | 3.0 | 7.4 | 2.86 | 0.006 |
+| Two | −0.1 | 6.9 | −0.10 | 0.918 |
+| Three | 2.8 | 7.5 | 2.62 | 0.012 |
+| Four | 0.5 | 6.7 | 0.53 | 0.601 |
+| Five | 0.3 | 6.8 | 0.31 | 0.756 |
+
+:::
+
+At 0.05 per test, reject for One and Three. Bonferroni uses $0.05/5=0.01$ and rejects only for One.
+
+Original teaching deck, physical PDF pages 53-58 65-67 97-101.
+
+### Holm stops at the first failed comparison {#testing-holm-rule}
+
+Order $p_{(1)}\le\cdots\le p_{(m)}$ and keep the original labels. Starting at rank 1, compare each p-value with $\alpha/(m+1-j)$.
+
+$$
+L=\min\!\left\{j:p_{(j)}>\frac{\alpha}{m+1-j}\right\}.
+$$
+
+Reject ranks strictly before $L$. If every comparison passes, set $L=m+1$ and reject all. Holm controls FWER at $\alpha$ under arbitrary dependence among valid p-values.
+
+Original teaching deck, physical PDF pages 59-64.
+
+### Why Holm bounds the first false rejection {#testing-holm-proof}
+
+If Holm rejects a true null, consider the first true null in the ordered list. Its rank $j$ leaves at least $m_0$ hypotheses, so $m+1-j\ge m_0$.
+
+Its p-value must be at most $\alpha/(m+1-j)\le\alpha/m_0$. By the union bound, the chance that any of the $m_0$ true-null p-values meets that tighter cutoff is at most $\alpha$.
+
+All p-values satisfying the Bonferroni cutoff pass the initial Holm thresholds. Holm can continue to reject additional hypotheses.
+
+Original teaching deck, physical PDF pages 59-64 70.
+
+### The fund example passes two Holm steps {#testing-holm-fund}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Rank | Manager | Reported p-value | Holm cutoff |
+|---:|---|---:|---:|
+| 1 | One | 0.006 | 0.0100 |
+| 2 | Three | 0.012 | 0.0125 |
+| 3 | Four | 0.601 | 0.0167 |
+| 4 | Five | 0.756 | 0.0250 |
+| 5 | Two | 0.918 | 0.0500 |
+
+:::
+
+The first failure occurs at rank 3. Reject for One and Three and stop before testing the remaining ranks against their thresholds.
+
+Original teaching deck, physical PDF pages 65-67.
+
+### Holm can add a rejection at the same error target {#testing-holm-one}
+
+![Original ordered p-values with fixed Bonferroni cutoff, increasing Holm cutoffs, and one red point.](../assets/slides/source/testing-holm-one-extra.svg){fig-alt="Original ordered p-values with fixed Bonferroni cutoff, increasing Holm cutoffs, and one red point."}
+
+The red point passes its Holm cutoff after the earlier ranks pass. It lies above the Bonferroni threshold. Both procedures target a family-wise error rate of 0.05.
+
+[Open the retained figure at full size](../assets/slides/source/testing-holm-one-extra.svg)
+
+Original teaching deck, physical PDF pages 68.
+
+### The second example adds five Holm rejections {#testing-holm-five}
+
+![Original comparison in which five red ordered p-values pass Holm after the preceding ranks pass.](../assets/slides/source/testing-holm-five-extra.svg){fig-alt="Original comparison in which five red ordered p-values pass Holm after the preceding ranks pass."}
+
+Inspect the ordered points up to the first failed Holm comparison. Here the rank-dependent cutoffs let Holm reject five hypotheses beyond those rejected by Bonferroni.
+
+[Open the retained figure at full size](../assets/slides/source/testing-holm-five-extra.svg)
+
+Original teaching deck, physical PDF pages 69-70.
+
+### Use specialized procedures for structured families {#testing-structured-families}
+
+Tukey’s method compares all pairs of means under the relevant group model. Scheffé’s method controls simultaneous error across all linear contrasts of the means, such as
+$$
+H_0:\quad \frac{\mu_1+\mu_3}{2}=\frac{\mu_2+\mu_4+\mu_5}{3}.
+$$
+Their guarantees use model assumptions. Bonferroni and Holm can be used with a general family of valid marginal p-values.
+
+Original teaching deck, physical PDF pages 71-74.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter13.qmd)

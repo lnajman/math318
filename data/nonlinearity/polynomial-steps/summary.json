@@ -1,0 +1,11 @@
+{
+  "n_development": 180,
+  "n_test": 60,
+  "selected_method": "polynomial",
+  "selected_size": 1,
+  "selected_cv_mse": 1056.3781139150503,
+  "test_mse": 1497.748914566827,
+  "coding_max_difference": 1.4210854715202004e-13,
+  "logistic_events": 46,
+  "F_t2_max_difference": 2.854660952067434e-14
+}

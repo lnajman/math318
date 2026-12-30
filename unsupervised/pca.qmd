@@ -1,0 +1,204 @@
+---
+title: PCA scores, scaling, and explained variance
+---
+
+Start with the features and their units. Build scores from directions, and check what a low-dimensional view preserves.
+
+## Unsupervised goals and principal component scores {#topic-u01}
+
+### What can we learn from features alone? {#unsup-route}
+
+Each row gives measurements $x_i=(x_{i1},\ldots,x_{ip})$. Supervised learning also uses a response $y_i$ to fit a prediction rule.
+
+With unlabeled data, use **principal components** to represent variation in fewer coordinates and **clustering** to look for groups.
+
+The groups may involve observations or variables. Scores can also become predictors in a subsequent supervised model.
+
+Original teaching deck, physical PDF pages 1-2.
+
+### Exploration depends on the measurements {#unsup-goals}
+
+Samples from an instrument or a computer can be easier to obtain than labels. For example, a movie review arrives as text. Deciding whether its overall sentiment is favorable can require interpretation.
+
+The original chapter considers breast tumor expression profiles, shopping and browsing behavior, and movies rated by viewers.
+
+The feature definitions and the measure of similarity help determine what structure the analysis can reveal.
+
+Original teaching deck, physical PDF pages 2-4.
+
+### Choose the unit direction of greatest variance {#unsup-pca-first}
+
+For centered columns of $X\in\mathbb R^{n\times p}$, the first score is a linear combination of the features.
+$$
+z_{i1}=\phi_{11}x_{i1}+\cdots+\phi_{p1}x_{ip},
+\qquad
+\max_{\|\phi_1\|^2=1}\frac{1}{n}\sum_{i=1}^{n}z_{i1}^2 .
+$$
+The entries of $\phi_1$ are the **loadings**. The $z_{i1}$ are the **scores**, one per row. Their mean is zero, and the unit norm prevents rescaling the loadings to inflate variance.
+
+Original teaching deck, physical PDF pages 5-6 8-9.
+
+### The first city component follows the long axis {#unsup-city-pca}
+
+![Population and ad spending for 100 cities, with the first direction solid green and the second dashed blue.](../assets/slides/source/pca-city-directions.svg){fig-alt="Population and ad spending for 100 cities, with the first direction solid green and the second dashed blue."}
+
+Each score is the signed projection of a centered city onto a component direction. The second direction captures variation orthogonal to the first.
+
+[Open the retained figure at full size](../assets/slides/source/pca-city-directions.svg)
+
+Original teaching deck, physical PDF pages 7 10.
+
+### The covariance eigenvector gives the direction {#unsup-pca-eigen}
+
+$$
+S=\frac{1}{n}X^\top X,\qquad
+\frac1n\|Xv\|^2=v^\top Sv.
+$$
+Under $v^\top v=1$, the stationary equation is $Sv=\lambda v$. The leading eigenvector attains the largest value, $\lambda_1$.
+
+If $X=U\operatorname{diag}(d_m)V^\top$, the directions $\phi_m$ are columns of $V$. The score vectors are $d_m u_m$, with variance $d_m^2/n$.
+
+Original teaching deck, physical PDF pages 8-12.
+
+### Later scores are mutually uncorrelated {#unsup-pca-later}
+
+The second direction maximizes variance among unit directions whose scores are uncorrelated with $Z_1$.
+$$
+\operatorname{Cov}(Xv,X\phi_1)=v^\top S\phi_1=\lambda_1 v^\top\phi_1 .
+$$
+When $\lambda_1>0$, this condition is equivalent to orthogonality to $\phi_1$. Continue in the remaining perpendicular subspace.
+
+Centering leaves at most $\min(n-1,p)$ nonzero score variances. Reversing a loading vector reverses its scores and preserves the projection.
+
+Original teaching deck, physical PDF pages 11-12.
+
+## PCA projection, loadings, and covariance versus correlation {#topic-u02}
+
+### USArrests gives 50 scores per direction {#unsup-arrests-data}
+
+Each row represents one of the 50 states. Murder, Assault and Rape record arrests per 100,000 residents. UrbanPop is the percent living in urban areas.
+
+The original PCA centers and scales all four measurements to unit standard deviation. Each loading vector has four entries and each score vector has 50 entries.
+
+A biplot shows both the score coordinates of the states and the loading coordinates of the features.
+
+Original teaching deck, physical PDF pages 13-16.
+
+### Read scores and loadings on different axes {#unsup-arrests-biplot}
+
+![Original standardized USArrests biplot with state scores and four feature arrows.](../assets/slides/source/pca-arrests-biplot.svg){fig-alt="Original standardized USArrests biplot with state scores and four feature arrows."}
+
+Blue state names use the bottom and left axes. Orange loading arrows use the top and right axes. The Rape loading coordinates are approximately $(0.54,0.17)$.
+
+[Open the retained figure at full size](../assets/slides/source/pca-arrests-biplot.svg)
+
+Original teaching deck, physical PDF pages 14-15.
+
+### The first two USArrests loading vectors {#unsup-arrests-loadings}
+
+::: {.table-scroll tabindex="0" role="region" aria-label="Chapter reference table"}
+
+| Feature | PC1 | PC2 |
+|---|---:|---:|
+| Murder | 0.5358995 | −0.4181809 |
+| Assault | 0.5831836 | −0.1879856 |
+| UrbanPop | 0.2781909 | 0.8728062 |
+| Rape | 0.5434321 | 0.1673186 |
+
+:::
+
+PC1 weights the three arrest variables positively. On PC2, UrbanPop has the largest absolute loading. Read these patterns in the standardized coordinates.
+
+Original teaching deck, physical PDF pages 15-16.
+
+### Projection gives a two-dimensional view {#unsup-plane-figure}
+
+![Original projection of three-dimensional points onto the first two principal directions and their two-dimensional scores.](../assets/slides/source/pca-plane-projection.svg){fig-alt="Original projection of three-dimensional points onto the first two principal directions and their two-dimensional scores."}
+
+On the left, the segments connect the points to their projections. On the right, the first two scores give coordinates within that plane.
+
+[Open the retained figure at full size](../assets/slides/source/pca-plane-projection.svg)
+
+Original teaching deck, physical PDF pages 17-18.
+
+### PCA minimizes squared reconstruction error {#unsup-pca-reconstruct}
+
+For an orthonormal loading matrix $\Phi_M$, the projection of a centered observation is
+$$
+\widehat x_i=\Phi_M\Phi_M^\top x_i,\qquad
+\|x_i-\widehat x_i\|^2=\|x_i\|^2-\|\Phi_M^\top x_i\|^2 .
+$$
+The first $M$ components capture the most variance, so their subspace minimizes the average squared distance. In original units, restore the centering and any feature scaling.
+
+For $M=1$ the closest subspace is a line. For $M=2$ it is a plane through the centered origin.
+
+Original teaching deck, physical PDF pages 17-18 66.
+
+### Scaling chooses the covariance matrix to diagonalize {#unsup-pca-scaling}
+
+With centered $X$, let $s_j^2=S_{jj}>0$, $D=\operatorname{diag}(s_1,\ldots,s_p)$, and $Z=XD^{-1}$.
+$$
+S=X^\top X/n,\qquad
+R=Z^\top Z/n=D^{-1}SD^{-1}.
+$$
+Covariance PCA keeps the units and their variance weights. Correlation PCA gives each column unit variance. Use the same variance denominator for $s_j^2$ and the matrix product.
+
+Covariance and correlation PCA coincide when the columns already have unit variance.
+
+Original teaching deck, physical PDF pages 8-9 19.
+
+### When do both analyses share directions? {#unsup-pca-scale-question}
+
+If all columns have the same positive variance $s^2$, then $R=S/s^2$. Scaling the entire matrix rescales eigenvalues and preserves eigenvectors.
+
+Feature-specific scaling can rotate the directions. Unequal variances alone do not guarantee a rotation. For instance, diagonal matrices share the coordinate axes and scaling can introduce ties.
+
+In the height-and-income example, income can dominate the raw covariance. Standardization gives both columns unit variance before combining them.
+
+Original teaching deck, physical PDF pages 19.
+
+### Scaling changes the USArrests interpretation {#unsup-arrests-scaled}
+
+![Original USArrests score and loading plots for standardized and unstandardized features.](../assets/slides/source/pca-arrests-scaling.svg){fig-alt="Original USArrests score and loading plots for standardized and unstandardized features."}
+
+The unscaled first direction follows Assault strongly. In the scaled fit, all three arrest rates contribute appreciably. Different units usually motivate scaling. With common units, choose whether raw variance should drive the analysis.
+
+[Open the retained figure at full size](../assets/slides/source/pca-arrests-scaling.svg)
+
+Original teaching deck, physical PDF pages 19.
+
+## Explained variance and choosing a dimension {#topic-u03}
+
+### Each component accounts for a share of variation {#unsup-pve}
+
+For centered nonconstant data, the variance of feature $j$ is $\sum_i x_{ij}^2/n$ and the variance of score $m$ is $\sum_i z_{im}^2/n$.
+$$
+\operatorname{PVE}_m=\frac{\sum_{i=1}^n z_{im}^2}
+{\sum_{j=1}^p\sum_{i=1}^n x_{ij}^2}
+=\frac{\lambda_m}{\sum_\ell\lambda_\ell}.
+$$
+The total variance is the sum of the component variances. The PVE values sum to one, and cumulative PVE adds the shares of the first $M$ components.
+
+Original teaching deck, physical PDF pages 20-21.
+
+### A scree plot shows diminishing returns {#unsup-scree}
+
+![Original per-component and cumulative proportions of variance explained for USArrests.](../assets/slides/source/pca-arrests-scree.svg){fig-alt="Original per-component and cumulative proportions of variance explained for USArrests."}
+
+Look for a bend where later components contribute relatively little. The first two components account for about 87% of variation in this standardized example.
+
+[Open the retained figure at full size](../assets/slides/source/pca-arrests-scree.svg)
+
+Original teaching deck, physical PDF pages 21-24.
+
+### Choose a dimension for a stated task {#unsup-choose-m}
+
+For exploratory PCA, use a scree elbow, cumulative variance, and interpretability. Test accuracy requires an outcome to predict, and full-data reconstruction always improves as the rank grows.
+
+When PCA feeds a supervised model, choose $M$ by validation of the full pipeline. Fit centering, scaling, and PCA within each training fold.
+
+When the target is matrix completion, hold out observed entries and compare how well candidate ranks recover them.
+
+Original teaching deck, physical PDF pages 22-24.
+
+[Chapter route](index.qmd) · [Practice](practice.qmd) · [Slides](../slides/chapter12.qmd)

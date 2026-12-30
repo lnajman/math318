@@ -1,0 +1,15 @@
+{
+  "bootstrap_repetitions": 2500,
+  "portfolio_rows": 100,
+  "regression_rows": 96,
+  "alpha_true": 0.6,
+  "alpha_hat": 0.5456919804714424,
+  "sampling_se": 0.0811280772971071,
+  "bootstrap_se": 0.08146873005546942,
+  "alpha_90_lower": 0.41226450795229974,
+  "alpha_90_upper": 0.6805613029297233,
+  "expected_omitted_fraction": 0.36595504270664336,
+  "observed_omitted_fraction": 0.3662375,
+  "training_mse_mean": 0.4664345287457087,
+  "oob_mse_mean": 0.5031749452587474
+}

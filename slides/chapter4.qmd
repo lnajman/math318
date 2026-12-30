@@ -1,0 +1,1025 @@
+---
+title: Classification and Generalized Linear Models
+subtitle: Chapter 4
+author: Laurent Najman
+include-after-body: navigation.html
+format:
+  revealjs:
+    theme: [default, theme.scss]
+    width: 1280
+    height: 720
+    margin: 0.08
+    center: false
+    slide-number: c/t
+    transition: none
+    auto-stretch: false
+    pdf-max-pages-per-slide: 1
+    pdf-separate-fragments: false
+    show-notes: false
+    html-math-method:
+      method: katex
+      url: ../assets/vendor/katex/
+---
+
+## Predict a label and quantify uncertainty {#classification-route data-source="1-2" data-topic="C01"}
+
+The response takes values in an unordered set of classes. The task may require a class label, a probability, or a decision with unequal error costs.
+
+We will connect **conditional probability models**, **generative density models**, and **assessment rules**. Numeric labels are identifiers; assigning them numbers does not create a meaningful distance between classes.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 1–2</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 4A: Binary probability models.
+- Objectives: Convert between a linear logit, odds, and probability. Write the Bernoulli likelihood and explain why binary OLS has different constraints.
+- Discussion: Why does a logistic curve remain in the probability range?
+- Recall: [2E](../teaching-map.qmd#block-2e), [3A](../teaching-map.qmd#block-3a).
+- [Notation and conventions](../notation.qmd) reconcile symbols, parameter counts, data roles, and uncertainty targets across chapters.
+
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 1–2.
+:::
+
+## Default is rare and associated with balance {.plot #default-case data-source="3" data-topic="C01" data-original-figure="classification-default"}
+
+![Original Default feature plot and class-conditional balance and income boxplots.](../assets/slides/source/classification-default.svg){fig-alt="Original Default feature plot and class-conditional balance and income boxplots."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 3</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 3.
+- Original exhibit retained from Ch4_Classification.pdf, physical PDF page 3. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## What does least squares do to a binary response? {#binary-ols data-source="4-6" data-topic="C01"}
+
+With $Y\in\{0,1\}$, $E(Y\mid X=x)=P(Y=1\mid X=x)$.
+
+A linear probability fit approximates this conditional mean but can predict below 0 or above 1. A threshold converts the fit to a class label.
+
+OLS and LDA can share a linear score direction under suitable conditions; their fitted probabilities and default classification thresholds are not generally identical, especially with unequal priors.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 4–6</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 4–6.
+:::
+
+## Respect the probability range {.plot #linear-logistic data-source="7 12" data-topic="C01" data-original-figure="classification-linear-logistic"}
+
+![Original comparison between an OLS probability approximation and a logistic fit on Default balance.](../assets/slides/source/classification-linear-logistic.svg){fig-alt="Original comparison between an OLS probability approximation and a logistic fit on Default balance."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 7; 12</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 7; 12.
+- Original exhibit retained from Ch4_Classification.pdf, physical PDF page 7. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## A numeric code must not impose a false order {#unordered-labels data-source="8-9" data-topic="C01"}
+
+For classes such as **stroke**, **drug overdose**, and **seizure**, coding responses 1, 2, 3 and applying ordinary regression imposes an arbitrary order and spacing.
+
+Changing the numeric coding can change the fitted predictions. Model the class probabilities or use a method designed for class labels instead.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 8–9</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 8–9.
+:::
+
+## Make log odds linear in the predictors {.compact #logistic-link data-source="10-11" data-topic="C02"}
+
+Let $p(x)=P(Y=1\mid X=x)$ and $\eta=\beta_0+\beta_1x$.
+
+$$p(x)=\frac{e^\eta}{1+e^\eta},\qquad\frac{p(x)}{1-p(x)}=e^\eta,$$
+$$\log\frac{p(x)}{1-p(x)}=\eta.$$
+
+A one-unit increase in $x$ multiplies the odds by $e^{\beta_1}$. Its probability change depends on the starting value of $p$.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 10–11</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 10–11.
+:::
+
+## Fit probabilities by maximum likelihood {#logistic-likelihood data-source="13-14" data-topic="C02"}
+
+For independent binary outcomes,
+
+$$L(\beta)=\prod_i p_i^{y_i}(1-p_i)^{1-y_i},$$
+$$\ell(\beta)=\sum_i[y_i\eta_i-\log(1+e^{\eta_i})].$$
+
+Numerical optimization estimates the coefficients. Wald z statistics compare estimates with their estimated SEs asymptotically. Complete separation can prevent a finite unpenalized maximum.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 13–14</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 13–14.
+:::
+
+## Read the original balance model {.historical #default-logit data-source="14-16" data-topic="C02"}
+
+| Term | Estimate | SE | z | p |
+|---|---|---|---|---|
+| Intercept | −10.6513 | 0.3612 | −29.5 | <0.0001 |
+| balance | 0.0055 | 0.0002 | 24.9 | <0.0001 |
+
+The original fit reports default probabilities about **0.006 at balance 1000** and **0.586 at balance 2000**. These use the original fitted precision; substituting rounded table coefficients need not recover every digit.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 14–16</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 4A. Resume at #student-logit. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 14–16.
+:::
+
+## A marginal association can be positive {.historical #student-logit data-source="17-18" data-topic="C03"}
+
+| Term | Estimate | SE | z | p |
+|---|---|---|---|---|
+| Intercept | −3.5041 | 0.0707 | −49.55 | <0.0001 |
+| studentYes | 0.4049 | 0.1150 | 3.52 | 0.0004 |
+
+The original student-only model reports **0.0431 for students** and **0.0292 for nonstudents**. These are marginal fitted comparisons for the source case.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 17–18</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 4B: Marginal and conditional associations.
+- Objectives: Distinguish marginal from conditional student comparisons in the Default case. Explain a coefficient-sign change without interpreting it as a causal effect.
+- Discussion: How can the student coefficient change sign after including balance?
+- Recall: [4A](../teaching-map.qmd#block-4a), [3C](../teaching-map.qmd#block-3c).
+
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 17–18.
+:::
+
+## Conditioning changes the comparison {.historical #multiple-logit data-source="19" data-topic="C03"}
+
+$$\log\frac{p(x)}{1-p(x)}=\beta_0+\beta_1\,\mathrm{balance}+\beta_2\,\mathrm{income}+\beta_3\,\mathrm{studentYes}.$$
+
+| Term | Estimate | SE | z | p |
+|---|---:|---:|---:|---:|
+| Intercept | −10.8690 | 0.4923 | −22.08 | <0.0001 |
+| balance | 0.0057 | 0.0002 | 24.74 | <0.0001 |
+| income | 0.0030 | 0.0082 | 0.37 | 0.7115 |
+| studentYes | −0.6468 | 0.2362 | −2.74 | 0.0062 |
+
+Original reported scaling and rounding are retained; the income coefficient should be interpreted in the source’s analysis units.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 19</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 19.
+:::
+
+## Compare marginal and conditional patterns {.plot #confounding data-source="20" data-topic="C03" data-original-figure="classification-confounding"}
+
+![Original student/balance illustration: students tend to have higher balances, while the conditional student coefficient is negative.](../assets/slides/source/classification-confounding.svg){fig-alt="Original student/balance illustration: students tend to have higher balances, while the conditional student coefficient is negative."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 20</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 20.
+- Original exhibit retained from Ch4_Classification.pdf, physical PDF page 20. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Opposite signs can describe different questions {#confounding-meaning data-source="20" data-topic="C03"}
+
+The student-only comparison mixes different balance distributions. The multiple model compares students and nonstudents at the same included balance and income values.
+
+Neither association alone estimates the effect of changing student status. State the conditioning variables, relevant population, and model assumptions before interpreting a coefficient.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 20</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 4B. Resume at #heart-design. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 20.
+:::
+
+## The sampling design changes the intercept {#heart-design data-source="21" data-topic="C04"}
+
+The original Western Cape heart study contains **160 myocardial-infarction cases and 302 controls**, all men aged 15–64, with seven predictors.
+
+The source describes population prevalence as **5.1%**, far below the sample fraction $160/462\approx34.6\%$.
+
+A model fitted to the case-enriched sample needs a sampling correction before its intercept can represent the target population risk.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 21</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 4C: Case-control design and correction.
+- Objectives: Derive the outcome-only sampling odds identity using Bayes’ rule. Correct the population intercept using consistent sample and target prevalences.
+- Discussion: Why does outcome-only sampling alter log odds by a constant?
+- Recall: [4A](../teaching-map.qmd#block-4a).
+
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 21.
+:::
+
+## Retain the original heart-study relationships {.plot #heart-matrix data-source="22" data-topic="C04" data-original-figure="classification-heart-matrix"}
+
+![Original South African heart-study scatterplot matrix, with response-coded observations.](../assets/slides/source/classification-heart-matrix.svg){fig-alt="Original South African heart-study scatterplot matrix, with response-coded observations."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 22</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 22.
+- Original exhibit retained from Ch4_Classification.pdf, physical PDF page 22. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## The original multivariable heart fit {.historical #heart-coefficients data-source="23" data-topic="C04"}
+
+| Term | Estimate | SE | z | p |
+|---|---|---|---|---|
+| Intercept | −4.1295997 | 0.9641558 | −4.283 | 1.84e−5 |
+| sbp | 0.0057607 | 0.0056326 | 1.023 | 0.30643 |
+| tobacco | 0.0795256 | 0.026215 | 3.034 | 0.00242 |
+| ldl | 0.1847793 | 0.0574115 | 3.219 | 0.00129 |
+| famhistPresent | 0.9391855 | 0.2248691 | 4.177 | 2.96e−5 |
+| obesity | −0.0345434 | 0.0291053 | −1.187 | 0.23529 |
+| alcohol | 0.0006065 | 0.004455 | 0.136 | 0.89171 |
+| age | 0.0425412 | 0.0101749 | 4.181 | 2.90e−5 |
+
+Null deviance 596.11 (461 df); residual deviance 483.17 (454 df); AIC 499.17. Original reported results.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 23</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 23.
+:::
+
+## Outcome-dependent sampling shifts the log odds {.compact #case-control-odds data-source="24" data-topic="C04" data-supplements="case-control:1-18"}
+
+Let $S$ indicate inclusion and assume $P(S=1\mid X,Y)=s_Y$. Bayes’ rule gives
+
+$$\frac{P(Y=1\mid x,S=1)}{P(Y=0\mid x,S=1)}=\frac{s_1}{s_0}\frac{P(Y=1\mid x)}{P(Y=0\mid x)}.$$
+
+Thus a correctly specified logistic population model has the same slopes after this sampling, but its intercept shifts by $\log(s_1/s_0)$. This is a population/model statement, not a finite-sample unbiasedness guarantee.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 24 · Najman, Case–control sampling, pp. 1–18</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 24.
+- Laurent Najman, Case–Control Sampling and Logistic Regression: Why Only the Intercept is Biased, physical PDF pages 1–18.
+:::
+
+## Recover a population intercept from the priors {.compact #case-control-correction data-source="24" data-topic="C04" data-supplements="case-control:19-28"}
+
+For target prevalence $\pi$ and sample prevalence $\tilde\pi$,
+
+$$\beta_{0,\rm pop}=\beta_{0,\rm sample}+\operatorname{logit}(\pi)-\operatorname{logit}(\tilde\pi).$$
+
+The original lecture uses rounded $\pi\approx0.05$ and $\tilde\pi\approx0.35$; the study description gives 5.1%. Use the intended population and consistent precision when calculating a correction.
+
+Outcome-only selection, appropriate model specification, and known target prevalence are essential.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 24 · Najman, Case–control sampling, pp. 19–28</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 24.
+- Laurent Najman, Case–Control Sampling and Logistic Regression: Why Only the Intercept is Biased, physical PDF pages 19–28.
+:::
+
+## More controls can yield diminishing precision gains {.plot #control-ratio data-source="25" data-topic="C04" data-original-figure="classification-control-ratio"}
+
+![Original control-to-case ratio illustration. The suggested five-to-one region is an example, not a universal optimal ratio.](../assets/slides/source/classification-control-ratio.svg){fig-alt="Original control-to-case ratio illustration. The suggested five-to-one region is an example, not a universal optimal ratio."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 25</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 4C. Resume at #generative-bayes. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 25.
+- Original exhibit retained from Ch4_Classification.pdf, physical PDF page 25. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Model each class, then apply Bayes’ rule {#generative-bayes data-source="26-31" data-topic="C05"}
+
+Let $\pi_k=P(Y=k)$ and $f_k(x)$ be the class-conditional feature density or mass. Then
+
+$$p_k(x)=\frac{\pi_k f_k(x)}{\sum_{\ell=1}^K\pi_\ell f_\ell(x)}.$$
+
+Choose the largest posterior under equal costs. For continuous features, $f_k(x)$ is a **density**, not the probability of observing exactly $x$. Priors and class distributions both move the boundary.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 26–31</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 4D: Generative Bayes and LDA.
+- Objectives: Compute class posteriors from priors and class-conditional densities. Derive the LDA score and state its covariance and discriminant-rank conditions.
+- Discussion: Which quadratic terms cancel in LDA and which assumptions allow this?
+- Recall: [2E](../teaching-map.qmd#block-2e), [4A](../teaching-map.qmd#block-4a).
+
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 26–31.
+:::
+
+## Changing priors can move the decision boundary {.plot #prior-boundary data-source="32-33" data-topic="C05" data-original-figure="classification-priors"}
+
+![Original equal-prior and unequal-prior Gaussian comparisons. Compare the weighted class densities.](../assets/slides/source/classification-priors.svg){fig-alt="Original equal-prior and unequal-prior Gaussian comparisons. Compare the weighted class densities."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 32–33</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 32–33.
+- Original exhibit retained from Ch4_Classification.pdf, physical PDF page 33. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## LDA assumes a common within-class variance {.compact #lda-univariate data-source="34-38" data-topic="C06"}
+
+For one feature,
+
+$$f_k(x)=\frac1{\sqrt{2\pi\sigma^2}}\exp\left[-\frac{(x-\mu_k)^2}{2\sigma^2}\right].$$
+
+Dropping terms common to all classes gives
+
+$$\delta_k(x)=\frac{x\mu_k}{\sigma^2}-\frac{\mu_k^2}{2\sigma^2}+\log\pi_k.$$
+
+For two classes with equal priors, the boundary is $(\mu_1+\mu_2)/2$. Unequal priors shift it.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 34–38</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 34–38.
+:::
+
+## Estimate the class distributions from observations {.plot #gaussian-estimation data-source="39-40" data-topic="C06" data-original-figure="classification-normal-estimation"}
+
+![Original oracle and estimated Gaussian comparison: means −1.5 and 1.5, common variance 1, equal priors.](../assets/slides/source/classification-normal-estimation.svg){fig-alt="Original oracle and estimated Gaussian comparison: means −1.5 and 1.5, common variance 1, equal priors."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 39–40</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 39–40.
+- Original exhibit retained from Ch4_Classification.pdf, physical PDF page 40. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Pool variance across the classes {.compact #lda-estimates data-source="41" data-topic="C06"}
+
+With $n_k$ observations in class $k$,
+
+$$\hat\pi_k=\frac{n_k}{n},\quad\hat\mu_k=\frac1{n_k}\sum_{i:y_i=k}x_i,$$
+$$\hat\sigma^2=\frac1{n-K}\sum_{k=1}^K\sum_{i:y_i=k}(x_i-\hat\mu_k)^2.$$
+
+This pools within-class variation using $n-K$ degrees of freedom. Multivariate LDA similarly pools covariance; it requires an estimable covariance matrix or an explicit regularization strategy.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 41</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 41.
+:::
+
+## Covariance determines feature geometry {.plot #gaussian-surfaces data-source="42-44" data-topic="C06" data-original-figure="classification-gaussian-surfaces"}
+
+![Original multivariate Gaussian density surfaces illustrating different covariance structures.](../assets/slides/source/classification-gaussian-surfaces.svg){fig-alt="Original multivariate Gaussian density surfaces illustrating different covariance structures."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 42–44</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 42–44.
+- Original exhibit retained from Ch4_Classification.pdf, physical PDF page 44. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Common covariance produces linear scores {.compact #lda-multivariate data-source="42-44" data-topic="C06"}
+
+For $p$ features and common positive-definite $\Sigma$,
+
+$$f_k(x)=\frac{\exp[-\tfrac12(x-\mu_k)^T\Sigma^{-1}(x-\mu_k)]}{(2\pi)^{p/2}|\Sigma|^{1/2}},$$
+$$\delta_k(x)=x^T\Sigma^{-1}\mu_k-\tfrac12\mu_k^T\Sigma^{-1}\mu_k+\log\pi_k.$$
+
+The quadratic term common to all classes cancels when scores are compared, leaving linear boundaries. Small samples or collinear features can make pooled covariance singular.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 42–44</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 42–44.
+:::
+
+## LDA also separates more than two classes {.plot #three-class-lda data-source="45" data-topic="C06" data-original-figure="classification-three-classes"}
+
+![Original three-class Gaussian illustration with equal priors 1/3 and linear pairwise boundaries.](../assets/slides/source/classification-three-classes.svg){fig-alt="Original three-class Gaussian illustration with equal priors 1/3 and linear pairwise boundaries."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 45</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 45.
+- Original exhibit retained from Ch4_Classification.pdf, physical PDF page 45. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## The original Iris case has four measurements {.plot #iris-data data-source="46" data-topic="C06" data-original-figure="classification-iris-matrix"}
+
+![Original Iris scatterplot matrix: four features, three species, 50 flowers per species (150 observations).](../assets/slides/source/classification-iris-matrix.svg){fig-alt="Original Iris scatterplot matrix: four features, three species, 50 flowers per species (150 observations)."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 46</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 46.
+- Original exhibit retained from Ch4_Classification.pdf, physical PDF page 46. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Class separation occupies a low-dimensional span {#discriminant-dimension data-source="47-49" data-topic="C06"}
+
+For $K$ classes, differences between LDA scores depend on at most $K-1$ independent mean contrasts.
+
+After whitening by the common covariance, the discriminant subspace has dimension at most $\min(p,K-1)$, possibly smaller if the contrasts are rank deficient.
+
+The original Iris display uses two discriminant coordinates and reports **three resubstitution errors**. These are training errors, not an independent assessment.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 47–49</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 47–49.
+:::
+
+## View Iris in the discriminant coordinates {.plot #iris-discriminants data-source="49" data-topic="C06" data-original-figure="classification-iris-discriminants"}
+
+![Original two-coordinate Iris projection and fitted class boundaries.](../assets/slides/source/classification-iris-discriminants.svg){fig-alt="Original two-coordinate Iris projection and fitted class boundaries."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 49</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 49.
+- Original exhibit retained from Ch4_Classification.pdf, physical PDF page 49. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Convert discriminant scores to probabilities {#lda-posteriors data-source="50-51" data-topic="C06"}
+
+$$\hat p_k(x)=\frac{\exp\hat\delta_k(x)}{\sum_\ell\exp\hat\delta_\ell(x)}.$$
+
+Under equal error costs, predict the class with largest posterior. In the binary case, this means a threshold of 0.5.
+
+Other thresholds may match unequal costs or a screening objective. LDA’s Gaussian/shared-covariance assumptions describe the feature distributions within each class.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 50–51</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 4D. Resume at #default-confusion. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 50–51.
+:::
+
+## Read the original LDA confusion matrix {.historical #default-confusion data-source="52-55" data-topic="C07"}
+
+| Prediction | Actual no | Actual yes | Total |
+|---|---:|---:|---:|
+| No | 9644 | 252 | 9896 |
+| Yes | 23 | 81 | 104 |
+| Total | 9667 | 333 | 10000 |
+
+The original **training** error is $275/10000=2.75\%$, compared with 3.33% for always predicting no.
+
+False-positive rate $=23/9667\approx0.24\%$; false-negative rate $=252/333\approx75.7\%$. A small overall error can hide poor sensitivity.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 52–55</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 4E: Thresholds and assessment.
+- Objectives: Compute overall error, FPR, and FNR from the original Default matrix. Choose an error-cost threshold and distinguish ROC ranking from calibration.
+- Discussion: When can a small overall error hide a costly decision rule?
+- Recall: [4D](../teaching-map.qmd#block-4d).
+
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 52–55.
+:::
+
+## Choose the threshold for the decision {#error-costs data-source="56" data-topic="C07"}
+
+A false positive predicts yes for an actual no; a false negative predicts no for an actual yes.
+
+For zero correct-decision cost, predict yes when
+
+$$p(x)>\frac{C_{\rm FP}}{C_{\rm FP}+C_{\rm FN}}.$$
+
+A higher false-negative cost lowers the threshold. Tune thresholds using appropriate training/validation data and assess them separately.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 56</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 56.
+:::
+
+## Threshold changes trade different errors {.plot #threshold-curves data-source="57" data-topic="C07" data-original-figure="classification-thresholds"}
+
+![Original Default error-rate curves across thresholds: overall error, false positives, and false negatives.](../assets/slides/source/classification-thresholds.svg){fig-alt="Original Default error-rate curves across thresholds: overall error, false positives, and false negatives."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 57</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 57.
+- Original exhibit retained from Ch4_Classification.pdf, physical PDF page 57. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## ROC compares sensitivity and false-positive rate {.plot #roc-curve data-source="58-59" data-topic="C07" data-original-figure="classification-roc"}
+
+![Original ROC curve. The vertical axis is TPR = 1 − FNR, and the horizontal axis is FPR.](../assets/slides/source/classification-roc.svg){fig-alt="Original ROC curve. The vertical axis is TPR = 1 − FNR, and the horizontal axis is FPR."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 58–59</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 58–59.
+- Original exhibit retained from Ch4_Classification.pdf, physical PDF page 59. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## AUC summarizes ranking across thresholds {#roc-interpretation data-source="58-59" data-topic="C07"}
+
+ROC traces TPR against FPR as the threshold varies. AUC summarizes how well scores rank a randomly selected positive above a negative, with a tie convention.
+
+AUC does not select a threshold, supply calibrated probabilities, or encode error costs. In a rare-class setting, also inspect precision and the number of positive predictions.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 58–59</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 4E. Resume at #generative-alternatives. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 58–59.
+:::
+
+## Relax the density assumptions in different ways {#generative-alternatives data-source="60-62" data-topic="C08"}
+
+**LDA:** Gaussian classes with shared covariance.
+
+**QDA:** Gaussian classes with their own covariance matrices.
+
+**Naïve Bayes:** conditional independence of features within a class, with separate one-dimensional distributions.
+
+Nonparametric density estimates are another possibility. Flexibility, estimation variance, feature types, and sample size determine which assumptions are useful.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 60–62</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 4F: QDA, multiclass, and naïve Bayes.
+- Objectives: Compare QDA covariance assumptions with conditional-independence assumptions. Identify softmax contrasts and normalize the original mixed-feature naïve Bayes scores.
+- Discussion: What differs between a joint Gaussian density and a product of one-feature models?
+- Recall: [4A](../teaching-map.qmd#block-4a), [4D](../teaching-map.qmd#block-4d).
+
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 60–62.
+:::
+
+## QDA retains class-specific quadratic terms {.compact #qda-score data-source="63" data-topic="C08"}
+
+For a class-specific positive-definite $\Sigma_k$,
+
+$$\delta_k(x)=-\tfrac12(x-\mu_k)^T\Sigma_k^{-1}(x-\mu_k)-\tfrac12\log|\Sigma_k|+\log\pi_k.$$
+
+The quadratic terms no longer cancel between classes. Each class needs enough data to estimate its covariance. QDA can reduce approximation bias while increasing estimation variance relative to LDA.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 63</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 63.
+:::
+
+## Covariance flexibility changes the boundaries {.plot #qda-boundaries data-source="63" data-topic="C08" data-original-figure="classification-qda"}
+
+![Original LDA/QDA boundary comparison. The appropriate boundary depends on the generating class geometry.](../assets/slides/source/classification-qda.svg){fig-alt="Original LDA/QDA boundary comparison. The appropriate boundary depends on the generating class geometry."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 63</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 63.
+- Original exhibit retained from Ch4_Classification.pdf, physical PDF page 63. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Conditional independence simplifies the score {.compact #gaussian-naive-bayes data-source="64" data-topic="C08"}
+
+Assume $f_k(x)=\prod_{j=1}^pf_{kj}(x_j)$. With class/feature Gaussian variances $\sigma_{kj}^2$,
+
+$$\delta_k(x)=\log\pi_k-\frac12\sum_j\left[\log\sigma_{kj}^2+\frac{(x_j-\mu_{kj})^2}{\sigma_{kj}^2}\right].$$
+
+This estimates diagonal covariance within each class. Independence is conditional on the class; features may still be associated marginally.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 64</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 64.
+:::
+
+## A shared functional form can arise in different ways {#logit-versus-lda data-source="65-70 76-77" data-topic="C08"}
+
+Binary logistic regression models $P(Y\mid X)$ directly. Gaussian shared-covariance LDA models $P(X\mid Y)$ and uses Bayes’ rule.
+
+Both imply linear log odds in their basic forms, but their likelihoods, assumptions, and estimates differ. Logistic models can also include explicit quadratic features.
+
+The original comparison includes logistic regression, LDA, naïve Bayes, and KNN. Assess the fitted procedures using the same valid assessment scheme.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 65–70; 76–77</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 65–70; 76–77.
+:::
+
+## Use softmax for multiple unordered classes {.compact #multinomial-logit data-source="26-28 71-75" data-topic="C09"}
+
+For class scores $\eta_k(x)=\beta_{k0}+x^T\beta_k$,
+
+$$p_k(x)=\frac{e^{\eta_k(x)}}{\sum_{\ell=1}^Ke^{\eta_\ell(x)}}.$$
+
+Adding the same function to every score leaves the probabilities unchanged. Set one reference score to zero, or impose another identifying constraint; only $K-1$ score contrasts are needed.
+
+Fit by maximizing $\sum_i\log p_{y_i}(x_i)$, equivalently minimizing multiclass cross-entropy.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 26–28; 71–75</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 26–28; 71–75.
+:::
+
+## Choose a distribution for each feature type {#mixed-naive-bayes data-source="78-88" data-topic="C10"}
+
+Under conditional independence,
+
+$$P(Y=k\mid x)\propto\pi_k\prod_jf_{kj}(x_j).$$
+
+A feature’s model can be a Gaussian density, a histogram density, or a categorical probability mass. Fit each within class, using smoothing where needed for sparse categorical levels.
+
+Fewer joint-distribution parameters can reduce variance even when independence is an approximation.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 78–88</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 78–88.
+:::
+
+## Multiply the original one-feature contributions {.plot #naive-bayes-toy data-source="89" data-topic="C10" data-original-figure="classification-naive-bayes-toy"}
+
+![Original mixed-feature naïve Bayes calculation at x* = (0.4, 1.5, 1), with equal class priors.](../assets/slides/source/classification-naive-bayes-toy.svg){fig-alt="Original mixed-feature naïve Bayes calculation at x* = (0.4, 1.5, 1), with equal class priors."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 89</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 89.
+- Original exhibit retained from Ch4_Classification.pdf, physical PDF page 89. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Normalize the class scores {.compact #naive-bayes-normalization data-source="89-90" data-topic="C10"}
+
+The displayed factors give
+
+$$a_1=.5(.368)(.484)(.226),\quad a_2=.5(.030)(.130)(.616).$$
+
+Then $p_1=a_1/(a_1+a_2)\approx.944$ and $p_2\approx.056$.
+
+More generally,
+
+$$\log\frac{p_k(x)}{p_K(x)}=\log\frac{\pi_k}{\pi_K}+\sum_j\log\frac{f_{kj}(x_j)}{f_{Kj}(x_j)}.$$
+
+This is additive in the features, connecting to Chapter 7’s additive modeling perspective.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 89–90</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 4F. Resume at #glm-response. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 89–90.
+:::
+
+## The response distribution guides the model {#glm-response data-source="91" data-topic="C11"}
+
+A binary response suggests a Bernoulli probability model. A nonnegative count suggests a count distribution rather than automatically using Gaussian errors.
+
+The original Bikeshare example models the number of bikes rented using month, hour, working-day status, temperature, and weather. A GLM combines a response distribution, a linear predictor, and a link for the conditional mean.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 91</p>
+
+::: {.notes}
+**Notes**
+
+- Teaching block 4G: Counts and the GLM framework.
+- Objectives: Specify Gaussian, binary, and Poisson mean links for the response type. Interpret log-mean effects and explain the original overdispersion warning.
+- Discussion: Which part of the Poisson model fails when conditional variance exceeds its mean?
+- Recall: [4A](../teaching-map.qmd#block-4a), [3D](../teaching-map.qmd#block-3d).
+
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 91.
+:::
+
+## The original Gaussian Bikeshare fit {.historical #bike-gaussian-table data-source="92" data-topic="C11"}
+
+| Term | Estimate | SE | t | p |
+|---|---|---|---|---|
+| Intercept | 73.60 | 5.13 | 14.34 | 0.00 |
+| workingday | 1.27 | 1.78 | 0.71 | 0.48 |
+| temp | 157.21 | 10.26 | 15.32 | 0.00 |
+| cloudy/misty | −12.89 | 1.96 | −6.56 | 0.00 |
+| light rain/snow | −66.49 | 2.97 | −22.43 | 0.00 |
+| heavy rain/snow | −109.75 | 76.67 | −1.43 | 0.15 |
+
+Original displayed subset of coefficients; month/hour effects appear in the figure. Values printed 0.00 are rounded source entries.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 92</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 92.
+:::
+
+## Inspect month and hour in the Gaussian fit {.plot #bike-linear-effects data-source="92" data-topic="C11" data-original-figure="classification-bike-linear"}
+
+![Original Gaussian Bikeshare month and hour coefficient plots, using the source’s categorical contrasts.](../assets/slides/source/classification-bike-linear.svg){fig-alt="Original Gaussian Bikeshare month and hour coefficient plots, using the source’s categorical contrasts."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 92</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 92.
+- Original exhibit retained from Ch4_Classification.pdf, physical PDF page 92. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## A Gaussian count fit can miss key structure {#count-problems data-source="93-95" data-topic="C11"}
+
+The original example reports **about 10% negative fitted values** under the Gaussian model. Count variance also changes with its mean.
+
+Logging the observed count is problematic at zero, and back-transforming an estimated mean of log counts does not directly estimate the mean count. The response distribution and link address a different modeling problem from simply transforming observations.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 93–95</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 93–95.
+:::
+
+## Mean and variance change across hours {.plot #bike-variance data-source="93-95" data-topic="C11" data-original-figure="classification-bike-variance"}
+
+![Original raw-count and log-count hourly displays. Use the distributional evidence to question a constant-variance Gaussian model.](../assets/slides/source/classification-bike-variance.svg){fig-alt="Original raw-count and log-count hourly displays. Use the distributional evidence to question a constant-variance Gaussian model."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 93–95</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 93–95.
+- Original exhibit retained from Ch4_Classification.pdf, physical PDF page 95. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## Model a nonnegative count with a positive mean {.compact #poisson-model data-source="96-98" data-topic="C11"}
+
+For $Y\mid X=x\sim\operatorname{Poisson}(\lambda(x))$,
+
+$$P(Y=k\mid x)=\frac{e^{-\lambda(x)}\lambda(x)^k}{k!},\quad k=0,1,\ldots,$$
+$$E(Y\mid x)=\operatorname{Var}(Y\mid x)=\lambda(x).$$
+
+The log link uses $\log\lambda(x)=\beta_0+x^T\beta$, so $\lambda(x)=e^{\beta_0+x^T\beta}>0$. The **mean** is positive; the observed count can be zero.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 96–98</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 96–98.
+:::
+
+## The original Poisson Bikeshare fit {.historical #poisson-table data-source="99-100" data-topic="C11"}
+
+| Term | Estimate | SE | z | p |
+|---|---|---|---|---|
+| Intercept | 4.12 | 0.01 | 683.96 | 0.00 |
+| workingday | 0.01 | 0.00 | 7.50 | 0.00 |
+| temp | 0.79 | 0.01 | 68.43 | 0.00 |
+| cloudy/misty | −0.08 | 0.00 | −34.53 | 0.00 |
+| light rain/snow | −0.58 | 0.00 | −141.91 | 0.00 |
+| heavy rain/snow | −0.93 | 0.17 | −5.55 | 0.00 |
+
+Original reported subset, including its rounding. The source warns that **overdispersion makes these Poisson p-values misleadingly small**. A printed SE of 0.00 does not mean zero uncertainty.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 99–100</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 99–100.
+:::
+
+## Compare effects on the log-mean scale {.plot #bike-poisson-effects data-source="100" data-topic="C11" data-original-figure="classification-bike-poisson"}
+
+![Original Poisson month/hour effects. A coefficient difference Δ corresponds to a conditional mean ratio exp(Δ).](../assets/slides/source/classification-bike-poisson.svg){fig-alt="Original Poisson month/hour effects. A coefficient difference Δ corresponds to a conditional mean ratio exp(Δ)."}
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 100</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 100.
+- Original exhibit retained from Ch4_Classification.pdf, physical PDF page 100. Vector excerpt preserves the original curves, axes, legends, and uncertainty; no new data were substituted.
+:::
+
+## GLMs connect a mean to a linear predictor {.compact #glm-family data-source="101" data-topic="C11"}
+
+| Response family | Mean link | Conditional variance |
+|---|---|---|
+| Gaussian | $\mu=\eta$ | $\sigma^2$ |
+| Bernoulli / binomial proportion | $\log[\mu/(1-\mu)]=\eta$ | $\mu(1-\mu)$ for one trial |
+| Poisson | $\log\mu=\eta$ | $\mu$ |
+
+Here $\eta=\beta_0+x^T\beta$. Fit distributional likelihoods numerically and check their assumptions. The original overview also names Gamma, negative-binomial, and inverse-Gaussian alternatives.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 101</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 101.
+:::
+
+## Compare complete procedures fairly {.compact #classification-lab data-source="70 101" data-topic="C12"}
+
+The original Python lab includes Smarket logistic/LDA/QDA/naïve-Bayes/KNN fits with a chronological holdout; Caravan rare-class prediction, scaling, and comparisons; and Bikeshare Gaussian/Poisson fits with categorical contrasts.
+
+The new synthetic activity preserves these operations: stratified or time-respecting assessment, training-fitted scaling, confusion/ROC metrics, multiclass probabilities, and count likelihoods. It does not label its simulated results as original dataset results.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 70; 101</p>
+
+::: {.notes}
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 70; 101.
+:::
+
+## Match assumptions, probabilities, and decisions {#classification-review data-source="101" data-topic="C12"}
+
+Explain the response type, fitted probability or mean, modeling assumptions, and decision rule for each method.
+
+Use shared assessment data to compare procedures, inspect rare-class errors, and distinguish **probability calibration** from **ranking** and **threshold choice**.
+
+Chapters 5–7 extend assessment, regularization, and flexibility while preserving these distinctions.
+
+<!-- slide-sources -->
+<p class="source-line">Original Chapter 4, PDF pp. 101</p>
+
+::: {.notes}
+**Notes**
+
+- Suggested stopping point after block 4G. Continue with the next chapter or review. Block boundaries can span or share class meetings; use the learning map for activities and practice.
+
+**Sources**
+
+- Instructor-supplied Chapter 4, Classification and Generalized Linear Models, physical PDF pages 101.
+:::
+

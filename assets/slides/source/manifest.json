@@ -1,0 +1,2050 @@
+[
+  {
+    "id": "intro-fruit-unlabeled",
+    "chapter": 1,
+    "physical_pdf_page": 7,
+    "source_file": "Intro-statisticalLearning.pdf",
+    "source_sha256": "26ce17b188cd2bbef44efeb88997de2be481834c0dfdcc7c46f5b2548dd3de8a",
+    "crop_points": [
+      65.0,
+      175.0,
+      670.0,
+      490.79998779296875
+    ],
+    "svg": "assets/slides/source/intro-fruit-unlabeled.svg",
+    "svg_sha256": "c24bf4be43b006c685e8404ea8928980501acd96ab813c5f6cd7177a12144054",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "intro-fruit-grouped",
+    "chapter": 1,
+    "physical_pdf_page": 8,
+    "source_file": "Intro-statisticalLearning.pdf",
+    "source_sha256": "26ce17b188cd2bbef44efeb88997de2be481834c0dfdcc7c46f5b2548dd3de8a",
+    "crop_points": [
+      65.0,
+      180.5,
+      690.4000244140625,
+      490.8999938964844
+    ],
+    "svg": "assets/slides/source/intro-fruit-grouped.svg",
+    "svg_sha256": "56a558572c8a7205eb14d32b1d74ef2b252bb854eb5c2c536e3069e1d688c1f0",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "intro-city-altitudes",
+    "chapter": 1,
+    "physical_pdf_page": 13,
+    "source_file": "Intro-statisticalLearning.pdf",
+    "source_sha256": "26ce17b188cd2bbef44efeb88997de2be481834c0dfdcc7c46f5b2548dd3de8a",
+    "crop_points": [
+      365.0,
+      122.5,
+      705.0,
+      490.8999938964844
+    ],
+    "svg": "assets/slides/source/intro-city-altitudes.svg",
+    "svg_sha256": "18e9e903988e13ce9b2419b46e7c8d4e769b44da09c9a43cec61646083793c24",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "intro-shallow-tree",
+    "chapter": 1,
+    "physical_pdf_page": 17,
+    "source_file": "Intro-statisticalLearning.pdf",
+    "source_sha256": "26ce17b188cd2bbef44efeb88997de2be481834c0dfdcc7c46f5b2548dd3de8a",
+    "crop_points": [
+      32.0,
+      222.60000610351562,
+      688.0,
+      490.79998779296875
+    ],
+    "svg": "assets/slides/source/intro-shallow-tree.svg",
+    "svg_sha256": "8012fe37a5f4267378e2decc2aa702efc306b619ea448a83b331ac675531146f",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "intro-deep-tree",
+    "chapter": 1,
+    "physical_pdf_page": 18,
+    "source_file": "Intro-statisticalLearning.pdf",
+    "source_sha256": "26ce17b188cd2bbef44efeb88997de2be481834c0dfdcc7c46f5b2548dd3de8a",
+    "crop_points": [
+      36.70000076293945,
+      130.39999389648438,
+      717.5,
+      476.6000061035156
+    ],
+    "svg": "assets/slides/source/intro-deep-tree.svg",
+    "svg_sha256": "d0d88bafc2a4fc29124a5d696cd3cbd87849d7a198456e45a15b7071491c5d30",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "intro-method-families",
+    "chapter": 1,
+    "physical_pdf_page": 28,
+    "source_file": "Intro-statisticalLearning.pdf",
+    "source_sha256": "26ce17b188cd2bbef44efeb88997de2be481834c0dfdcc7c46f5b2548dd3de8a",
+    "crop_points": [
+      32.5,
+      115.0,
+      688.0999755859375,
+      490.79998779296875
+    ],
+    "svg": "assets/slides/source/intro-method-families.svg",
+    "svg_sha256": "6331157bcab4fcc7dd2c86fdf004e6769f986bb5401abce3281cdddcfb27a92e",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "intro-house-models",
+    "chapter": 1,
+    "physical_pdf_page": 31,
+    "source_file": "Intro-statisticalLearning.pdf",
+    "source_sha256": "26ce17b188cd2bbef44efeb88997de2be481834c0dfdcc7c46f5b2548dd3de8a",
+    "crop_points": [
+      363.3999938964844,
+      216.39999389648438,
+      712.4000244140625,
+      389.3999938964844
+    ],
+    "svg": "assets/slides/source/intro-house-models.svg",
+    "svg_sha256": "72149a02e1192f51655f00c039f6bcd3e5b69a1d0d768567a01af292c5df5ffd",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "intro-shape-choices",
+    "chapter": 1,
+    "physical_pdf_page": 32,
+    "source_file": "Intro-statisticalLearning.pdf",
+    "source_sha256": "26ce17b188cd2bbef44efeb88997de2be481834c0dfdcc7c46f5b2548dd3de8a",
+    "crop_points": [
+      1.2000000476837158,
+      301.29998779296875,
+      717.5,
+      490.5
+    ],
+    "svg": "assets/slides/source/intro-shape-choices.svg",
+    "svg_sha256": "ab47c6196cd40a6b5f019184eaf777e0ab9f9a5bc241dee093b175a008a1ed87",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "intro-under-overfit",
+    "chapter": 1,
+    "physical_pdf_page": 33,
+    "source_file": "Intro-statisticalLearning.pdf",
+    "source_sha256": "26ce17b188cd2bbef44efeb88997de2be481834c0dfdcc7c46f5b2548dd3de8a",
+    "crop_points": [
+      3.4000000953674316,
+      284.6000061035156,
+      714.5999755859375,
+      496.79998779296875
+    ],
+    "svg": "assets/slides/source/intro-under-overfit.svg",
+    "svg_sha256": "3ace829fb8fc36f6205e5d6cde9878fbe35ae879b1e66df2bba6467ce84cf849",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "intro-fit-quiz",
+    "chapter": 1,
+    "physical_pdf_page": 35,
+    "source_file": "Intro-statisticalLearning.pdf",
+    "source_sha256": "26ce17b188cd2bbef44efeb88997de2be481834c0dfdcc7c46f5b2548dd3de8a",
+    "crop_points": [
+      90.0,
+      150.0,
+      661.5999755859375,
+      503.20001220703125
+    ],
+    "svg": "assets/slides/source/intro-fit-quiz.svg",
+    "svg_sha256": "9e2dcdc0797d1c3ec4c7d1a892e3576f61a310370a53b4755d6bdcb4553eecfc",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "intro-validation-curves",
+    "chapter": 1,
+    "physical_pdf_page": 39,
+    "source_file": "Intro-statisticalLearning.pdf",
+    "source_sha256": "26ce17b188cd2bbef44efeb88997de2be481834c0dfdcc7c46f5b2548dd3de8a",
+    "crop_points": [
+      6.599999904632568,
+      219.60000610351562,
+      719.7999877929688,
+      502.5
+    ],
+    "svg": "assets/slides/source/intro-validation-curves.svg",
+    "svg_sha256": "42d0947927e9b37cfef0b3e02494d1ca4a93b7477cc54406d4e5ed678fc8e421",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "learning-advertising",
+    "chapter": 2,
+    "physical_pdf_page": 1,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "source_sha256": "b3449549a7ce65b65a0f199a9e25bbaac5e7913beb6497a49bf96b31dd55bc2a",
+    "crop_points": [
+      23.937030792236328,
+      25.19685173034668,
+      350.2365417480469,
+      166.3968505859375
+    ],
+    "svg": "assets/slides/source/learning-advertising.svg",
+    "svg_sha256": "59da3d5c656515b478c2697b3212ccde064a1294cac346e5abdba5bdee79eedd",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "learning-conditional-mean",
+    "chapter": 2,
+    "physical_pdf_page": 4,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "source_sha256": "b3449549a7ce65b65a0f199a9e25bbaac5e7913beb6497a49bf96b31dd55bc2a",
+    "crop_points": [
+      56.69296646118164,
+      25.19685173034668,
+      317.4806213378906,
+      146.79685974121094
+    ],
+    "svg": "assets/slides/source/learning-conditional-mean.svg",
+    "svg_sha256": "f6975f75186f1056f6d5cb468b9e7982560b6c953b24f27edf5b58fba85f0571",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "learning-neighborhood",
+    "chapter": 2,
+    "physical_pdf_page": 9,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "source_sha256": "b3449549a7ce65b65a0f199a9e25bbaac5e7913beb6497a49bf96b31dd55bc2a",
+    "crop_points": [
+      73.07093811035156,
+      158.22206115722656,
+      295.27093505859375,
+      255.02206420898438
+    ],
+    "svg": "assets/slides/source/learning-neighborhood.svg",
+    "svg_sha256": "dd249eab197cf80dd6675d0b1e8ee375085e8545ebfe3e9b1847cb146b3db15a",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "learning-dimensionality",
+    "chapter": 2,
+    "physical_pdf_page": 12,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "source_sha256": "b3449549a7ce65b65a0f199a9e25bbaac5e7913beb6497a49bf96b31dd55bc2a",
+    "crop_points": [
+      37.01734161376953,
+      70.05355072021484,
+      318.6173400878906,
+      213.2535400390625
+    ],
+    "svg": "assets/slides/source/learning-dimensionality.svg",
+    "svg_sha256": "2add15f5bef08a387ad97d3310d46e8021c1b5480a506e3a3cfca07d7bee830f",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "learning-linear-fit",
+    "chapter": 2,
+    "physical_pdf_page": 14,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "source_sha256": "b3449549a7ce65b65a0f199a9e25bbaac5e7913beb6497a49bf96b31dd55bc2a",
+    "crop_points": [
+      75.59062194824219,
+      44.09449005126953,
+      304.59063720703125,
+      138.5826873779297
+    ],
+    "svg": "assets/slides/source/learning-linear-fit.svg",
+    "svg_sha256": "0c3e65683374467b03d3080d545d3c8be93d964f9c8ab90f4c87eca64e7ed90b",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "learning-quadratic-fit",
+    "chapter": 2,
+    "physical_pdf_page": 14,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "source_sha256": "b3449549a7ce65b65a0f199a9e25bbaac5e7913beb6497a49bf96b31dd55bc2a",
+    "crop_points": [
+      89.26937103271484,
+      158.080322265625,
+      276.66937255859375,
+      254.48033142089844
+    ],
+    "svg": "assets/slides/source/learning-quadratic-fit.svg",
+    "svg_sha256": "2fdb24b1cffdd44059441966e4b9ebdba67319e1060bda40edb0ace6beb503e7",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "learning-income-truth",
+    "chapter": 2,
+    "physical_pdf_page": 15,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "source_sha256": "b3449549a7ce65b65a0f199a9e25bbaac5e7913beb6497a49bf96b31dd55bc2a",
+    "crop_points": [
+      25.196874618530273,
+      0.0,
+      337.63812255859375,
+      171.33859252929688
+    ],
+    "svg": "assets/slides/source/learning-income-truth.svg",
+    "svg_sha256": "3703a720b06cc123a16a10d6a9ea7598724e378229223bd5931e9c5f1e024eea",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "learning-income-linear",
+    "chapter": 2,
+    "physical_pdf_page": 16,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "source_sha256": "b3449549a7ce65b65a0f199a9e25bbaac5e7913beb6497a49bf96b31dd55bc2a",
+    "crop_points": [
+      25.196874618530273,
+      0.0,
+      337.63812255859375,
+      171.33859252929688
+    ],
+    "svg": "assets/slides/source/learning-income-linear.svg",
+    "svg_sha256": "2ea5dff14a5817a8a0ca4abb7410ef50ceea71e59c41d275b49f3aad3430863f",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "learning-income-smooth",
+    "chapter": 2,
+    "physical_pdf_page": 17,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "source_sha256": "b3449549a7ce65b65a0f199a9e25bbaac5e7913beb6497a49bf96b31dd55bc2a",
+    "crop_points": [
+      25.196874618530273,
+      0.0,
+      337.63812255859375,
+      171.33859252929688
+    ],
+    "svg": "assets/slides/source/learning-income-smooth.svg",
+    "svg_sha256": "f4f6da6f20d35ef545bf54ade84ef86ebbfdaae1a67b7b3538445f52c927d2b6",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "learning-income-interpolating",
+    "chapter": 2,
+    "physical_pdf_page": 18,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "source_sha256": "b3449549a7ce65b65a0f199a9e25bbaac5e7913beb6497a49bf96b31dd55bc2a",
+    "crop_points": [
+      25.196874618530273,
+      0.0,
+      337.63812255859375,
+      171.33859252929688
+    ],
+    "svg": "assets/slides/source/learning-income-interpolating.svg",
+    "svg_sha256": "b870c02604ecd1bc0702a5dc415c4178fa5f828dac0219f06634cc63d77fb058",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "learning-interpretability",
+    "chapter": 2,
+    "physical_pdf_page": 22,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "source_sha256": "b3449549a7ce65b65a0f199a9e25bbaac5e7913beb6497a49bf96b31dd55bc2a",
+    "crop_points": [
+      32.59687423706055,
+      40.314964294433594,
+      330.3968811035156,
+      230.7149658203125
+    ],
+    "svg": "assets/slides/source/learning-interpretability.svg",
+    "svg_sha256": "269308d47f5706440eab322347ad5d6753613725fdebc5861cfe4ab0509f7fde",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "learning-risk-curved",
+    "chapter": 2,
+    "physical_pdf_page": 24,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "source_sha256": "b3449549a7ce65b65a0f199a9e25bbaac5e7913beb6497a49bf96b31dd55bc2a",
+    "crop_points": [
+      17.6378116607666,
+      25.19685173034668,
+      355.27593994140625,
+      197.7952880859375
+    ],
+    "svg": "assets/slides/source/learning-risk-curved.svg",
+    "svg_sha256": "2b32fc79abfb6ee6d88ad56c06ff6f34a2ac47e6d8ba23c066d963bbb36d409a",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "learning-risk-linear",
+    "chapter": 2,
+    "physical_pdf_page": 25,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "source_sha256": "b3449549a7ce65b65a0f199a9e25bbaac5e7913beb6497a49bf96b31dd55bc2a",
+    "crop_points": [
+      17.6378116607666,
+      25.19685173034668,
+      355.27593994140625,
+      197.7952880859375
+    ],
+    "svg": "assets/slides/source/learning-risk-linear.svg",
+    "svg_sha256": "912fa4d609dc4f1ef2aaaff3e451810c5998213f6a42712c99b1d6a16a68a7b3",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "learning-risk-wiggly",
+    "chapter": 2,
+    "physical_pdf_page": 26,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "source_sha256": "b3449549a7ce65b65a0f199a9e25bbaac5e7913beb6497a49bf96b31dd55bc2a",
+    "crop_points": [
+      17.6378116607666,
+      25.19685173034668,
+      355.27593994140625,
+      201.57481384277344
+    ],
+    "svg": "assets/slides/source/learning-risk-wiggly.svg",
+    "svg_sha256": "2b8677aa79e57673ac78d48578e06a289aab47d464305412c32232442a109542",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "learning-bias-variance",
+    "chapter": 2,
+    "physical_pdf_page": 28,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "source_sha256": "b3449549a7ce65b65a0f199a9e25bbaac5e7913beb6497a49bf96b31dd55bc2a",
+    "crop_points": [
+      35.21890640258789,
+      67.79528045654297,
+      338.618896484375,
+      211.9952850341797
+    ],
+    "svg": "assets/slides/source/learning-bias-variance.svg",
+    "svg_sha256": "909c115dda7c2b1a988a1f37a7e5e5ed9664fe4e2f224a9d99a11179c2c785ea",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "learning-bayes-probability",
+    "chapter": 2,
+    "physical_pdf_page": 30,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "source_sha256": "b3449549a7ce65b65a0f199a9e25bbaac5e7913beb6497a49bf96b31dd55bc2a",
+    "crop_points": [
+      15.118124961853027,
+      11.338583946228027,
+      347.71685791015625,
+      146.73858642578125
+    ],
+    "svg": "assets/slides/source/learning-bayes-probability.svg",
+    "svg_sha256": "b7bbae1cbcfa06557ef5c7567b1d392f274b62eb6a550913525fe29ff1c7c199",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "learning-knn-probability",
+    "chapter": 2,
+    "physical_pdf_page": 31,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "source_sha256": "b3449549a7ce65b65a0f199a9e25bbaac5e7913beb6497a49bf96b31dd55bc2a",
+    "crop_points": [
+      30.11812400817871,
+      54.43465042114258,
+      322.9181213378906,
+      191.4346466064453
+    ],
+    "svg": "assets/slides/source/learning-knn-probability.svg",
+    "svg_sha256": "982a199c1b0cdc1a04789530fe323d18e83470acdedc52f68da8dd560f49b9f4",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "learning-bayes-boundary",
+    "chapter": 2,
+    "physical_pdf_page": 34,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "source_sha256": "b3449549a7ce65b65a0f199a9e25bbaac5e7913beb6497a49bf96b31dd55bc2a",
+    "crop_points": [
+      53.11499786376953,
+      40.314964294433594,
+      304.31500244140625,
+      259.527587890625
+    ],
+    "svg": "assets/slides/source/learning-bayes-boundary.svg",
+    "svg_sha256": "9785bdbca8bea44abaee8294ed97db9cdb199bc7b80e9506f841be8fbe5571a6",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "learning-knn-ten",
+    "chapter": 2,
+    "physical_pdf_page": 35,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "source_sha256": "b3449549a7ce65b65a0f199a9e25bbaac5e7913beb6497a49bf96b31dd55bc2a",
+    "crop_points": [
+      40.314998626708984,
+      25.19685173034668,
+      335.1184387207031,
+      246.5968475341797
+    ],
+    "svg": "assets/slides/source/learning-knn-ten.svg",
+    "svg_sha256": "35b5ddfe6f2678082e1323c14ed23cc3dc1cd3f8578eeedab69276e5076a12fc",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "learning-knn-one-hundred",
+    "chapter": 2,
+    "physical_pdf_page": 36,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "source_sha256": "b3449549a7ce65b65a0f199a9e25bbaac5e7913beb6497a49bf96b31dd55bc2a",
+    "crop_points": [
+      27.837812423706055,
+      42.77480697631836,
+      334.8377990722656,
+      215.77481079101562
+    ],
+    "svg": "assets/slides/source/learning-knn-one-hundred.svg",
+    "svg_sha256": "07434f7dae376def339586be97d2a80701034f292ee1712e6264094953e19c9a",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "learning-knn-errors",
+    "chapter": 2,
+    "physical_pdf_page": 37,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "source_sha256": "b3449549a7ce65b65a0f199a9e25bbaac5e7913beb6497a49bf96b31dd55bc2a",
+    "crop_points": [
+      22.677186965942383,
+      25.19685173034668,
+      345.1971740722656,
+      255.748046875
+    ],
+    "svg": "assets/slides/source/learning-knn-errors.svg",
+    "svg_sha256": "2c668b35cb19335dcf5fa52647dc0a782ae29765f09d817f4309dbffddf44aa3",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "regression-linear-approximation",
+    "chapter": 3,
+    "physical_pdf_page": 3,
+    "source_file": "Ch3_Linear_Regression.pdf",
+    "source_sha256": "61450e700f20db80c6b7d9bb66b62406a2a06805e2b7e93be050151bda3c1faa",
+    "crop_points": [
+      72.03156280517578,
+      110.86614990234375,
+      295.03155517578125,
+      223.46615600585938
+    ],
+    "svg": "assets/slides/source/regression-linear-approximation.svg",
+    "svg_sha256": "cf7addfe7a99a5879783c366fdfed18c7e0b760079dfcbf345b2aaf25b1cf6d0",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "regression-advertising",
+    "chapter": 3,
+    "physical_pdf_page": 5,
+    "source_file": "Ch3_Linear_Regression.pdf",
+    "source_sha256": "61450e700f20db80c6b7d9bb66b62406a2a06805e2b7e93be050151bda3c1faa",
+    "crop_points": [
+      27.716562271118164,
+      78.99055480957031,
+      329.5165710449219,
+      217.79055786132812
+    ],
+    "svg": "assets/slides/source/regression-advertising.svg",
+    "svg_sha256": "9873e5f5e0f88bafc8dab3dfe7536994cad2fc46ac6b8521d64e9079378d0eb5",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "regression-advertising-residuals",
+    "chapter": 3,
+    "physical_pdf_page": 10,
+    "source_file": "Ch3_Linear_Regression.pdf",
+    "source_sha256": "61450e700f20db80c6b7d9bb66b62406a2a06805e2b7e93be050151bda3c1faa",
+    "crop_points": [
+      57.95281219482422,
+      59.21260452270508,
+      278.1528015136719,
+      196.5354461669922
+    ],
+    "svg": "assets/slides/source/regression-advertising-residuals.svg",
+    "svg_sha256": "3a2418435e39e7e4b5b7d44632cd07c64157fd0871d9cc6c7916f8be86a13933",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "regression-plane",
+    "chapter": 3,
+    "physical_pdf_page": 31,
+    "source_file": "Ch3_Linear_Regression.pdf",
+    "source_sha256": "61450e700f20db80c6b7d9bb66b62406a2a06805e2b7e93be050151bda3c1faa",
+    "crop_points": [
+      80.47249603271484,
+      37.79528045654297,
+      286.2724914550781,
+      255.748046875
+    ],
+    "svg": "assets/slides/source/regression-plane.svg",
+    "svg_sha256": "660d6ef39429ca08558ca6cfa9f3d858ecf33125af3a744636d58fa0b3439334",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "regression-credit-matrix",
+    "chapter": 3,
+    "physical_pdf_page": 44,
+    "source_file": "Ch3_Linear_Regression.pdf",
+    "source_sha256": "61450e700f20db80c6b7d9bb66b62406a2a06805e2b7e93be050151bda3c1faa",
+    "crop_points": [
+      73.35749816894531,
+      38.595279693603516,
+      288.75750732421875,
+      253.9952850341797
+    ],
+    "svg": "assets/slides/source/regression-credit-matrix.svg",
+    "svg_sha256": "16ac3b0642abaeb4f91f1dc73bb13fd010499bbf1412884b60b6afae7600807f",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "regression-advertising-interaction",
+    "chapter": 3,
+    "physical_pdf_page": 52,
+    "source_file": "Ch3_Linear_Regression.pdf",
+    "source_sha256": "61450e700f20db80c6b7d9bb66b62406a2a06805e2b7e93be050151bda3c1faa",
+    "crop_points": [
+      102.11186981201172,
+      61.793704986572266,
+      282.3118591308594,
+      177.793701171875
+    ],
+    "svg": "assets/slides/source/regression-advertising-interaction.svg",
+    "svg_sha256": "1b16c03a6398dc7d623e97e86a77c372b99038780650e5969caa6e541f80fb3d",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "regression-credit-interaction",
+    "chapter": 3,
+    "physical_pdf_page": 60,
+    "source_file": "Ch3_Linear_Regression.pdf",
+    "source_sha256": "61450e700f20db80c6b7d9bb66b62406a2a06805e2b7e93be050151bda3c1faa",
+    "crop_points": [
+      31.697656631469727,
+      50.83464813232422,
+      325.4976501464844,
+      173.23464965820312
+    ],
+    "svg": "assets/slides/source/regression-credit-interaction.svg",
+    "svg_sha256": "8bf3ecef6e4d0441260a0ac6750444dbc6259f3732095a297bce12a2786b80c8",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "regression-auto-polynomial",
+    "chapter": 3,
+    "physical_pdf_page": 61,
+    "source_file": "Ch3_Linear_Regression.pdf",
+    "source_sha256": "61450e700f20db80c6b7d9bb66b62406a2a06805e2b7e93be050151bda3c1faa",
+    "crop_points": [
+      39.157501220703125,
+      66.77165985107422,
+      325.5574951171875,
+      256.9716491699219
+    ],
+    "svg": "assets/slides/source/regression-auto-polynomial.svg",
+    "svg_sha256": "19b569686a1e93eadadd7227a5098b35c511f8d85cd609b91ca6d15b41f5b112",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "classification-default",
+    "chapter": 4,
+    "physical_pdf_page": 3,
+    "source_file": "Ch4_Classification.pdf",
+    "source_sha256": "d48ff936bf5c7951f8b6a56f71a653e04d0040134b7ccedfb7961221f24a8a25",
+    "crop_points": [
+      29.957500457763672,
+      65.5118179321289,
+      334.9574890136719,
+      222.71182250976562
+    ],
+    "svg": "assets/slides/source/classification-default.svg",
+    "svg_sha256": "361658db7ff6f3c57352f07e06cce4d6e19b0c5910c74636d6f4cbd68ede02fd",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "classification-linear-logistic",
+    "chapter": 4,
+    "physical_pdf_page": 7,
+    "source_file": "Ch4_Classification.pdf",
+    "source_sha256": "d48ff936bf5c7951f8b6a56f71a653e04d0040134b7ccedfb7961221f24a8a25",
+    "crop_points": [
+      24.75749969482422,
+      70.69448852539062,
+      326.75750732421875,
+      176.37796020507812
+    ],
+    "svg": "assets/slides/source/classification-linear-logistic.svg",
+    "svg_sha256": "57b7bb6cc05cd630c78e9ac168668d9cfda2b00138e84461935c8b82d2ff2611",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "classification-confounding",
+    "chapter": 4,
+    "physical_pdf_page": 20,
+    "source_file": "Ch4_Classification.pdf",
+    "source_sha256": "d48ff936bf5c7951f8b6a56f71a653e04d0040134b7ccedfb7961221f24a8a25",
+    "crop_points": [
+      24.897655487060547,
+      53.43465042114258,
+      326.6976623535156,
+      170.83465576171875
+    ],
+    "svg": "assets/slides/source/classification-confounding.svg",
+    "svg_sha256": "acf1e58d640fab9cb0d347bce49173ac975c23387f586808a714677a3fb65000",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "classification-heart-matrix",
+    "chapter": 4,
+    "physical_pdf_page": 22,
+    "source_file": "Ch4_Classification.pdf",
+    "source_sha256": "d48ff936bf5c7951f8b6a56f71a653e04d0040134b7ccedfb7961221f24a8a25",
+    "crop_points": [
+      17.6378116607666,
+      23.937009811401367,
+      239.37030029296875,
+      238.7370147705078
+    ],
+    "svg": "assets/slides/source/classification-heart-matrix.svg",
+    "svg_sha256": "f885a051a8f0172c9a8237519388ceb5a098911837c301aea9f493913a7a5032",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "classification-control-ratio",
+    "chapter": 4,
+    "physical_pdf_page": 25,
+    "source_file": "Ch4_Classification.pdf",
+    "source_sha256": "d48ff936bf5c7951f8b6a56f71a653e04d0040134b7ccedfb7961221f24a8a25",
+    "crop_points": [
+      25.27718734741211,
+      59.21260452270508,
+      246.9293670654297,
+      236.2126007080078
+    ],
+    "svg": "assets/slides/source/classification-control-ratio.svg",
+    "svg_sha256": "e778def582ca3a4d33734db6c1c35eda8f5a6ed3109f0567899e16afdb7a5f2b",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "classification-priors",
+    "chapter": 4,
+    "physical_pdf_page": 33,
+    "source_file": "Ch4_Classification.pdf",
+    "source_sha256": "d48ff936bf5c7951f8b6a56f71a653e04d0040134b7ccedfb7961221f24a8a25",
+    "crop_points": [
+      52.697654724121094,
+      51.83464813232422,
+      324.29766845703125,
+      165.23464965820312
+    ],
+    "svg": "assets/slides/source/classification-priors.svg",
+    "svg_sha256": "b5f812d0417170da906bc19c2d68ab62acdf018c0c2df8dfdbbd0969b3caf48d",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "classification-normal-estimation",
+    "chapter": 4,
+    "physical_pdf_page": 40,
+    "source_file": "Ch4_Classification.pdf",
+    "source_sha256": "d48ff936bf5c7951f8b6a56f71a653e04d0040134b7ccedfb7961221f24a8a25",
+    "crop_points": [
+      46.977970123291016,
+      49.555908203125,
+      326.97796630859375,
+      155.7559051513672
+    ],
+    "svg": "assets/slides/source/classification-normal-estimation.svg",
+    "svg_sha256": "9042f00904e3d008f752a435c0801285ad6dbe2d90851be9343af97dcb5a38cc",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "classification-gaussian-surfaces",
+    "chapter": 4,
+    "physical_pdf_page": 44,
+    "source_file": "Ch4_Classification.pdf",
+    "source_sha256": "d48ff936bf5c7951f8b6a56f71a653e04d0040134b7ccedfb7961221f24a8a25",
+    "crop_points": [
+      47.11656188964844,
+      39.05512237548828,
+      313.3165588378906,
+      150.255126953125
+    ],
+    "svg": "assets/slides/source/classification-gaussian-surfaces.svg",
+    "svg_sha256": "76e68d9c2e2685e6cc7c291c352e2883217129d04825c2dc1b7c56d707ebf3ed",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "classification-three-classes",
+    "chapter": 4,
+    "physical_pdf_page": 45,
+    "source_file": "Ch4_Classification.pdf",
+    "source_sha256": "d48ff936bf5c7951f8b6a56f71a653e04d0040134b7ccedfb7961221f24a8a25",
+    "crop_points": [
+      27.91812515258789,
+      59.634647369384766,
+      316.51812744140625,
+      188.9763946533203
+    ],
+    "svg": "assets/slides/source/classification-three-classes.svg",
+    "svg_sha256": "19e2cb88b9104d4846e75b8159c0bae7582f34c1da46aecb68b993f972ca05fd",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "classification-iris-matrix",
+    "chapter": 4,
+    "physical_pdf_page": 46,
+    "source_file": "Ch4_Classification.pdf",
+    "source_sha256": "d48ff936bf5c7951f8b6a56f71a653e04d0040134b7ccedfb7961221f24a8a25",
+    "crop_points": [
+      128.50405883789062,
+      50.39370346069336,
+      334.10406494140625,
+      250.793701171875
+    ],
+    "svg": "assets/slides/source/classification-iris-matrix.svg",
+    "svg_sha256": "1b37a4a565c82f5958f921eb5407ba24f6b6ede76f154066fe8d1be304cd4dfa",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "classification-iris-discriminants",
+    "chapter": 4,
+    "physical_pdf_page": 49,
+    "source_file": "Ch4_Classification.pdf",
+    "source_sha256": "d48ff936bf5c7951f8b6a56f71a653e04d0040134b7ccedfb7961221f24a8a25",
+    "crop_points": [
+      26.57796859741211,
+      61.793704986572266,
+      326.3779602050781,
+      169.39370727539062
+    ],
+    "svg": "assets/slides/source/classification-iris-discriminants.svg",
+    "svg_sha256": "0cd96b30a9f0de41206caf83451c354ac5a6c79b75dd5d40341d73d798f70b19",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "classification-thresholds",
+    "chapter": 4,
+    "physical_pdf_page": 57,
+    "source_file": "Ch4_Classification.pdf",
+    "source_sha256": "d48ff936bf5c7951f8b6a56f71a653e04d0040134b7ccedfb7961221f24a8a25",
+    "crop_points": [
+      24.977968215942383,
+      64.1937026977539,
+      308.3779602050781,
+      231.793701171875
+    ],
+    "svg": "assets/slides/source/classification-thresholds.svg",
+    "svg_sha256": "2d72a61d76327ea1e8edb59a89d94b43c171d363ed04669da43c1c36dd1227c0",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "classification-roc",
+    "chapter": 4,
+    "physical_pdf_page": 59,
+    "source_file": "Ch4_Classification.pdf",
+    "source_sha256": "d48ff936bf5c7951f8b6a56f71a653e04d0040134b7ccedfb7961221f24a8a25",
+    "crop_points": [
+      55.43312454223633,
+      30.236223220825195,
+      314.9609375,
+      202.83465576171875
+    ],
+    "svg": "assets/slides/source/classification-roc.svg",
+    "svg_sha256": "a46e846d74a4c5c947999ecfc18313dc66392481b71a84ef4fcfdce75740834c",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "classification-qda",
+    "chapter": 4,
+    "physical_pdf_page": 63,
+    "source_file": "Ch4_Classification.pdf",
+    "source_sha256": "d48ff936bf5c7951f8b6a56f71a653e04d0040134b7ccedfb7961221f24a8a25",
+    "crop_points": [
+      27.518125534057617,
+      60.83464813232422,
+      316.318115234375,
+      198.03465270996094
+    ],
+    "svg": "assets/slides/source/classification-qda.svg",
+    "svg_sha256": "eb961117d93a498ea26631597c9fc38d6e17433a0a05985ad2552241ff0ca024",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "classification-naive-bayes-toy",
+    "chapter": 4,
+    "physical_pdf_page": 89,
+    "source_file": "Ch4_Classification.pdf",
+    "source_sha256": "d48ff936bf5c7951f8b6a56f71a653e04d0040134b7ccedfb7961221f24a8a25",
+    "crop_points": [
+      24.75749969482422,
+      45.574806213378906,
+      339.3575134277344,
+      253.22836303710938
+    ],
+    "svg": "assets/slides/source/classification-naive-bayes-toy.svg",
+    "svg_sha256": "3ab66982b58addc002e8760da7975b26e065b75a71c066677a3caf9a54ecb808",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "classification-bike-linear",
+    "chapter": 4,
+    "physical_pdf_page": 92,
+    "source_file": "Ch4_Classification.pdf",
+    "source_sha256": "d48ff936bf5c7951f8b6a56f71a653e04d0040134b7ccedfb7961221f24a8a25",
+    "crop_points": [
+      41.23781204223633,
+      142.36221313476562,
+      322.6378173828125,
+      259.527587890625
+    ],
+    "svg": "assets/slides/source/classification-bike-linear.svg",
+    "svg_sha256": "a9288472b2dedfa001adf34a396469fce89f4231849458780fd69cb35b184935",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "classification-bike-variance",
+    "chapter": 4,
+    "physical_pdf_page": 95,
+    "source_file": "Ch4_Classification.pdf",
+    "source_sha256": "d48ff936bf5c7951f8b6a56f71a653e04d0040134b7ccedfb7961221f24a8a25",
+    "crop_points": [
+      26.196874618530273,
+      56.69291687011719,
+      325.59686279296875,
+      175.1181182861328
+    ],
+    "svg": "assets/slides/source/classification-bike-variance.svg",
+    "svg_sha256": "c5033910b0f7b8b162eb8cd4c9112683accdf4479c28be5406c1a63795bb312c",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "classification-bike-poisson",
+    "chapter": 4,
+    "physical_pdf_page": 100,
+    "source_file": "Ch4_Classification.pdf",
+    "source_sha256": "d48ff936bf5c7951f8b6a56f71a653e04d0040134b7ccedfb7961221f24a8a25",
+    "crop_points": [
+      26.017343521118164,
+      112.12599182128906,
+      307.21734619140625,
+      230.92599487304688
+    ],
+    "svg": "assets/slides/source/classification-bike-poisson.svg",
+    "svg_sha256": "3a0d9a8927ea12d1a0a66485ef5cbfc66314f49cc451f8200443473bfa53d161",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "auto-validation",
+    "chapter": 5,
+    "physical_pdf_page": 9,
+    "source_file": "Ch5_Resampling_Methods.pdf",
+    "source_sha256": "60a4bdf4b1b46d9ffd87e348128f469c255efad5d3ff8c9f9e44038b5ebaf146",
+    "crop_points": [
+      41.9748420715332,
+      135.54331970214844,
+      314.3748474121094,
+      243.14332580566406
+    ],
+    "svg": "assets/slides/source/auto-validation.svg",
+    "svg_sha256": "38a6b40b1168e5a3bdd383f6ce8aee23579c26a88db1d45856b831271535fe29",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "auto-cv",
+    "chapter": 5,
+    "physical_pdf_page": 18,
+    "source_file": "Ch5_Resampling_Methods.pdf",
+    "source_sha256": "60a4bdf4b1b46d9ffd87e348128f469c255efad5d3ff8c9f9e44038b5ebaf146",
+    "crop_points": [
+      26.697656631469727,
+      74.79370880126953,
+      328.4976501464844,
+      206.5937042236328
+    ],
+    "svg": "assets/slides/source/auto-cv.svg",
+    "svg_sha256": "4f840d96242b971050710d6311e83c1d43acfcd679167d29153089cd4592fde2",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "cv-known-target",
+    "chapter": 5,
+    "physical_pdf_page": 19,
+    "source_file": "Ch5_Resampling_Methods.pdf",
+    "source_sha256": "60a4bdf4b1b46d9ffd87e348128f469c255efad5d3ff8c9f9e44038b5ebaf146",
+    "crop_points": [
+      26.037811279296875,
+      82.71338653564453,
+      331.0378112792969,
+      207.91339111328125
+    ],
+    "svg": "assets/slides/source/cv-known-target.svg",
+    "svg_sha256": "06a98d7a696ceecfc0b9702d593268fb4800504bc02d260e39e50c0e2353ea96",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "credit-criteria",
+    "chapter": 6,
+    "physical_pdf_page": 19,
+    "source_file": "Ch6_Model_Selection.pdf",
+    "source_sha256": "f178910be60868aa3ef1b1339e64156782a935b8757fb9ec065edc3ac8ede300",
+    "crop_points": [
+      29.11812400817871,
+      74.59370422363281,
+      334.7181396484375,
+      196.19371032714844
+    ],
+    "svg": "assets/slides/source/credit-criteria.svg",
+    "svg_sha256": "c030c3ade8e952519211e78488bb78efa663cc0bfa66376cf703cea9fd33f534",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "credit-validation",
+    "chapter": 6,
+    "physical_pdf_page": 25,
+    "source_file": "Ch6_Model_Selection.pdf",
+    "source_sha256": "f178910be60868aa3ef1b1339e64156782a935b8757fb9ec065edc3ac8ede300",
+    "crop_points": [
+      29.718124389648438,
+      75.59370422363281,
+      339.9181213378906,
+      197.39370727539062
+    ],
+    "svg": "assets/slides/source/credit-validation.svg",
+    "svg_sha256": "cebca66c6f88bb7226f46ebcf8c11b4c6e05d063fdd65ec64dbfc68370abea9b",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "credit-ridge-paths",
+    "chapter": 6,
+    "physical_pdf_page": 30,
+    "source_file": "Ch6_Model_Selection.pdf",
+    "source_sha256": "f178910be60868aa3ef1b1339e64156782a935b8757fb9ec065edc3ac8ede300",
+    "crop_points": [
+      26.796875,
+      82.39212799072266,
+      328.59686279296875,
+      215.79212951660156
+    ],
+    "svg": "assets/slides/source/credit-ridge-paths.svg",
+    "svg_sha256": "490ea3a78533537c57ff4135417a4a8d788932f4ee6f7680950e0ea03cc5507f",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "credit-lasso-paths",
+    "chapter": 6,
+    "physical_pdf_page": 36,
+    "source_file": "Ch6_Model_Selection.pdf",
+    "source_sha256": "f178910be60868aa3ef1b1339e64156782a935b8757fb9ec065edc3ac8ede300",
+    "crop_points": [
+      26.6378116607666,
+      82.3527603149414,
+      328.43780517578125,
+      215.7527618408203
+    ],
+    "svg": "assets/slides/source/credit-lasso-paths.svg",
+    "svg_sha256": "ae1e780bc1e2ca255eecbdc4cf7dcfa5ab31aebc3d2e1a4fa390985b3c6b297f",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "credit-ridge-tuning",
+    "chapter": 6,
+    "physical_pdf_page": 44,
+    "source_file": "Ch6_Model_Selection.pdf",
+    "source_sha256": "f178910be60868aa3ef1b1339e64156782a935b8757fb9ec065edc3ac8ede300",
+    "crop_points": [
+      26.357500076293945,
+      60.61260223388672,
+      328.5574951171875,
+      178.01260375976562
+    ],
+    "svg": "assets/slides/source/credit-ridge-tuning.svg",
+    "svg_sha256": "7fe3aaf3d6df5dfa593ecff92b7ae5408c47d43e90d662d036a098d6c79c1e6c",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "credit-pcr",
+    "chapter": 6,
+    "physical_pdf_page": 55,
+    "source_file": "Ch6_Model_Selection.pdf",
+    "source_sha256": "f178910be60868aa3ef1b1339e64156782a935b8757fb9ec065edc3ac8ede300",
+    "crop_points": [
+      26.77796745300293,
+      65.27401733398438,
+      328.5779724121094,
+      197.6740264892578
+    ],
+    "svg": "assets/slides/source/credit-pcr.svg",
+    "svg_sha256": "6ead4002b8dd40e801ffc3ac282a3333c1f9f50713f79634b29a197de7319200",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "wage-polynomial",
+    "chapter": 7,
+    "physical_pdf_page": 5,
+    "source_file": "Ch7_Moving_Beyond_Linearity.pdf",
+    "source_sha256": "4d2311c31c1b054653084378f998e1d371cce9744cc8f2ba4b3548f9b30dffef",
+    "crop_points": [
+      29.116561889648438,
+      98.2078857421875,
+      331.3165588378906,
+      263.2078857421875
+    ],
+    "svg": "assets/slides/source/wage-polynomial.svg",
+    "svg_sha256": "624f18b99c7b9c512f13be44381af714fa33ab8321245b5109e914df36024d2d",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "wage-steps",
+    "chapter": 7,
+    "physical_pdf_page": 13,
+    "source_file": "Ch7_Moving_Beyond_Linearity.pdf",
+    "source_sha256": "4d2311c31c1b054653084378f998e1d371cce9744cc8f2ba4b3548f9b30dffef",
+    "crop_points": [
+      32.47718811035156,
+      89.82835388183594,
+      320.0771789550781,
+      254.42835998535156
+    ],
+    "svg": "assets/slides/source/wage-steps.svg",
+    "svg_sha256": "c4f5dd31e243a2ff33b23c18469aa1b39de44decf653e36fd06ed054c5a9a7b9",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "wage-natural",
+    "chapter": 7,
+    "physical_pdf_page": 26,
+    "source_file": "Ch7_Moving_Beyond_Linearity.pdf",
+    "source_sha256": "4d2311c31c1b054653084378f998e1d371cce9744cc8f2ba4b3548f9b30dffef",
+    "crop_points": [
+      28.977968215942383,
+      61.19213104248047,
+      316.5779724121094,
+      239.99212646484375
+    ],
+    "svg": "assets/slides/source/wage-natural.svg",
+    "svg_sha256": "f5e153c2e6619bf439597cd9162ba056364cf40c6f9c7a5fe27dd91bc7b0b13b",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "wage-equal-df",
+    "chapter": 7,
+    "physical_pdf_page": 28,
+    "source_file": "Ch7_Moving_Beyond_Linearity.pdf",
+    "source_sha256": "4d2311c31c1b054653084378f998e1d371cce9744cc8f2ba4b3548f9b30dffef",
+    "crop_points": [
+      37.07562255859375,
+      133.8834686279297,
+      221.4756317138672,
+      271.2834777832031
+    ],
+    "svg": "assets/slides/source/wage-equal-df.svg",
+    "svg_sha256": "6b3f0228e1dfe729013f8efefbaf6e7ca5dd32f4a9fdbb08122749e55197d946",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "wage-smoothing",
+    "chapter": 7,
+    "physical_pdf_page": 40,
+    "source_file": "Ch7_Moving_Beyond_Linearity.pdf",
+    "source_sha256": "4d2311c31c1b054653084378f998e1d371cce9744cc8f2ba4b3548f9b30dffef",
+    "crop_points": [
+      35.19843673706055,
+      50.154335021972656,
+      308.9984436035156,
+      253.15432739257812
+    ],
+    "svg": "assets/slides/source/wage-smoothing.svg",
+    "svg_sha256": "8edac6119f94604cc571a0168dea7cb7333716f86f17490ca0f8f7f43f16a3c1",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "wage-gam",
+    "chapter": 7,
+    "physical_pdf_page": 42,
+    "source_file": "Ch7_Moving_Beyond_Linearity.pdf",
+    "source_sha256": "4d2311c31c1b054653084378f998e1d371cce9744cc8f2ba4b3548f9b30dffef",
+    "crop_points": [
+      28.576406478881836,
+      113.5858383178711,
+      333.576416015625,
+      247.1858367919922
+    ],
+    "svg": "assets/slides/source/wage-gam.svg",
+    "svg_sha256": "e7e7f8b914f2df157b680d6d35a91ea61ec186b2338ceb168629be943f9e000a",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "wage-logistic-gam",
+    "chapter": 7,
+    "physical_pdf_page": 48,
+    "source_file": "Ch7_Moving_Beyond_Linearity.pdf",
+    "source_sha256": "4d2311c31c1b054653084378f998e1d371cce9744cc8f2ba4b3548f9b30dffef",
+    "crop_points": [
+      28.51656150817871,
+      90.70867156982422,
+      333.5165710449219,
+      224.3086700439453
+    ],
+    "svg": "assets/slides/source/wage-logistic-gam.svg",
+    "svg_sha256": "83dabaf71be3c25e878c28737a0d7191d72fb46ce371744645f7453d20a37686",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "hitters-cloud",
+    "chapter": 8,
+    "physical_pdf_page": 4,
+    "source_file": "Ch8_Tree_Based_Methods.pdf",
+    "source_sha256": "66ad5002e2eadeed840cee9c15f5569d3ab7268797db1b15a4016f7d0d7f07df",
+    "crop_points": [
+      74.37171936035156,
+      76.34331512451172,
+      279.771728515625,
+      260.5433044433594
+    ],
+    "svg": "assets/slides/source/hitters-cloud.svg",
+    "svg_sha256": "80265ab1f60c501f6d6a41cd20e32f82a0ca3380f90daa615bf32f834537cbe6",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "hitters-tree",
+    "chapter": 8,
+    "physical_pdf_page": 5,
+    "source_file": "Ch8_Tree_Based_Methods.pdf",
+    "source_sha256": "66ad5002e2eadeed840cee9c15f5569d3ab7268797db1b15a4016f7d0d7f07df",
+    "crop_points": [
+      95.46937561035156,
+      55.29764175415039,
+      270.869384765625,
+      231.29763793945312
+    ],
+    "svg": "assets/slides/source/hitters-tree.svg",
+    "svg_sha256": "52eccce51c7eb365e95a3dabc600798f188186889aed9febe87da53726363c6a",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "hitters-regions",
+    "chapter": 8,
+    "physical_pdf_page": 7,
+    "source_file": "Ch8_Tree_Based_Methods.pdf",
+    "source_sha256": "66ad5002e2eadeed840cee9c15f5569d3ab7268797db1b15a4016f7d0d7f07df",
+    "crop_points": [
+      95.62999725341797,
+      110.33071899414062,
+      267.8299865722656,
+      255.730712890625
+    ],
+    "svg": "assets/slides/source/hitters-regions.svg",
+    "svg_sha256": "9b78e6c70496e6766157e77a4a321e090f811db170c1232f647b1b8b21acf522",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "recursive-partitions",
+    "chapter": 8,
+    "physical_pdf_page": 15,
+    "source_file": "Ch8_Tree_Based_Methods.pdf",
+    "source_sha256": "66ad5002e2eadeed840cee9c15f5569d3ab7268797db1b15a4016f7d0d7f07df",
+    "crop_points": [
+      46.61421585083008,
+      6.29921293258667,
+      314.9609375,
+      261.0393981933594
+    ],
+    "svg": "assets/slides/source/recursive-partitions.svg",
+    "svg_sha256": "8d1ec976d0ead615b0a28e71c331f54a3969e637bb543fb28a10a5f60e0fd0a5",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "hitters-full-tree",
+    "chapter": 8,
+    "physical_pdf_page": 23,
+    "source_file": "Ch8_Tree_Based_Methods.pdf",
+    "source_sha256": "66ad5002e2eadeed840cee9c15f5569d3ab7268797db1b15a4016f7d0d7f07df",
+    "crop_points": [
+      60.67562484741211,
+      38.595279693603516,
+      305.4756164550781,
+      254.19528198242188
+    ],
+    "svg": "assets/slides/source/hitters-full-tree.svg",
+    "svg_sha256": "f836203ed745e790265b36518d8b8d554430fb6ad5e6301a70b5f71a6092f54d",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "hitters-pruning",
+    "chapter": 8,
+    "physical_pdf_page": 24,
+    "source_file": "Ch8_Tree_Based_Methods.pdf",
+    "source_sha256": "66ad5002e2eadeed840cee9c15f5569d3ab7268797db1b15a4016f7d0d7f07df",
+    "crop_points": [
+      31.69609260559082,
+      40.314964294433594,
+      335.1184387207031,
+      251.9149627685547
+    ],
+    "svg": "assets/slides/source/hitters-pruning.svg",
+    "svg_sha256": "f8c40ace76df98003c4625ffef712f171e8b32851e333dfaac3fc1ffb6841d8a",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "heart-pruning",
+    "chapter": 8,
+    "physical_pdf_page": 30,
+    "source_file": "Ch8_Tree_Based_Methods.pdf",
+    "source_sha256": "66ad5002e2eadeed840cee9c15f5569d3ab7268797db1b15a4016f7d0d7f07df",
+    "crop_points": [
+      37.795310974121094,
+      15.118111610412598,
+      325.0396728515625,
+      255.748046875
+    ],
+    "svg": "assets/slides/source/heart-pruning.svg",
+    "svg_sha256": "407bd3a3be38a66ba6629f317f374983085dfa4fe20d70fe3bfb2097e06065b0",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "linear-tree-boundaries",
+    "chapter": 8,
+    "physical_pdf_page": 31,
+    "source_file": "Ch8_Tree_Based_Methods.pdf",
+    "source_sha256": "66ad5002e2eadeed840cee9c15f5569d3ab7268797db1b15a4016f7d0d7f07df",
+    "crop_points": [
+      95.12921905517578,
+      43.84724807739258,
+      267.3292236328125,
+      209.38584899902344
+    ],
+    "svg": "assets/slides/source/linear-tree-boundaries.svg",
+    "svg_sha256": "6f04f37b411913e78035581b633caf9fe6a5b1b87ed3ae3526b3d0f044e78559",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "heart-bagging",
+    "chapter": 8,
+    "physical_pdf_page": 36,
+    "source_file": "Ch8_Tree_Based_Methods.pdf",
+    "source_sha256": "66ad5002e2eadeed840cee9c15f5569d3ab7268797db1b15a4016f7d0d7f07df",
+    "crop_points": [
+      65.93234252929688,
+      89.08976745605469,
+      250.5323486328125,
+      257.0079040527344
+    ],
+    "svg": "assets/slides/source/heart-bagging.svg",
+    "svg_sha256": "2f388a6dd56b6b6cb2551aff2edd6600d4e705958bb33f1f7143629a3d077d0a",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "genes-forest",
+    "chapter": 8,
+    "physical_pdf_page": 41,
+    "source_file": "Ch8_Tree_Based_Methods.pdf",
+    "source_sha256": "66ad5002e2eadeed840cee9c15f5569d3ab7268797db1b15a4016f7d0d7f07df",
+    "crop_points": [
+      74.2914047241211,
+      78.11024475097656,
+      279.2914123535156,
+      229.91024780273438
+    ],
+    "svg": "assets/slides/source/genes-forest.svg",
+    "svg_sha256": "be30581dc5f0547546bfa134ac816369a08eb96fb8744d15d4eee7deb919f53a",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "genes-boosting",
+    "chapter": 8,
+    "physical_pdf_page": 47,
+    "source_file": "Ch8_Tree_Based_Methods.pdf",
+    "source_sha256": "66ad5002e2eadeed840cee9c15f5569d3ab7268797db1b15a4016f7d0d7f07df",
+    "crop_points": [
+      59.15281295776367,
+      69.19213104248047,
+      292.5528259277344,
+      244.3921356201172
+    ],
+    "svg": "assets/slides/source/genes-boosting.svg",
+    "svg_sha256": "cd5387a446b8fbf6fc2f27fb6b9b5cfc0e689c30e4e71c16bd523e303cd37dd9",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "housing-ensembles",
+    "chapter": 8,
+    "physical_pdf_page": 52,
+    "source_file": "Ch8_Tree_Based_Methods.pdf",
+    "source_sha256": "66ad5002e2eadeed840cee9c15f5569d3ab7268797db1b15a4016f7d0d7f07df",
+    "crop_points": [
+      65.07250213623047,
+      43.43465042114258,
+      282.6724853515625,
+      234.83465576171875
+    ],
+    "svg": "assets/slides/source/housing-ensembles.svg",
+    "svg_sha256": "7d704b73547548482a52f0908236d709238a0743157522011f74ad42ee0369a2",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "spam-ensembles",
+    "chapter": 8,
+    "physical_pdf_page": 53,
+    "source_file": "Ch8_Tree_Based_Methods.pdf",
+    "source_sha256": "66ad5002e2eadeed840cee9c15f5569d3ab7268797db1b15a4016f7d0d7f07df",
+    "crop_points": [
+      65.83312225341797,
+      43.11496353149414,
+      288.63311767578125,
+      233.31495666503906
+    ],
+    "svg": "assets/slides/source/spam-ensembles.svg",
+    "svg_sha256": "702b550ec3483a8850952583667f047fade4bf4a7742f0675d645623bc8cec30",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "heart-importance",
+    "chapter": 8,
+    "physical_pdf_page": 54,
+    "source_file": "Ch8_Tree_Based_Methods.pdf",
+    "source_sha256": "66ad5002e2eadeed840cee9c15f5569d3ab7268797db1b15a4016f7d0d7f07df",
+    "crop_points": [
+      32.955936431884766,
+      134.5511932373047,
+      170.35594177246094,
+      264.56695556640625
+    ],
+    "svg": "assets/slides/source/heart-importance.svg",
+    "svg_sha256": "284fe3d89eabc16ae4a9e028557778d02f1fb25fe79b93c372e8cefae735139b",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "bart-iteration-diagram",
+    "chapter": 8,
+    "physical_pdf_page": 64,
+    "source_file": "Ch8_Tree_Based_Methods.pdf",
+    "source_sha256": "66ad5002e2eadeed840cee9c15f5569d3ab7268797db1b15a4016f7d0d7f07df",
+    "crop_points": [
+      27.856718063354492,
+      62.97323226928711,
+      317.8567199707031,
+      223.97323608398438
+    ],
+    "svg": "assets/slides/source/bart-iteration-diagram.svg",
+    "svg_sha256": "b2323b1474615bc21cddbb40323b3b6ff910a659fcfc3b4ae79d43d8612126c0",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "bart-perturbations",
+    "chapter": 8,
+    "physical_pdf_page": 72,
+    "source_file": "Ch8_Tree_Based_Methods.pdf",
+    "source_sha256": "66ad5002e2eadeed840cee9c15f5569d3ab7268797db1b15a4016f7d0d7f07df",
+    "crop_points": [
+      31.478750228881836,
+      49.35433578491211,
+      328.6787414550781,
+      246.35433959960938
+    ],
+    "svg": "assets/slides/source/bart-perturbations.svg",
+    "svg_sha256": "efb1bf7e9a18b6e6e22c9de0637ac2a7a55d4890b184b24f6b9fb1718ce66dab",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "bart-heart-error",
+    "chapter": 8,
+    "physical_pdf_page": 78,
+    "source_file": "Ch8_Tree_Based_Methods.pdf",
+    "source_sha256": "66ad5002e2eadeed840cee9c15f5569d3ab7268797db1b15a4016f7d0d7f07df",
+    "crop_points": [
+      87.41109466552734,
+      105.75119018554688,
+      272.0110778808594,
+      258.5511779785156
+    ],
+    "svg": "assets/slides/source/bart-heart-error.svg",
+    "svg_sha256": "eff58492102066a14e025d00a2d781041c4979dd4ee505515c4a9f16420e143c",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "svm-normal",
+    "chapter": 9,
+    "physical_pdf_page": 3,
+    "source_file": "Ch9_Support_Vector_Machines.pdf",
+    "source_sha256": "5d2c250be3123d4be19897f259a593e2f8a9b905cfcb8bac5e1c755b1b649615",
+    "crop_points": [
+      65.47249603271484,
+      44.07874298095703,
+      290.4725036621094,
+      265.8267822265625
+    ],
+    "svg": "assets/slides/source/svm-normal.svg",
+    "svg_sha256": "d8eefa12f0fcaf515a2a0e4ca6acf164b5e086f81c5a9d739f07e83dac46d9d2",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "svm-separating-lines",
+    "chapter": 9,
+    "physical_pdf_page": 4,
+    "source_file": "Ch9_Support_Vector_Machines.pdf",
+    "source_sha256": "5d2c250be3123d4be19897f259a593e2f8a9b905cfcb8bac5e1c755b1b649615",
+    "crop_points": [
+      39.94334411621094,
+      42.278743743896484,
+      317.5433349609375,
+      182.27874755859375
+    ],
+    "svg": "assets/slides/source/svm-separating-lines.svg",
+    "svg_sha256": "98a87215d3b7db3772e80f5b10d1168f7c9d584ed68cd26026b6c275687180ed",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "svm-max-margin",
+    "chapter": 9,
+    "physical_pdf_page": 6,
+    "source_file": "Ch9_Support_Vector_Machines.pdf",
+    "source_sha256": "5d2c250be3123d4be19897f259a593e2f8a9b905cfcb8bac5e1c755b1b649615",
+    "crop_points": [
+      26.500812530517578,
+      65.00788116455078,
+      181.41749572753906,
+      215.43309020996094
+    ],
+    "svg": "assets/slides/source/svm-max-margin.svg",
+    "svg_sha256": "af5a9601c33e1cd7b372b0be9fed70639dfa2ef12c73bfdf677bd314e8571b3f",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "svm-overlap",
+    "chapter": 9,
+    "physical_pdf_page": 7,
+    "source_file": "Ch9_Support_Vector_Machines.pdf",
+    "source_sha256": "5d2c250be3123d4be19897f259a593e2f8a9b905cfcb8bac5e1c755b1b649615",
+    "crop_points": [
+      44.09453201293945,
+      75.28662109375,
+      189.7324676513672,
+      215.43309020996094
+    ],
+    "svg": "assets/slides/source/svm-overlap.svg",
+    "svg_sha256": "6dcf80f073181d3bc0e9b31a0240903e03c7513263802e5f9a5a4ca115b9444c",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "svm-noisy",
+    "chapter": 9,
+    "physical_pdf_page": 9,
+    "source_file": "Ch9_Support_Vector_Machines.pdf",
+    "source_sha256": "5d2c250be3123d4be19897f259a593e2f8a9b905cfcb8bac5e1c755b1b649615",
+    "crop_points": [
+      26.45671844482422,
+      64.2519760131836,
+      325.45672607421875,
+      188.72442626953125
+    ],
+    "svg": "assets/slides/source/svm-noisy.svg",
+    "svg_sha256": "0a862dc9e9ac8f76b697b6270cb001ab466bc7cf1b90d5ef54d807428adfbb99",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "svm-numbered-slack",
+    "chapter": 9,
+    "physical_pdf_page": 10,
+    "source_file": "Ch9_Support_Vector_Machines.pdf",
+    "source_sha256": "5d2c250be3123d4be19897f259a593e2f8a9b905cfcb8bac5e1c755b1b649615",
+    "crop_points": [
+      27.4645938873291,
+      53.365360260009766,
+      296.0646057128906,
+      170.3653564453125
+    ],
+    "svg": "assets/slides/source/svm-numbered-slack.svg",
+    "svg_sha256": "2da8416a4a168946da86d2162e93d65c711e2f04a98ba65e183c5bef6d909f45",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "svm-budget-path",
+    "chapter": 9,
+    "physical_pdf_page": 11,
+    "source_file": "Ch9_Support_Vector_Machines.pdf",
+    "source_sha256": "5d2c250be3123d4be19897f259a593e2f8a9b905cfcb8bac5e1c755b1b649615",
+    "crop_points": [
+      71.55912017822266,
+      36.735435485839844,
+      297.15911865234375,
+      263.7354431152344
+    ],
+    "svg": "assets/slides/source/svm-budget-path.svg",
+    "svg_sha256": "c3486ae04d18ebc465bab2ea8ea585e4e37ff2aba360b35a2cb71204c6704544",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "svm-linear-boundary",
+    "chapter": 9,
+    "physical_pdf_page": 12,
+    "source_file": "Ch9_Support_Vector_Machines.pdf",
+    "source_sha256": "5d2c250be3123d4be19897f259a593e2f8a9b905cfcb8bac5e1c755b1b649615",
+    "crop_points": [
+      44.71500015258789,
+      56.529136657714844,
+      207.11830139160156,
+      235.590576171875
+    ],
+    "svg": "assets/slides/source/svm-linear-boundary.svg",
+    "svg_sha256": "fec7d7c14daeae6a8278ce1c7f9ef3de5bfc8820bc3c3f062bd350dccb8578a5",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "svm-cubic-boundary",
+    "chapter": 9,
+    "physical_pdf_page": 16,
+    "source_file": "Ch9_Support_Vector_Machines.pdf",
+    "source_sha256": "5d2c250be3123d4be19897f259a593e2f8a9b905cfcb8bac5e1c755b1b649615",
+    "crop_points": [
+      160.16078186035156,
+      37.9354362487793,
+      339.7607727050781,
+      216.93544006347656
+    ],
+    "svg": "assets/slides/source/svm-cubic-boundary.svg",
+    "svg_sha256": "b0f5fb49cf1a14ec2db6a5c25a9d063a3ef885dd954add17b3e6c5eb4fcd424d",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "svm-radial-boundary",
+    "chapter": 9,
+    "physical_pdf_page": 26,
+    "source_file": "Ch9_Support_Vector_Machines.pdf",
+    "source_sha256": "5d2c250be3123d4be19897f259a593e2f8a9b905cfcb8bac5e1c755b1b649615",
+    "crop_points": [
+      26.856718063354492,
+      92.47245025634766,
+      207.11830139160156,
+      271.1181335449219
+    ],
+    "svg": "assets/slides/source/svm-radial-boundary.svg",
+    "svg_sha256": "580d2e97d888e8dfbee82c9f3695cfad32c52c93f13648c3dd6f78066c44ddc9",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "svm-heart-train",
+    "chapter": 9,
+    "physical_pdf_page": 27,
+    "source_file": "Ch9_Support_Vector_Machines.pdf",
+    "source_sha256": "5d2c250be3123d4be19897f259a593e2f8a9b905cfcb8bac5e1c755b1b649615",
+    "crop_points": [
+      26.45671844482422,
+      50.39370346069336,
+      331.45672607421875,
+      203.33859252929688
+    ],
+    "svg": "assets/slides/source/svm-heart-train.svg",
+    "svg_sha256": "401e7c062b4ee279c080596270aeeb75f598a3ca9af55470dd5b7f66b3a75fb9",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "svm-heart-test",
+    "chapter": 9,
+    "physical_pdf_page": 28,
+    "source_file": "Ch9_Support_Vector_Machines.pdf",
+    "source_sha256": "5d2c250be3123d4be19897f259a593e2f8a9b905cfcb8bac5e1c755b1b649615",
+    "crop_points": [
+      24.89293670654297,
+      67.77953338623047,
+      331.4929504394531,
+      220.77952575683594
+    ],
+    "svg": "assets/slides/source/svm-heart-test.svg",
+    "svg_sha256": "51351945e8c1e05f45e638eba957ffae8a0ee9b1d8e633188de80a836b8a8974",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "svm-losses",
+    "chapter": 9,
+    "physical_pdf_page": 33,
+    "source_file": "Ch9_Support_Vector_Machines.pdf",
+    "source_sha256": "5d2c250be3123d4be19897f259a593e2f8a9b905cfcb8bac5e1c755b1b649615",
+    "crop_points": [
+      46.07878112792969,
+      135.55906677246094,
+      180.27877807617188,
+      265.35906982421875
+    ],
+    "svg": "assets/slides/source/svm-losses.svg",
+    "svg_sha256": "718aac5ca66f4993ec84acab384423ee29d12a083a7ff400001e71cf3089997f",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "pca-city-directions",
+    "chapter": 12,
+    "physical_pdf_page": 7,
+    "source_file": "Ch12_Unsupervised_Learning.pdf",
+    "source_sha256": "3523e536b355d8a8004cbe87dd89adeb9dbde7c1d05e9516fc9cf2681dfbc264",
+    "crop_points": [
+      70.21581268310547,
+      62.680320739746094,
+      281.2158203125,
+      190.48031616210938
+    ],
+    "svg": "assets/slides/source/pca-city-directions.svg",
+    "svg_sha256": "64debef3009ba81e16bb6a1c874ee764f7e847a3b5e9f71ba0d6c0320e8cb033",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "pca-arrests-biplot",
+    "chapter": 12,
+    "physical_pdf_page": 14,
+    "source_file": "Ch12_Unsupervised_Learning.pdf",
+    "source_sha256": "3523e536b355d8a8004cbe87dd89adeb9dbde7c1d05e9516fc9cf2681dfbc264",
+    "crop_points": [
+      75.95912170410156,
+      46.09449005126953,
+      286.7591247558594,
+      257.4945068359375
+    ],
+    "svg": "assets/slides/source/pca-arrests-biplot.svg",
+    "svg_sha256": "27c7209b0dfe0794596851e1ffc032d04aadcabf656e380f8bdb34ffb437ae42",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "pca-plane-projection",
+    "chapter": 12,
+    "physical_pdf_page": 17,
+    "source_file": "Ch12_Unsupervised_Learning.pdf",
+    "source_sha256": "3523e536b355d8a8004cbe87dd89adeb9dbde7c1d05e9516fc9cf2681dfbc264",
+    "crop_points": [
+      19.793718338012695,
+      70.75119018554688,
+      336.1937255859375,
+      227.95118713378906
+    ],
+    "svg": "assets/slides/source/pca-plane-projection.svg",
+    "svg_sha256": "ca016c59ec12ad828801a4884341e16cd9fc480b8ce2f265223c799cff65ec35",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "pca-arrests-scaling",
+    "chapter": 12,
+    "physical_pdf_page": 19,
+    "source_file": "Ch12_Unsupervised_Learning.pdf",
+    "source_sha256": "3523e536b355d8a8004cbe87dd89adeb9dbde7c1d05e9516fc9cf2681dfbc264",
+    "crop_points": [
+      40.743343353271484,
+      114.03780364990234,
+      316.1433410644531,
+      262.23779296875
+    ],
+    "svg": "assets/slides/source/pca-arrests-scaling.svg",
+    "svg_sha256": "edbdcf23076241a09d5d6b5313789fd076ac0bb483e0ce1c902154d423f1a569",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "pca-arrests-scree",
+    "chapter": 12,
+    "physical_pdf_page": 21,
+    "source_file": "Ch12_Unsupervised_Learning.pdf",
+    "source_sha256": "3523e536b355d8a8004cbe87dd89adeb9dbde7c1d05e9516fc9cf2681dfbc264",
+    "crop_points": [
+      56.585872650146484,
+      150.40158081054688,
+      296.9858703613281,
+      265.0015869140625
+    ],
+    "svg": "assets/slides/source/pca-arrests-scree.svg",
+    "svg_sha256": "74db062f1aae55ee2cb9526a873d09f512aa165b00bc4c3719f9e10c9a152bca",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "kmeans-cluster-count",
+    "chapter": 12,
+    "physical_pdf_page": 29,
+    "source_file": "Ch12_Unsupervised_Learning.pdf",
+    "source_sha256": "3523e536b355d8a8004cbe87dd89adeb9dbde7c1d05e9516fc9cf2681dfbc264",
+    "crop_points": [
+      72.18746948242188,
+      42.07874298095703,
+      290.58746337890625,
+      145.63780212402344
+    ],
+    "svg": "assets/slides/source/kmeans-cluster-count.svg",
+    "svg_sha256": "ca427218cffc016597083e89e78f217b891db9c7f3c783042ee3a86d0a1cc547",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "kmeans-iterations",
+    "chapter": 12,
+    "physical_pdf_page": 36,
+    "source_file": "Ch12_Unsupervised_Learning.pdf",
+    "source_sha256": "3523e536b355d8a8004cbe87dd89adeb9dbde7c1d05e9516fc9cf2681dfbc264",
+    "crop_points": [
+      72.15912628173828,
+      42.7149658203125,
+      290.5591125488281,
+      256.91497802734375
+    ],
+    "svg": "assets/slides/source/kmeans-iterations.svg",
+    "svg_sha256": "90067fd8500d7dadb2372c3eb058bcb5997c3ed71deb0f715472f3139f29ba37",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "kmeans-starts",
+    "chapter": 12,
+    "physical_pdf_page": 38,
+    "source_file": "Ch12_Unsupervised_Learning.pdf",
+    "source_sha256": "3523e536b355d8a8004cbe87dd89adeb9dbde7c1d05e9516fc9cf2681dfbc264",
+    "crop_points": [
+      68.05203247070312,
+      40.143310546875,
+      294.4520263671875,
+      261.7433166503906
+    ],
+    "svg": "assets/slides/source/kmeans-starts.svg",
+    "svg_sha256": "749d717f97188485207461db297775dbc86423ccd1577812ac9be764cf3072ed",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "hierarchy-five-overlay",
+    "chapter": 12,
+    "physical_pdf_page": 45,
+    "source_file": "Ch12_Unsupervised_Learning.pdf",
+    "source_sha256": "3523e536b355d8a8004cbe87dd89adeb9dbde7c1d05e9516fc9cf2681dfbc264",
+    "crop_points": [
+      82.26622009277344,
+      64.85197448730469,
+      280.6662292480469,
+      263.0519714355469
+    ],
+    "svg": "assets/slides/source/hierarchy-five-overlay.svg",
+    "svg_sha256": "f0e27f656b990ac84b13fac80fdf158d7b74c782a3c1b57631160a0143031983",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "hierarchy-five-tree",
+    "chapter": 12,
+    "physical_pdf_page": 47,
+    "source_file": "Ch12_Unsupervised_Learning.pdf",
+    "source_sha256": "3523e536b355d8a8004cbe87dd89adeb9dbde7c1d05e9516fc9cf2681dfbc264",
+    "crop_points": [
+      71.1512451171875,
+      111.65827941894531,
+      290.9512634277344,
+      245.8582763671875
+    ],
+    "svg": "assets/slides/source/hierarchy-five-tree.svg",
+    "svg_sha256": "9bb1c53e179618f4ce15962bd728e730e78a75dfa0e69b1eda9a228c94d867d2",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "hierarchy-45-points",
+    "chapter": 12,
+    "physical_pdf_page": 48,
+    "source_file": "Ch12_Unsupervised_Learning.pdf",
+    "source_sha256": "3523e536b355d8a8004cbe87dd89adeb9dbde7c1d05e9516fc9cf2681dfbc264",
+    "crop_points": [
+      103.75128173828125,
+      54.17323303222656,
+      252.15127563476562,
+      188.17323303222656
+    ],
+    "svg": "assets/slides/source/hierarchy-45-points.svg",
+    "svg_sha256": "534f399e0a74ebb3e636461f1ce0b9e0b998dc594d10c898747e6f558268b5a3",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "hierarchy-cut-levels",
+    "chapter": 12,
+    "physical_pdf_page": 49,
+    "source_file": "Ch12_Unsupervised_Learning.pdf",
+    "source_sha256": "3523e536b355d8a8004cbe87dd89adeb9dbde7c1d05e9516fc9cf2681dfbc264",
+    "crop_points": [
+      33.557498931884766,
+      65.10079193115234,
+      329.75750732421875,
+      212.70079040527344
+    ],
+    "svg": "assets/slides/source/hierarchy-cut-levels.svg",
+    "svg_sha256": "6643d94671e2de7d65babfb1d0c34edd3426403242e5a4542839933c5f2a9bc1",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "clustering-profile-distance",
+    "chapter": 12,
+    "physical_pdf_page": 53,
+    "source_file": "Ch12_Unsupervised_Learning.pdf",
+    "source_sha256": "3523e536b355d8a8004cbe87dd89adeb9dbde7c1d05e9516fc9cf2681dfbc264",
+    "crop_points": [
+      96.13709259033203,
+      153.61734008789062,
+      267.7370910644531,
+      272.1260070800781
+    ],
+    "svg": "assets/slides/source/clustering-profile-distance.svg",
+    "svg_sha256": "b6bd2e60d052d3fde12821d18712b3356dea00a6ebc456562980c1e37e52a47e",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "clustering-tumor-heatmap",
+    "chapter": 12,
+    "physical_pdf_page": 56,
+    "source_file": "Ch12_Unsupervised_Learning.pdf",
+    "source_sha256": "3523e536b355d8a8004cbe87dd89adeb9dbde7c1d05e9516fc9cf2681dfbc264",
+    "crop_points": [
+      64.25202941894531,
+      21.165355682373047,
+      292.28375244140625,
+      251.3653564453125
+    ],
+    "svg": "assets/slides/source/clustering-tumor-heatmap.svg",
+    "svg_sha256": "b3e0e60b0a01516dc73c9ab4dda1230e0029b4b9bb1f8e60af40544ff50d2d39",
+    "method": "Original raster exhibit rendered in RGB; no data or curves regenerated"
+  },
+  {
+    "id": "clustering-tumor-survival",
+    "chapter": 12,
+    "physical_pdf_page": 57,
+    "source_file": "Ch12_Unsupervised_Learning.pdf",
+    "source_sha256": "3523e536b355d8a8004cbe87dd89adeb9dbde7c1d05e9516fc9cf2681dfbc264",
+    "crop_points": [
+      83.03787231445312,
+      60.13701248168945,
+      250.2378692626953,
+      196.7370147705078
+    ],
+    "svg": "assets/slides/source/clustering-tumor-survival.svg",
+    "svg_sha256": "526e34ffba491a65038b5ba64179c6789be421a22603108ac58ffd6470cf2593",
+    "method": "Original raster exhibit rendered in RGB; no data or curves regenerated"
+  },
+  {
+    "id": "completion-ratings",
+    "chapter": 12,
+    "physical_pdf_page": 65,
+    "source_file": "Ch12_Unsupervised_Learning.pdf",
+    "source_sha256": "3523e536b355d8a8004cbe87dd89adeb9dbde7c1d05e9516fc9cf2681dfbc264",
+    "crop_points": [
+      54.96540451049805,
+      37.543312072753906,
+      307.1654052734375,
+      182.54330444335938
+    ],
+    "svg": "assets/slides/source/completion-ratings.svg",
+    "svg_sha256": "e79b3a0ba66c0b79e6c6070947207ae638e047323125df9e75baaba23c530ee3",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "completion-arrests",
+    "chapter": 12,
+    "physical_pdf_page": 73,
+    "source_file": "Ch12_Unsupervised_Learning.pdf",
+    "source_sha256": "3523e536b355d8a8004cbe87dd89adeb9dbde7c1d05e9516fc9cf2681dfbc264",
+    "crop_points": [
+      28.937030792236328,
+      43.08661651611328,
+      228.03170776367188,
+      236.0866241455078
+    ],
+    "svg": "assets/slides/source/completion-arrests.svg",
+    "svg_sha256": "e3e43ba5b6afdada890b118b44c57c8b61c4cbfba1e1e6bf9e3fd7f8063d9b61",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "testing-normal-reference",
+    "chapter": 13,
+    "physical_pdf_page": 19,
+    "source_file": "Ch13_Multiple_Testing.pdf",
+    "source_sha256": "1fe593374b3235770021a1eaba5ede0ba573fea8aa43e73fab3d92a6586aaa6a",
+    "crop_points": [
+      78.5622787475586,
+      123.05670166015625,
+      289.2601318359375,
+      227.05670166015625
+    ],
+    "svg": "assets/slides/source/testing-normal-reference.svg",
+    "svg_sha256": "75c05514b78adb3cf6b5f1cfce1ade2e6180dce07e94f2eed6e3367871350888",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "testing-familywise-growth",
+    "chapter": 13,
+    "physical_pdf_page": 50,
+    "source_file": "Ch13_Multiple_Testing.pdf",
+    "source_sha256": "1fe593374b3235770021a1eaba5ede0ba573fea8aa43e73fab3d92a6586aaa6a",
+    "crop_points": [
+      88.84102630615234,
+      152.8850555419922,
+      269.6410217285156,
+      271.6220703125
+    ],
+    "svg": "assets/slides/source/testing-familywise-growth.svg",
+    "svg_sha256": "04a9b69382c0b39cee12eb89e544503659b65611c8598d56033a65f1353025e8",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "testing-holm-one-extra",
+    "chapter": 13,
+    "physical_pdf_page": 68,
+    "source_file": "Ch13_Multiple_Testing.pdf",
+    "source_sha256": "1fe593374b3235770021a1eaba5ede0ba573fea8aa43e73fab3d92a6586aaa6a",
+    "crop_points": [
+      56.137062072753906,
+      44.850399017333984,
+      293.7955627441406,
+      139.33859252929688
+    ],
+    "svg": "assets/slides/source/testing-holm-one-extra.svg",
+    "svg_sha256": "8b97651f3012b2424cb1d0b4128e66153cf5d6da743e0b0c8451b335e32f94c0",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "testing-holm-five-extra",
+    "chapter": 13,
+    "physical_pdf_page": 69,
+    "source_file": "Ch13_Multiple_Testing.pdf",
+    "source_sha256": "1fe593374b3235770021a1eaba5ede0ba573fea8aa43e73fab3d92a6586aaa6a",
+    "crop_points": [
+      56.137062072753906,
+      63.48819351196289,
+      293.7955627441406,
+      156.72442626953125
+    ],
+    "svg": "assets/slides/source/testing-holm-five-extra.svg",
+    "svg_sha256": "cccbdb440274b34fe83f47f49543d051085c319b5efd9f326189b4119ebd8573",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "testing-bh-bonferroni",
+    "chapter": 13,
+    "physical_pdf_page": 96,
+    "source_file": "Ch13_Multiple_Testing.pdf",
+    "source_sha256": "1fe593374b3235770021a1eaba5ede0ba573fea8aa43e73fab3d92a6586aaa6a",
+    "crop_points": [
+      15.118124961853027,
+      52.409454345703125,
+      166.91812133789062,
+      268.0945129394531
+    ],
+    "svg": "assets/slides/source/testing-bh-bonferroni.svg",
+    "svg_sha256": "a49465117a8f7d527dccdcf246ee1146177906afb720be585796a9372cef0a44",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "testing-gene-11",
+    "chapter": 13,
+    "physical_pdf_page": 115,
+    "source_file": "Ch13_Multiple_Testing.pdf",
+    "source_sha256": "1fe593374b3235770021a1eaba5ede0ba573fea8aa43e73fab3d92a6586aaa6a",
+    "crop_points": [
+      29.98427963256836,
+      63.49606704711914,
+      330.8349609375,
+      205.10238647460938
+    ],
+    "svg": "assets/slides/source/testing-gene-11.svg",
+    "svg_sha256": "106e56a590a90c431fae325c27b5ddc6bd561279823a0bb7969472081941068e",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  },
+  {
+    "id": "testing-gene-877",
+    "chapter": 13,
+    "physical_pdf_page": 116,
+    "source_file": "Ch13_Multiple_Testing.pdf",
+    "source_sha256": "1fe593374b3235770021a1eaba5ede0ba573fea8aa43e73fab3d92a6586aaa6a",
+    "crop_points": [
+      29.98427963256836,
+      63.49606704711914,
+      322.7842712402344,
+      205.10238647460938
+    ],
+    "svg": "assets/slides/source/testing-gene-877.svg",
+    "svg_sha256": "9daeaba79ec90b78d850d18e45eb6d399fa2d83cd8a9be0422316d5e58f45813",
+    "method": "Vector excerpt of supplied exhibit; no data or curves regenerated"
+  }
+]

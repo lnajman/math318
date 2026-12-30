@@ -1,0 +1,1626 @@
+[
+  {
+    "chapter": 1,
+    "title": "Introduction to Statistical Learning",
+    "prefix": "I",
+    "pages": 41,
+    "source_file": "Intro-statisticalLearning.pdf",
+    "slug": "introduction",
+    "topics": [
+      "Course questions and references",
+      "Supervised and unsupervised learning",
+      "The apartment classification case",
+      "Data, models, and learning",
+      "Responses and algorithm families",
+      "Model choice and overfitting",
+      "Training, validation, and test sets",
+      "A complete learning system"
+    ],
+    "introduction": "Begin with the decisions behind a learning system: what is observed, what is predicted, what is learned, and how performance is assessed. The original number, fruit, apartment, and housing examples remain part of the route.",
+    "objectives": [
+      "Distinguish labeled prediction from unlabeled structure discovery.",
+      "Represent a learning task using observations, features, responses, and parameters.",
+      "Explain the apartment and housing cases, including their reported counts.",
+      "Separate fitting, model choice, and assessment."
+    ],
+    "reading_pages": [
+      {
+        "file": "concepts",
+        "title": "Learning from examples",
+        "topics": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "introduction": "Work through the original tasks before choosing an algorithm."
+      },
+      {
+        "file": "evaluation",
+        "title": "Models and generalization",
+        "topics": [
+          6,
+          7,
+          8
+        ],
+        "introduction": "Connect model flexibility, empirical loss, and the complete learning procedure."
+      }
+    ],
+    "practice": [
+      {
+        "title": "Compatible rules",
+        "prompt": "Give two rules that fit the five initial number labels but predict different labels for 7. What changes after observing (2,1)?"
+      },
+      {
+        "title": "Apartment errors",
+        "prompt": "Recompute both threshold accuracies. Which cells change when the altitude threshold falls from 73 m to 28 m?"
+      },
+      {
+        "title": "The task and its response",
+        "prompt": "Classify sold-item counts and hacked-account labels as regression or classification tasks. Explain why integer-valued responses need not be classes."
+      },
+      {
+        "title": "Model choice",
+        "prompt": "Describe a fair comparison between the USD 150000 and USD 200000 predictions. Include fitting, preprocessing, model selection, and final assessment."
+      },
+      {
+        "title": "Low training error",
+        "prompt": "Construct one setting where low training error is reassuring and one where it is misleading. State what additional evidence distinguishes them."
+      }
+    ],
+    "slides": [
+      {
+        "id": "intro-route",
+        "title": "From examples to a learning system",
+        "pages": "1-4",
+        "topic": "1",
+        "body": "We will connect **data → model → learning → evaluation**.\n\n- Predict a response for a new observation.\n- Discover structure when responses are absent.\n- Use evidence to choose among plausible models.\n\nThe original course references are *An Introduction to Statistical Learning* (R and Python editions) and *The Elements of Statistical Learning*.",
+        "classes": ""
+      },
+      {
+        "id": "number-rules",
+        "title": "Several rules can fit the same examples",
+        "pages": "5-6",
+        "topic": "2",
+        "body": "| Number $x$ | 4 | 13 | 6 | 11 | 8 |\n|---|---:|---:|---:|---:|---:|\n| Label $y$ | 0 | 1 | 0 | 1 | 0 |\n\nWhat label would you give **7**?\n\nParity (odd → 1), the rule $x>10$, and primality all fit these five observations. Adding $(2,1)$ rejects the first two rules. A finite sample still does not prove a universal rule.",
+        "classes": ""
+      },
+      {
+        "id": "fruit-data",
+        "title": "What changes when labels are absent?",
+        "pages": "7",
+        "topic": "2",
+        "body": "![Original fruit example: choose meaningful similarities before grouping the objects.](../assets/slides/source/intro-fruit-unlabeled.svg){fig-alt=\"Original fruit example: choose meaningful similarities before grouping the objects.\"}",
+        "classes": ".plot",
+        "original_figure": "intro-fruit-unlabeled"
+      },
+      {
+        "id": "fruit-groups",
+        "title": "Grouping also involves a modeling choice",
+        "pages": "8-9",
+        "topic": "2",
+        "body": "![Original grouping illustration. A grouping depends on the chosen representation, similarity, and number of groups.](../assets/slides/source/intro-fruit-grouped.svg){fig-alt=\"Original grouping illustration. A grouping depends on the chosen representation, similarity, and number of groups.\"}",
+        "classes": ".plot",
+        "original_figure": "intro-fruit-grouped"
+      },
+      {
+        "id": "learning-types",
+        "title": "Two learning settings, several tasks",
+        "pages": "4 10",
+        "topic": "2",
+        "body": "**Supervised:** examples contain predictors $X$ and a response $Y$.\n\n- Classification: spam, diagnoses, fraud labels.\n- Regression: prices, demand, numeric outcomes.\n\n**Unsupervised:** examples contain $X$ without a designated response.\n\n- Clustering: groups of similar observations.\n- Dimension reduction: a smaller representation.",
+        "classes": ""
+      },
+      {
+        "id": "apartments-data",
+        "title": "Can an apartment reveal its city?",
+        "pages": "11-12",
+        "topic": "3",
+        "body": "| Altitude (m) | Year | Rooms | Area (m²) | Price | Price/m² | City |\n|---|---|---|---|---|---|---|\n| 10 | 2005 | 2 | 50 | 500,000 | 10,000 | NY |\n| 125 | 1998 | 1 | 45 | 600,000 | 13,000 | SF |\n\nThese are the original illustrative records; reported price-per-area values are rounded. Predict **NY or SF** from the measured features.",
+        "classes": ".historical"
+      },
+      {
+        "id": "altitude-rule",
+        "title": "A first rule uses altitude",
+        "pages": "13",
+        "topic": "3",
+        "body": "![Original altitude illustration: predict SF above 73 metres and NY otherwise.](../assets/slides/source/intro-city-altitudes.svg){fig-alt=\"Original altitude illustration: predict SF above 73 metres and NY otherwise.\"}",
+        "classes": ".plot",
+        "original_figure": "intro-city-altitudes"
+      },
+      {
+        "id": "city-thresholds",
+        "title": "A different threshold changes the errors",
+        "pages": "14-15",
+        "topic": "3",
+        "body": "Rows are predictions; columns are the observed cities.\n\n| Rule | Predicted city | Actual NY | Actual SF |\n|---|---|---:|---:|\n| 73 m | SF | 0 | 47 |\n| 73 m | NY | 111 | 92 |\n| 28 m | SF | 6 | 99 |\n| 28 m | NY | 105 | 40 |\n\nAccuracy rises from $158/250=63.2\\%$ to $204/250=81.6\\%$ **on these same records**. This comparison alone does not estimate new-data accuracy.",
+        "classes": ".historical"
+      },
+      {
+        "id": "city-features",
+        "title": "Several features create richer rules",
+        "pages": "16",
+        "topic": "3",
+        "body": "The original two-feature example combines **altitude** with **price per square metre**, illustrating thresholds at 73 m and 1776 in the plotted price-per-area units.\n\nEach added split makes the prediction depend on a smaller region of feature space. The tree can therefore express interactions between features.",
+        "classes": ""
+      },
+      {
+        "id": "city-shallow-tree",
+        "title": "A tree combines simple questions",
+        "pages": "17",
+        "topic": "3",
+        "body": "![Original shallow tree: altitude 28 m, price/m² 1061, and total price 514000 define the displayed branches.](../assets/slides/source/intro-shallow-tree.svg){fig-alt=\"Original shallow tree: altitude 28 m, price/m² 1061, and total price 514000 define the displayed branches.\"}",
+        "classes": ".plot",
+        "original_figure": "intro-shallow-tree"
+      },
+      {
+        "id": "city-deep-tree",
+        "title": "A deeper tree can fit finer distinctions",
+        "pages": "18",
+        "topic": "3",
+        "body": "![Original deeper tree and its NY/SF leaves. More branches increase the set of patterns the model can fit.](../assets/slides/source/intro-deep-tree.svg){fig-alt=\"Original deeper tree and its NY/SF leaves. More branches increase the set of patterns the model can fit.\"}",
+        "classes": ".plot",
+        "original_figure": "intro-deep-tree"
+      },
+      {
+        "id": "city-generalization",
+        "title": "Perfect training accuracy is not the target",
+        "pages": "19-20",
+        "topic": "3",
+        "body": "The original tree classifies all **250 training examples** correctly: 111 NY and 139 SF.\n\nOn the separate illustrated sample, it gets **100/112 NY** and **117/130 SF** correct:\n\n$$\\operatorname{accuracy}=\\frac{217}{242}\\approx89.7\\%.$$\n\nThe unseen sample, its sampling scheme, and its independence from model choice determine what this estimate tells us.",
+        "classes": ""
+      },
+      {
+        "id": "data-table",
+        "title": "Represent observations consistently",
+        "pages": "21-23",
+        "topic": "4",
+        "body": "| Size (ft²) | Bedrooms | Floors | Age | Price (USD 1000) |\n|---|---|---|---|---|\n| 2104 | 5 | 1 | 45 | 460 |\n| 1416 | 3 | 2 | 40 | 232 |\n| 1534 | 3 | 2 | 30 | 315 |\n| 852 | 2 | 1 | 36 | 178 |\n\nEach row is one observation. Features are available when making the prediction; the response is what we want to predict.",
+        "classes": ".historical"
+      },
+      {
+        "id": "model-parameters",
+        "title": "A model is a family of functions",
+        "pages": "24-25",
+        "topic": "4",
+        "body": "For a scalar response, write\n\n$$f_\\theta:\\mathbb R^Q\\longrightarrow\\mathbb R.$$\n\nThe model family and its parameters $\\theta$ determine which functions can be learned. Given $N$ labeled observations $(x_i,y_i)$, a learning procedure selects $\\hat\\theta$ by optimizing a criterion.\n\nRepresentation and model family supply **inductive assumptions** beyond the observed examples.",
+        "classes": ""
+      },
+      {
+        "id": "response-types",
+        "title": "Let the response define the task",
+        "pages": "26-27",
+        "topic": "5",
+        "body": "A **regression** response is numeric: house price, temperature, or the number of items sold next quarter.\n\nA **classification** response is a label: whether an account was hacked, a digit class, or a city.\n\nA count is numeric even though it takes integer values. Its distribution can call for a count model, introduced with Poisson regression in Chapter 4.",
+        "classes": ""
+      },
+      {
+        "id": "algorithm-map",
+        "title": "Learning offers many model families",
+        "pages": "28",
+        "topic": "5",
+        "body": "![Original map of learning algorithms. Our course develops the assumptions, fitting, and assessment needed to choose among them.](../assets/slides/source/intro-method-families.svg){fig-alt=\"Original map of learning algorithms. Our course develops the assumptions, fitting, and assessment needed to choose among them.\"}",
+        "classes": ".plot",
+        "original_figure": "intro-method-families"
+      },
+      {
+        "id": "house-question",
+        "title": "Which house-price prediction is justified?",
+        "pages": "29-31",
+        "topic": "6",
+        "body": "For the same illustrated house of **750 ft²**, the original linear fit predicts about **USD 150000** and the quadratic fit about **USD 200000**.\n\nBoth summarize observed data. A prediction depends on the chosen family and on how its parameters were estimated.\n\nWhat evidence would help choose between these fits?",
+        "classes": ""
+      },
+      {
+        "id": "house-models",
+        "title": "The original fits give different predictions",
+        "pages": "30-31",
+        "topic": "6",
+        "body": "![Original housing data and fitted alternatives; the vertical line marks the new house.](../assets/slides/source/intro-house-models.svg){fig-alt=\"Original housing data and fitted alternatives; the vertical line marks the new house.\"}",
+        "classes": ".plot",
+        "original_figure": "intro-house-models"
+      },
+      {
+        "id": "model-families",
+        "title": "Shape assumptions enter through the model",
+        "pages": "32",
+        "topic": "6",
+        "body": "Examples of possible families are\n\n$$f_\\theta(x)=\\theta_0+\\theta_1x+\\theta_2x^2,$$\n$$f_\\theta(x)=\\theta_0+\\theta_1x+\\theta_2x^2+\\theta_3x^3,$$\n$$f_\\theta(x)=\\theta_0+\\theta_1x+\\theta_2\\sqrt{x},\\qquad x\\geq0.$$\n\nThe coefficients determine the direction and shape; these formulas do not by themselves force a particular increasing or decreasing pattern.",
+        "classes": ".compact"
+      },
+      {
+        "id": "shape-illustrations",
+        "title": "Compare the shapes on the original sample",
+        "pages": "32",
+        "topic": "6",
+        "body": "![Original quadratic, cubic, and square-root illustrations. Their displayed curves are examples of the corresponding families.](../assets/slides/source/intro-shape-choices.svg){fig-alt=\"Original quadratic, cubic, and square-root illustrations. Their displayed curves are examples of the corresponding families.\"}",
+        "classes": ".plot",
+        "original_figure": "intro-shape-choices"
+      },
+      {
+        "id": "under-overfit",
+        "title": "A model can miss structure or fit noise",
+        "pages": "33-34",
+        "topic": "6",
+        "body": "![Original underfitting and overfitting illustrations. Parameter count, sample size, noise, and constraints all affect generalization.](../assets/slides/source/intro-under-overfit.svg){fig-alt=\"Original underfitting and overfitting illustrations. Parameter count, sample size, noise, and constraints all affect generalization.\"}",
+        "classes": ".plot",
+        "original_figure": "intro-under-overfit"
+      },
+      {
+        "id": "fit-discussion",
+        "title": "Explain each fit before choosing one",
+        "pages": "35",
+        "topic": "6",
+        "body": "![Original four-panel discussion: identify insufficient flexibility, plausible structure, and sensitivity to individual observations.](../assets/slides/source/intro-fit-quiz.svg){fig-alt=\"Original four-panel discussion: identify insufficient flexibility, plausible structure, and sensitivity to individual observations.\"}",
+        "classes": ".plot",
+        "original_figure": "intro-fit-quiz"
+      },
+      {
+        "id": "training-loss",
+        "title": "Training loss defines a fitting problem",
+        "pages": "36-37",
+        "topic": "7",
+        "body": "For a loss function $c$, the empirical training objective is\n\n$$J_{\\mathrm{train}}(\\theta)=\\frac1{N_{\\mathrm{train}}}\\sum_{i\\in\\mathrm{train}}c(f_\\theta(x_i),y_i).$$\n\nReducing this objective describes success on the data used to fit the model. It does not by itself measure performance on future observations.",
+        "classes": ""
+      },
+      {
+        "id": "three-splits",
+        "title": "Give each data split a clear role",
+        "pages": "38",
+        "topic": "7",
+        "body": "**Training:** estimate parameters. **Validation:** choose settings or model families. **Test:** assess the selected procedure once choices are fixed.\n\n$$J_S=\\frac1{N_S}\\sum_{i\\in S}c(f_{\\hat\\theta}(x_i),y_i),\\quad S\\in\\{\\mathrm{train,val,test}\\}.$$\n\nThe original 60% / 20% / 20% split is an illustration, not a universal prescription. Fit preprocessing on training data and reuse that transformation on other splits.",
+        "classes": ".compact"
+      },
+      {
+        "id": "split-records",
+        "title": "Keep every observation in its assigned role",
+        "pages": "38",
+        "topic": "7",
+        "body": "| Size (ft²) | Price (USD 1000) | Size (ft²) | Price (USD 1000) |\n|---|---|---|---|\n| 2104 | 400 | 3000 | 540 |\n| 1600 | 330 | 1985 | 300 |\n| 2400 | 369 | 1534 | 315 |\n| 1416 | 232 | 1427 | 199 |\n\nThe original split illustration uses these eight records. This is a separate toy table from the earlier feature example. Allocate whole observations before fitting or selecting a model.",
+        "classes": ".historical"
+      },
+      {
+        "id": "validation-curves",
+        "title": "Use validation to compare flexibility",
+        "pages": "39",
+        "topic": "7",
+        "body": "![Original polynomial-degree illustration: compare training and validation error over the same candidate settings.](../assets/slides/source/intro-validation-curves.svg){fig-alt=\"Original polynomial-degree illustration: compare training and validation error over the same candidate settings.\"}",
+        "classes": ".plot",
+        "original_figure": "intro-validation-curves"
+      },
+      {
+        "id": "low-error-question",
+        "title": "What follows from low training error?",
+        "pages": "40",
+        "topic": "7",
+        "body": "Low training error is compatible with **low or high test error**.\n\n- A well-chosen model may capture a stable relationship.\n- A very flexible model may also fit sample-specific noise.\n\nExplain why low training error alone proves neither good generalization nor overfitting.",
+        "classes": ""
+      },
+      {
+        "id": "learning-system",
+        "title": "Evaluate the whole learning system",
+        "pages": "21 41",
+        "topic": "8",
+        "body": "1. Define the prediction task and collect relevant data.\n2. Reserve assessment data at the right observational unit.\n3. Fit preprocessing and the model inside the training boundary.\n4. Choose settings using validation or resampling.\n5. Freeze the procedure, assess it, and interpret its limits.\n\nChapter 2 supplies the statistical framework behind these decisions.",
+        "classes": ".compact"
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "title": "Statistical Learning",
+    "prefix": "S",
+    "pages": 37,
+    "source_file": "Ch2_Statistical_Learning.pdf",
+    "slug": "statistical-learning",
+    "topics": [
+      "Prediction and inference",
+      "The regression function and irreducible error",
+      "Neighborhoods and dimensionality",
+      "Parametric and flexible fits",
+      "Accuracy and interpretability",
+      "Training and test error",
+      "Bias and variance",
+      "Class probabilities and Bayes decisions",
+      "K-nearest neighbors",
+      "Computing foundations"
+    ],
+    "introduction": "Connect prediction to conditional expectations and probabilities, then study how flexibility, dimensionality, and estimation affect performance. Original Advertising, income, and nearest-neighbor illustrations are retained.",
+    "objectives": [
+      "Derive the conditional-mean predictor under squared loss.",
+      "Explain neighborhoods, dimensionality, and parametric approximations.",
+      "Decompose prediction error into bias, variance, and noise.",
+      "Use posterior probabilities, Bayes decisions, and KNN appropriately."
+    ],
+    "reading_pages": [
+      {
+        "file": "prediction",
+        "title": "Prediction and regression functions",
+        "topics": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "introduction": "Work from a data-generating relationship to fitted alternatives and their assumptions."
+      },
+      {
+        "file": "assessment",
+        "title": "Prediction error and flexibility",
+        "topics": [
+          6,
+          7
+        ],
+        "introduction": "Compare independent test error with training error and interpret the bias–variance decomposition."
+      },
+      {
+        "file": "classification",
+        "title": "Class probabilities and nearest neighbors",
+        "topics": [
+          8,
+          9,
+          10
+        ],
+        "introduction": "Connect local probability estimates, Bayes decisions, and computing foundations."
+      }
+    ],
+    "practice": [
+      {
+        "title": "Conditional risk",
+        "prompt": "Expand $E[(Y-g)^2\\mid X=x]$ around $f(x)=E(Y\\mid x)$. Explain why the cross term vanishes."
+      },
+      {
+        "title": "Dimension",
+        "prompt": "For a uniformly populated hypercube, compare the side lengths needed to capture 10% of its volume when $p=1,2,10$. What does this illustrate, and what assumptions make the calculation possible?"
+      },
+      {
+        "title": "Bias and variance",
+        "prompt": "In the three original truth examples, explain why the test-error minimum need not occur at the same flexibility. Distinguish response noise from variation across training samples."
+      },
+      {
+        "title": "Bayes and KNN",
+        "prompt": "Given probabilities $(0.2,0.5,0.3)$, choose a class under equal costs. How could unequal costs change the rule? Explain how KNN estimates these probabilities."
+      },
+      {
+        "title": "Python workflow",
+        "prompt": "Load a CSV, inspect missingness, select rows with a Boolean condition, distinguish label-based loc from positional iloc, and plot two columns. Explain which operations must be fitted within training folds."
+      }
+    ],
+    "slides": [
+      {
+        "id": "advertising",
+        "title": "Start with a relationship to explain",
+        "pages": "1",
+        "topic": "1",
+        "body": "![Original Advertising case: Sales against TV, Radio, and Newspaper spending, with separate fitted lines.](../assets/slides/source/learning-advertising.svg){fig-alt=\"Original Advertising case: Sales against TV, Radio, and Newspaper spending, with separate fitted lines.\"}",
+        "classes": ".plot",
+        "original_figure": "learning-advertising"
+      },
+      {
+        "id": "statistical-model",
+        "title": "Separate signal from unexplained variation",
+        "pages": "2-3",
+        "topic": "1",
+        "body": "Write $X=(X_1,\\ldots,X_p)$ and\n\n$$Y=f(X)+\\varepsilon,\\qquad E(\\varepsilon\\mid X)=0.$$\n\n**Prediction:** estimate a response at a new feature vector.\n\n**Inference:** understand which predictors matter and how they relate to the response. The original income example contrasts education and seniority with marital status. Predictive association alone does not establish causation.",
+        "classes": ""
+      },
+      {
+        "id": "conditional-mean",
+        "title": "Average responses at a fixed input",
+        "pages": "4",
+        "topic": "2",
+        "body": "![Original regression-function illustration, with the target at X = 4.](../assets/slides/source/learning-conditional-mean.svg){fig-alt=\"Original regression-function illustration, with the target at X = 4.\"}",
+        "classes": ".plot",
+        "original_figure": "learning-conditional-mean"
+      },
+      {
+        "id": "regression-function",
+        "title": "Squared error selects a conditional mean",
+        "pages": "5-8",
+        "topic": "2",
+        "body": "The ideal squared-error predictor is\n\n$$f(x)=E(Y\\mid X=x).$$\n\nFor any number $g(x)$, conditional on $X=x$,\n\n$$E[(Y-g(x))^2\\mid x]=\\operatorname{Var}(Y\\mid x)+(f(x)-g(x))^2.$$\n\nThe second term is minimized at $g(x)=f(x)$. The first is irreducible for these features. Under constant noise variance it is $\\sigma^2$; more generally it may depend on $x$.",
+        "classes": ".compact"
+      },
+      {
+        "id": "neighborhood-mean",
+        "title": "Approximate conditioning with nearby cases",
+        "pages": "9-11",
+        "topic": "3",
+        "body": "Exact repetitions of $x$ may be rare. Estimate the conditional mean using a neighborhood $\\mathcal N(x)$:\n\n$$\\hat f(x)=\\operatorname{Ave}\\{y_i:x_i\\in\\mathcal N(x)\\}.$$\n\nA small neighborhood is local but noisy; a large one averages more observations but may smooth away structure. Distance and feature scale define what “nearby” means.",
+        "classes": ""
+      },
+      {
+        "id": "neighborhood-figure",
+        "title": "The neighborhood supplies a local average",
+        "pages": "9",
+        "topic": "3",
+        "body": "![Original one-dimensional neighborhood and fitted local mean near X = 4.](../assets/slides/source/learning-neighborhood.svg){fig-alt=\"Original one-dimensional neighborhood and fitted local mean near X = 4.\"}",
+        "classes": ".plot",
+        "original_figure": "learning-neighborhood"
+      },
+      {
+        "id": "dimensionality",
+        "title": "Local neighborhoods become sparse",
+        "pages": "10-12",
+        "topic": "3",
+        "body": "![Original dimensionality illustration: capturing a fixed fraction of observations requires a larger neighborhood as dimension grows.](../assets/slides/source/learning-dimensionality.svg){fig-alt=\"Original dimensionality illustration: capturing a fixed fraction of observations requires a larger neighborhood as dimension grows.\"}",
+        "classes": ".plot",
+        "original_figure": "learning-dimensionality"
+      },
+      {
+        "id": "curse-explanation",
+        "title": "Dimension changes the amount of local evidence",
+        "pages": "10-12",
+        "topic": "3",
+        "body": "In a uniformly populated unit hypercube, an axis-aligned neighborhood of side $\\ell$ covers a fraction $\\ell^p$. A target fraction $v$ needs side $v^{1/p}$.\n\nAs $p$ grows, that side approaches 1: “local” can cover most of a coordinate range. The original low-dimensional rule of thumb ($p\\leq4$) is context, not a mathematical cutoff. Structure, sample size, and metric all matter.",
+        "classes": ""
+      },
+      {
+        "id": "parametric-linear",
+        "title": "A parametric family trades shape for estimation",
+        "pages": "13-14",
+        "topic": "4",
+        "body": "The linear family is\n\n$$f_L(x)=\\beta_0+\\beta_1x_1+\\cdots+\\beta_px_p.$$\n\nEstimate $p+1$ coefficients rather than an unrestricted function. This can reduce estimation variance while introducing approximation bias. Transformed features can expand the family; linearity here concerns the coefficients.",
+        "classes": ""
+      },
+      {
+        "id": "linear-fit",
+        "title": "A line summarizes the sample globally",
+        "pages": "14",
+        "topic": "4",
+        "body": "![Original fitted straight line compared with the same observed response pattern.](../assets/slides/source/learning-linear-fit.svg){fig-alt=\"Original fitted straight line compared with the same observed response pattern.\"}",
+        "classes": ".plot",
+        "original_figure": "learning-linear-fit"
+      },
+      {
+        "id": "quadratic-fit",
+        "title": "A quadratic allows systematic curvature",
+        "pages": "14",
+        "topic": "4",
+        "body": "![Original quadratic alternative. Extra flexibility can reduce approximation error and increase estimation variability.](../assets/slides/source/learning-quadratic-fit.svg){fig-alt=\"Original quadratic alternative. Extra flexibility can reduce approximation error and increase estimation variability.\"}",
+        "classes": ".plot",
+        "original_figure": "learning-quadratic-fit"
+      },
+      {
+        "id": "income-truth",
+        "title": "A simulated truth provides a reference",
+        "pages": "15",
+        "topic": "4",
+        "body": "![Original simulated income surface over education and seniority; the red observations vary around the truth.](../assets/slides/source/learning-income-truth.svg){fig-alt=\"Original simulated income surface over education and seniority; the red observations vary around the truth.\"}",
+        "classes": ".plot",
+        "original_figure": "learning-income-truth"
+      },
+      {
+        "id": "income-linear",
+        "title": "A plane cannot reproduce every surface",
+        "pages": "16",
+        "topic": "4",
+        "body": "![Original linear-regression fit to the simulated income observations.](../assets/slides/source/learning-income-linear.svg){fig-alt=\"Original linear-regression fit to the simulated income observations.\"}",
+        "classes": ".plot",
+        "original_figure": "learning-income-linear"
+      },
+      {
+        "id": "income-smooth",
+        "title": "A smooth flexible surface can capture curvature",
+        "pages": "17",
+        "topic": "4",
+        "body": "![Original thin-plate-spline fit to the simulated income observations.](../assets/slides/source/learning-income-smooth.svg){fig-alt=\"Original thin-plate-spline fit to the simulated income observations.\"}",
+        "classes": ".plot",
+        "original_figure": "learning-income-smooth"
+      },
+      {
+        "id": "income-interpolating",
+        "title": "Interpolation can also capture sample noise",
+        "pages": "18",
+        "topic": "4",
+        "body": "![Original highly flexible interpolating spline, retained as a comparison with the smoother fit.](../assets/slides/source/learning-income-interpolating.svg){fig-alt=\"Original highly flexible interpolating spline, retained as a comparison with the smoother fit.\"}",
+        "classes": ".plot",
+        "original_figure": "learning-income-interpolating"
+      },
+      {
+        "id": "flexibility-choices",
+        "title": "Choose flexibility for the question and data",
+        "pages": "19-21",
+        "topic": "5",
+        "body": "More flexibility can approximate more relationships, but fitting a finite sample may become less stable.\n\nInterpretation may also change: a few slopes, a local rule, and a complex ensemble offer different kinds of explanation. Parsimony favors a simpler adequate account, assessed against the task and evidence rather than parameter count alone.",
+        "classes": ""
+      },
+      {
+        "id": "interpretability",
+        "title": "Compare the original method landscape",
+        "pages": "22",
+        "topic": "5",
+        "body": "![Original flexibility–interpretability map: subset selection, lasso, least squares, GAMs, trees, bagging/boosting, and SVMs.](../assets/slides/source/learning-interpretability.svg){fig-alt=\"Original flexibility–interpretability map: subset selection, lasso, least squares, GAMs, trees, bagging/boosting, and SVMs.\"}",
+        "classes": ".plot",
+        "original_figure": "learning-interpretability"
+      },
+      {
+        "id": "train-test-mse",
+        "title": "Measure error on the appropriate observations",
+        "pages": "23",
+        "topic": "6",
+        "body": "For fitted $\\hat f$,\n\n$$\\mathrm{MSE}_{\\rm train}=\\frac1n\\sum_{i=1}^n(y_i-\\hat f(x_i))^2.$$\n\nFor an independent test set of size $m$,\n\n$$\\mathrm{MSE}_{\\rm test}=\\frac1m\\sum_{i=1}^m(y_i^{\\rm test}-\\hat f(x_i^{\\rm test}))^2.$$\n\nTraining error helps fit the model; independent assessment estimates prediction error for the selected procedure.",
+        "classes": ".compact"
+      },
+      {
+        "id": "risk-curved",
+        "title": "The best flexibility depends on the signal",
+        "pages": "24",
+        "topic": "6",
+        "body": "![Original curved-truth example: truth is black; right-panel test MSE is red and training MSE is grey.](../assets/slides/source/learning-risk-curved.svg){fig-alt=\"Original curved-truth example: truth is black; right-panel test MSE is red and training MSE is grey.\"}",
+        "classes": ".plot",
+        "original_figure": "learning-risk-curved"
+      },
+      {
+        "id": "risk-linear",
+        "title": "A nearly linear truth can favor a simple fit",
+        "pages": "25",
+        "topic": "6",
+        "body": "![Original nearly linear example. Colored fits correspond to the matching test-error markers.](../assets/slides/source/learning-risk-linear.svg){fig-alt=\"Original nearly linear example. Colored fits correspond to the matching test-error markers.\"}",
+        "classes": ".plot",
+        "original_figure": "learning-risk-linear"
+      },
+      {
+        "id": "risk-wiggly",
+        "title": "A wiggly truth can reward flexibility",
+        "pages": "26",
+        "topic": "6",
+        "body": "![Original more complex signal example. Compare the test-error minimum with the earlier two cases.](../assets/slides/source/learning-risk-wiggly.svg){fig-alt=\"Original more complex signal example. Compare the test-error minimum with the earlier two cases.\"}",
+        "classes": ".plot",
+        "original_figure": "learning-risk-wiggly"
+      },
+      {
+        "id": "bias-variance",
+        "title": "Average over possible training samples",
+        "pages": "27",
+        "topic": "7",
+        "body": "At a fixed $x_0$, with a new independent response $Y_0$,\n\n$$\\begin{aligned}E[(Y_0-\\hat f(x_0))^2]&=\\operatorname{Var}_{\\rm train}(\\hat f(x_0))\\\\&\\quad+[E_{\\rm train}\\hat f(x_0)-f(x_0)]^2+\\sigma^2(x_0).\\end{aligned}$$\n\nThe terms are estimation **variance**, squared **bias**, and response **noise**. The expectation includes repeated training data and the new response, under the stated sampling setup.",
+        "classes": ".compact"
+      },
+      {
+        "id": "bias-variance-cases",
+        "title": "The balance changes across the three cases",
+        "pages": "28",
+        "topic": "7",
+        "body": "![Original MSE (red), squared bias (cyan), variance (orange), and noise references for the preceding examples.](../assets/slides/source/learning-bias-variance.svg){fig-alt=\"Original MSE (red), squared bias (cyan), variance (orange), and noise references for the preceding examples.\"}",
+        "classes": ".plot",
+        "original_figure": "learning-bias-variance"
+      },
+      {
+        "id": "class-probabilities",
+        "title": "For a class response, estimate probabilities",
+        "pages": "29-30",
+        "topic": "8",
+        "body": "Let $Y\\in\\mathcal C=\\{1,\\ldots,K\\}$. Define\n\n$$p_k(x)=P(Y=k\\mid X=x),\\qquad\\sum_{k=1}^Kp_k(x)=1.$$\n\nExamples include spam/ham and the ten digit classes. For equal misclassification costs, the **Bayes classifier** chooses a class maximizing $p_k(x)$. Probability estimates also express uncertainty.",
+        "classes": ""
+      },
+      {
+        "id": "bayes-probability",
+        "title": "A probability curve defines a binary decision",
+        "pages": "30",
+        "topic": "8",
+        "body": "![Original binary posterior curve and observed class marks. A 0.5 cutoff applies to equal-cost binary classification.](../assets/slides/source/learning-bayes-probability.svg){fig-alt=\"Original binary posterior curve and observed class marks. A 0.5 cutoff applies to equal-cost binary classification.\"}",
+        "classes": ".plot",
+        "original_figure": "learning-bayes-probability"
+      },
+      {
+        "id": "classification-error",
+        "title": "Bayes minimizes conditional 0–1 risk",
+        "pages": "32-33",
+        "topic": "8",
+        "body": "Predicting class $k$ at $x$ has conditional error $1-p_k(x)$, minimized by the largest probability.\n\n$$\\operatorname{error}_{\\rm train}=\\frac1n\\sum_{i=1}^n I\\{y_i\\ne\\hat y_i\\}.$$\n\nEstimate assessment error on held-out observations. Some methods, including SVMs, directly learn decision boundaries; probability modeling supplies additional information when calibrated well.",
+        "classes": ""
+      },
+      {
+        "id": "knn-rule",
+        "title": "KNN estimates a local class distribution",
+        "pages": "31 35-37",
+        "topic": "9",
+        "body": "For the $K$ closest training observations $\\mathcal N_K(x)$,\n\n$$\\hat p_j(x)=\\frac1K\\sum_{i\\in\\mathcal N_K(x)}I(y_i=j).$$\n\nChoose the class with the largest estimated probability, using a stated tie rule. Smaller $K$ gives more local, variable fits. A predicted class can remain unchanged while its probability estimate moves substantially.",
+        "classes": ""
+      },
+      {
+        "id": "knn-probability",
+        "title": "A local estimate need not be smooth",
+        "pages": "31",
+        "topic": "9",
+        "body": "![Original nearest-neighbor probability estimate and its local averaging region.](../assets/slides/source/learning-knn-probability.svg){fig-alt=\"Original nearest-neighbor probability estimate and its local averaging region.\"}",
+        "classes": ".plot",
+        "original_figure": "learning-knn-probability"
+      },
+      {
+        "id": "bayes-boundary",
+        "title": "An oracle boundary is a useful reference",
+        "pages": "34",
+        "topic": "9",
+        "body": "![Original simulated two-class sample with its Bayes boundary; the oracle uses the known generating distribution.](../assets/slides/source/learning-bayes-boundary.svg){fig-alt=\"Original simulated two-class sample with its Bayes boundary; the oracle uses the known generating distribution.\"}",
+        "classes": ".plot",
+        "original_figure": "learning-bayes-boundary"
+      },
+      {
+        "id": "knn-ten",
+        "title": "Ten neighbors approximate the boundary",
+        "pages": "35",
+        "topic": "9",
+        "body": "![Original K = 10 fitted boundary alongside the Bayes reference.](../assets/slides/source/learning-knn-ten.svg){fig-alt=\"Original K = 10 fitted boundary alongside the Bayes reference.\"}",
+        "classes": ".plot",
+        "original_figure": "learning-knn-ten"
+      },
+      {
+        "id": "knn-extremes",
+        "title": "Compare very local and heavily averaged fits",
+        "pages": "36",
+        "topic": "9",
+        "body": "![Original K = 1 and K = 100 comparison: sample sensitivity and smoothing affect the boundaries differently.](../assets/slides/source/learning-knn-one-hundred.svg){fig-alt=\"Original K = 1 and K = 100 comparison: sample sensitivity and smoothing affect the boundaries differently.\"}",
+        "classes": ".plot",
+        "original_figure": "learning-knn-one-hundred"
+      },
+      {
+        "id": "knn-errors",
+        "title": "Training and test errors select different K",
+        "pages": "37",
+        "topic": "9",
+        "body": "![Original KNN error curves plotted against 1/K. Moving right increases flexibility.](../assets/slides/source/learning-knn-errors.svg){fig-alt=\"Original KNN error curves plotted against 1/K. Moving right increases flexibility.\"}",
+        "classes": ".plot",
+        "original_figure": "learning-knn-errors"
+      },
+      {
+        "id": "computing-foundations",
+        "title": "Turn the definitions into reproducible code",
+        "pages": "1-37",
+        "topic": "10",
+        "body": "The original Chapter 2 Python lab develops:\n\n- Python expressions, print/help, loops, and formatted strings.\n- NumPy arrays, sequences, slices, Boolean and submatrix indexing.\n- Plots, axes, and subplots.\n- pandas CSV import, missingness, summaries, and `loc` / `iloc`.\n\nThe foundations activities keep these skills and add a labeled synthetic experiment for prediction and KNN.",
+        "classes": ".compact"
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "title": "Linear Regression",
+    "prefix": "L",
+    "pages": 64,
+    "source_file": "Ch3_Linear_Regression.pdf",
+    "slug": "linear-regression",
+    "topics": [
+      "Linear models and the Advertising questions",
+      "Simple least squares",
+      "Coefficient uncertainty and testing",
+      "Measuring fit",
+      "Multiple regression and conditional interpretation",
+      "Global tests and model selection",
+      "Qualitative predictors",
+      "Interactions",
+      "Nonlinear features and diagnostics",
+      "Computing the regression workflow"
+    ],
+    "introduction": "Develop least squares from residuals to inference and multiple predictors, then extend the model with indicators, interactions, and nonlinear features. The instructor’s RSS response deck is integrated alongside the original Advertising, Credit, and Auto cases.",
+    "objectives": [
+      "Derive simple OLS and the normal equations, including the RSS supplemental example.",
+      "Interpret standard errors, intervals, t tests, RSE, R², and F tests under their assumptions.",
+      "Explain conditional slopes, dummy coding, hierarchy, interactions, and polynomial terms.",
+      "Reproduce the regression workflow with an explicit design matrix and diagnostic checks."
+    ],
+    "reading_pages": [
+      {
+        "file": "least-squares",
+        "title": "Least squares and uncertainty",
+        "topics": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "introduction": "Follow the original simple-regression development, with the instructor’s matrix derivation integrated at the fitting step."
+      },
+      {
+        "file": "multiple",
+        "title": "Multiple regression and model choice",
+        "topics": [
+          5,
+          6
+        ],
+        "introduction": "Interpret coefficients conditionally and separate global testing, selection, fit, and prediction."
+      },
+      {
+        "file": "extensions",
+        "title": "Indicators, interactions, and nonlinear features",
+        "topics": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "introduction": "Preserve the original Credit and Auto cases while making their design matrices explicit."
+      }
+    ],
+    "practice": [
+      {
+        "title": "RSS and geometry",
+        "prompt": "For the three-point example, verify both normal equations and RSS = 1/24. What changes if the design matrix is rank deficient?"
+      },
+      {
+        "title": "Uncertainty",
+        "prompt": "State the assumptions behind the simple-regression SE formulas and the exact t reference. Distinguish a confidence interval for a mean from a prediction interval."
+      },
+      {
+        "title": "Conditional interpretation",
+        "prompt": "Use the original Advertising coefficient and correlation tables to explain why a newspaper-only slope and a joint newspaper slope answer different questions."
+      },
+      {
+        "title": "Model choice",
+        "prompt": "Derive the numerator and denominator degrees of freedom of the global F statistic. Explain why minimizing training RSS over subsets is insufficient."
+      },
+      {
+        "title": "Coding and interaction",
+        "prompt": "Write fitted group means for the three-level Credit coding. Then derive the two income slopes in the student interaction model and explain the role of main effects."
+      },
+      {
+        "title": "Curvature and diagnostics",
+        "prompt": "Calculate the slope of the quadratic Auto model at two horsepower values. Explain why that does not justify unrestricted extrapolation. Distinguish an outlier, leverage, and influence."
+      }
+    ],
+    "slides": [
+      {
+        "id": "linear-route",
+        "title": "What can a linear model tell us?",
+        "pages": "1-4",
+        "topic": "1",
+        "body": "The Advertising case asks whether advertising relates to sales, which media matter, how accurately sales can be predicted, and whether media interact.\n\nA linear model can be a useful approximation even when the underlying relationship is more complex. We will separate **fitting**, **uncertainty**, **interpretation**, and **prediction**.",
+        "classes": ""
+      },
+      {
+        "id": "linear-approximation",
+        "title": "A simple approximation can still be useful",
+        "pages": "3",
+        "topic": "1",
+        "body": "![Original comparison between a nonlinear relationship and a linear approximation.](../assets/slides/source/regression-linear-approximation.svg){fig-alt=\"Original comparison between a nonlinear relationship and a linear approximation.\"}",
+        "classes": ".plot",
+        "original_figure": "regression-linear-approximation"
+      },
+      {
+        "id": "regression-advertising",
+        "title": "Three views of the same sales response",
+        "pages": "5",
+        "topic": "1",
+        "body": "![Original Advertising plots. A separate simple regression answers a different question from a joint multiple regression.](../assets/slides/source/regression-advertising.svg){fig-alt=\"Original Advertising plots. A separate simple regression answers a different question from a joint multiple regression.\"}",
+        "classes": ".plot",
+        "original_figure": "regression-advertising"
+      },
+      {
+        "id": "simple-model",
+        "title": "Start with one predictor",
+        "pages": "6",
+        "topic": "2",
+        "body": "Write\n\n$$Y=\\beta_0+\\beta_1X+\\varepsilon,\\qquad E(\\varepsilon\\mid X)=0.$$\n\nA fitted model predicts $\\hat y=\\hat\\beta_0+\\hat\\beta_1x$. The intercept is the fitted response at $x=0$; the slope is the fitted change in response per unit change in $x$.\n\nInterpret these units and whether zero lies in the observed predictor range.",
+        "classes": ""
+      },
+      {
+        "id": "least-squares",
+        "title": "Choose coefficients by minimizing RSS",
+        "pages": "7-9",
+        "topic": "2",
+        "body": "For $e_i=y_i-\\hat\\beta_0-\\hat\\beta_1x_i$,\n\n$$\\operatorname{RSS}=\\sum_{i=1}^ne_i^2.$$\n\nWith $S_{xx}=\\sum_i(x_i-\\bar x)^2>0$,\n\n$$\\hat\\beta_1=\\frac{\\sum_i(x_i-\\bar x)(y_i-\\bar y)}{S_{xx}},\\qquad\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x.$$\n\nThe fitted line passes through $(\\bar x,\\bar y)$.",
+        "classes": ".compact"
+      },
+      {
+        "id": "simple-residuals",
+        "title": "Residuals measure vertical discrepancies",
+        "pages": "10",
+        "topic": "2",
+        "body": "![Original TV-sales fit and its residual segments. Squared vertical distances determine RSS.](../assets/slides/source/regression-advertising-residuals.svg){fig-alt=\"Original TV-sales fit and its residual segments. Squared vertical distances determine RSS.\"}",
+        "classes": ".plot",
+        "original_figure": "regression-advertising-residuals"
+      },
+      {
+        "id": "normal-equations",
+        "title": "Least squares is also a projection",
+        "pages": "7-9 30",
+        "topic": "2",
+        "body": "Let $X$ include an intercept column. Then\n\n$$\\operatorname{RSS}(b)=(y-Xb)^T(y-Xb),$$\n$$\\nabla_b\\operatorname{RSS}=-2X^T(y-Xb)=0.$$\n\nIf $X$ has full column rank,\n\n$$\\hat\\beta=(X^TX)^{-1}X^Ty,\\quad \\hat y=H y,\\quad H=X(X^TX)^{-1}X^T.$$\n\nResiduals are orthogonal to the column space: $X^T(y-\\hat y)=0$. Compute fits with QR or SVD rather than explicitly forming an inverse.",
+        "classes": ".compact",
+        "supplements": "rss:1-13"
+      },
+      {
+        "id": "rss-example",
+        "title": "Check the projection on three observations",
+        "pages": "7-9",
+        "topic": "2",
+        "body": "For $x=(1,2,3)$ and $y=(1,2,2.5)$,\n\n$$\\hat\\beta_0=\\frac13,\\qquad\\hat\\beta_1=\\frac34,$$\n$$\\hat y=\\left(\\frac{13}{12},\\frac{11}{6},\\frac{31}{12}\\right),\\quad e=\\left(-\\frac1{12},\\frac16,-\\frac1{12}\\right).$$\n\nThus $\\sum e_i=\\sum x_ie_i=0$ and $\\operatorname{RSS}=1/24$. This example from the RSS supplement makes the normal equations directly checkable.",
+        "classes": ".compact",
+        "supplements": "rss:14-16"
+      },
+      {
+        "id": "standard-errors",
+        "title": "Quantify coefficient variation across samples",
+        "pages": "11-12",
+        "topic": "3",
+        "body": "For fixed $x_i$, independent errors with common variance $\\sigma^2$ give\n\n$$\\operatorname{Var}(\\hat\\beta_1)=\\frac{\\sigma^2}{S_{xx}},\\qquad\\operatorname{Var}(\\hat\\beta_0)=\\sigma^2\\left(\\frac1n+\\frac{\\bar x^2}{S_{xx}}\\right).$$\n\nEstimate $\\sigma^2$ by $s^2=\\operatorname{RSS}/(n-2)$ for simple regression. Standard errors are square roots of the estimated variances. Gaussian errors provide the exact finite-sample $t$ reference.\n\nMore generally, $\\operatorname{Cov}(\\hat\\beta\\mid X)=\\sigma^2(X^TX)^{-1}$ for a full-rank fixed design.",
+        "classes": ".compact"
+      },
+      {
+        "id": "confidence-intervals",
+        "title": "A confidence interval needs a sampling model",
+        "pages": "13-14",
+        "topic": "3",
+        "body": "An approximate 95% interval is $\\hat\\beta_j\\pm2\\operatorname{SE}(\\hat\\beta_j)$.\n\nUnder the Gaussian model, use the exact form\n\n$$\\hat\\beta_j\\pm t_{n-2,\\,0.975}\\operatorname{SE}(\\hat\\beta_j).$$\n\nThe original TV slope interval is **[0.042, 0.053]**. Coverage concerns repeated datasets under the assumptions; it does not assign 95% probability to a fixed coefficient after observing this interval.",
+        "classes": ""
+      },
+      {
+        "id": "slope-test",
+        "title": "Test whether a slope is zero",
+        "pages": "15-17",
+        "topic": "3",
+        "body": "For $H_0:\\beta_1=0$ against $H_A:\\beta_1\\ne0$,\n\n$$t=\\frac{\\hat\\beta_1}{\\operatorname{SE}(\\hat\\beta_1)}.$$\n\nUnder the Gaussian null this has a $t_{n-2}$ distribution. The two-sided p-value is $2P(t_{n-2}\\geq|t_{\\rm obs}|)$.\n\nA p-value measures incompatibility with a specified null model; it does not measure effect size or establish causation.",
+        "classes": ""
+      },
+      {
+        "id": "tv-table",
+        "title": "Read the original simple-regression results",
+        "pages": "18",
+        "topic": "3",
+        "body": "| Term | Estimate | SE | t | p |\n|---|---|---|---|---|\n| Intercept | 7.0325 | 0.4578 | 15.36 | <0.0001 |\n| TV | 0.0475 | 0.0027 | 17.67 | <0.0001 |\n\nReported Advertising results, with the original rounding. Sales are measured in thousands of units; TV spending in thousands of dollars. The fitted increase is about 47.5 sales units per additional USD 1000 of TV spending.",
+        "classes": ".historical"
+      },
+      {
+        "id": "rse-rsquared",
+        "title": "Summarize residual scale and explained variation",
+        "pages": "19-21",
+        "topic": "4",
+        "body": "For simple regression with an intercept,\n\n$$\\operatorname{RSE}=\\sqrt{\\frac{\\operatorname{RSS}}{n-2}},\\quad\\operatorname{TSS}=\\sum_i(y_i-\\bar y)^2,$$\n$$R^2=1-\\frac{\\operatorname{RSS}}{\\operatorname{TSS}}.$$\n\nRSE has response units; $R^2$ is a unitless training-fit summary. Neither replaces an independent prediction assessment.",
+        "classes": ".compact"
+      },
+      {
+        "id": "correlation",
+        "title": "Connect simple regression and correlation",
+        "pages": "21-22",
+        "topic": "4",
+        "body": "Sample correlation is\n\n$$r=\\frac{\\sum_i(x_i-\\bar x)(y_i-\\bar y)}{\\sqrt{\\sum_i(x_i-\\bar x)^2\\sum_i(y_i-\\bar y)^2}}.$$\n\nIn simple least squares **with an intercept**, $R^2=r^2$.\n\nThe original TV-only fit reports **RSE = 3.26**, **$R^2=0.612$**, and **F = 312.1**. These numbers describe the reported original fit, not a new simulation.",
+        "classes": ".compact"
+      },
+      {
+        "id": "multiple-model",
+        "title": "Include predictors jointly",
+        "pages": "23-24 30",
+        "topic": "5",
+        "body": "The multiple linear model is\n\n$$Y=\\beta_0+\\sum_{j=1}^p\\beta_jX_j+\\varepsilon.$$\n\nEstimate coefficients by minimizing $\\sum_i(y_i-\\beta_0-\\sum_j\\beta_jx_{ij})^2$. Predict with the same feature definition.\n\nA slope describes a fitted change **holding the other included predictors fixed**. Marginal and conditional associations can differ in sign.",
+        "classes": ""
+      },
+      {
+        "id": "conditional-examples",
+        "title": "“Holding fixed” changes the comparison",
+        "pages": "25-29",
+        "topic": "5",
+        "body": "**Coins:** more coins can mean more money. At a fixed total number of coins, more pennies, nickels, and dimes can mean fewer quarters and less money.\n\n**Football:** the original fitted equation uses weight $W$ and height $H$:\n\n$$\\hat Y=b_0+0.50W-0.10H.$$\n\nThe height coefficient compares players of the same weight. Observational regression summarizes conditional association; an intervention requires further causal assumptions.",
+        "classes": ""
+      },
+      {
+        "id": "regression-plane",
+        "title": "The fitted mean is now a plane",
+        "pages": "31",
+        "topic": "5",
+        "body": "![Original two-predictor plane and residuals. Each slope follows a coordinate direction while the other predictor stays fixed.](../assets/slides/source/regression-plane.svg){fig-alt=\"Original two-predictor plane and residuals. Each slope follows a coordinate direction while the other predictor stays fixed.\"}",
+        "classes": ".plot",
+        "original_figure": "regression-plane"
+      },
+      {
+        "id": "multiple-table",
+        "title": "Read coefficients conditional on the other media",
+        "pages": "32",
+        "topic": "5",
+        "body": "| Term | Estimate | SE | t | p |\n|---|---|---|---|---|\n| Intercept | 2.939 | 0.3119 | 9.42 | <0.0001 |\n| TV | 0.046 | 0.0014 | 32.81 | <0.0001 |\n| radio | 0.189 | 0.0086 | 21.89 | <0.0001 |\n| newspaper | −0.001 | 0.0059 | −0.18 | 0.8599 |\n\nOriginal Advertising multiple-regression table. Newspaper’s marginal relationship with sales does not become an equally strong conditional relationship after including the other media.",
+        "classes": ".historical"
+      },
+      {
+        "id": "advertising-correlations",
+        "title": "Correlated predictors change attribution",
+        "pages": "32",
+        "topic": "5",
+        "body": "|  | TV | radio | newspaper | sales |\n|---|---|---|---|---|\n| TV | 1 | 0.0548 | 0.0567 | 0.7822 |\n| radio | 0.0548 | 1 | 0.3541 | 0.5762 |\n| newspaper | 0.0567 | 0.3541 | 1 | 0.2283 |\n| sales | 0.7822 | 0.5762 | 0.2283 | 1 |\n\nOriginal correlations. Radio and newspaper are positively associated; omitting radio changes what the newspaper slope summarizes.",
+        "classes": ".historical"
+      },
+      {
+        "id": "four-questions",
+        "title": "Ask four distinct regression questions",
+        "pages": "33-36",
+        "topic": "6",
+        "body": "1. Is there evidence that any predictor relates to the response?\n2. Which predictors should the model include?\n3. How well does the model fit, and where does it fail?\n4. How uncertain is a mean estimate or a new prediction?\n\nA confidence interval for a mean and a prediction interval for a new response differ because a new response contains additional noise.",
+        "classes": ""
+      },
+      {
+        "id": "global-f",
+        "title": "Test all slopes together",
+        "pages": "37",
+        "topic": "6",
+        "body": "For $H_0:\\beta_1=\\cdots=\\beta_p=0$,\n\n$$F=\\frac{(\\operatorname{TSS}-\\operatorname{RSS})/p}{\\operatorname{RSS}/(n-p-1)}.$$\n\nUnder the fixed-design Gaussian null with full rank, compare with $F_{p,n-p-1}$.\n\nThe original three-media fit reports **RSE = 1.69**, **$R^2=0.897$**, **F = 570**. A global rejection does not show that every individual slope is nonzero.",
+        "classes": ""
+      },
+      {
+        "id": "model-selection-preview",
+        "title": "Model selection searches a collection of fits",
+        "pages": "38-42",
+        "topic": "6",
+        "body": "Best subset examines $2^p$ predictor subsets; with $p=40$ there are over a trillion.\n\nForward selection adds predictors. Backward selection removes them from an estimable full model; p-value removal is one historical heuristic.\n\nTraining RSS favors larger nested models. Adjusted $R^2$, $C_p$, AIC, BIC, and cross-validation account for model size or assess prediction. Chapter 6 develops their assumptions and tuning.",
+        "classes": ".compact"
+      },
+      {
+        "id": "qualitative-variables",
+        "title": "A category needs a representation",
+        "pages": "43-45",
+        "topic": "7",
+        "body": "The original Credit case has seven quantitative predictors and qualitative variables including gender, student status, and ethnicity.\n\nFor a two-level predictor, use $D=1$ for one level and $D=0$ for the reference:\n\n$$Y=\\beta_0+\\beta_1D+\\varepsilon.$$\n\nThe fitted means are $\\beta_0$ and $\\beta_0+\\beta_1$. The indicator coefficient is their difference under the chosen coding.",
+        "classes": ""
+      },
+      {
+        "id": "credit-matrix",
+        "title": "Inspect the original quantitative relationships",
+        "pages": "44",
+        "topic": "7",
+        "body": "![Original Credit scatterplot matrix: balance, age, cards, education, income, limit, and rating.](../assets/slides/source/regression-credit-matrix.svg){fig-alt=\"Original Credit scatterplot matrix: balance, age, cards, education, income, limit, and rating.\"}",
+        "classes": ".plot",
+        "original_figure": "regression-credit-matrix"
+      },
+      {
+        "id": "credit-gender",
+        "title": "A reported difference also has uncertainty",
+        "pages": "46",
+        "topic": "7",
+        "body": "| Term | Estimate | SE | t | p |\n|---|---|---|---|---|\n| Intercept | 509.80 | 33.13 | 15.389 | <0.0001 |\n| genderFemale | 19.73 | 46.05 | 0.429 | 0.6690 |\n\nOriginal Credit coding and reported table. The reference mean is 509.80 and the fitted difference is 19.73. These observational associations do not establish a causal group effect.",
+        "classes": ".historical"
+      },
+      {
+        "id": "three-levels",
+        "title": "Use two contrasts for three levels",
+        "pages": "47-49",
+        "topic": "7",
+        "body": "With the original African-American reference category, let $D_A=1$ for Asian and $D_C=1$ for Caucasian:\n\n$$Y=\\beta_0+\\beta_AD_A+\\beta_CD_C+\\varepsilon.$$\n\n| Term | Estimate | SE | t | p |\n|---|---:|---:|---:|---:|\n| Intercept | 531.00 | 46.32 | 11.464 | <0.0001 |\n| Asian | −18.69 | 65.02 | −0.287 | 0.7740 |\n| Caucasian | −12.50 | 56.68 | −0.221 | 0.8260 |\n\nThe original labels identify the historical coding. Changing the reference changes coefficients while preserving fitted group means.",
+        "classes": ".historical"
+      },
+      {
+        "id": "interaction-model",
+        "title": "An interaction allows one slope to depend on another",
+        "pages": "50-53",
+        "topic": "8",
+        "body": "For TV $T$ and radio $R$,\n\n$$Y=\\beta_0+\\beta_1T+\\beta_2R+\\beta_3TR+\\varepsilon.$$\n\nThe fitted TV slope at radio level $R$ is $\\beta_1+\\beta_3R$; the radio slope at TV level $T$ is $\\beta_2+\\beta_3T$.\n\nAdditivity assumes the same TV slope at every radio level. The product term relaxes that assumption.",
+        "classes": ""
+      },
+      {
+        "id": "advertising-interaction",
+        "title": "The original case motivates a joint effect",
+        "pages": "52",
+        "topic": "8",
+        "body": "![Original Advertising surface and residual illustration, motivating a departure from an additive plane.](../assets/slides/source/regression-advertising-interaction.svg){fig-alt=\"Original Advertising surface and residual illustration, motivating a departure from an additive plane.\"}",
+        "classes": ".plot",
+        "original_figure": "regression-advertising-interaction"
+      },
+      {
+        "id": "interaction-table",
+        "title": "The original interaction fit",
+        "pages": "53-55",
+        "topic": "8",
+        "body": "| Term | Estimate | SE | t | p |\n|---|---|---|---|---|\n| Intercept | 6.7502 | 0.248 | 27.23 | <0.0001 |\n| TV | 0.0191 | 0.002 | 12.7 | <0.0001 |\n| radio | 0.0289 | 0.009 | 3.24 | 0.0014 |\n| TV × radio | 0.0011 | 0.000 | 20.73 | <0.0001 |\n\nSE 0.000 is the source’s rounded display, not zero uncertainty. $R^2$ increases from 0.897 to 0.968, recovering $(.968-.897)/(1-.897)\\approx69\\%$ of the previously unexplained training variation.",
+        "classes": ".historical"
+      },
+      {
+        "id": "interaction-interpretation",
+        "title": "Report the slope at a stated context",
+        "pages": "54-57",
+        "topic": "8",
+        "body": "In the original units, an additional USD 1000 of TV spending changes fitted sales by approximately **$19+1.1R$ units**; an additional USD 1000 of radio spending by **$29+1.1T$ units**.\n\nThe hierarchy principle retains main effects when a product term is included. This supports interpretation and invariance to shifting the predictors’ origins. It is a modeling convention with useful properties, not an algebraic necessity for every possible model.",
+        "classes": ""
+      },
+      {
+        "id": "indicator-interaction",
+        "title": "Indicators can change an intercept or a slope",
+        "pages": "58-59",
+        "topic": "8",
+        "body": "Let $S$ indicate student status and $I$ denote income.\n\nWithout an interaction:\n$$E(Y\\mid I,S)=\\beta_0+\\beta_1I+\\beta_2S.$$\n\nWith an interaction:\n$$E(Y\\mid I,S)=\\beta_0+\\beta_1I+\\beta_2S+\\beta_3IS.$$\n\nThe group difference is $\\beta_2$ in the first model and $\\beta_2+\\beta_3I$ in the second.",
+        "classes": ".compact"
+      },
+      {
+        "id": "credit-interaction",
+        "title": "Compare parallel lines and different slopes",
+        "pages": "60",
+        "topic": "8",
+        "body": "![Original Credit illustration: additive income/student effects on the left and an interaction on the right.](../assets/slides/source/regression-credit-interaction.svg){fig-alt=\"Original Credit illustration: additive income/student effects on the left and an interaction on the right.\"}",
+        "classes": ".plot",
+        "original_figure": "regression-credit-interaction"
+      },
+      {
+        "id": "auto-polynomial",
+        "title": "Transform features to capture curvature",
+        "pages": "61",
+        "topic": "9",
+        "body": "![Original Auto MPG-versus-horsepower comparison: linear, quadratic, and degree-five polynomial fits.](../assets/slides/source/regression-auto-polynomial.svg){fig-alt=\"Original Auto MPG-versus-horsepower comparison: linear, quadratic, and degree-five polynomial fits.\"}",
+        "classes": ".plot",
+        "original_figure": "regression-auto-polynomial"
+      },
+      {
+        "id": "quadratic-auto",
+        "title": "A quadratic is linear in its coefficients",
+        "pages": "62",
+        "topic": "9",
+        "body": "$$\\operatorname{mpg}=\\beta_0+\\beta_1h+\\beta_2h^2+\\varepsilon.$$\n\n| Term | Estimate | SE | t | p |\n|---|---:|---:|---:|---:|\n| Intercept | 56.9001 | 1.8004 | 31.6 | <0.0001 |\n| horsepower | −0.4662 | 0.0311 | −15.0 | <0.0001 |\n| horsepower² | 0.0012 | 0.0001 | 10.1 | <0.0001 |\n\nOriginal Auto results. The local slope is $\\beta_1+2\\beta_2h$; a polynomial fitted over an observed range can extrapolate poorly.",
+        "classes": ".historical"
+      },
+      {
+        "id": "regression-diagnostics",
+        "title": "Check what the fitted equation leaves behind",
+        "pages": "63",
+        "topic": "9",
+        "body": "Inspect residuals for nonlinearity and unequal variance; examine outliers, high-leverage observations, and correlated predictors.\n\nAn unusual response is not the same as an unusual feature vector. Leverage concerns the latter; influence concerns how the fit changes when an observation changes.\n\nThe original chapter flags these issues for further study. The activity provides a short diagnostic example without treating a plot as proof of all assumptions.",
+        "classes": ""
+      },
+      {
+        "id": "regression-lab",
+        "title": "Build and inspect the design matrix",
+        "pages": "64",
+        "topic": "10",
+        "body": "The original Python lab includes simple and multiple OLS, reusable functions, design specifications, multivariable F/ANOVA comparisons, list comprehensions, interactions, nonlinear terms, and qualitative predictors.\n\nThe new synthetic activity follows that workflow: construct $X$, inspect columns and rank, fit by least squares, compute uncertainty, and compare nested models. Boston is the original lab’s named data case; no new results are attributed to it.",
+        "classes": ".compact"
+      },
+      {
+        "id": "linear-next",
+        "title": "The linear-model framework extends further",
+        "pages": "64",
+        "topic": "10",
+        "body": "Changing the response model leads to **classification** and generalized linear models. Changing features or penalties leads to **smoothing**, **regularization**, and component methods.\n\nTrees and ensembles supply different function families. Keep the same questions: what is fitted, under which assumptions, and how is it assessed?",
+        "classes": ""
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "title": "Classification and Generalized Linear Models",
+    "prefix": "C",
+    "pages": 101,
+    "source_file": "Ch4_Classification.pdf",
+    "slug": "classification",
+    "topics": [
+      "Classification and linear regression",
+      "Logistic regression",
+      "Conditional effects and confounding",
+      "Case-control sampling",
+      "Multiclass and generative modeling",
+      "Linear discriminant analysis",
+      "Assessment, thresholds, and ROC",
+      "QDA and naïve Bayes",
+      "Multinomial logistic regression",
+      "Naïve Bayes with mixed features",
+      "Poisson regression and GLMs",
+      "Computing and model comparison"
+    ],
+    "introduction": "Develop logistic regression, case-control correction, LDA, QDA, and naïve Bayes, then retain the original extended material on multinomial models, mixed-feature Bayes, and count-response GLMs. Reported Default, heart, Iris, and Bikeshare cases remain identifiable.",
+    "objectives": [
+      "Fit and interpret logistic and multinomial probability models.",
+      "Derive the outcome-only case-control intercept correction and state its conditions.",
+      "Connect Bayes’ rule to LDA, QDA, and mixed-feature naïve Bayes.",
+      "Interpret confusion matrices, thresholds, ROC/AUC, and rare-class performance.",
+      "Use Poisson means and GLM links while checking variance assumptions."
+    ],
+    "reading_pages": [
+      {
+        "file": "logistic",
+        "title": "Logistic regression and sampling",
+        "topics": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "introduction": "Keep probability modeling, conditional interpretation, and the sampling design connected."
+      },
+      {
+        "file": "discriminant",
+        "title": "Discriminant analysis and assessment",
+        "topics": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "introduction": "Develop generative models and evaluate the resulting decisions, retaining the original source evidence."
+      },
+      {
+        "file": "multiclass-counts",
+        "title": "Multiclass models, naïve Bayes, and GLMs",
+        "topics": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "introduction": "The extended original material remains in the core chapter, including mixed features, Poisson regression, and its overdispersion warning."
+      }
+    ],
+    "practice": [
+      {
+        "title": "Logistic probability",
+        "prompt": "Convert a linear predictor to a probability and derive the odds ratio for a one-unit predictor change. Explain why a rounded table need not reproduce all reported fitted digits."
+      },
+      {
+        "title": "Confounding and sampling",
+        "prompt": "Explain the student-sign reversal without a causal claim. Derive the case-control odds identity under $S\\perp X\\mid Y$ and recover the intercept using sample and target prevalences."
+      },
+      {
+        "title": "LDA and QDA",
+        "prompt": "Derive why common covariance cancels quadratic terms in LDA. What changes in QDA? State when a pooled sample covariance may be singular."
+      },
+      {
+        "title": "Assessment",
+        "prompt": "Recompute all error rates from the original Default confusion matrix. Give a setting where 2.75% total error is a poor operational result. Choose a threshold using explicit error costs."
+      },
+      {
+        "title": "Softmax and Bayes",
+        "prompt": "Prove softmax invariance to a common score shift. Normalize the two naïve Bayes scores in the original toy example, and distinguish a density from a probability mass."
+      },
+      {
+        "title": "Counts and GLMs",
+        "prompt": "Explain why a Poisson mean is positive while a Poisson response can be zero. Interpret a log-mean coefficient as a ratio. Explain why the source’s overdispersion warning matters for inference."
+      }
+    ],
+    "slides": [
+      {
+        "id": "classification-route",
+        "title": "Predict a label and quantify uncertainty",
+        "pages": "1-2",
+        "topic": "1",
+        "body": "The response takes values in an unordered set of classes. The task may require a class label, a probability, or a decision with unequal error costs.\n\nWe will connect **conditional probability models**, **generative density models**, and **assessment rules**. Numeric labels are identifiers; assigning them numbers does not create a meaningful distance between classes.",
+        "classes": ""
+      },
+      {
+        "id": "default-case",
+        "title": "Default is rare and associated with balance",
+        "pages": "3",
+        "topic": "1",
+        "body": "![Original Default feature plot and class-conditional balance and income boxplots.](../assets/slides/source/classification-default.svg){fig-alt=\"Original Default feature plot and class-conditional balance and income boxplots.\"}",
+        "classes": ".plot",
+        "original_figure": "classification-default"
+      },
+      {
+        "id": "binary-ols",
+        "title": "What does least squares do to a binary response?",
+        "pages": "4-6",
+        "topic": "1",
+        "body": "With $Y\\in\\{0,1\\}$, $E(Y\\mid X=x)=P(Y=1\\mid X=x)$.\n\nA linear probability fit approximates this conditional mean but can predict below 0 or above 1. A threshold converts the fit to a class label.\n\nOLS and LDA can share a linear score direction under suitable conditions; their fitted probabilities and default classification thresholds are not generally identical, especially with unequal priors.",
+        "classes": ""
+      },
+      {
+        "id": "linear-logistic",
+        "title": "Respect the probability range",
+        "pages": "7 12",
+        "topic": "1",
+        "body": "![Original comparison between an OLS probability approximation and a logistic fit on Default balance.](../assets/slides/source/classification-linear-logistic.svg){fig-alt=\"Original comparison between an OLS probability approximation and a logistic fit on Default balance.\"}",
+        "classes": ".plot",
+        "original_figure": "classification-linear-logistic"
+      },
+      {
+        "id": "unordered-labels",
+        "title": "A numeric code must not impose a false order",
+        "pages": "8-9",
+        "topic": "1",
+        "body": "For classes such as **stroke**, **drug overdose**, and **seizure**, coding responses 1, 2, 3 and applying ordinary regression imposes an arbitrary order and spacing.\n\nChanging the numeric coding can change the fitted predictions. Model the class probabilities or use a method designed for class labels instead.",
+        "classes": ""
+      },
+      {
+        "id": "logistic-link",
+        "title": "Make log odds linear in the predictors",
+        "pages": "10-11",
+        "topic": "2",
+        "body": "Let $p(x)=P(Y=1\\mid X=x)$ and $\\eta=\\beta_0+\\beta_1x$.\n\n$$p(x)=\\frac{e^\\eta}{1+e^\\eta},\\qquad\\frac{p(x)}{1-p(x)}=e^\\eta,$$\n$$\\log\\frac{p(x)}{1-p(x)}=\\eta.$$\n\nA one-unit increase in $x$ multiplies the odds by $e^{\\beta_1}$. Its probability change depends on the starting value of $p$.",
+        "classes": ".compact"
+      },
+      {
+        "id": "logistic-likelihood",
+        "title": "Fit probabilities by maximum likelihood",
+        "pages": "13-14",
+        "topic": "2",
+        "body": "For independent binary outcomes,\n\n$$L(\\beta)=\\prod_i p_i^{y_i}(1-p_i)^{1-y_i},$$\n$$\\ell(\\beta)=\\sum_i[y_i\\eta_i-\\log(1+e^{\\eta_i})].$$\n\nNumerical optimization estimates the coefficients. Wald z statistics compare estimates with their estimated SEs asymptotically. Complete separation can prevent a finite unpenalized maximum.",
+        "classes": ""
+      },
+      {
+        "id": "default-logit",
+        "title": "Read the original balance model",
+        "pages": "14-16",
+        "topic": "2",
+        "body": "| Term | Estimate | SE | z | p |\n|---|---|---|---|---|\n| Intercept | −10.6513 | 0.3612 | −29.5 | <0.0001 |\n| balance | 0.0055 | 0.0002 | 24.9 | <0.0001 |\n\nThe original fit reports default probabilities about **0.006 at balance 1000** and **0.586 at balance 2000**. These use the original fitted precision; substituting rounded table coefficients need not recover every digit.",
+        "classes": ".historical"
+      },
+      {
+        "id": "student-logit",
+        "title": "A marginal association can be positive",
+        "pages": "17-18",
+        "topic": "3",
+        "body": "| Term | Estimate | SE | z | p |\n|---|---|---|---|---|\n| Intercept | −3.5041 | 0.0707 | −49.55 | <0.0001 |\n| studentYes | 0.4049 | 0.1150 | 3.52 | 0.0004 |\n\nThe original student-only model reports **0.0431 for students** and **0.0292 for nonstudents**. These are marginal fitted comparisons for the source case.",
+        "classes": ".historical"
+      },
+      {
+        "id": "multiple-logit",
+        "title": "Conditioning changes the comparison",
+        "pages": "19",
+        "topic": "3",
+        "body": "$$\\log\\frac{p(x)}{1-p(x)}=\\beta_0+\\beta_1\\,\\mathrm{balance}+\\beta_2\\,\\mathrm{income}+\\beta_3\\,\\mathrm{studentYes}.$$\n\n| Term | Estimate | SE | z | p |\n|---|---:|---:|---:|---:|\n| Intercept | −10.8690 | 0.4923 | −22.08 | <0.0001 |\n| balance | 0.0057 | 0.0002 | 24.74 | <0.0001 |\n| income | 0.0030 | 0.0082 | 0.37 | 0.7115 |\n| studentYes | −0.6468 | 0.2362 | −2.74 | 0.0062 |\n\nOriginal reported scaling and rounding are retained; the income coefficient should be interpreted in the source’s analysis units.",
+        "classes": ".historical"
+      },
+      {
+        "id": "confounding",
+        "title": "Compare marginal and conditional patterns",
+        "pages": "20",
+        "topic": "3",
+        "body": "![Original student/balance illustration: students tend to have higher balances, while the conditional student coefficient is negative.](../assets/slides/source/classification-confounding.svg){fig-alt=\"Original student/balance illustration: students tend to have higher balances, while the conditional student coefficient is negative.\"}",
+        "classes": ".plot",
+        "original_figure": "classification-confounding"
+      },
+      {
+        "id": "confounding-meaning",
+        "title": "Opposite signs can describe different questions",
+        "pages": "20",
+        "topic": "3",
+        "body": "The student-only comparison mixes different balance distributions. The multiple model compares students and nonstudents at the same included balance and income values.\n\nNeither association alone estimates the effect of changing student status. State the conditioning variables, relevant population, and model assumptions before interpreting a coefficient.",
+        "classes": ""
+      },
+      {
+        "id": "heart-design",
+        "title": "The sampling design changes the intercept",
+        "pages": "21",
+        "topic": "4",
+        "body": "The original Western Cape heart study contains **160 myocardial-infarction cases and 302 controls**, all men aged 15–64, with seven predictors.\n\nThe source describes population prevalence as **5.1%**, far below the sample fraction $160/462\\approx34.6\\%$.\n\nA model fitted to the case-enriched sample needs a sampling correction before its intercept can represent the target population risk.",
+        "classes": ""
+      },
+      {
+        "id": "heart-matrix",
+        "title": "Retain the original heart-study relationships",
+        "pages": "22",
+        "topic": "4",
+        "body": "![Original South African heart-study scatterplot matrix, with response-coded observations.](../assets/slides/source/classification-heart-matrix.svg){fig-alt=\"Original South African heart-study scatterplot matrix, with response-coded observations.\"}",
+        "classes": ".plot",
+        "original_figure": "classification-heart-matrix"
+      },
+      {
+        "id": "heart-coefficients",
+        "title": "The original multivariable heart fit",
+        "pages": "23",
+        "topic": "4",
+        "body": "| Term | Estimate | SE | z | p |\n|---|---|---|---|---|\n| Intercept | −4.1295997 | 0.9641558 | −4.283 | 1.84e−5 |\n| sbp | 0.0057607 | 0.0056326 | 1.023 | 0.30643 |\n| tobacco | 0.0795256 | 0.026215 | 3.034 | 0.00242 |\n| ldl | 0.1847793 | 0.0574115 | 3.219 | 0.00129 |\n| famhistPresent | 0.9391855 | 0.2248691 | 4.177 | 2.96e−5 |\n| obesity | −0.0345434 | 0.0291053 | −1.187 | 0.23529 |\n| alcohol | 0.0006065 | 0.004455 | 0.136 | 0.89171 |\n| age | 0.0425412 | 0.0101749 | 4.181 | 2.90e−5 |\n\nNull deviance 596.11 (461 df); residual deviance 483.17 (454 df); AIC 499.17. Original reported results.",
+        "classes": ".historical"
+      },
+      {
+        "id": "case-control-odds",
+        "title": "Outcome-dependent sampling shifts the log odds",
+        "pages": "24",
+        "topic": "4",
+        "body": "Let $S$ indicate inclusion and assume $P(S=1\\mid X,Y)=s_Y$. Bayes’ rule gives\n\n$$\\frac{P(Y=1\\mid x,S=1)}{P(Y=0\\mid x,S=1)}=\\frac{s_1}{s_0}\\frac{P(Y=1\\mid x)}{P(Y=0\\mid x)}.$$\n\nThus a correctly specified logistic population model has the same slopes after this sampling, but its intercept shifts by $\\log(s_1/s_0)$. This is a population/model statement, not a finite-sample unbiasedness guarantee.",
+        "classes": ".compact",
+        "supplements": "case-control:1-18"
+      },
+      {
+        "id": "case-control-correction",
+        "title": "Recover a population intercept from the priors",
+        "pages": "24",
+        "topic": "4",
+        "body": "For target prevalence $\\pi$ and sample prevalence $\\tilde\\pi$,\n\n$$\\beta_{0,\\rm pop}=\\beta_{0,\\rm sample}+\\operatorname{logit}(\\pi)-\\operatorname{logit}(\\tilde\\pi).$$\n\nThe original lecture uses rounded $\\pi\\approx0.05$ and $\\tilde\\pi\\approx0.35$; the study description gives 5.1%. Use the intended population and consistent precision when calculating a correction.\n\nOutcome-only selection, appropriate model specification, and known target prevalence are essential.",
+        "classes": ".compact",
+        "supplements": "case-control:19-28"
+      },
+      {
+        "id": "control-ratio",
+        "title": "More controls can yield diminishing precision gains",
+        "pages": "25",
+        "topic": "4",
+        "body": "![Original control-to-case ratio illustration. The suggested five-to-one region is an example, not a universal optimal ratio.](../assets/slides/source/classification-control-ratio.svg){fig-alt=\"Original control-to-case ratio illustration. The suggested five-to-one region is an example, not a universal optimal ratio.\"}",
+        "classes": ".plot",
+        "original_figure": "classification-control-ratio"
+      },
+      {
+        "id": "generative-bayes",
+        "title": "Model each class, then apply Bayes’ rule",
+        "pages": "26-31",
+        "topic": "5",
+        "body": "Let $\\pi_k=P(Y=k)$ and $f_k(x)$ be the class-conditional feature density or mass. Then\n\n$$p_k(x)=\\frac{\\pi_k f_k(x)}{\\sum_{\\ell=1}^K\\pi_\\ell f_\\ell(x)}.$$\n\nChoose the largest posterior under equal costs. For continuous features, $f_k(x)$ is a **density**, not the probability of observing exactly $x$. Priors and class distributions both move the boundary.",
+        "classes": ""
+      },
+      {
+        "id": "prior-boundary",
+        "title": "Changing priors can move the decision boundary",
+        "pages": "32-33",
+        "topic": "5",
+        "body": "![Original equal-prior and unequal-prior Gaussian comparisons. Compare the weighted class densities.](../assets/slides/source/classification-priors.svg){fig-alt=\"Original equal-prior and unequal-prior Gaussian comparisons. Compare the weighted class densities.\"}",
+        "classes": ".plot",
+        "original_figure": "classification-priors"
+      },
+      {
+        "id": "lda-univariate",
+        "title": "LDA assumes a common within-class variance",
+        "pages": "34-38",
+        "topic": "6",
+        "body": "For one feature,\n\n$$f_k(x)=\\frac1{\\sqrt{2\\pi\\sigma^2}}\\exp\\left[-\\frac{(x-\\mu_k)^2}{2\\sigma^2}\\right].$$\n\nDropping terms common to all classes gives\n\n$$\\delta_k(x)=\\frac{x\\mu_k}{\\sigma^2}-\\frac{\\mu_k^2}{2\\sigma^2}+\\log\\pi_k.$$\n\nFor two classes with equal priors, the boundary is $(\\mu_1+\\mu_2)/2$. Unequal priors shift it.",
+        "classes": ".compact"
+      },
+      {
+        "id": "gaussian-estimation",
+        "title": "Estimate the class distributions from observations",
+        "pages": "39-40",
+        "topic": "6",
+        "body": "![Original oracle and estimated Gaussian comparison: means −1.5 and 1.5, common variance 1, equal priors.](../assets/slides/source/classification-normal-estimation.svg){fig-alt=\"Original oracle and estimated Gaussian comparison: means −1.5 and 1.5, common variance 1, equal priors.\"}",
+        "classes": ".plot",
+        "original_figure": "classification-normal-estimation"
+      },
+      {
+        "id": "lda-estimates",
+        "title": "Pool variance across the classes",
+        "pages": "41",
+        "topic": "6",
+        "body": "With $n_k$ observations in class $k$,\n\n$$\\hat\\pi_k=\\frac{n_k}{n},\\quad\\hat\\mu_k=\\frac1{n_k}\\sum_{i:y_i=k}x_i,$$\n$$\\hat\\sigma^2=\\frac1{n-K}\\sum_{k=1}^K\\sum_{i:y_i=k}(x_i-\\hat\\mu_k)^2.$$\n\nThis pools within-class variation using $n-K$ degrees of freedom. Multivariate LDA similarly pools covariance; it requires an estimable covariance matrix or an explicit regularization strategy.",
+        "classes": ".compact"
+      },
+      {
+        "id": "gaussian-surfaces",
+        "title": "Covariance determines feature geometry",
+        "pages": "42-44",
+        "topic": "6",
+        "body": "![Original multivariate Gaussian density surfaces illustrating different covariance structures.](../assets/slides/source/classification-gaussian-surfaces.svg){fig-alt=\"Original multivariate Gaussian density surfaces illustrating different covariance structures.\"}",
+        "classes": ".plot",
+        "original_figure": "classification-gaussian-surfaces"
+      },
+      {
+        "id": "lda-multivariate",
+        "title": "Common covariance produces linear scores",
+        "pages": "42-44",
+        "topic": "6",
+        "body": "For $p$ features and common positive-definite $\\Sigma$,\n\n$$f_k(x)=\\frac{\\exp[-\\tfrac12(x-\\mu_k)^T\\Sigma^{-1}(x-\\mu_k)]}{(2\\pi)^{p/2}|\\Sigma|^{1/2}},$$\n$$\\delta_k(x)=x^T\\Sigma^{-1}\\mu_k-\\tfrac12\\mu_k^T\\Sigma^{-1}\\mu_k+\\log\\pi_k.$$\n\nThe quadratic term common to all classes cancels when scores are compared, leaving linear boundaries. Small samples or collinear features can make pooled covariance singular.",
+        "classes": ".compact"
+      },
+      {
+        "id": "three-class-lda",
+        "title": "LDA also separates more than two classes",
+        "pages": "45",
+        "topic": "6",
+        "body": "![Original three-class Gaussian illustration with equal priors 1/3 and linear pairwise boundaries.](../assets/slides/source/classification-three-classes.svg){fig-alt=\"Original three-class Gaussian illustration with equal priors 1/3 and linear pairwise boundaries.\"}",
+        "classes": ".plot",
+        "original_figure": "classification-three-classes"
+      },
+      {
+        "id": "iris-data",
+        "title": "The original Iris case has four measurements",
+        "pages": "46",
+        "topic": "6",
+        "body": "![Original Iris scatterplot matrix: four features, three species, 50 flowers per species (150 observations).](../assets/slides/source/classification-iris-matrix.svg){fig-alt=\"Original Iris scatterplot matrix: four features, three species, 50 flowers per species (150 observations).\"}",
+        "classes": ".plot",
+        "original_figure": "classification-iris-matrix"
+      },
+      {
+        "id": "discriminant-dimension",
+        "title": "Class separation occupies a low-dimensional span",
+        "pages": "47-49",
+        "topic": "6",
+        "body": "For $K$ classes, differences between LDA scores depend on at most $K-1$ independent mean contrasts.\n\nAfter whitening by the common covariance, the discriminant subspace has dimension at most $\\min(p,K-1)$, possibly smaller if the contrasts are rank deficient.\n\nThe original Iris display uses two discriminant coordinates and reports **three resubstitution errors**. These are training errors, not an independent assessment.",
+        "classes": ""
+      },
+      {
+        "id": "iris-discriminants",
+        "title": "View Iris in the discriminant coordinates",
+        "pages": "49",
+        "topic": "6",
+        "body": "![Original two-coordinate Iris projection and fitted class boundaries.](../assets/slides/source/classification-iris-discriminants.svg){fig-alt=\"Original two-coordinate Iris projection and fitted class boundaries.\"}",
+        "classes": ".plot",
+        "original_figure": "classification-iris-discriminants"
+      },
+      {
+        "id": "lda-posteriors",
+        "title": "Convert discriminant scores to probabilities",
+        "pages": "50-51",
+        "topic": "6",
+        "body": "$$\\hat p_k(x)=\\frac{\\exp\\hat\\delta_k(x)}{\\sum_\\ell\\exp\\hat\\delta_\\ell(x)}.$$\n\nUnder equal error costs, predict the class with largest posterior. In the binary case, this means a threshold of 0.5.\n\nOther thresholds may match unequal costs or a screening objective. LDA’s Gaussian/shared-covariance assumptions describe the feature distributions within each class.",
+        "classes": ""
+      },
+      {
+        "id": "default-confusion",
+        "title": "Read the original LDA confusion matrix",
+        "pages": "52-55",
+        "topic": "7",
+        "body": "| Prediction | Actual no | Actual yes | Total |\n|---|---:|---:|---:|\n| No | 9644 | 252 | 9896 |\n| Yes | 23 | 81 | 104 |\n| Total | 9667 | 333 | 10000 |\n\nThe original **training** error is $275/10000=2.75\\%$, compared with 3.33% for always predicting no.\n\nFalse-positive rate $=23/9667\\approx0.24\\%$; false-negative rate $=252/333\\approx75.7\\%$. A small overall error can hide poor sensitivity.",
+        "classes": ".historical"
+      },
+      {
+        "id": "error-costs",
+        "title": "Choose the threshold for the decision",
+        "pages": "56",
+        "topic": "7",
+        "body": "A false positive predicts yes for an actual no; a false negative predicts no for an actual yes.\n\nFor zero correct-decision cost, predict yes when\n\n$$p(x)>\\frac{C_{\\rm FP}}{C_{\\rm FP}+C_{\\rm FN}}.$$\n\nA higher false-negative cost lowers the threshold. Tune thresholds using appropriate training/validation data and assess them separately.",
+        "classes": ""
+      },
+      {
+        "id": "threshold-curves",
+        "title": "Threshold changes trade different errors",
+        "pages": "57",
+        "topic": "7",
+        "body": "![Original Default error-rate curves across thresholds: overall error, false positives, and false negatives.](../assets/slides/source/classification-thresholds.svg){fig-alt=\"Original Default error-rate curves across thresholds: overall error, false positives, and false negatives.\"}",
+        "classes": ".plot",
+        "original_figure": "classification-thresholds"
+      },
+      {
+        "id": "roc-curve",
+        "title": "ROC compares sensitivity and false-positive rate",
+        "pages": "58-59",
+        "topic": "7",
+        "body": "![Original ROC curve. The vertical axis is TPR = 1 − FNR, and the horizontal axis is FPR.](../assets/slides/source/classification-roc.svg){fig-alt=\"Original ROC curve. The vertical axis is TPR = 1 − FNR, and the horizontal axis is FPR.\"}",
+        "classes": ".plot",
+        "original_figure": "classification-roc"
+      },
+      {
+        "id": "roc-interpretation",
+        "title": "AUC summarizes ranking across thresholds",
+        "pages": "58-59",
+        "topic": "7",
+        "body": "ROC traces TPR against FPR as the threshold varies. AUC summarizes how well scores rank a randomly selected positive above a negative, with a tie convention.\n\nAUC does not select a threshold, supply calibrated probabilities, or encode error costs. In a rare-class setting, also inspect precision and the number of positive predictions.",
+        "classes": ""
+      },
+      {
+        "id": "generative-alternatives",
+        "title": "Relax the density assumptions in different ways",
+        "pages": "60-62",
+        "topic": "8",
+        "body": "**LDA:** Gaussian classes with shared covariance.\n\n**QDA:** Gaussian classes with their own covariance matrices.\n\n**Naïve Bayes:** conditional independence of features within a class, with separate one-dimensional distributions.\n\nNonparametric density estimates are another possibility. Flexibility, estimation variance, feature types, and sample size determine which assumptions are useful.",
+        "classes": ""
+      },
+      {
+        "id": "qda-score",
+        "title": "QDA retains class-specific quadratic terms",
+        "pages": "63",
+        "topic": "8",
+        "body": "For a class-specific positive-definite $\\Sigma_k$,\n\n$$\\delta_k(x)=-\\tfrac12(x-\\mu_k)^T\\Sigma_k^{-1}(x-\\mu_k)-\\tfrac12\\log|\\Sigma_k|+\\log\\pi_k.$$\n\nThe quadratic terms no longer cancel between classes. Each class needs enough data to estimate its covariance. QDA can reduce approximation bias while increasing estimation variance relative to LDA.",
+        "classes": ".compact"
+      },
+      {
+        "id": "qda-boundaries",
+        "title": "Covariance flexibility changes the boundaries",
+        "pages": "63",
+        "topic": "8",
+        "body": "![Original LDA/QDA boundary comparison. The appropriate boundary depends on the generating class geometry.](../assets/slides/source/classification-qda.svg){fig-alt=\"Original LDA/QDA boundary comparison. The appropriate boundary depends on the generating class geometry.\"}",
+        "classes": ".plot",
+        "original_figure": "classification-qda"
+      },
+      {
+        "id": "gaussian-naive-bayes",
+        "title": "Conditional independence simplifies the score",
+        "pages": "64",
+        "topic": "8",
+        "body": "Assume $f_k(x)=\\prod_{j=1}^pf_{kj}(x_j)$. With class/feature Gaussian variances $\\sigma_{kj}^2$,\n\n$$\\delta_k(x)=\\log\\pi_k-\\frac12\\sum_j\\left[\\log\\sigma_{kj}^2+\\frac{(x_j-\\mu_{kj})^2}{\\sigma_{kj}^2}\\right].$$\n\nThis estimates diagonal covariance within each class. Independence is conditional on the class; features may still be associated marginally.",
+        "classes": ".compact"
+      },
+      {
+        "id": "logit-versus-lda",
+        "title": "A shared functional form can arise in different ways",
+        "pages": "65-70 76-77",
+        "topic": "8",
+        "body": "Binary logistic regression models $P(Y\\mid X)$ directly. Gaussian shared-covariance LDA models $P(X\\mid Y)$ and uses Bayes’ rule.\n\nBoth imply linear log odds in their basic forms, but their likelihoods, assumptions, and estimates differ. Logistic models can also include explicit quadratic features.\n\nThe original comparison includes logistic regression, LDA, naïve Bayes, and KNN. Assess the fitted procedures using the same valid assessment scheme.",
+        "classes": ""
+      },
+      {
+        "id": "multinomial-logit",
+        "title": "Use softmax for multiple unordered classes",
+        "pages": "26-28 71-75",
+        "topic": "9",
+        "body": "For class scores $\\eta_k(x)=\\beta_{k0}+x^T\\beta_k$,\n\n$$p_k(x)=\\frac{e^{\\eta_k(x)}}{\\sum_{\\ell=1}^Ke^{\\eta_\\ell(x)}}.$$\n\nAdding the same function to every score leaves the probabilities unchanged. Set one reference score to zero, or impose another identifying constraint; only $K-1$ score contrasts are needed.\n\nFit by maximizing $\\sum_i\\log p_{y_i}(x_i)$, equivalently minimizing multiclass cross-entropy.",
+        "classes": ".compact"
+      },
+      {
+        "id": "mixed-naive-bayes",
+        "title": "Choose a distribution for each feature type",
+        "pages": "78-88",
+        "topic": "10",
+        "body": "Under conditional independence,\n\n$$P(Y=k\\mid x)\\propto\\pi_k\\prod_jf_{kj}(x_j).$$\n\nA feature’s model can be a Gaussian density, a histogram density, or a categorical probability mass. Fit each within class, using smoothing where needed for sparse categorical levels.\n\nFewer joint-distribution parameters can reduce variance even when independence is an approximation.",
+        "classes": ""
+      },
+      {
+        "id": "naive-bayes-toy",
+        "title": "Multiply the original one-feature contributions",
+        "pages": "89",
+        "topic": "10",
+        "body": "![Original mixed-feature naïve Bayes calculation at x* = (0.4, 1.5, 1), with equal class priors.](../assets/slides/source/classification-naive-bayes-toy.svg){fig-alt=\"Original mixed-feature naïve Bayes calculation at x* = (0.4, 1.5, 1), with equal class priors.\"}",
+        "classes": ".plot",
+        "original_figure": "classification-naive-bayes-toy"
+      },
+      {
+        "id": "naive-bayes-normalization",
+        "title": "Normalize the class scores",
+        "pages": "89-90",
+        "topic": "10",
+        "body": "The displayed factors give\n\n$$a_1=.5(.368)(.484)(.226),\\quad a_2=.5(.030)(.130)(.616).$$\n\nThen $p_1=a_1/(a_1+a_2)\\approx.944$ and $p_2\\approx.056$.\n\nMore generally,\n\n$$\\log\\frac{p_k(x)}{p_K(x)}=\\log\\frac{\\pi_k}{\\pi_K}+\\sum_j\\log\\frac{f_{kj}(x_j)}{f_{Kj}(x_j)}.$$\n\nThis is additive in the features, connecting to Chapter 7’s additive modeling perspective.",
+        "classes": ".compact"
+      },
+      {
+        "id": "glm-response",
+        "title": "The response distribution guides the model",
+        "pages": "91",
+        "topic": "11",
+        "body": "A binary response suggests a Bernoulli probability model. A nonnegative count suggests a count distribution rather than automatically using Gaussian errors.\n\nThe original Bikeshare example models the number of bikes rented using month, hour, working-day status, temperature, and weather. A GLM combines a response distribution, a linear predictor, and a link for the conditional mean.",
+        "classes": ""
+      },
+      {
+        "id": "bike-gaussian-table",
+        "title": "The original Gaussian Bikeshare fit",
+        "pages": "92",
+        "topic": "11",
+        "body": "| Term | Estimate | SE | t | p |\n|---|---|---|---|---|\n| Intercept | 73.60 | 5.13 | 14.34 | 0.00 |\n| workingday | 1.27 | 1.78 | 0.71 | 0.48 |\n| temp | 157.21 | 10.26 | 15.32 | 0.00 |\n| cloudy/misty | −12.89 | 1.96 | −6.56 | 0.00 |\n| light rain/snow | −66.49 | 2.97 | −22.43 | 0.00 |\n| heavy rain/snow | −109.75 | 76.67 | −1.43 | 0.15 |\n\nOriginal displayed subset of coefficients; month/hour effects appear in the figure. Values printed 0.00 are rounded source entries.",
+        "classes": ".historical"
+      },
+      {
+        "id": "bike-linear-effects",
+        "title": "Inspect month and hour in the Gaussian fit",
+        "pages": "92",
+        "topic": "11",
+        "body": "![Original Gaussian Bikeshare month and hour coefficient plots, using the source’s categorical contrasts.](../assets/slides/source/classification-bike-linear.svg){fig-alt=\"Original Gaussian Bikeshare month and hour coefficient plots, using the source’s categorical contrasts.\"}",
+        "classes": ".plot",
+        "original_figure": "classification-bike-linear"
+      },
+      {
+        "id": "count-problems",
+        "title": "A Gaussian count fit can miss key structure",
+        "pages": "93-95",
+        "topic": "11",
+        "body": "The original example reports **about 10% negative fitted values** under the Gaussian model. Count variance also changes with its mean.\n\nLogging the observed count is problematic at zero, and back-transforming an estimated mean of log counts does not directly estimate the mean count. The response distribution and link address a different modeling problem from simply transforming observations.",
+        "classes": ""
+      },
+      {
+        "id": "bike-variance",
+        "title": "Mean and variance change across hours",
+        "pages": "93-95",
+        "topic": "11",
+        "body": "![Original raw-count and log-count hourly displays. Use the distributional evidence to question a constant-variance Gaussian model.](../assets/slides/source/classification-bike-variance.svg){fig-alt=\"Original raw-count and log-count hourly displays. Use the distributional evidence to question a constant-variance Gaussian model.\"}",
+        "classes": ".plot",
+        "original_figure": "classification-bike-variance"
+      },
+      {
+        "id": "poisson-model",
+        "title": "Model a nonnegative count with a positive mean",
+        "pages": "96-98",
+        "topic": "11",
+        "body": "For $Y\\mid X=x\\sim\\operatorname{Poisson}(\\lambda(x))$,\n\n$$P(Y=k\\mid x)=\\frac{e^{-\\lambda(x)}\\lambda(x)^k}{k!},\\quad k=0,1,\\ldots,$$\n$$E(Y\\mid x)=\\operatorname{Var}(Y\\mid x)=\\lambda(x).$$\n\nThe log link uses $\\log\\lambda(x)=\\beta_0+x^T\\beta$, so $\\lambda(x)=e^{\\beta_0+x^T\\beta}>0$. The **mean** is positive; the observed count can be zero.",
+        "classes": ".compact"
+      },
+      {
+        "id": "poisson-table",
+        "title": "The original Poisson Bikeshare fit",
+        "pages": "99-100",
+        "topic": "11",
+        "body": "| Term | Estimate | SE | z | p |\n|---|---|---|---|---|\n| Intercept | 4.12 | 0.01 | 683.96 | 0.00 |\n| workingday | 0.01 | 0.00 | 7.50 | 0.00 |\n| temp | 0.79 | 0.01 | 68.43 | 0.00 |\n| cloudy/misty | −0.08 | 0.00 | −34.53 | 0.00 |\n| light rain/snow | −0.58 | 0.00 | −141.91 | 0.00 |\n| heavy rain/snow | −0.93 | 0.17 | −5.55 | 0.00 |\n\nOriginal reported subset, including its rounding. The source warns that **overdispersion makes these Poisson p-values misleadingly small**. A printed SE of 0.00 does not mean zero uncertainty.",
+        "classes": ".historical"
+      },
+      {
+        "id": "bike-poisson-effects",
+        "title": "Compare effects on the log-mean scale",
+        "pages": "100",
+        "topic": "11",
+        "body": "![Original Poisson month/hour effects. A coefficient difference Δ corresponds to a conditional mean ratio exp(Δ).](../assets/slides/source/classification-bike-poisson.svg){fig-alt=\"Original Poisson month/hour effects. A coefficient difference Δ corresponds to a conditional mean ratio exp(Δ).\"}",
+        "classes": ".plot",
+        "original_figure": "classification-bike-poisson"
+      },
+      {
+        "id": "glm-family",
+        "title": "GLMs connect a mean to a linear predictor",
+        "pages": "101",
+        "topic": "11",
+        "body": "| Response family | Mean link | Conditional variance |\n|---|---|---|\n| Gaussian | $\\mu=\\eta$ | $\\sigma^2$ |\n| Bernoulli / binomial proportion | $\\log[\\mu/(1-\\mu)]=\\eta$ | $\\mu(1-\\mu)$ for one trial |\n| Poisson | $\\log\\mu=\\eta$ | $\\mu$ |\n\nHere $\\eta=\\beta_0+x^T\\beta$. Fit distributional likelihoods numerically and check their assumptions. The original overview also names Gamma, negative-binomial, and inverse-Gaussian alternatives.",
+        "classes": ".compact"
+      },
+      {
+        "id": "classification-lab",
+        "title": "Compare complete procedures fairly",
+        "pages": "70 101",
+        "topic": "12",
+        "body": "The original Python lab includes Smarket logistic/LDA/QDA/naïve-Bayes/KNN fits with a chronological holdout; Caravan rare-class prediction, scaling, and comparisons; and Bikeshare Gaussian/Poisson fits with categorical contrasts.\n\nThe new synthetic activity preserves these operations: stratified or time-respecting assessment, training-fitted scaling, confusion/ROC metrics, multiclass probabilities, and count likelihoods. It does not label its simulated results as original dataset results.",
+        "classes": ".compact"
+      },
+      {
+        "id": "classification-review",
+        "title": "Match assumptions, probabilities, and decisions",
+        "pages": "101",
+        "topic": "12",
+        "body": "Explain the response type, fitted probability or mean, modeling assumptions, and decision rule for each method.\n\nUse shared assessment data to compare procedures, inspect rare-class errors, and distinguish **probability calibration** from **ranking** and **threshold choice**.\n\nChapters 5–7 extend assessment, regularization, and flexibility while preserving these distinctions.",
+        "classes": ""
+      }
+    ]
+  }
+]
