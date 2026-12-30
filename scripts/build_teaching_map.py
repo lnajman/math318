@@ -77,6 +77,7 @@ def main():
         'Try one block before settling the timetable. Record preparation/setup time separately from explanation, student work, and discussion. Ask students for one explanation before proceeding. Log unexpected questions, hard-to-read figures, and which objective remains uncertain. Keep the full content available and adjust the sequence or next stopping point from that evidence.','',
         'The accompanying `teaching-trial-log.csv` is an unfilled recording template, not a record of completed teaching.','']
     (ROOT/'teaching-map.qmd').write_text('\n'.join(public)+'\n')
+    notes_path.parent.mkdir(exist_ok=True)
     (ROOT/'instructor/teaching-map.md').write_text('\n'.join(private)+'\n')
     # Preserve any real trial observations when regenerating the map.
     log=ROOT/'instructor/teaching-trial-log.csv'

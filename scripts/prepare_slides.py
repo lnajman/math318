@@ -149,6 +149,8 @@ def main():
             sources="; ".join(f"{SUPPLEMENTS[s['id']][2]}, pp. {s['locator']}" for s in slide["supplements"])
             lines.append(f"| {slide['slide']} | [{slide['title']}](../slides/chapter{deck['chapter']}.qmd#{slide['id']}) | {', '.join(map(str,slide['source_pdf_pages']))} | {', '.join(slide['topics'])} | {sources} |")
         lines.append("")
-    (ROOT/"instructor/slide-coverage.md").write_text("\n".join(lines)+"\n")
+    coverage_path=ROOT/"instructor/slide-coverage.md"
+    coverage_path.parent.mkdir(exist_ok=True)
+    coverage_path.write_text("\n".join(lines)+"\n")
 
 if __name__=="__main__":main()
