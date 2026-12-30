@@ -28,7 +28,7 @@ The project is assigned in **Week 4**. Submit the **6–8 page group report** in
 
 ## Project assessment supplement {#assessment-supplement}
 
-The instructor announces the Week 15 assessment format once the groups are confirmed. This supplement specifies the format for the project. See the [official syllabus](syllabus.qmd) for the course assessment weights and the [weekly plan](weekly-plan.qmd#week-15) for scheduling.
+The instructor announces the Week 15 assessment format once the groups are confirmed. See the [course syllabus supplement](syllabus.qmd#syllabus-project) for the assessment policy and the [weekly plan](weekly-plan.qmd#week-15) for scheduling.
 
 | Number of groups | Week 15 assessment |
 | --- | --- |

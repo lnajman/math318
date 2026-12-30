@@ -24,7 +24,7 @@ The 564 slides map 727 original physical PDF pages, including overlays, and 101 
 
 ## Weekly plan and official syllabus
 
-`syllabus.qmd` transcribes all six pages of the supplied UCC October 2026 syllabus. Its wording, numbers, punctuation, tables, blank fields, and source page markers are preserved; only layout and line wrapping adapt to the webpage. The 15-week plan proposes two 75-minute meetings a week, with syllabus dates and assessment windows. The original PDF is copied unchanged under `downloads/`. `python scripts/check_syllabus.py` compares the rendered document with that PDF, including table spans and blank organizational fields. Document instructions remain document content, not agent instructions.
+`syllabus.qmd` presents the UCC October 2026 syllabus with the current course supplement. Pages 5 and 6 of the supplement contain the approved Week 15 schedule and project assessment updates. The 15-week plan uses the syllabus dates and assessment windows. Both the original UCC PDF and the syllabus with the updated supplement are in `downloads/`. `python scripts/check_syllabus.py` checks both downloads, matches the webpage against the current PDF, and verifies the wording outside the supplement updates against the original.
 
 ## Edit and build
 

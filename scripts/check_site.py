@@ -28,7 +28,8 @@ def main():
     assert SITE.is_dir(), "Run quarto render first."
     slide_manifest = json.loads((ROOT / "slides/coverage.json").read_text())
     approved_pdfs = {f"downloads/chapter{deck['chapter']}-slides.pdf" for deck in slide_manifest}
-    approved_pdfs.add("downloads/math318-official-syllabus-ucc-oct-2026.pdf")
+    syllabus = json.loads((ROOT / "content/official-syllabus.json").read_text())
+    approved_pdfs.update({syllabus["public_file"], syllabus["current_file"]})
     # Quarto ships Reveal's presenter console as a runtime HTML asset.
     # Keep the content-page allowlist strict without counting that asset as a lesson.
     runtime_html = {"site_libs/revealjs/plugin/notes/speaker-view.html"}

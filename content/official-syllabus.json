@@ -2,8 +2,10 @@
   "source_file": "MATH318_UCC Oct 2026.pdf",
   "public_file": "downloads/math318-official-syllabus-ucc-oct-2026.pdf",
   "sha256": "b9eec1cd0d46fb78c647d1ea0dd8c1eac46f6040a717d9a924d9dc2ad2d984ea",
+  "current_file": "downloads/math318-syllabus-with-updated-supplement.pdf",
+  "current_sha256": "308027e004b62b2c4a3917ca2f97b3e4927f1ad9b4328921d4804082b2a0209f",
   "pages": 6,
-  "wording": "verbatim; layout and line wrapping adapted for HTML",
+  "wording": "Verbatim source wording with the approved schedule and project assessment updates on supplement pages 5 and 6.",
   "logo_source_xref": 11,
   "logo_method": "Rendered the original embedded-logo placement on the supplied PDF page, including its mask; no replacement artwork."
 }
