@@ -9,7 +9,7 @@ Use selected checkpoints in class or as follow-up. The activities use different 
 
 ## Activity G · Polynomials and steps {#activity-g}
 
-[Download Activity G notebook](../notebooks/polynomial-steps.ipynb){download="polynomial-steps.ipynb" .button-link}
+[Download Activity G notebook](../notebooks/polynomial-steps.ipynb){download="polynomial-steps.ipynb" .button-link} · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/polynomial-steps.ipynb)
 [Matching script](../code/polynomial_steps.py){download="polynomial_steps.py"}
 
 | Section | Checkpoint |
@@ -33,7 +33,7 @@ Evidence: [synthetic observations](../data/nonlinearity/polynomial-steps/observa
 
 ## Activity H · Splines and local fits {#activity-h}
 
-[Download Activity H notebook](../notebooks/splines-local.ipynb){download="splines-local.ipynb" .button-link}
+[Download Activity H notebook](../notebooks/splines-local.ipynb){download="splines-local.ipynb" .button-link} · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/splines-local.ipynb)
 [Matching script](../code/splines_local.py){download="splines_local.py"}
 
 | Section | Checkpoint |
@@ -59,7 +59,7 @@ Evidence: [observations and known mean](../data/nonlinearity/splines-local/obser
 
 ## Activity I · Gaussian and logistic GAMs {#activity-i}
 
-[Download Activity I notebook](../notebooks/additive-models.ipynb){download="additive-models.ipynb" .button-link}
+[Download Activity I notebook](../notebooks/additive-models.ipynb){download="additive-models.ipynb" .button-link} · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/additive-models.ipynb)
 [Matching script](../code/additive_models.py){download="additive_models.py"}
 
 | Section | Checkpoint |

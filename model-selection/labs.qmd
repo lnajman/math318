@@ -9,7 +9,7 @@ The instructor selects checkpoints for class or follow-up. The three activities 
 
 ## Activity D · Search and model size {#activity-d}
 
-[Download Activity D notebook](../notebooks/subset-selection.ipynb){download="subset-selection.ipynb" .button-link}
+[Download Activity D notebook](../notebooks/subset-selection.ipynb){download="subset-selection.ipynb" .button-link} · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/subset-selection.ipynb)
 [Matching script](../code/subset_selection.py){download="subset_selection.py"}
 
 | Notebook section | Checkpoint | Companion |
@@ -35,7 +35,7 @@ Evidence: [observations and split](../data/model-selection/subset-selection/obse
 
 ## Activity E · Ridge and lasso {#activity-e}
 
-[Download Activity E notebook](../notebooks/regularization-methods.ipynb){download="regularization-methods.ipynb" .button-link}
+[Download Activity E notebook](../notebooks/regularization-methods.ipynb){download="regularization-methods.ipynb" .button-link} · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/regularization-methods.ipynb)
 [Matching script](../code/regularization_methods.py){download="regularization_methods.py"}
 
 | Notebook section | Checkpoint | Companion |
@@ -61,7 +61,7 @@ Evidence: [observations](../data/model-selection/regularization-methods/observat
 
 ## Activity F · PCR and PLS {#activity-f}
 
-[Download Activity F notebook](../notebooks/component-regression.ipynb){download="component-regression.ipynb" .button-link}
+[Download Activity F notebook](../notebooks/component-regression.ipynb){download="component-regression.ipynb" .button-link} · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/component-regression.ipynb)
 [Matching script](../code/component_regression.py){download="component_regression.py"}
 
 | Notebook section | Checkpoint | Companion |

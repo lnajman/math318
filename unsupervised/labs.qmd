@@ -4,7 +4,7 @@ title: Chapter 12 Python activity
 
 ## Activity L · PCA, clustering, and matrix completion {#activity-l}
 
-[Download Activity L notebook](../notebooks/unsupervised-methods.ipynb){download="unsupervised-methods.ipynb"} · [Matching Python script](../code/unsupervised_methods.py) · [Python setup](../resources.qmd#software)
+[Download Activity L notebook](../notebooks/unsupervised-methods.ipynb){download="unsupervised-methods.ipynb"} · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/unsupervised-methods.ipynb) · [Matching Python script](../code/unsupervised_methods.py) · [Python setup](../resources.qmd#software)
 
 This activity uses synthetic data throughout. It connects the original lecture methods to calculations that run without downloading a dataset.
 

@@ -25,9 +25,9 @@ def main():
     if p.suffix=='.svg':shutil.copyfile(p,assets/p.name)
     else:shutil.copyfile(p,data/p.name)
   execute_notebook(source,slug,summary)
-  notebook_link = f'[Executed notebook](../notebooks/{slug}.ipynb)'
+  colab_url = f'https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/{slug}.ipynb'
+  notebook_link = f'[Executed notebook](../notebooks/{slug}.ipynb) · [Open in Colab]({colab_url})'
   if ch == 1:
-   colab_url = f'https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/{slug}.ipynb'
    notebook_link = f'[Open in Google Colab]({colab_url}) · [Download notebook](../notebooks/{slug}.ipynb)'
   lines += [f'## Chapter {ch}: {title} {{#chapter-{ch}}}','',checkpoint,'',
             f'{notebook_link} · [Matching Python script](../code/foundations_{stem}.py) · [Recorded results](../data/foundations/{slug}/summary.json)','',

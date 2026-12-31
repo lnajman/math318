@@ -10,6 +10,7 @@ subtitle: A guided Python experiment with a protected evaluation step.
 ```{=html}
 <div class="download-row">
   <a href="../notebooks/resampling-lab.ipynb" download>Download notebook (.ipynb)</a>
+  <a href="https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/resampling-lab.ipynb">Open in Colab</a>
   <a href="../code/resampling_lab.py" download>Download Python script</a>
   <a href="../data/synthetic-observations.csv" download>Synthetic dataset (.csv)</a>
 </div>

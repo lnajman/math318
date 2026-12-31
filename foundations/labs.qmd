@@ -23,7 +23,7 @@ The notebook contains the calculation, its assumptions, and discussion checkpoin
 
 Check the bias–variance identity at a known synthetic truth, then choose K using stratified CV with scaling fitted inside each fold.
 
-[Executed notebook](../notebooks/foundations-learning.ipynb) · [Matching Python script](../code/foundations_learning.py) · [Recorded results](../data/foundations/foundations-learning/summary.json)
+[Executed notebook](../notebooks/foundations-learning.ipynb) · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/foundations-learning.ipynb) · [Matching Python script](../code/foundations_learning.py) · [Recorded results](../data/foundations/foundations-learning/summary.json)
 
 ![Synthetic activity results: Conditional means, bias/variance, and KNN.](../assets/foundations/bias-knn.svg){fig-alt="Synthetic activity results: Conditional means, bias/variance, and KNN."}
 
@@ -35,7 +35,7 @@ The notebook contains the calculation, its assumptions, and discussion checkpoin
 
 Inspect simple and multiple fits, contrasts, an interaction, a quadratic feature, exact-model t/F references, leverage, and residual plots.
 
-[Executed notebook](../notebooks/foundations-regression.ipynb) · [Matching Python script](../code/foundations_regression.py) · [Recorded results](../data/foundations/foundations-regression/summary.json)
+[Executed notebook](../notebooks/foundations-regression.ipynb) · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/foundations-regression.ipynb) · [Matching Python script](../code/foundations_regression.py) · [Recorded results](../data/foundations/foundations-regression/summary.json)
 
 ![Synthetic activity results: Least squares, uncertainty, and design matrices.](../assets/foundations/regression-diagnostics.svg){fig-alt="Synthetic activity results: Least squares, uncertainty, and design matrices."}
 
@@ -47,7 +47,7 @@ The notebook contains the calculation, its assumptions, and discussion checkpoin
 
 Compare logistic/LDA/QDA/Gaussian-NB/KNN procedures, inspect rare-class errors, use a chronological split, and fit multinomial and Poisson models.
 
-[Executed notebook](../notebooks/foundations-classification.ipynb) · [Matching Python script](../code/foundations_classification.py) · [Recorded results](../data/foundations/foundations-classification/summary.json)
+[Executed notebook](../notebooks/foundations-classification.ipynb) · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/foundations-classification.ipynb) · [Matching Python script](../code/foundations_classification.py) · [Recorded results](../data/foundations/foundations-classification/summary.json)
 
 ![Synthetic activity results: Probabilities, decisions, and count models.](../assets/foundations/classification-counts.svg){fig-alt="Synthetic activity results: Probabilities, decisions, and count models."}
 

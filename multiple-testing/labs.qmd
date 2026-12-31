@@ -4,7 +4,7 @@ title: Chapter 13 Python activity
 
 ## Activity M · Family-wise error and false discoveries {#activity-m}
 
-[Download Activity M notebook](../notebooks/multiple-testing.ipynb){download="multiple-testing.ipynb"} · [Matching Python script](../code/multiple_testing.py) · [Python setup](../resources.qmd#software)
+[Download Activity M notebook](../notebooks/multiple-testing.ipynb){download="multiple-testing.ipynb"} · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/multiple-testing.ipynb) · [Matching Python script](../code/multiple_testing.py) · [Python setup](../resources.qmd#software)
 
 The exercise uses synthetic observations. It provides known nulls with which to check what the procedures control.
 

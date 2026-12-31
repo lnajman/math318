@@ -6,7 +6,7 @@ Use the checkpoints to connect a fitted score to a margin, a feature map, and a 
 
 ## Activity K · Margins, kernels, and generalization {#activity-k}
 
-[Download Activity K notebook](../notebooks/support-vectors.ipynb){download="support-vectors.ipynb"} · [Matching Python script](../code/support_vectors.py) · [Synthetic input data](../data/svm/synthetic-inputs.csv) · [Python setup](../resources.qmd#software)
+[Download Activity K notebook](../notebooks/support-vectors.ipynb){download="support-vectors.ipynb"} · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/support-vectors.ipynb) · [Matching Python script](../code/support_vectors.py) · [Synthetic input data](../data/svm/synthetic-inputs.csv) · [Python setup](../resources.qmd#software)
 
 All observations in Activity K are synthetic. The notebook runs without external data. The original lab cases appear below with their reported results.
 

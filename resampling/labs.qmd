@@ -14,6 +14,7 @@ The [software guide](../resources.qmd#software) gives installation instructions 
 ```{=html}
 <div class="download-row">
 <a href="../notebooks/cv-methods.ipynb" download>Download Activity A notebook</a>
+<a href="https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/cv-methods.ipynb">Open in Colab</a>
 <a href="../code/cv_methods.py" download>Download Activity A script</a>
 </div>
 ```
@@ -39,6 +40,7 @@ The evidence folder `outputs/cv-methods/` includes the CV table, leverage checks
 ```{=html}
 <div class="download-row">
 <a href="../notebooks/bootstrap-methods.ipynb" download>Download Activity B notebook</a>
+<a href="https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/bootstrap-methods.ipynb">Open in Colab</a>
 <a href="../code/bootstrap_methods.py" download>Download Activity B script</a>
 </div>
 ```
@@ -64,6 +66,7 @@ The evidence folder `outputs/bootstrap-methods/` includes original synthetic row
 ```{=html}
 <div class="download-row">
 <a href="../notebooks/prevalidation-permutation.ipynb" download>Download Activity C notebook</a>
+<a href="https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/prevalidation-permutation.ipynb">Open in Colab</a>
 <a href="../code/prevalidation_permutation.py" download>Download Activity C script</a>
 </div>
 ```

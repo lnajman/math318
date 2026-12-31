@@ -45,18 +45,18 @@ The [slide hub](lecture-slides.qmd) explains navigation and presenter mode.
 
 | Activity | Notebook | Script |
 |---|---|---|
-| Foundations 1 | [Notebook](notebooks/foundations-basics.ipynb) | [Python](code/foundations_basics.py) |
-| Foundations 2 | [Notebook](notebooks/foundations-learning.ipynb) | [Python](code/foundations_learning.py) |
-| Foundations 3 | [Notebook](notebooks/foundations-regression.ipynb) | [Python](code/foundations_regression.py) |
-| Foundations 4 | [Notebook](notebooks/foundations-classification.ipynb) | [Python](code/foundations_classification.py) |
+| Foundations 1 | [Notebook](notebooks/foundations-basics.ipynb) · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/foundations-basics.ipynb) | [Python](code/foundations_basics.py) |
+| Foundations 2 | [Notebook](notebooks/foundations-learning.ipynb) · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/foundations-learning.ipynb) | [Python](code/foundations_learning.py) |
+| Foundations 3 | [Notebook](notebooks/foundations-regression.ipynb) · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/foundations-regression.ipynb) | [Python](code/foundations_regression.py) |
+| Foundations 4 | [Notebook](notebooks/foundations-classification.ipynb) · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/foundations-classification.ipynb) | [Python](code/foundations_classification.py) |
 
 ### Complete resampling unit
 
 | Activity | Notebook | Matching script |
 |---|---|---|
-| CV, LOOCV, and classification | [Activity A](notebooks/cv-methods.ipynb) | [CV methods](code/cv_methods.py) |
-| Bootstrap uncertainty and overlap | [Activity B](notebooks/bootstrap-methods.ipynb) | [Bootstrap methods](code/bootstrap_methods.py) |
-| Pre-validation and permutation | [Activity C](notebooks/prevalidation-permutation.ipynb) | [Pre-validation and permutation](code/prevalidation_permutation.py) |
+| CV, LOOCV, and classification | [Activity A](notebooks/cv-methods.ipynb) · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/cv-methods.ipynb) | [CV methods](code/cv_methods.py) |
+| Bootstrap uncertainty and overlap | [Activity B](notebooks/bootstrap-methods.ipynb) · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/bootstrap-methods.ipynb) | [Bootstrap methods](code/bootstrap_methods.py) |
+| Pre-validation and permutation | [Activity C](notebooks/prevalidation-permutation.ipynb) · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/prevalidation-permutation.ipynb) | [Pre-validation and permutation](code/prevalidation_permutation.py) |
 
 The [lab route](resampling/labs.qmd) links each checkpoint to the original chapter and its generated data tables. Every dataset is synthetic, and every notebook runs without a data download.
 
@@ -64,9 +64,9 @@ The [lab route](resampling/labs.qmd) links each checkpoint to the original chapt
 
 | Activity | Notebook | Matching script |
 |---|---|---|
-| Subset search and size criteria | [Activity D](notebooks/subset-selection.ipynb) | [Subset selection](code/subset_selection.py) |
-| Ridge, lasso, and bias–variance | [Activity E](notebooks/regularization-methods.ipynb) | [Regularization methods](code/regularization_methods.py) |
-| PCR and PLS | [Activity F](notebooks/component-regression.ipynb) | [Component regression](code/component_regression.py) |
+| Subset search and size criteria | [Activity D](notebooks/subset-selection.ipynb) · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/subset-selection.ipynb) | [Subset selection](code/subset_selection.py) |
+| Ridge, lasso, and bias–variance | [Activity E](notebooks/regularization-methods.ipynb) · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/regularization-methods.ipynb) | [Regularization methods](code/regularization_methods.py) |
+| PCR and PLS | [Activity F](notebooks/component-regression.ipynb) · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/component-regression.ipynb) | [Component regression](code/component_regression.py) |
 
 The [Chapter 6 lab route](model-selection/labs.qmd) links the original methods to fold-specific searches, explicit objective normalizations, and generated synthetic evidence. Each activity has its own sample and reserved evaluation.
 
@@ -74,33 +74,33 @@ The [Chapter 6 lab route](model-selection/labs.qmd) links the original methods t
 
 | Activity | Notebook | Matching script |
 |---|---|---|
-| Polynomials, intervals, nested tests, steps | [Activity G](notebooks/polynomial-steps.ipynb) | [Polynomials and steps](code/polynomial_steps.py) |
-| Regression/smoothing splines and local fits | [Activity H](notebooks/splines-local.ipynb) | [Splines and local regression](code/splines_local.py) |
-| Gaussian and logistic GAMs | [Activity I](notebooks/additive-models.ipynb) | [Additive models](code/additive_models.py) |
+| Polynomials, intervals, nested tests, steps | [Activity G](notebooks/polynomial-steps.ipynb) · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/polynomial-steps.ipynb) | [Polynomials and steps](code/polynomial_steps.py) |
+| Regression/smoothing splines and local fits | [Activity H](notebooks/splines-local.ipynb) · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/splines-local.ipynb) | [Splines and local regression](code/splines_local.py) |
+| Gaussian and logistic GAMs | [Activity I](notebooks/additive-models.ipynb) · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/additive-models.ipynb) | [Additive models](code/additive_models.py) |
 
 The [Chapter 7 lab route](nonlinearity/labs.qmd) retains the original Wage questions while making every new observation synthetic. These examples use the same installed NumPy/SciPy stack and need no additional GAM package or downloaded dataset.
 
 ### Tree-based methods
 
-[Activity J notebook](notebooks/tree-methods.ipynb) · [Matching Python script](code/tree_methods.py) · [Chapter 8 lab](trees/labs.qmd)
+[Activity J notebook](notebooks/tree-methods.ipynb) · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/tree-methods.ipynb) · [Matching Python script](code/tree_methods.py) · [Chapter 8 lab](trees/labs.qmd)
 
 ### Support vector machines
 
-[Activity K notebook](notebooks/support-vectors.ipynb) · [Matching Python script](code/support_vectors.py) · [Chapter 9 lab](svm/labs.qmd)
+[Activity K notebook](notebooks/support-vectors.ipynb) · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/support-vectors.ipynb) · [Matching Python script](code/support_vectors.py) · [Chapter 9 lab](svm/labs.qmd)
 
 ### Unsupervised learning
 
-[Activity L notebook](notebooks/unsupervised-methods.ipynb) · [Matching Python script](code/unsupervised_methods.py) · [Chapter 12 activity](unsupervised/labs.qmd)
+[Activity L notebook](notebooks/unsupervised-methods.ipynb) · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/unsupervised-methods.ipynb) · [Matching Python script](code/unsupervised_methods.py) · [Chapter 12 activity](unsupervised/labs.qmd)
 
 ### Multiple hypothesis testing
 
-[Activity M notebook](notebooks/multiple-testing.ipynb) · [Matching Python script](code/multiple_testing.py) · [Chapter 13 activity](multiple-testing/labs.qmd)
+[Activity M notebook](notebooks/multiple-testing.ipynb) · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/multiple-testing.ipynb) · [Matching Python script](code/multiple_testing.py) · [Chapter 13 activity](multiple-testing/labs.qmd)
 
 ### Original focused pilot
 
 | Resource | Use it for |
 |---|---|
-| [Python notebook](notebooks/resampling-lab.ipynb) | The complete guided experiment with checked outputs and pause points |
+| [Python notebook](notebooks/resampling-lab.ipynb) · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/resampling-lab.ipynb) | The complete guided experiment with checked outputs and pause points |
 | [Python script](code/resampling_lab.py) | The same code in a plain-text format |
 | [Synthetic observations](data/synthetic-observations.csv) | Reproducing the sample, row identifiers, and development/test split |
 | [CV comparison](data/cv-results.csv) | Inspecting the twelve candidate degrees and their per-fold losses |
@@ -118,7 +118,7 @@ The experiments were checked with **Python 3.12** and the package versions in `r
 
 Colab runs Python in your browser. [Open the Week 1 notebook in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/foundations-basics.ipynb), sign in with a Google account, and select **Connect**. Run the first code cell and check that it prints the generated CSV's shape and missing-value counts.
 
-For another activity, download its `.ipynb` file and use **File → Upload notebook** in [Colab](https://colab.research.google.com/). To keep your edits, use **File → Save a copy in Drive**.
+Use **Open in Colab** next to any notebook in the [downloads](#downloads) or on its activity page. To keep your edits, use **File → Save a copy in Drive**.
 
 ### Local Python {#local-python}
 

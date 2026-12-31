@@ -5,7 +5,7 @@ subtitle: Activity J and the original Chapter 8 lab cases
 
 ## Activity J · Fit, prune, and combine trees {#activity-j}
 
-[Download the executed notebook](../notebooks/tree-methods.ipynb){download="tree-methods.ipynb"} · [Python script](../code/tree_methods.py){download="tree_methods.py"} · [Recorded results](../data/trees/summary.json)
+[Download the executed notebook](../notebooks/tree-methods.ipynb){download="tree-methods.ipynb"} · [Open in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/tree-methods.ipynb) · [Python script](../code/tree_methods.py){download="tree_methods.py"} · [Recorded results](../data/trees/summary.json)
 
 The activity uses synthetic data. It follows the original lab’s sequence through classification, regression, bagging and forests, boosting, and a Bayesian tree update. The Bayesian example restricts each tree to a root or stump and fixes the noise variance so you can calculate the conditional update directly.
 
