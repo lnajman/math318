@@ -104,13 +104,15 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 
 **Feb 16 – 20**
 
+[Chapter 5 companion book](companion/index.qmd#chapter-5)
+
 **Preparation.** Recall the three data roles and read the [validation split](resampling/cross-validation.qmd#one-validation-split).
 
-**Meeting 1 · 75 minutes.** Work a weighted K-fold example, explain the LOOCV shortcut, and locate feature-selection leakage. [5A](teaching-map.qmd#block-5a), [5B](teaching-map.qmd#block-5b), [5C](teaching-map.qmd#block-5c)
+**Meeting 1 · 75 minutes.** Work a [weighted K-fold example](resampling/cross-validation.qmd#k-fold), explain the [LOOCV shortcut](resampling/cross-validation.qmd#loocv), and locate [feature-selection leakage](resampling/cross-validation.qmd#right-and-wrong). [5A](teaching-map.qmd#block-5a), [5B](teaching-map.qmd#block-5b), [5C](teaching-map.qmd#block-5c)
 
-**Meeting 2 · 75 minutes.** Resample paired rows, compute a bootstrap SE, and identify the observations omitted from a tree fit. [5D](teaching-map.qmd#block-5d)
+**Meeting 2 · 75 minutes.** Resample paired rows, compute a [bootstrap SE](resampling/bootstrap.qmd#standard-error), and identify the [observations omitted from a tree fit](resampling/bootstrap.qmd#overlap). [5D](teaching-map.qmd#block-5d)
 
-**Follow-up.** Use [Activities A–B](resampling/labs.qmd) and read the pre-validation and permutation sections. [5E](teaching-map.qmd#block-5e), [5F](teaching-map.qmd#block-5f)
+**Follow-up.** Use [Activities A–B](resampling/labs.qmd) and read [Pre-validation](resampling/pre-validation.qmd) and [Permutation tests](resampling/permutation.qmd). [5E](teaching-map.qmd#block-5e), [5F](teaching-map.qmd#block-5f)
 
 ## Week 7 · Select and shrink linear models {#week-7}
 
@@ -164,7 +166,7 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 
 **Mar 22 – 26**
 
-**Preparation.** Refresh the bootstrap and identify omitted observations. [5D](teaching-map.qmd#block-5d)
+**Preparation.** Refresh [the bootstrap](resampling/bootstrap.qmd) and identify [omitted observations](resampling/bootstrap.qmd#overlap). [5D](teaching-map.qmd#block-5d)
 
 **Meeting 1 · 75 minutes.** Compare bagging with random forests and construct an out-of-bag prediction from eligible trees. [8D](teaching-map.qmd#block-8d)
 

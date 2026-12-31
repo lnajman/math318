@@ -73,6 +73,14 @@ pre code { overflow-wrap: normal; }
 .equation-note { color: var(--muted); font-size: .93rem; }
 .math.display { display: block; max-width: 100%; min-width: 0; }
 .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .4rem 0; }
+.page-navigation .nav-page-text::before {
+  display: block;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 650;
+}
+.nav-page-previous .nav-page-text::before { content: "Previous"; }
+.nav-page-next .nav-page-text::before { content: "Next"; }
 .nav-footer { font-size: .8rem; border-top: 1px solid var(--line); background: #f2f4ee; }
 @media (min-width: 1200px) { .home .page-columns { grid-template-columns: [screen-start] 1.5em [screen-start-inset] 1fr [page-start page-start-inset] 40px [body-start-outset] 40px [body-start] minmax(500px, 1100px) [body-end] 40px [body-end-outset] 40px [page-end-inset page-end] 1fr [screen-end-inset] 1.5em [screen-end]; } }
 @media (max-width: 900px) { .hero { grid-template-columns: 1fr; gap: 1.8rem; padding-top: 1.5rem; } .hero h1 { max-width: 14ch; } .hero-lead { max-width: 55ch; } .hero-figure { max-width: 650px; } .route-grid { gap: 1rem; } }
@@ -131,6 +139,6 @@ pre code { overflow-wrap: normal; }
   .navbar-expand-xl .navbar-nav .nav-link { white-space: nowrap; }
 }
 @media (min-width: 1200px) and (max-width: 1350px) {
-  .navbar-expand-xl .navbar-nav .nav-link { font-size: .84rem; padding-left: .30rem; padding-right: .30rem; }
+  .navbar-expand-xl .navbar-nav .nav-link { font-size: .84rem; padding-inline: .18rem; }
   .navbar-expand-xl .navbar-brand { margin-right: .55rem; }
 }

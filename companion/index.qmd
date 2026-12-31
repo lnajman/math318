@@ -1,0 +1,18 @@
+---
+title: MATH 318 Companion Book
+subtitle: Statistical Learning · Khalifa University
+toc: false
+---
+
+The readings follow the chapter numbering of [An Introduction to Statistical Learning: With Applications in Python](../resources.qmd#textbook).
+
+## Table of contents {#contents}
+
+### Chapter 5 · Resampling Methods {#chapter-5}
+
+[Chapter overview](../resampling/index.qmd) · [Week 6](../weekly-plan.qmd#week-6) · [Slides](../slides/chapter5.qmd) · [Labs](../resampling/labs.qmd) · [Practice](../resampling/practice.qmd)
+
+1. [Cross-validation](../resampling/cross-validation.qmd) — Validation splits, K-fold and leave-one-out CV, classification error, and leakage.
+2. [The bootstrap](../resampling/bootstrap.qmd) — Sampling uncertainty, standard errors, percentile intervals, and omitted observations.
+3. [Pre-validation](../resampling/pre-validation.qmd) — Out-of-fold predictors and the second-stage comparison with clinical predictors.
+4. [Permutation tests](../resampling/permutation.qmd) — Exchangeability, null distributions, and testing adaptive procedures.

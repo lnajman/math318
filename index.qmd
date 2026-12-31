@@ -14,7 +14,8 @@ page-layout: full
     <p class="hero-lead">The course follows <a href="https://www.statlearning.com/"><cite>An Introduction to Statistical Learning: With Applications in Python</cite></a> (ISLP, 2023). The course materials use the book’s chapter numbers.</p>
     <div class="actions">
       <a class="text-link" href="syllabus.html">Official syllabus</a>
-      <a class="button-link" href="introduction/index.html">Start Chapter 1 <span aria-hidden="true">→</span></a>
+      <a class="button-link" href="companion/index.html">Open the companion book <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="introduction/index.html">Start Chapter 1 →</a>
       <a class="text-link" href="weekly-plan.html">Open the weekly plan →</a>
       <a class="text-link" href="multiple-testing/index.html">Open Chapter 13 →</a>
     </div>

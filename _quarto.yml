@@ -3,6 +3,7 @@ project:
   output-dir: _site
   render:
   - index.qmd
+  - companion/index.qmd
   - pilot/index.qmd
   - pilot/companion.qmd
   - pilot/lab.qmd
@@ -241,6 +242,8 @@ website:
     - href: unsupervised/index.qmd
       text: Unsupervised
     right:
+    - href: companion/index.qmd
+      text: Companion book
     - href: weekly-plan.qmd
       text: Weekly plan
     - text: Study
@@ -260,6 +263,26 @@ website:
     - href: lecture-slides.qmd
       text: Slides
     collapse-below: xl
+  sidebar:
+  - id: companion
+    title: Companion book
+    style: docked
+    collapse-level: 2
+    contents:
+    - href: companion/index.qmd
+      text: Table of contents
+    - section: Chapter 5 · Resampling Methods
+      contents:
+      - href: resampling/index.qmd
+        text: Chapter overview
+      - href: resampling/cross-validation.qmd
+        text: Cross-validation
+      - href: resampling/bootstrap.qmd
+        text: The bootstrap
+      - href: resampling/pre-validation.qmd
+        text: Pre-validation
+      - href: resampling/permutation.qmd
+        text: Permutation tests
   page-footer:
     left: MATH 318 · Khalifa University · Laurent Najman
     right: "[Course textbook · ISL with Python](https://www.statlearning.com/)"
