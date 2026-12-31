@@ -16,3 +16,13 @@ The readings follow the chapter numbering of [An Introduction to Statistical Lea
 2. [The bootstrap](../resampling/bootstrap.qmd) — Sampling uncertainty, standard errors, percentile intervals, and omitted observations.
 3. [Pre-validation](../resampling/pre-validation.qmd) — Out-of-fold predictors and the second-stage comparison with clinical predictors.
 4. [Permutation tests](../resampling/permutation.qmd) — Exchangeability, null distributions, and testing adaptive procedures.
+
+### Chapter 6 · Linear Model Selection and Regularization {#chapter-6}
+
+[Chapter overview](../model-selection/index.qmd) · [Week 7](../weekly-plan.qmd#week-7) · [Week 8](../weekly-plan.qmd#week-8) · [Slides](../slides/chapter6.qmd) · [Labs](../model-selection/labs.qmd) · [Practice](../model-selection/practice.qmd)
+
+1. [Subset selection](../model-selection/subset-selection.qmd) — Best-subset, forward stepwise, and backward stepwise selection.
+2. [Criteria and model size](../model-selection/criteria.qmd) — Cp, AIC, BIC, adjusted R², validation, and the one-standard-error rule.
+3. [Ridge regression](../model-selection/ridge.qmd) — Standardization, the ridge solution, coefficient paths, and bias and variance.
+4. [Lasso and tuning](../model-selection/lasso.qmd) — Penalty geometry, sparsity, coefficient paths, and choosing and interpreting λ.
+5. [PCA, PCR, and PLS](../model-selection/dimension-reduction.qmd) — Principal components, regression on components, and response-aware dimension reduction.

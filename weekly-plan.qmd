@@ -118,11 +118,13 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 
 **Feb 23 – 27**
 
-**Preparation.** Recall residual orthogonality and the intercept convention. [6A](teaching-map.qmd#block-6a)
+[Chapter 6 companion book](companion/index.qmd#chapter-6)
 
-**Meeting 1 · 75 minutes.** Compare best-subset and stepwise paths, then choose size using a criterion or CV. [6B](teaching-map.qmd#block-6b), [6C](teaching-map.qmd#block-6c)
+**Preparation.** Recall [residual orthogonality and the intercept convention](linear-regression/least-squares.qmd#normal-equations). [6A](teaching-map.qmd#block-6a)
 
-**Meeting 2 · 75 minutes.** Compare ridge and lasso geometry, then tune and refit using the full development procedure. [6D](teaching-map.qmd#block-6d), [6E](teaching-map.qmd#block-6e), [6F](teaching-map.qmd#block-6f)
+**Meeting 1 · 75 minutes.** Compare [best-subset and stepwise paths](model-selection/subset-selection.qmd#best-subset), then choose size using [a criterion](model-selection/criteria.qmd#cp-bic) or [CV](model-selection/criteria.qmd#validation). [6B](teaching-map.qmd#block-6b), [6C](teaching-map.qmd#block-6c)
+
+**Meeting 2 · 75 minutes.** Compare [ridge](model-selection/ridge.qmd#objective) and [lasso geometry](model-selection/lasso.qmd#geometry), then [tune and refit](model-selection/lasso.qmd#tuning) using the full development procedure. [6D](teaching-map.qmd#block-6d), [6E](teaching-map.qmd#block-6e), [6F](teaching-map.qmd#block-6f)
 
 **Follow-up.** Inspect the paired CV/penalty plots in [Activity E](model-selection/labs.qmd#activity-e).
 
@@ -130,9 +132,9 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 
 **Mar 1 – 5**
 
-**Preparation.** Review the [PCA coordinate comparison](model-selection/dimension-reduction.qmd) and prepare for the examination.
+**Preparation.** Review the [PCA coordinate comparison](model-selection/dimension-reduction.qmd#pca) and prepare for the examination.
 
-**Meeting 1 · 75 minutes.** Compare centered and standardized PCA, then distinguish PCR from response-aware PLS. [6G](teaching-map.qmd#block-6g), [6H](teaching-map.qmd#block-6h)
+**Meeting 1 · 75 minutes.** Compare centered and standardized PCA, then distinguish [PCR](model-selection/dimension-reduction.qmd#pcr) from [response-aware PLS](model-selection/dimension-reduction.qmd#pls). [6G](teaching-map.qmd#block-6g), [6H](teaching-map.qmd#block-6h)
 
 **Meeting 2 · 75 minutes.** Reserve the meeting for the **Semester Examination**. The instructor confirms which meeting is used and can swap the two meeting outlines.
 
@@ -202,7 +204,7 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 
 **Apr 19 – 23**
 
-**Preparation.** Recall the PCA geometry and open the [Chapter 12 route](unsupervised/index.qmd). [6G](teaching-map.qmd#block-6g)
+**Preparation.** Recall the [PCA geometry](model-selection/dimension-reduction.qmd#pca) and open the [Chapter 12 route](unsupervised/index.qmd). [6G](teaching-map.qmd#block-6g)
 
 **Meeting 1 · 75 minutes.** Allow time for **Quiz 2 on support vector machines**. Use the remaining time to read scores, loadings, and the USArrests variance plot. [12A](teaching-map.qmd#block-12a) · [12B](teaching-map.qmd#block-12b) · [12C](teaching-map.qmd#block-12c)
 

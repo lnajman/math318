@@ -283,6 +283,20 @@ website:
         text: Pre-validation
       - href: resampling/permutation.qmd
         text: Permutation tests
+    - section: Chapter 6 · Linear Model Selection and Regularization
+      contents:
+      - href: model-selection/index.qmd
+        text: Chapter 6 overview
+      - href: model-selection/subset-selection.qmd
+        text: Subset selection
+      - href: model-selection/criteria.qmd
+        text: Criteria and model size
+      - href: model-selection/ridge.qmd
+        text: Ridge regression
+      - href: model-selection/lasso.qmd
+        text: Lasso and tuning
+      - href: model-selection/dimension-reduction.qmd
+        text: PCA, PCR, and PLS
   page-footer:
     left: MATH 318 · Khalifa University · Laurent Najman
     right: "[Course textbook · ISL with Python](https://www.statlearning.com/)"
