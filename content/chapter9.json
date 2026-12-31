@@ -134,7 +134,7 @@
       "id": "svm-numbered-points",
       "topic": 2,
       "pages": "10",
-      "body": "![Original two-panel numbered support-vector plots with solid boundaries and dashed margin lines.](../assets/slides/source/svm-numbered-slack.svg){height=320px fig-alt=\"Original two-panel numbered support-vector plots with solid boundaries and dashed margin lines.\"}\n\nAt minimum slack, $\\epsilon_i=0$ on or outside the correct margin, $0<\\epsilon_i<1$ inside it on the correct side, $\\epsilon_i=1$ on the boundary, and $\\epsilon_i>1$ on the wrong side.",
+      "body": "![Original two-panel numbered support-vector plots with solid boundaries and dashed margin lines.](../assets/slides/source/svm-numbered-slack.svg){height=320px fig-alt=\"Original two-panel numbered support-vector plots with solid boundaries and dashed margin lines.\"}\n\n::: {.fragment}\nAt minimum slack, $\\epsilon_i=0$ on or outside the correct margin, $0<\\epsilon_i<1$ inside it on the correct side, $\\epsilon_i=1$ on the boundary, and $\\epsilon_i>1$ on the wrong side.\n:::",
       "original_figure": "svm-numbered-slack"
     },
     {
@@ -227,7 +227,7 @@
       "id": "svm-kernel-psd",
       "topic": 4,
       "pages": "22-25",
-      "body": "For every finite set of inputs, the Gram matrix $G_{ij}=K(x_i,x_j)$ must be symmetric and positive semidefinite.\n$$\nc^\\top Gc = \\left\\|\\sum_i c_i\\phi(x_i)\\right\\|^2\\ge0\n\\quad\\text{for every }c\\in\\mathbb R^n.\n$$\nConversely, this condition guarantees an inner-product representation in a Hilbert space, which may be infinite-dimensional. Mercer’s spectral expansion is a version with additional analytic conditions.",
+      "body": "::: {.fragment}\nFor every finite set of inputs, the Gram matrix $G_{ij}=K(x_i,x_j)$ must be symmetric and positive semidefinite.\n$$\nc^\\top Gc = \\left\\|\\sum_i c_i\\phi(x_i)\\right\\|^2\\ge0\n\\quad\\text{for every }c\\in\\mathbb R^n.\n$$\nConversely, this condition guarantees an inner-product representation in a Hilbert space, which may be infinite-dimensional. Mercer’s spectral expansion is a version with additional analytic conditions.\n:::",
       "supplements": "kernels:6-7 10-11"
     },
     {

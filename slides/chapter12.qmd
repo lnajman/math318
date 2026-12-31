@@ -25,9 +25,11 @@ format:
 
 Each row gives measurements $x_i=(x_{i1},\ldots,x_{ip})$. Supervised learning also uses a response $y_i$ to fit a prediction rule.
 
+::: {.fragment}
 With unlabeled data, use **principal components** to represent variation in fewer coordinates and **clustering** to look for groups.
 
 The groups may involve observations or variables. Scores can also become predictors in a subsequent supervised model.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 12, PDF pp. 1–2</p>
@@ -261,11 +263,13 @@ Covariance and correlation PCA coincide when the columns already have unit varia
 
 ## When do both analyses share directions? {#unsup-pca-scale-question data-source="19" data-topic="U02" data-supplements="pca:15-28"}
 
+::: {.fragment}
 If all columns have the same positive variance $s^2$, then $R=S/s^2$. Scaling the entire matrix rescales eigenvalues and preserves eigenvectors.
 
 Feature-specific scaling can rotate the directions. Unequal variances alone do not guarantee a rotation. For instance, diagonal matrices share the coordinate axes and scaling can introduce ties.
 
 In the height-and-income example, income can dominate the raw covariance. Standardization gives both columns unit variance before combining them.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 12, PDF pp. 19 · Najman, PCA and eigenvectors, pp. 15–28</p>
@@ -538,7 +542,9 @@ The dendrogram records the merge history. Choose the number of groups by cutting
 
 ![Original five observations with nested outlines around AC, DE, ABC, and the full group.](../assets/slides/source/hierarchy-five-overlay.svg){height=360px fig-alt="Original five observations with nested outlines around AC, DE, ABC, and the full group."}
 
+::: {.fragment}
 Starting with A, B, C, D and E alone, the source first joins A and C, then D and E. B joins AC. The final merge joins ABC with DE.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 12, PDF pp. 41–45</p>
@@ -624,9 +630,11 @@ The centroid is the vector of feature means in the group. Centroid linkage can g
 
 Take $A=(0,0)$, $B=(2,0)$ and $C=(1,1.8)$. Under Euclidean distance, $d(A,B)=2$ and both distances to $C$ are $\sqrt{4.24}\approx2.06$.
 
+::: {.fragment}
 Centroid linkage first joins $A$ and $B$ at height 2. Their centroid is $(1,0)$, at distance 1.8 from $C$. The next merge has a lower height.
 
 This is an inversion. It complicates interpreting the groups by a simple horizontal cut.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 12, PDF pp. 51</p>
@@ -834,6 +842,8 @@ Predict a missing cell with $\widehat x_{ij}=\sum_m\widehat a_{im}\widehat b_{jm
 ## Why the observed error is nonincreasing {#unsup-completion-descent data-source="67-70" data-topic="U06"}
 
 Let $L_t$ be the current low-rank approximation and form $\widetilde X_t$ using $X$ on $\mathcal O$ and $L_t$ everywhere else.
+
+::: {.fragment}
 $$
 \begin{aligned}
 \|P_{\mathcal O}(X-L_{t+1})\|_F^2
@@ -843,6 +853,7 @@ $$
 \end{aligned}
 $$
 Here $P_{\mathcal O}$ sets unobserved entries to zero. An improving objective alone gives no guarantee of the global minimum or accurate recovery.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 12, PDF pp. 67–70</p>

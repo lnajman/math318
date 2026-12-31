@@ -209,7 +209,7 @@
         "title": "Which house-price prediction is justified?",
         "pages": "29-31",
         "topic": "6",
-        "body": "For the same illustrated house of **750 ft²**, the original linear fit predicts about **USD 150000** and the quadratic fit about **USD 200000**.\n\nBoth summarize observed data. A prediction depends on the chosen family and on how its parameters were estimated.\n\nWhat evidence would help choose between these fits?",
+        "body": "For the same illustrated house of **750 ft²**, the original linear fit predicts about **USD 150000** and the quadratic fit about **USD 200000**.\n\n::: {.fragment}\nBoth summarize observed data. A prediction depends on the chosen family and on how its parameters were estimated.\n\nWhat evidence would help choose between these fits?\n:::",
         "classes": ""
       },
       {
@@ -294,7 +294,7 @@
         "title": "What follows from low training error?",
         "pages": "40",
         "topic": "7",
-        "body": "Low training error is compatible with **low or high test error**.\n\n- A well-chosen model may capture a stable relationship.\n- A very flexible model may also fit sample-specific noise.\n\nExplain why low training error alone proves neither good generalization nor overfitting.",
+        "body": "::: {.fragment}\nLow training error is compatible with **low or high test error**.\n\n- A well-chosen model may capture a stable relationship.\n- A very flexible model may also fit sample-specific noise.\n\nExplain why low training error alone proves neither good generalization nor overfitting.\n:::",
         "classes": ""
       },
       {
@@ -767,7 +767,7 @@
         "title": "What can a linear model tell us?",
         "pages": "1-4",
         "topic": "1",
-        "body": "The Advertising case asks whether advertising relates to sales, which media matter, how accurately sales can be predicted, and whether media interact.\n\nA linear model can be a useful approximation even when the underlying relationship is more complex. We will separate **fitting**, **uncertainty**, **interpretation**, and **prediction**.",
+        "body": "The Advertising case asks whether advertising relates to sales, which media matter, how accurately sales can be predicted, and whether media interact.\n\n::: {.fragment}\nA linear model can be a useful approximation even when the underlying relationship is more complex. We will separate **fitting**, **uncertainty**, **interpretation**, and **prediction**.\n:::",
         "classes": ""
       },
       {
@@ -827,7 +827,7 @@
         "title": "Check the projection on three observations",
         "pages": "7-9",
         "topic": "2",
-        "body": "For $x=(1,2,3)$ and $y=(1,2,2.5)$,\n\n$$\\hat\\beta_0=\\frac13,\\qquad\\hat\\beta_1=\\frac34,$$\n$$\\hat y=\\left(\\frac{13}{12},\\frac{11}{6},\\frac{31}{12}\\right),\\quad e=\\left(-\\frac1{12},\\frac16,-\\frac1{12}\\right).$$\n\nThus $\\sum e_i=\\sum x_ie_i=0$ and $\\operatorname{RSS}=1/24$. This example from the RSS supplement makes the normal equations directly checkable.",
+        "body": "For $x=(1,2,3)$ and $y=(1,2,2.5)$,\n\n::: {.fragment}\n$$\\hat\\beta_0=\\frac13,\\qquad\\hat\\beta_1=\\frac34,$$\n$$\\hat y=\\left(\\frac{13}{12},\\frac{11}{6},\\frac{31}{12}\\right),\\quad e=\\left(-\\frac1{12},\\frac16,-\\frac1{12}\\right).$$\n\nThus $\\sum e_i=\\sum x_ie_i=0$ and $\\operatorname{RSS}=1/24$. This example from the RSS supplement makes the normal equations directly checkable.\n:::",
         "classes": ".compact",
         "supplements": "rss:14-16"
       },
@@ -925,7 +925,7 @@
         "title": "Ask four distinct regression questions",
         "pages": "33-36",
         "topic": "6",
-        "body": "1. Is there evidence that any predictor relates to the response?\n2. Which predictors should the model include?\n3. How well does the model fit, and where does it fail?\n4. How uncertain is a mean estimate or a new prediction?\n\nA confidence interval for a mean and a prediction interval for a new response differ because a new response contains additional noise.",
+        "body": "1. Is there evidence that any predictor relates to the response?\n2. Which predictors should the model include?\n3. How well does the model fit, and where does it fail?\n4. How uncertain is a mean estimate or a new prediction?\n\n::: {.fragment}\nA confidence interval for a mean and a prediction interval for a new response differ because a new response contains additional noise.\n:::",
         "classes": ""
       },
       {
@@ -1183,7 +1183,7 @@
         "title": "What does least squares do to a binary response?",
         "pages": "4-6",
         "topic": "1",
-        "body": "With $Y\\in\\{0,1\\}$, $E(Y\\mid X=x)=P(Y=1\\mid X=x)$.\n\nA linear probability fit approximates this conditional mean but can predict below 0 or above 1. A threshold converts the fit to a class label.\n\nOLS and LDA can share a linear score direction under suitable conditions; their fitted probabilities and default classification thresholds are not generally identical, especially with unequal priors.",
+        "body": "With $Y\\in\\{0,1\\}$, $E(Y\\mid X=x)=P(Y=1\\mid X=x)$.\n\n::: {.fragment}\nA linear probability fit approximates this conditional mean but can predict below 0 or above 1. A threshold converts the fit to a class label.\n\nOLS and LDA can share a linear score direction under suitable conditions; their fitted probabilities and default classification thresholds are not generally identical, especially with unequal priors.\n:::",
         "classes": ""
       },
       {
@@ -1427,7 +1427,7 @@
         "title": "Choose the threshold for the decision",
         "pages": "56",
         "topic": "7",
-        "body": "A false positive predicts yes for an actual no; a false negative predicts no for an actual yes.\n\nFor zero correct-decision cost, predict yes when\n\n$$p(x)>\\frac{C_{\\rm FP}}{C_{\\rm FP}+C_{\\rm FN}}.$$\n\nA higher false-negative cost lowers the threshold. Tune thresholds using appropriate training/validation data and assess them separately.",
+        "body": "A false positive predicts yes for an actual no; a false negative predicts no for an actual yes.\n\n::: {.fragment}\nFor zero correct-decision cost, predict yes when\n\n$$p(x)>\\frac{C_{\\rm FP}}{C_{\\rm FP}+C_{\\rm FN}}.$$\n\nA higher false-negative cost lowers the threshold. Tune thresholds using appropriate training/validation data and assess them separately.\n:::",
         "classes": ""
       },
       {
@@ -1527,7 +1527,7 @@
         "title": "Normalize the class scores",
         "pages": "89-90",
         "topic": "10",
-        "body": "The displayed factors give\n\n$$a_1=.5(.368)(.484)(.226),\\quad a_2=.5(.030)(.130)(.616).$$\n\nThen $p_1=a_1/(a_1+a_2)\\approx.944$ and $p_2\\approx.056$.\n\nMore generally,\n\n$$\\log\\frac{p_k(x)}{p_K(x)}=\\log\\frac{\\pi_k}{\\pi_K}+\\sum_j\\log\\frac{f_{kj}(x_j)}{f_{Kj}(x_j)}.$$\n\nThis is additive in the features, connecting to Chapter 7’s additive modeling perspective.",
+        "body": "The displayed factors give\n\n$$a_1=.5(.368)(.484)(.226),\\quad a_2=.5(.030)(.130)(.616).$$\n\n::: {.fragment}\nThen $p_1=a_1/(a_1+a_2)\\approx.944$ and $p_2\\approx.056$.\n\nMore generally,\n\n$$\\log\\frac{p_k(x)}{p_K(x)}=\\log\\frac{\\pi_k}{\\pi_K}+\\sum_j\\log\\frac{f_{kj}(x_j)}{f_{Kj}(x_j)}.$$\n\nThis is additive in the features, connecting to Chapter 7’s additive modeling perspective.\n:::",
         "classes": ".compact"
       },
       {

@@ -29,9 +29,11 @@ $$
 
 Linear models can predict well and remain interpretable.
 
+::: {.fragment}
 Limited observations, correlated columns, and large p can make unrestricted coefficients unstable or unidentifiable.
 
 This chapter changes how we fit or constrain the slopes. Chapter 7 changes their functional form.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 6, PDF pp. 1–4</p>
@@ -97,9 +99,11 @@ $$
 =(y-X\beta)^T(y-X\beta).
 $$
 
+::: {.fragment}
 RSS measures squared discrepancies between observations and predictions. Squaring gives larger residuals more weight.
 
 The objective is a convex quadratic surface in the coefficients. A zero gradient identifies a global minimum; full column rank makes it unique.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 6, PDF pp. 1–6 · Najman, RSS derivation, pp. 1–4 · Najman, In-class discussion, pp. 8–9</p>
@@ -144,6 +148,7 @@ $$
 \operatorname{RSS}(\beta)=y^Ty-2\beta^TX^Ty+\beta^TX^TX\beta.
 $$
 
+::: {.fragment}
 Its gradient is
 
 $$
@@ -155,6 +160,7 @@ Setting it to zero gives
 $$
 X^TX\widehat\beta=X^Ty,\qquad X^T(y-X\widehat\beta)=0.
 $$
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 6, PDF pp. 1–6 · Najman, RSS derivation, pp. 4–5; 8</p>
@@ -548,6 +554,7 @@ $$
 =n\log(2\pi\sigma^2)+\frac{\operatorname{RSS}}{\sigma^2}.
 $$
 
+::: {.fragment}
 With $q=d$,
 
 $$
@@ -556,6 +563,7 @@ $$
 $$
 
 Multiplying by $\sigma^2/n$ and dropping the common constant gives Cp on its error scale.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 6, PDF pp. 20</p>
@@ -1446,7 +1454,9 @@ $$
 
 The transformation preserves its direction, up to scaling and possibly reversal.
 
+::: {.fragment}
 PCA uses eigenvectors of a **covariance matrix**: either for centered inputs in their chosen units or for standardized inputs. The latter gives correlation PCA.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 6, PDF pp. 49 · Najman, PCA and eigenvectors, pp. 1–7</p>
@@ -1544,6 +1554,7 @@ An alternative covariance convention is $C_n=A^TA/n$. Since $C=\frac{n}{n-1}C_n$
 
 ## Do the two PCA choices share directions? {#pca-same-directions data-source="49-51" data-topic="M11" data-supplements="pca:15-21"}
 
+::: {.fragment}
 If the inputs already have unit variance, $C=R$ and the directions agree.
 
 If all standard deviations equal s,
@@ -1555,6 +1566,7 @@ $$
 so directions also agree, up to ties and signs.
 
 Unequal scaling **can change** the directions. Different matrices need not have different eigenvectors; for example, diagonal matrices can share the coordinate axes.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 6, PDF pp. 49–51 · Najman, PCA and eigenvectors, pp. 15–21</p>
@@ -1570,6 +1582,7 @@ Unequal scaling **can change** the directions. Different matrices need not have 
 
 Compare **height in cm** with **income in euros**. Suppose income has much larger numerical variance.
 
+::: {.fragment}
 - Covariance PCA can place its first direction close to the income axis
 - Correlation PCA rescales both marginal variances to one
 - Rescaling changes the geometry, rather than just relabeling an axis
@@ -1577,6 +1590,7 @@ Compare **height in cm** with **income in euros**. Suppose income has much large
 Common units can support covariance PCA; different units often motivate correlation PCA. The choice should reflect the scientific meaning of scale, not a mechanical rule.
 
 Fit means, scales, and PCA directions inside each training fold.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 6, PDF pp. 49–51 · Najman, PCA and eigenvectors, pp. 19–28</p>
@@ -1639,6 +1653,7 @@ Their training scores are uncorrelated. Scaling changes the covariance matrix an
 
 ## Why perpendicular reconstruction works {#pca-reconstruction data-source="50-51" data-topic="M11"}
 
+::: {.fragment}
 For a unit loading vector,
 
 $$
@@ -1649,6 +1664,7 @@ $$
 Maximizing captured variance minimizes squared perpendicular reconstruction error.
 
 The original example uses population and advertising spending in 100 cities. The preceding graphic uses new synthetic cities and standardized coordinates.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 6, PDF pp. 50–51</p>
@@ -1794,11 +1810,13 @@ PCR keeps or discards directions. Ridge continuously shrinks them.
 
 ## What PCA does not optimize {#pca-response-meaning data-source="56" data-topic="M11 M12"}
 
+::: {.fragment}
 PCA chooses directions using X alone.
 
 Its explained-variance ratio describes **X variance**. It does not measure variance explained in both X and y.
 
 A low-variance direction can carry predictive signal. Choose the regression component count using response-based validation.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 6, PDF pp. 56</p>
@@ -1880,7 +1898,9 @@ Component signs can change without changing predictions.
 
 ## What changes with PLS components? {.plot #pls-paths data-source="57-58" data-topic="M12" data-evidence="data/model-selection/component-regression/component-coefficients.csv"}
 
+::: {.fragment}
 ![New synthetic standardized slopes implied by PLS as M changes](../assets/slides/pls-components.svg)
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 6, PDF pp. 57–58</p>

@@ -56,7 +56,7 @@
       "id": "unsup-route",
       "topic": 1,
       "pages": "1-2",
-      "body": "Each row gives measurements $x_i=(x_{i1},\\ldots,x_{ip})$. Supervised learning also uses a response $y_i$ to fit a prediction rule.\n\nWith unlabeled data, use **principal components** to represent variation in fewer coordinates and **clustering** to look for groups.\n\nThe groups may involve observations or variables. Scores can also become predictors in a subsequent supervised model."
+      "body": "Each row gives measurements $x_i=(x_{i1},\\ldots,x_{ip})$. Supervised learning also uses a response $y_i$ to fit a prediction rule.\n\n::: {.fragment}\nWith unlabeled data, use **principal components** to represent variation in fewer coordinates and **clustering** to look for groups.\n\nThe groups may involve observations or variables. Scores can also become predictors in a subsequent supervised model.\n:::"
     },
     {
       "title": "Exploration depends on the measurements",
@@ -146,7 +146,7 @@
       "id": "unsup-pca-scale-question",
       "topic": 2,
       "pages": "19",
-      "body": "If all columns have the same positive variance $s^2$, then $R=S/s^2$. Scaling the entire matrix rescales eigenvalues and preserves eigenvectors.\n\nFeature-specific scaling can rotate the directions. Unequal variances alone do not guarantee a rotation. For instance, diagonal matrices share the coordinate axes and scaling can introduce ties.\n\nIn the height-and-income example, income can dominate the raw covariance. Standardization gives both columns unit variance before combining them.",
+      "body": "::: {.fragment}\nIf all columns have the same positive variance $s^2$, then $R=S/s^2$. Scaling the entire matrix rescales eigenvalues and preserves eigenvectors.\n\nFeature-specific scaling can rotate the directions. Unequal variances alone do not guarantee a rotation. For instance, diagonal matrices share the coordinate axes and scaling can introduce ties.\n\nIn the height-and-income example, income can dominate the raw covariance. Standardization gives both columns unit variance before combining them.\n:::",
       "supplements": "pca:15-28"
     },
     {
@@ -251,7 +251,7 @@
       "id": "unsup-hierarchy-five",
       "topic": 5,
       "pages": "41-45",
-      "body": "![Original five observations with nested outlines around AC, DE, ABC, and the full group.](../assets/slides/source/hierarchy-five-overlay.svg){height=360px fig-alt=\"Original five observations with nested outlines around AC, DE, ABC, and the full group.\"}\n\nStarting with A, B, C, D and E alone, the source first joins A and C, then D and E. B joins AC. The final merge joins ABC with DE.",
+      "body": "![Original five observations with nested outlines around AC, DE, ABC, and the full group.](../assets/slides/source/hierarchy-five-overlay.svg){height=360px fig-alt=\"Original five observations with nested outlines around AC, DE, ABC, and the full group.\"}\n\n::: {.fragment}\nStarting with A, B, C, D and E alone, the source first joins A and C, then D and E. B joins AC. The final merge joins ABC with DE.\n:::",
       "original_figure": "hierarchy-five-overlay"
     },
     {
@@ -290,7 +290,7 @@
       "id": "unsup-linkage-inversion",
       "topic": 5,
       "pages": "51",
-      "body": "Take $A=(0,0)$, $B=(2,0)$ and $C=(1,1.8)$. Under Euclidean distance, $d(A,B)=2$ and both distances to $C$ are $\\sqrt{4.24}\\approx2.06$.\n\nCentroid linkage first joins $A$ and $B$ at height 2. Their centroid is $(1,0)$, at distance 1.8 from $C$. The next merge has a lower height.\n\nThis is an inversion. It complicates interpreting the groups by a simple horizontal cut."
+      "body": "Take $A=(0,0)$, $B=(2,0)$ and $C=(1,1.8)$. Under Euclidean distance, $d(A,B)=2$ and both distances to $C$ are $\\sqrt{4.24}\\approx2.06$.\n\n::: {.fragment}\nCentroid linkage first joins $A$ and $B$ at height 2. Their centroid is $(1,0)$, at distance 1.8 from $C$. The next merge has a lower height.\n\nThis is an inversion. It complicates interpreting the groups by a simple horizontal cut.\n:::"
     },
     {
       "title": "Correlate profiles across measurements",
@@ -379,7 +379,7 @@
       "id": "unsup-completion-descent",
       "topic": 6,
       "pages": "67-70",
-      "body": "Let $L_t$ be the current low-rank approximation and form $\\widetilde X_t$ using $X$ on $\\mathcal O$ and $L_t$ everywhere else.\n$$\n\\begin{aligned}\n\\|P_{\\mathcal O}(X-L_{t+1})\\|_F^2\n&\\le \\|\\widetilde X_t-L_{t+1}\\|_F^2\\\\\n&\\le \\|\\widetilde X_t-L_t\\|_F^2\\\\\n&=\\|P_{\\mathcal O}(X-L_t)\\|_F^2 .\n\\end{aligned}\n$$\nHere $P_{\\mathcal O}$ sets unobserved entries to zero. An improving objective alone gives no guarantee of the global minimum or accurate recovery."
+      "body": "Let $L_t$ be the current low-rank approximation and form $\\widetilde X_t$ using $X$ on $\\mathcal O$ and $L_t$ everywhere else.\n\n::: {.fragment}\n$$\n\\begin{aligned}\n\\|P_{\\mathcal O}(X-L_{t+1})\\|_F^2\n&\\le \\|\\widetilde X_t-L_{t+1}\\|_F^2\\\\\n&\\le \\|\\widetilde X_t-L_t\\|_F^2\\\\\n&=\\|P_{\\mathcal O}(X-L_t)\\|_F^2 .\n\\end{aligned}\n$$\nHere $P_{\\mathcal O}$ sets unobserved entries to zero. An improving objective alone gives no guarantee of the global minimum or accurate recovery.\n:::"
     },
     {
       "title": "USArrests holds out 20 known entries",

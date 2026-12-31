@@ -62,9 +62,11 @@ We will connect **conditional probability models**, **generative density models*
 
 With $Y\in\{0,1\}$, $E(Y\mid X=x)=P(Y=1\mid X=x)$.
 
+::: {.fragment}
 A linear probability fit approximates this conditional mean but can predict below 0 or above 1. A threshold converts the fit to a class label.
 
 OLS and LDA can share a linear score direction under suitable conditions; their fitted probabilities and default classification thresholds are not generally identical, especially with unequal priors.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 4, PDF pp. 4–6</p>
@@ -595,11 +597,13 @@ False-positive rate $=23/9667\approx0.24\%$; false-negative rate $=252/333\appro
 
 A false positive predicts yes for an actual no; a false negative predicts no for an actual yes.
 
+::: {.fragment}
 For zero correct-decision cost, predict yes when
 
 $$p(x)>\frac{C_{\rm FP}}{C_{\rm FP}+C_{\rm FN}}.$$
 
 A higher false-negative cost lowers the threshold. Tune thresholds using appropriate training/validation data and assess them separately.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 4, PDF pp. 56</p>
@@ -806,6 +810,7 @@ The displayed factors give
 
 $$a_1=.5(.368)(.484)(.226),\quad a_2=.5(.030)(.130)(.616).$$
 
+::: {.fragment}
 Then $p_1=a_1/(a_1+a_2)\approx.944$ and $p_2\approx.056$.
 
 More generally,
@@ -813,6 +818,7 @@ More generally,
 $$\log\frac{p_k(x)}{p_K(x)}=\log\frac{\pi_k}{\pi_K}+\sum_j\log\frac{f_{kj}(x_j)}{f_{Kj}(x_j)}.$$
 
 This is additive in the features, connecting to Chapter 7’s additive modeling perspective.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 4, PDF pp. 89–90</p>

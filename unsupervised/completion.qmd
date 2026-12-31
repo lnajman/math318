@@ -61,6 +61,7 @@ Original teaching deck, physical PDF pages 70.
 ### Why the observed error is nonincreasing {#unsup-completion-descent}
 
 Let $L_t$ be the current low-rank approximation and form $\widetilde X_t$ using $X$ on $\mathcal O$ and $L_t$ everywhere else.
+
 $$
 \begin{aligned}
 \|P_{\mathcal O}(X-L_{t+1})\|_F^2

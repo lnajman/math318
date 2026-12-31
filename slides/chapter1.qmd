@@ -333,9 +333,11 @@ A count is numeric even though it takes integer values. Its distribution can cal
 
 For the same illustrated house of **750 ft²**, the original linear fit predicts about **USD 150000** and the quadratic fit about **USD 200000**.
 
+::: {.fragment}
 Both summarize observed data. A prediction depends on the chosen family and on how its parameters were estimated.
 
 What evidence would help choose between these fits?
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 1, PDF pp. 29–31</p>
@@ -509,12 +511,14 @@ The original split illustration uses these eight records. This is a separate toy
 
 ## What follows from low training error? {#low-error-question data-source="40" data-topic="I07"}
 
+::: {.fragment}
 Low training error is compatible with **low or high test error**.
 
 - A well-chosen model may capture a stable relationship.
 - A very flexible model may also fit sample-specific noise.
 
 Explain why low training error alone proves neither good generalization nor overfitting.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 1, PDF pp. 40</p>

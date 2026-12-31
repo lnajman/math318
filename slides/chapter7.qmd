@@ -254,6 +254,7 @@ These are the original Wage results, not results from the new synthetic activity
 
 ## Why a one-term F can equal t squared {#f-t data-source="9" data-topic="N02" data-lab="Polynomial Regression and Step Functions"}
 
+::: {.fragment}
 For one added coefficient, using the same larger-model variance,
 
 $$
@@ -265,6 +266,7 @@ The source illustrates $(-11.983)^2\approx143.5923$.
 Orthogonal columns expose sequential RSS reductions. A multi-model ANOVA can use one largest-model variance for all steps, while pairwise tests use different variances.
 
 Match the denominator and model before comparing statistics.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 7, PDF pp. 9</p>
@@ -371,11 +373,13 @@ The interval is generally asymmetric on the probability scale.
 
 **Student question:** Why add polynomial curvature instead of fitting a line, and why stop at a modest degree?
 
+::: {.fragment}
 A low-degree polynomial can represent a useful curved approximation while keeping linear-regression estimation.
 
 Higher powers change the fit globally and can behave erratically in sparse tails. Choose complexity using the stated model comparison or validation procedure.
 
 The goal is useful prediction or interpretation, rather than exact recovery of an unknown function.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 7, PDF pp. 5–12 · Najman, Conceptual questions, pp. 2–3 · Najman, In-class discussion, pp. 2–5</p>
@@ -540,9 +544,11 @@ The year indicators define the groups. The group indicator allows different inte
 
 **Student question:** What are their strengths and limitations?
 
+::: {.fragment}
 They fit a constant within each input interval. The bin means are interpretable, and indicators make simple interactions easy to construct.
 
 They can jump at cutpoints and depend on where those cutpoints lie. Splines retain piecewise flexibility while imposing continuity conditions.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 7, PDF pp. 13–19 · Najman, Conceptual questions, pp. 4–5</p>
@@ -586,6 +592,7 @@ $$
 4(m+1)\quad\text{unrestricted cubic coefficients}.
 $$
 
+::: {.fragment}
 Matching function values, first derivatives, and second derivatives gives three constraints per knot:
 
 $$
@@ -593,6 +600,7 @@ $$
 $$
 
 Matching third derivatives too would join the pieces into one global cubic.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 7, PDF pp. 18–19</p>
@@ -759,6 +767,7 @@ Linear tails restrain extrapolation. They do not guarantee that the extrapolated
 
 ## Reconcile the source's df counts {#natural-df data-source="25 27-28" data-topic="N07"}
 
+::: {.fragment}
 If $K=m+2$ includes both boundaries, the natural space has dimension K.
 
 The source's **four constraints** use an enlarged cubic space with the two outside pieces:
@@ -770,6 +779,7 @@ $$
 Each outside piece loses its quadratic and cubic terms.
 
 Software df may exclude a constant. The lab's five nonconstant natural-spline columns plus intercept give six total parameters.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 7, PDF pp. 25; 27–28</p>
@@ -1094,9 +1104,11 @@ Specify the objective before comparing implementations or penalty values.
 
 **Student question:** How do splines improve on steps and high-degree polynomials?
 
+::: {.fragment}
 They join low-degree polynomial pieces at knots. Continuity constraints give smooth joins while permitting local changes in shape.
 
 Smoothing splines replace a small-knot choice with a curvature penalty. The smoothing parameter controls the tradeoff between fit and roughness.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 7, PDF pp. 18–40 · Najman, Conceptual questions, pp. 6–7</p>
@@ -1224,11 +1236,13 @@ Sparse boundaries, too few distinct weighted inputs, and extrapolation can produ
 
 **Student question:** What is the main idea behind local regression and generalized additive models?
 
+::: {.fragment}
 Local regression moves a weighted simple fit through neighborhoods of an input.
 
 A GAM combines component functions for several predictors in an additive predictor. Components may use splines or local smoothers.
 
 Additivity keeps separate effects interpretable; interactions require an explicit extension.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 7, PDF pp. 41–47 · Najman, Conceptual questions, pp. 8</p>
@@ -1301,6 +1315,7 @@ The original manual lab uses four age columns, five year columns, and five educa
 
 ## What does “holding other predictors fixed” mean? {#conditional-effects data-source="42-47" data-topic="N11 N12" data-supplements="discussion:6-7"}
 
+::: {.fragment}
 In an additive conditional-mean model, changing only predictor j from a to b changes the model's mean by
 
 $$
@@ -1310,6 +1325,7 @@ $$
 This is a **conditional association** at the other predictors' fixed values. It need not match the marginal relationship obtained by ignoring them.
 
 Correlated predictors can make interpretation difficult. A fitted component alone does not establish a causal effect.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 7, PDF pp. 42–47 · Najman, In-class discussion, pp. 6–7</p>
@@ -1448,9 +1464,11 @@ For year, retain the same age and education terms and compare:
 2. A linear year effect
 3. A nonlinear year function
 
+::: {.fragment}
 The original lab reports p≈0.002 for adding linear year and p≈0.435 for its nonlinear extension.
 
 It repeats the exercise for age, where the source finds strong nonlinear evidence.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 7, PDF pp. 45–46</p>
@@ -1544,6 +1562,7 @@ The additive functions describe log odds. Apply the inverse link after combining
 
 Let selection depend only on outcome: $P(S=1\mid Y=y,X)=c_y>0$.
 
+::: {.fragment}
 $$
 \frac{P(Y=1\mid X,S=1)}{P(Y=0\mid X,S=1)}
 =\frac{c_1}{c_0}\frac{P(Y=1\mid X)}{P(Y=0\mid X)}.
@@ -1552,6 +1571,7 @@ $$
 Thus the sample log odds equal the population log odds plus $\log(c_1/c_0)$: a vertical shift.
 
 A correctly specified logistic model keeps the same slopes, or additive functions, at the model level. Finite-sample estimates need not be identical or unbiased, especially with penalization or model selection.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 7, PDF pp. 48 · Najman, Case–control sampling, pp. 1–18 · Najman, In-class discussion, pp. 12–13</p>

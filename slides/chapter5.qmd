@@ -28,7 +28,9 @@ format:
 3. How can we compare an adaptive predictor with existing predictors?
 4. What distribution represents a hypothesis-test null?
 
+::: {.fragment}
 Validation and CV address prediction. Bootstrap resampling estimates sampling uncertainty. Permutations represent an appropriate null.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 5, PDF pp. 1–3</p>
@@ -183,11 +185,13 @@ The website's computational illustration uses a separate synthetic sample.
 
 ## Why one split can be unstable {#validation-drawbacks data-source="10-11" data-topic="R02"}
 
+::: {.fragment}
 **Partition variation:** different subsets can produce different errors and preferred models.
 
 **Training size:** fitting on fewer observations can give worse predictions than refitting on all development rows.
 
 Validation error often overestimates error for the larger-data fit. This is a tendency, not a universal sample-by-sample ordering.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 5, PDF pp. 10–11</p>
@@ -326,6 +330,7 @@ Require a fixed full-rank design and $h_i<1$.
 
 Write $A=X^TX$, $e_i=y_i-x_i^T\hat\beta$, and $h_i=x_i^TA^{-1}x_i$.
 
+::: {.fragment}
 Rank-one deletion gives
 
 $$
@@ -341,6 +346,7 @@ y_i-x_i^T\hat\beta^{(-i)}
 $$
 
 Selecting predictors using all outcomes already violates the intended omission.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 5, PDF pp. 16–17</p>
@@ -459,8 +465,10 @@ Fold dependence makes this a heuristic rather than a calibrated sampling SE.
 | 30 | 9 | 0.3000 |
 | 30 | 6 | 0.2000 |
 
+::: {.fragment}
 Synthetic hand-calculation example: $46/153=0.30065$.
 The unweighted mean fold rate is 0.3000.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 5, PDF pp. 23–24</p>
@@ -580,11 +588,13 @@ Approximate sampling variation by resampling observed units
 
 ## Why the name “bootstrap”? {#bootstrap-name data-source="34" data-topic="R08"}
 
+::: {.fragment}
 The source uses the metaphor of **pulling oneself up by one's bootstraps**, illustrated by a Münchhausen anecdote.
 
 Statistics approximates the population with the observed empirical distribution, then samples from that approximation.
 
 Computer bootstrapping uses a related metaphor for a different procedure.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 5, PDF pp. 34</p>

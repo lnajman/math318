@@ -32,9 +32,7 @@ Original teaching deck, physical PDF pages 1-4.
 
 What label would you give **7**?
 
-::: {.fragment}
 Parity (odd → 1), the rule $x>10$, and primality all fit these five observations. Adding $(2,1)$ rejects the first two rules. A finite sample still does not prove a universal rule.
-:::
 
 Original teaching deck, physical PDF pages 5-6.
 

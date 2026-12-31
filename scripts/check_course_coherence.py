@@ -5,13 +5,14 @@ from datetime import datetime,timezone
 import csv,hashlib,json,re
 import numpy as np
 from scipy.special import expit,logit
+from build_early_chapters import without_slide_reveals
 from build_teaching_map import resolve_blocks
 ROOT=Path(__file__).resolve().parents[1]
 def load(p):return json.loads((ROOT/p).read_text())
 def sections(path):
  rows=[]
  for part in re.split(r'(?m)(?=^## )',path.read_text())[1:]:
-  head,body=part.split('\n',1);body=body.split('<!-- slide-sources -->')[0].strip()
+  head,body=part.split('\n',1);body=without_slide_reveals(body.split('<!-- slide-sources -->')[0].strip())
   rows.append({'id':re.search(r'#([\w-]+)',head).group(1),'body':body,
    'source':re.search(r'data-source="([^"]+)"',head).group(1),
    'topics':re.search(r'data-topic="([^"]+)"',head).group(1),

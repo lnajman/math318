@@ -225,7 +225,9 @@ With $M>0$, dividing by $M$ gives constraints $y_i(b+w^\top x_i)\ge 1-\epsilon_i
 
 ![Original two-panel numbered support-vector plots with solid boundaries and dashed margin lines.](../assets/slides/source/svm-numbered-slack.svg){height=320px fig-alt="Original two-panel numbered support-vector plots with solid boundaries and dashed margin lines."}
 
+::: {.fragment}
 At minimum slack, $\epsilon_i=0$ on or outside the correct margin, $0<\epsilon_i<1$ inside it on the correct side, $\epsilon_i=1$ on the boundary, and $\epsilon_i>1$ on the wrong side.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 9, PDF pp. 10</p>
@@ -466,12 +468,14 @@ The quadratic term equals $\|\sum_i a_i y_i\phi(x_i)\|^2$ before multiplication 
 
 ## Which similarities are valid kernels? {#svm-kernel-psd data-source="22-25" data-topic="S04" data-supplements="kernels:6-7 10-11"}
 
+::: {.fragment}
 For every finite set of inputs, the Gram matrix $G_{ij}=K(x_i,x_j)$ must be symmetric and positive semidefinite.
 $$
 c^\top Gc = \left\|\sum_i c_i\phi(x_i)\right\|^2\ge0
 \quad\text{for every }c\in\mathbb R^n.
 $$
 Conversely, this condition guarantees an inner-product representation in a Hilbert space, which may be infinite-dimensional. Mercer’s spectral expansion is a version with additional analytic conditions.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 9, PDF pp. 22–25 · Najman, Kernels, pp. 6–7; 10–11</p>

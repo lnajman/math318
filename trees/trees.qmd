@@ -94,11 +94,13 @@ Original teaching deck, physical PDF pages 15.
 
 ### Calculate a split by hand {#split-check}
 
-For ordered inputs $x=(1,2,3,4)$ and responses $y=(2,4,8,10)$, the parent mean is $6$ and its RSS is $40$.
-
-The cut $x<2.5$ gives leaf means $3$ and $9$, and two child RSS values of $2$ each. The reduction is $40-4=36$.
+For ordered inputs $x=(1,2,3,4)$ and responses $y=(2,4,8,10)$, consider the cut $x<2.5$.
 
 Draw both regions and compare the reduction with the cuts at $1.5$ and $3.5$. Explain why the same rule makes a constant prediction throughout each leaf.
+
+The parent mean is $6$ and its RSS is $40$.
+
+The cut gives leaf means $3$ and $9$, and two child RSS values of $2$ each. The reduction is $40-4=36$.
 
 Original teaching deck, physical PDF pages 10-16.
 

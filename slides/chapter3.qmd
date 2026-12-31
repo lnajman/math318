@@ -25,7 +25,9 @@ format:
 
 The Advertising case asks whether advertising relates to sales, which media matter, how accurately sales can be predicted, and whether media interact.
 
+::: {.fragment}
 A linear model can be a useful approximation even when the underlying relationship is more complex. We will separate **fitting**, **uncertainty**, **interpretation**, and **prediction**.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 3, PDF pp. 1–4</p>
@@ -153,10 +155,12 @@ Residuals are orthogonal to the column space: $X^T(y-\hat y)=0$. Compute fits wi
 
 For $x=(1,2,3)$ and $y=(1,2,2.5)$,
 
+::: {.fragment}
 $$\hat\beta_0=\frac13,\qquad\hat\beta_1=\frac34,$$
 $$\hat y=\left(\frac{13}{12},\frac{11}{6},\frac{31}{12}\right),\quad e=\left(-\frac1{12},\frac16,-\frac1{12}\right).$$
 
 Thus $\sum e_i=\sum x_ie_i=0$ and $\operatorname{RSS}=1/24$. This example from the RSS supplement makes the normal equations directly checkable.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 3, PDF pp. 7–9 · Najman, RSS derivation, pp. 14–16</p>
@@ -401,7 +405,9 @@ Original correlations. Radio and newspaper are positively associated; omitting r
 3. How well does the model fit, and where does it fail?
 4. How uncertain is a mean estimate or a new prediction?
 
+::: {.fragment}
 A confidence interval for a mean and a prediction interval for a new response differ because a new response contains additional noise.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 3, PDF pp. 33–36</p>

@@ -166,11 +166,15 @@ The search starts at the root and optimizes one split at a time. A locally best 
 
 ## Calculate a split by hand {#split-check data-source="10-16" data-topic="T01"}
 
-For ordered inputs $x=(1,2,3,4)$ and responses $y=(2,4,8,10)$, the parent mean is $6$ and its RSS is $40$.
-
-The cut $x<2.5$ gives leaf means $3$ and $9$, and two child RSS values of $2$ each. The reduction is $40-4=36$.
+For ordered inputs $x=(1,2,3,4)$ and responses $y=(2,4,8,10)$, consider the cut $x<2.5$.
 
 Draw both regions and compare the reduction with the cuts at $1.5$ and $3.5$. Explain why the same rule makes a constant prediction throughout each leaf.
+
+::: {.fragment}
+The parent mean is $6$ and its RSS is $40$.
+
+The cut gives leaf means $3$ and $9$, and two child RSS values of $2$ each. The reduction is $40-4=36$.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 8, PDF pp. 10–16</p>
@@ -665,7 +669,9 @@ A large value describes how the fitted ensemble used that variable. Correlated v
 
 ## Which variables split the Heart data? {.plot #heart-importance-figure data-source="54" data-topic="T05" data-original-figure="heart-importance"}
 
+::: {.fragment}
 ![Original Heart variable-importance ranking. Thal, Ca, and ChestPain are the leading variables in this fitted ensemble.](../assets/slides/source/heart-importance.svg){fig-alt="Original Heart variable-importance ranking. Thal, Ca, and ChestPain are the leading variables in this fitted ensemble."}
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 8, PDF pp. 54</p>
@@ -805,9 +811,11 @@ Regularizing priors and updates of the component trees constrain how strongly th
 
 In Gaussian BART, write $Y=f(X)+\varepsilon$ with $f$ a sum of trees and $\varepsilon\sim N(0,\sigma^2)$. Priors favor small trees and modest leaf contributions.
 
+::: {.fragment}
 The likelihood of the partial residual and the prior determine the conditional tree update. A Metropolis move can propose a topology change, with leaf values drawn conditionally. Repeated sweeps form Markov chain Monte Carlo.
 
 The lecture gives $K=200$, $B=1000$, $L=100$ as illustrative choices and describes useful performance with limited tuning. The choices depend on the problem and the chain.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 8, PDF pp. 79–81</p>

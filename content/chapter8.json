@@ -121,7 +121,7 @@
       "title": "Calculate a split by hand",
       "pages": "10-16",
       "topic": "1",
-      "body": "For ordered inputs $x=(1,2,3,4)$ and responses $y=(2,4,8,10)$, the parent mean is $6$ and its RSS is $40$.\n\nThe cut $x<2.5$ gives leaf means $3$ and $9$, and two child RSS values of $2$ each. The reduction is $40-4=36$.\n\nDraw both regions and compare the reduction with the cuts at $1.5$ and $3.5$. Explain why the same rule makes a constant prediction throughout each leaf."
+      "body": "For ordered inputs $x=(1,2,3,4)$ and responses $y=(2,4,8,10)$, consider the cut $x<2.5$.\n\nDraw both regions and compare the reduction with the cuts at $1.5$ and $3.5$. Explain why the same rule makes a constant prediction throughout each leaf.\n\n::: {.fragment}\nThe parent mean is $6$ and its RSS is $40$.\n\nThe cut gives leaf means $3$ and $9$, and two child RSS values of $2$ each. The reduction is $40-4=36$.\n:::"
     },
     {
       "id": "grow-then-prune",
@@ -335,7 +335,7 @@
       "title": "Which variables split the Heart data?",
       "pages": "54",
       "topic": "5",
-      "body": "![Original Heart variable-importance ranking. Thal, Ca, and ChestPain are the leading variables in this fitted ensemble.](../assets/slides/source/heart-importance.svg){fig-alt=\"Original Heart variable-importance ranking. Thal, Ca, and ChestPain are the leading variables in this fitted ensemble.\"}",
+      "body": "::: {.fragment}\n![Original Heart variable-importance ranking. Thal, Ca, and ChestPain are the leading variables in this fitted ensemble.](../assets/slides/source/heart-importance.svg){fig-alt=\"Original Heart variable-importance ranking. Thal, Ca, and ChestPain are the leading variables in this fitted ensemble.\"}\n:::",
       "classes": ".plot",
       "original_figure": "heart-importance"
     },
@@ -390,7 +390,7 @@
       "title": "Why the perturbations have a Bayesian target",
       "pages": "79-81",
       "topic": "6",
-      "body": "In Gaussian BART, write $Y=f(X)+\\varepsilon$ with $f$ a sum of trees and $\\varepsilon\\sim N(0,\\sigma^2)$. Priors favor small trees and modest leaf contributions.\n\nThe likelihood of the partial residual and the prior determine the conditional tree update. A Metropolis move can propose a topology change, with leaf values drawn conditionally. Repeated sweeps form Markov chain Monte Carlo.\n\nThe lecture gives $K=200$, $B=1000$, $L=100$ as illustrative choices and describes useful performance with limited tuning. The choices depend on the problem and the chain.",
+      "body": "In Gaussian BART, write $Y=f(X)+\\varepsilon$ with $f$ a sum of trees and $\\varepsilon\\sim N(0,\\sigma^2)$. Priors favor small trees and modest leaf contributions.\n\n::: {.fragment}\nThe likelihood of the partial residual and the prior determine the conditional tree update. A Metropolis move can propose a topology change, with leaf values drawn conditionally. Repeated sweeps form Markov chain Monte Carlo.\n\nThe lecture gives $K=200$, $B=1000$, $L=100$ as illustrative choices and describes useful performance with limited tuning. The choices depend on the problem and the chain.\n:::",
       "classes": ".compact"
     },
     {

@@ -7,7 +7,11 @@ from pathlib import Path
 import json,re
 
 ROOT=Path(__file__).resolve().parents[1]
+def without_slide_reveals(body):
+    return re.sub(r'(?ms)^::: \{\.fragment\}\n(.*?)\n:::[ \t]*$', r'\1', body)
+
 def reading_body(body):
+    body = without_slide_reveals(body)
     # Let standalone figures follow the reading column width. Keep fixed
     # exhibit heights in the lecture deck.
     body = re.sub(r'(?m)(^!\[[^\n]*\]\([^\n]*?\)\{)height=\d+px ', r'\1', body)
