@@ -29,7 +29,7 @@ The [software guide](../resources.qmd#software) gives installation instructions 
 | A4 | 4. Classify held-out rows | Each row is predicted once; calculate the pooled and weighted fold error |
 | A5 | 5. Save and interpret | Separate model comparison from a final independent evaluation |
 
-The computation uses a QR factorization for leverage and explicit least-squares refitting for the independent comparison. Logistic regression in the pinned scikit-learn 1.10 environment uses a fixed `alpha=1`; you do not tune that setting in this activity.
+The computation uses a QR factorization for leverage and explicit least-squares refitting for the independent comparison. Logistic regression uses the default L2 penalty, expressed as `alpha=1` in scikit-learn 1.10 and `C=1` in older versions. This activity keeps that setting fixed.
 
 The evidence folder `outputs/cv-methods/` includes the CV table, leverage checks, partition sensitivity, classification fold counts, both synthetic datasets, a figure, and a JSON summary. The [published CV table](../data/resampling/cv-methods/cv-comparison.csv) and [classification counts](../data/resampling/cv-methods/classification-folds.csv) are available for review without running Python.
 

@@ -3,6 +3,7 @@
 # All observations are synthetic. The original Smarket, Caravan, Default,
 # SAheart, Iris, and Bikeshare cases are discussed in the companion, not refitted.
 # %%
+from inspect import signature
 from pathlib import Path
 import json
 import numpy as np
@@ -29,7 +30,12 @@ ks = [3, 11, 31, 71]
 cv_errors = [1-cross_val_score(make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k)),
                              X[train],y[train],cv=cv).mean() for k in ks]
 chosen_k = ks[int(np.argmin(cv_errors))]
-models = {'Logistic':make_pipeline(StandardScaler(),LogisticRegression(alpha=1e-6)),
+# Both parameters specify the same L2 penalty, with C = 1 / alpha.
+if 'alpha' in signature(LogisticRegression).parameters:
+    logistic_penalty = {'alpha': 1e-6}
+else:
+    logistic_penalty = {'C': 1e6}
+models = {'Logistic':make_pipeline(StandardScaler(),LogisticRegression(**logistic_penalty)),
           'LDA':LinearDiscriminantAnalysis(), 'QDA':QuadraticDiscriminantAnalysis(),
           'Gaussian NB':GaussianNB(),
           'KNN':make_pipeline(StandardScaler(),KNeighborsClassifier(n_neighbors=chosen_k))}
@@ -51,12 +57,12 @@ axes[0].set(xlabel='False-positive rate',ylabel='True-positive rate'); axes[0].l
 # Multinomial regression and Poisson regression illustrate two GLM extensions.
 # %%
 time = np.arange(len(y)); chronological_train = time < 900
-chronological_model = LogisticRegression(alpha=1e-6).fit(X[chronological_train], y[chronological_train])
+chronological_model = LogisticRegression(**logistic_penalty).fit(X[chronological_train], y[chronological_train])
 chronological_error = float(np.mean(chronological_model.predict(X[~chronological_train]) != y[~chronological_train]))
 scores = np.column_stack([X[:,0], X[:,1], np.zeros(len(X))])
 class_probability = np.exp(scores-logsumexp(scores,axis=1,keepdims=True))
 y_multi = np.array([rng.choice(3,p=p) for p in class_probability])
-multi = LogisticRegression(alpha=1e-6).fit(X[train], y_multi[train])
+multi = LogisticRegression(**logistic_penalty).fit(X[train], y_multi[train])
 assert np.allclose(multi.predict_proba(X[test]).sum(axis=1),1)
 assert np.allclose(np.exp(scores-logsumexp(scores,axis=1,keepdims=True)),
                    np.exp(scores+7-logsumexp(scores+7,axis=1,keepdims=True)))

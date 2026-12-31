@@ -118,7 +118,7 @@ The experiments were checked with **Python 3.12** and the package versions in `r
 
 Colab runs Python in your browser. [Open the Week 1 notebook in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/foundations-basics.ipynb), sign in with a Google account, and select **Connect**. Run the first code cell and check that it prints the generated CSV's shape and missing-value counts.
 
-Use **Open in Colab** next to any notebook in the [downloads](#downloads) or on its activity page. To keep your edits, use **File → Save a copy in Drive**.
+Use **Open in Colab** next to any notebook in the [downloads](#downloads) or on its activity page, then select **Runtime → Run all**. The notebooks use Colab's preinstalled packages and generate their data during the run. Look for saved files under `outputs/` in Colab's Files pane. To keep your notebook edits, use **File → Save a copy in Drive**.
 
 ### Local Python {#local-python}
 
