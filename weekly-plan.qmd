@@ -184,11 +184,13 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 
 **Apr 5 – 9**
 
-**Preparation.** Review linear decision boundaries and open the [Chapter 9 route](svm/index.qmd).
+[Chapter 9 companion book](companion/index.qmd#chapter-9)
 
-**Meeting 1 · 75 minutes.** Describe a separating hyperplane, calculate geometric distance, and derive the maximal-margin choice. [9A](teaching-map.qmd#block-9a)
+**Preparation.** Review [linear decision boundaries](svm/margins.qmd#svm-hyperplane) and open the [Chapter 9 route](svm/index.qmd).
 
-**Meeting 2 · 75 minutes.** Read a soft-margin plot, calculate slack, and compare the regularization settings used in the lecture and software. [9B](teaching-map.qmd#block-9b)
+**Meeting 1 · 75 minutes.** Describe a [separating hyperplane](svm/margins.qmd#svm-separation), calculate [geometric distance](svm/margins.qmd#svm-distance), and derive the [maximal-margin choice](svm/margins.qmd#svm-maximize-margin). [9A](teaching-map.qmd#block-9a)
+
+**Meeting 2 · 75 minutes.** Read a [soft-margin plot](svm/margins.qmd#svm-numbered-points), [calculate slack](svm/margins.qmd#svm-soft-budget), and compare the [regularization settings used in the lecture and software](svm/margins.qmd#svm-penalty). [9B](teaching-map.qmd#block-9b)
 
 **Follow-up.** Work Questions 1–3 and compare fitted margins in Activity K. [Chapter 9 practice](svm/practice.qmd) · [Margin checkpoint](svm/labs.qmd#margin-checkpoint)
 
@@ -198,9 +200,9 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 
 **Preparation.** Review logistic scores and the circular feature lift. [4A](teaching-map.qmd#block-4a) · [Feature lift](svm/kernels.qmd#svm-circle-lift)
 
-**Meeting 1 · 75 minutes.** Use feature expansions, inner products, and polynomial and radial kernels to explain a nonlinear boundary. Check a polynomial kernel by hand. [9C](teaching-map.qmd#block-9c) · [9D](teaching-map.qmd#block-9d)
+**Meeting 1 · 75 minutes.** Use [feature expansions](svm/kernels.qmd#svm-quadratic-basis), [inner products](svm/kernels.qmd#svm-inner-products), [polynomial kernels](svm/kernels.qmd#svm-poly-kernel), and [radial kernels](svm/kernels.qmd#svm-rbf-kernel) to explain a nonlinear boundary. Check a polynomial kernel by hand. [9C](teaching-map.qmd#block-9c) · [9D](teaching-map.qmd#block-9d)
 
-**Meeting 2 · 75 minutes.** Compare training and test ROC, then compare multiclass constructions and hinge versus logistic loss. [9E](teaching-map.qmd#block-9e) · [9F](teaching-map.qmd#block-9f)
+**Meeting 2 · 75 minutes.** Compare [training ROC](svm/evaluation.qmd#svm-heart-train-roc) and [test ROC](svm/evaluation.qmd#svm-heart-test-roc), then compare [multiclass constructions](svm/evaluation.qmd#svm-ova) and [hinge versus logistic loss](svm/evaluation.qmd#svm-loss-chart). [9E](teaching-map.qmd#block-9e) · [9F](teaching-map.qmd#block-9f)
 
 **Follow-up.** Inspect the held-out scores in Activity K and rehearse the model comparison for Quiz 2. [Tuning checkpoint](svm/labs.qmd#tuning-checkpoint) · [Chapter 9 practice](svm/practice.qmd)
 

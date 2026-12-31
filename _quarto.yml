@@ -323,6 +323,16 @@ website:
         text: Bagging, random forests, and boosting
       - href: trees/bart.qmd
         text: Bayesian additive regression trees
+    - section: Chapter 9 · Support Vector Machines
+      contents:
+      - href: svm/index.qmd
+        text: Chapter 9 overview
+      - href: svm/margins.qmd
+        text: Separating hyperplanes and soft margins
+      - href: svm/kernels.qmd
+        text: Feature maps and kernels
+      - href: svm/evaluation.qmd
+        text: Tuning, ROC, and multiclass SVMs
   page-footer:
     left: MATH 318 · Khalifa University · Laurent Najman
     right: "[Course textbook · ISL with Python](https://www.statlearning.com/)"
