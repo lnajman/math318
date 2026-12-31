@@ -36,7 +36,7 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 
 **Jan 12 – 16**
 
-**Preparation.** Follow the [Python installation instructions](resources.qmd#software) and open the [first notebook](foundations/labs.qmd#chapter-1) before class.
+**Preparation.** [Open the first notebook in Google Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/foundations-basics.ipynb), or follow the [local Python setup](resources.qmd#local-python) and [download the notebook](notebooks/foundations-basics.ipynb).
 
 **Meeting 1 · 75 minutes · Chapter 1 introduction.** [Chapter 1 slides](slides/chapter1.qmd)
 
@@ -47,7 +47,7 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 
 **Meeting 2 · 75 minutes · Python setup check and the start of Chapter 2.**
 
-- **25 minutes** to check the Python environment and run the opening cells of the [first notebook](foundations/labs.qmd#chapter-1).
+- **25 minutes** to run the opening code cell of the [first notebook](foundations/labs.qmd#chapter-1) in Colab or a local Python environment. Check the imports and the first data summary.
 - **50 minutes** to start Chapter 2. Use the Advertising example to distinguish prediction from inference, then introduce the regression function and explain why squared-error prediction targets the conditional mean. [2A](teaching-map.qmd#block-2a)
 
 **Follow-up.** Continue with the Chapter 2 readings and practice. [2B](teaching-map.qmd#block-2b) · [2C](teaching-map.qmd#block-2c) · [2D](teaching-map.qmd#block-2d) · [2E](teaching-map.qmd#block-2e) · [2F](teaching-map.qmd#block-2f)

@@ -5,13 +5,13 @@ subtitle: Python experiments for Chapters 1–4
 
 Every new calculation on this page uses **synthetic data**. Original empirical figures and reported tables remain in the chapter readings and slides. The activities preserve the original lab skills without presenting simulated results as replications of the original cases.
 
-Install the [tested packages](../requirements.txt) using the [resource instructions](../resources.qmd#software). Run each notebook from top to bottom; scripts write results in a local `outputs/` folder.
+Use [Google Colab](../resources.qmd#colab) or install the [tested packages](../requirements.txt) in a [local Python environment](../resources.qmd#local-python). Run each notebook from top to bottom. Scripts write results in an `outputs/` folder in the working directory.
 
 ## Chapter 1: Observations, Python, and model choice {#chapter-1}
 
 Distinguish fitting, validation choice, and final assessment. Inspect Python arrays, Boolean indexing, pandas labels/positions, CSV import, summaries, and subplots.
 
-[Executed notebook](../notebooks/foundations-basics.ipynb) · [Matching Python script](../code/foundations_basics.py) · [Recorded results](../data/foundations/foundations-basics/summary.json)
+[Open in Google Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/foundations-basics.ipynb) · [Download notebook](../notebooks/foundations-basics.ipynb) · [Matching Python script](../code/foundations_basics.py) · [Recorded results](../data/foundations/foundations-basics/summary.json)
 
 ![Synthetic activity results: Observations, Python, and model choice.](../assets/foundations/learning-procedure.svg){fig-alt="Synthetic activity results: Observations, Python, and model choice."}
 

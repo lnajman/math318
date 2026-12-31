@@ -114,6 +114,14 @@ All downloadable activity observations were generated for teaching. Retained lec
 
 The experiments were checked with **Python 3.12** and the package versions in `requirements.txt`. Opening this website does not require Python.
 
+### Google Colab {#colab}
+
+Colab runs Python in your browser. [Open the Week 1 notebook in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/foundations-basics.ipynb), sign in with a Google account, and select **Connect**. Run the first code cell and check that it prints the generated CSV's shape and missing-value counts.
+
+For another activity, download its `.ipynb` file and use **File → Upload notebook** in [Colab](https://colab.research.google.com/). To keep your edits, use **File → Save a copy in Drive**.
+
+### Local Python {#local-python}
+
 For the notebook, use your preferred notebook editor with a Python environment containing these packages. Download the notebook and requirements file into one folder. A local terminal setup is:
 
 ```bash

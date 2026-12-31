@@ -8,7 +8,7 @@ ACTIVITIES=[('basics',1,'Observations, Python, and model choice','learning-proce
 ('regression',3,'Least squares, uncertainty, and design matrices','regression-diagnostics.svg','Inspect simple and multiple fits, contrasts, an interaction, a quadratic feature, exact-model t/F references, leverage, and residual plots.'),
 ('classification',4,'Probabilities, decisions, and count models','classification-counts.svg','Compare logistic/LDA/QDA/Gaussian-NB/KNN procedures, inspect rare-class errors, use a chronological split, and fit multinomial and Poisson models.')]
 def main():
- lines=['---','title: Foundations activities','subtitle: Python experiments for Chapters 1–4','---','','Every new calculation on this page uses **synthetic data**. Original empirical figures and reported tables remain in the chapter readings and slides. The activities preserve the original lab skills without presenting simulated results as replications of the original cases.','','Install the [tested packages](../requirements.txt) using the [resource instructions](../resources.qmd#software). Run each notebook from top to bottom; scripts write results in a local `outputs/` folder.','']
+ lines=['---','title: Foundations activities','subtitle: Python experiments for Chapters 1–4','---','','Every new calculation on this page uses **synthetic data**. Original empirical figures and reported tables remain in the chapter readings and slides. The activities preserve the original lab skills without presenting simulated results as replications of the original cases.','','Use [Google Colab](../resources.qmd#colab) or install the [tested packages](../requirements.txt) in a [local Python environment](../resources.qmd#local-python). Run each notebook from top to bottom. Scripts write results in an `outputs/` folder in the working directory.','']
  summaries={};previous=Path.cwd()
  for stem,ch,title,figure,checkpoint in ACTIVITIES:
   slug='foundations-'+stem;source=ROOT/f'code/foundations_{stem}.py'
@@ -25,8 +25,12 @@ def main():
     if p.suffix=='.svg':shutil.copyfile(p,assets/p.name)
     else:shutil.copyfile(p,data/p.name)
   execute_notebook(source,slug,summary)
+  notebook_link = f'[Executed notebook](../notebooks/{slug}.ipynb)'
+  if ch == 1:
+   colab_url = f'https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/{slug}.ipynb'
+   notebook_link = f'[Open in Google Colab]({colab_url}) · [Download notebook](../notebooks/{slug}.ipynb)'
   lines += [f'## Chapter {ch}: {title} {{#chapter-{ch}}}','',checkpoint,'',
-            f'[Executed notebook](../notebooks/{slug}.ipynb) · [Matching Python script](../code/foundations_{stem}.py) · [Recorded results](../data/foundations/{slug}/summary.json)','',
+            f'{notebook_link} · [Matching Python script](../code/foundations_{stem}.py) · [Recorded results](../data/foundations/{slug}/summary.json)','',
             f'![Synthetic activity results: {title}.](../assets/foundations/{figure}){{fig-alt="Synthetic activity results: {title}."}}','',
             '**Pause and explain:** '+checkpoint,'',
             'The notebook contains the calculation, its assumptions, and discussion checkpoints. Its saved results are reproducible outputs rather than conclusions about the original lecture datasets.','']
