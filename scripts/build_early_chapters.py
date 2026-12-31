@@ -26,6 +26,7 @@ def build_chapters(chapters, metadata_path):
     metadata={}
     for chapter in chapters:
         ch=chapter['chapter'];prefix=chapter['prefix'];slides=chapter['slides'];slug=chapter['slug']
+        pdf_separate_fragments = any(without_slide_reveals(slide['body']) != slide['body'] for slide in slides)
         front=f'''---
 title: {chapter['title']}
 subtitle: Chapter {ch}
@@ -42,7 +43,7 @@ format:
     transition: none
     auto-stretch: false
     pdf-max-pages-per-slide: 1
-    pdf-separate-fragments: false
+    pdf-separate-fragments: {str(pdf_separate_fragments).lower()}
     show-notes: false
     html-math-method:
       method: katex

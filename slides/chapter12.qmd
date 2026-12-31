@@ -14,7 +14,7 @@ format:
     transition: none
     auto-stretch: false
     pdf-max-pages-per-slide: 1
-    pdf-separate-fragments: false
+    pdf-separate-fragments: true
     show-notes: false
     html-math-method:
       method: katex

@@ -31,24 +31,31 @@ def main() -> None:
         expected_inline = len(re.findall(r"(?<!\$)\$(?!\$)[^\n$]+(?<!\$)\$(?!\$)", source))
         assert len(soup.select(".math.inline")) == expected_inline, (chapter, "inline math")
         assert len(soup.select(".math.display")) == source.count("$$") // 2, (chapter, "display math")
+        title = re.search(r"^title: (.+)$", source, re.M).group(1)
+        titles = [title]
+        separate_fragments = bool(re.search(r"^\s+pdf-separate-fragments: true\s*$", source, re.M))
         for slide in deck["slides"]:
             section = soup.find("section", id=slide["id"])
             assert section and section.select_one(".source-line") and section.select_one("aside.notes"), slide["id"]
+            titles.append(slide["title"])
+            if separate_fragments:
+                fragments = section.select(".fragment")
+                groups = {fragment.get("data-fragment-index", index) for index, fragment in enumerate(fragments)}
+                titles.extend([slide["title"]] * len(groups))
         pdf = ROOT / f"downloads/chapter{chapter}-slides.pdf"
         info = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
         count = int(re.search(r"^Pages:\s*(\d+)", info, re.M).group(1))
-        assert count == deck["slide_count"], (chapter, "PDF count", count)
+        assert count == len(titles), (chapter, "PDF count", count, "expected", len(titles))
         text = subprocess.check_output(["pdftotext", "-layout", str(pdf), "-"], text=True)
         pages = [p for p in text.split("\f") if p.strip()]
         assert len(pages) == count, (chapter, "empty PDF page")
-        title = re.search(r"^title: (.+)$", source, re.M).group(1)
-        titles = [title] + [slide["title"] for slide in deck["slides"]]
         for index, (expected, page) in enumerate(zip(titles, pages), 1):
             assert normalized(expected) in normalized(page), (chapter, index, expected)
         assert "/Users/" not in text and "CourseEvaluationSubmission" not in text
         assert text.count(f"Original Chapter {chapter}, PDF pp.") == count - 1, (chapter, "PDF source footers")
         assert pdf.read_bytes() == (ROOT / "_site" / pdf.relative_to(ROOT)).read_bytes()
-        results.append({"chapter": chapter, "pdf_pages": count, "all_titles_present": True,
+        results.append({"chapter": chapter, "pdf_pages": count, "slide_count": deck["slide_count"],
+                        "extra_answer_pages": count - deck["slide_count"], "all_titles_present": True,
                         "nonempty_pages": len(pages), "inline_equations": expected_inline,
                         "display_equations": source.count("$$") // 2})
         print(f"PASS: Chapter {chapter}: {count} PDF pages, all titles/source notes, {expected_inline} inline equations.")

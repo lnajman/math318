@@ -61,7 +61,7 @@ python scripts/check_course_coherence.py
 node scripts/check_teaching_routes.cjs
 ```
 
-The export updates both `downloads/` and `_site/downloads/`. The browser checks inspect desktop/mobile content, local math/assets, navigation/search, downloads, and the original explorer. The slide check visits every slide, checks layout/navigation, saves review images, and prints one PDF page per slide. `CHROME_BIN`, `NODE_PATH`, and `BASE_URL` can be set for a local installation. The PDF check verifies every title, equation count, source footer, and page count. Source mapping and numerical checks complement human mathematical and visual review.
+The export updates both `downloads/` and `_site/downloads/`. The browser checks inspect desktop/mobile content, local math/assets, navigation/search, downloads, and the original explorer. The slide check visits every slide, checks layout/navigation, saves review images, and prints the question and revealed answer on consecutive PDF pages. `CHROME_BIN`, `NODE_PATH`, and `BASE_URL` can be set for a local installation. The PDF check verifies every title, equation count, source footer, and page count. Source mapping and numerical checks complement human mathematical and visual review.
 
 ## Course consistency and rehearsal
 

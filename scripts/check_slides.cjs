@@ -63,12 +63,34 @@ assert.ok(manifest.length,'Select an existing chapter.');
     await page.keyboard.press('End');assert.equal(await page.evaluate(()=>Reveal.getIndices().h),deck.slide_count-1);
     console.log('Chapter '+deck.chapter+': inspected '+deck.slide_count+' slides.');
     if(process.argv.includes('--export-pdf')&&!failures.some(f=>f.chapter===deck.chapter)){
+      const pdfPages = await page.evaluate(() => {
+        const slides = Reveal.getSlides();
+        if (!Reveal.getConfig().pdfSeparateFragments) return slides.length;
+        return slides.reduce((count, slide) => {
+          const groups = new Set([...slide.querySelectorAll('.fragment')].map(
+            fragment => fragment.dataset.fragmentIndex ?? fragment
+          ));
+          return count + groups.size;
+        }, slides.length);
+      });
       await page.goto(base+'/slides/chapter'+deck.chapter+'.html?print-pdf',{waitUntil:'networkidle'});
-      await page.waitForFunction(n=>document.querySelectorAll('.pdf-page').length===n,deck.slide_count);
+      await page.waitForFunction(n=>document.querySelectorAll('.pdf-page').length===n,pdfPages);
       await page.evaluate(async()=>{for(const image of document.images){image.loading='eager';if(!image.getAttribute('src')&&image.dataset.src)image.src=image.dataset.src;} await Promise.all([...document.images].map(image=>image.decode().catch(()=>{})));});
       await page.waitForFunction(()=>[...document.images].every(img=>img.complete&&img.naturalWidth>0));
       await page.evaluate(()=>document.fonts.ready);
       await page.emulateMedia({media:'print'});
+      await page.evaluate(servedBase => {
+        const source = new URL(servedBase + '/');
+        const published = 'https://lnajman.github.io/math318/';
+        for (const link of document.querySelectorAll('a[href]')) {
+          const url = new URL(link.href);
+          if (url.origin !== source.origin || url.pathname === location.pathname) continue;
+          const relative = url.pathname.startsWith(source.pathname)
+            ? url.pathname.slice(source.pathname.length)
+            : url.pathname.slice(1);
+          link.href = new URL(relative + url.search + url.hash, published).href;
+        }
+      }, base.replace(/\/$/, ''));
       const printIssues=await page.evaluate(()=>[...document.querySelectorAll('.source-line')].flatMap(footer=>{
         const rect=footer.getBoundingClientRect(),wrapper=footer.closest('.pdf-page').getBoundingClientRect();
         return rect.bottom>wrapper.bottom-4||rect.top<wrapper.top ? [footer.closest('section').id] : [];
@@ -80,7 +102,7 @@ assert.ok(manifest.length,'Select an existing chapter.');
       fs.mkdirSync(path.join(root,'_site/downloads'),{recursive:true});
       fs.copyFileSync(destination,path.join(root,'_site/downloads',path.basename(destination)));
       await page.emulateMedia({media:null});
-      console.log('Printed '+path.basename(destination));
+      console.log('Printed '+path.basename(destination)+' with '+pdfPages+' pages.');
     }
   }
   fs.writeFileSync(path.join(output,chapterArg?'layout-chapter'+manifest[0].chapter+'.json':'layout.json'),JSON.stringify({observations,failures,errors,external,badResponses},null,2)+'\n');

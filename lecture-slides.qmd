@@ -13,6 +13,8 @@ The deck numbers follow the [course textbook](resources.qmd#textbook), *An Intro
 
 Open a deck for full-screen teaching, or download its PDF for printing and annotation. The decks retain the original topics and mathematical development, including the relevant instructor explanations written in response to student questions. Original Auto, Credit, and Wage comparisons accompany the explanations; fresh diagrams and clearly labeled synthetic experiments develop the mathematical ideas.
 
+In the PDFs, a question with a reveal appears on one page and the answer appears on the following page alongside the question.
+
 ## Chapter 1 · Introduction to Statistical Learning
 
 Begin with the decisions behind a learning system: what is observed, what is predicted, what is learned, and how performance is assessed. The original number, fruit, apartment, and housing examples remain part of the route.
