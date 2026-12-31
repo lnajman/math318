@@ -47,7 +47,9 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 - **20 minutes** to use the [house-price example](introduction/evaluation.qmd#house-question) to discuss model flexibility and overfitting. [1D](teaching-map.qmd#block-1d)
 - **20 minutes** to distinguish [training, validation, and test sets](introduction/evaluation.qmd#three-splits) and check understanding. [1E](teaching-map.qmd#block-1e)
 
-**Meeting 2 · 75 minutes · Python setup check and the start of Chapter 2.** [Chapter 2 slides](slides/chapter2.qmd#/advertising)
+<!-- Links to exact slides here and in Week 9 use presentation mode to preserve the starting slide on phones. -->
+
+**Meeting 2 · 75 minutes · Python setup check and the start of Chapter 2.** [Chapter 2 slides](slides/chapter2.html?scrollActivationWidth=0#/advertising)
 
 - **25 minutes** to run the opening code cell of the [first notebook](foundations/labs.qmd#chapter-1) in Colab or a local Python environment. Check the imports and the first data summary.
 - **50 minutes** to start Chapter 2. Use the [Advertising example](statistical-learning/prediction.qmd#advertising) to distinguish prediction from inference, then introduce the regression function and explain [why squared-error prediction targets the conditional mean](statistical-learning/prediction.qmd#regression-function). [2A](teaching-map.qmd#block-2a)
@@ -154,9 +156,9 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 
 **Preparation.** Recall polynomial terms and indicator coding. Use the [step-function examples](nonlinearity/steps-bases.qmd#bins) and [polynomial examples](nonlinearity/polynomials.qmd#polynomial-space) as preparation. [7A](teaching-map.qmd#block-7a), [7B](teaching-map.qmd#block-7b)
 
-**Meeting 1 · 75 minutes.** Build a [spline from a hinge](nonlinearity/splines.qmd#linear), count its degrees of freedom, and compare [ordinary and natural boundary conditions](nonlinearity/splines.qmd#natural-counts). [Regression spline slides](slides/chapter7.qmd#/regression-splines) · [7C](teaching-map.qmd#block-7c)
+**Meeting 1 · 75 minutes.** Build a [spline from a hinge](nonlinearity/splines.qmd#linear), count its degrees of freedom, and compare [ordinary and natural boundary conditions](nonlinearity/splines.qmd#natural-counts). [Regression spline slides](slides/chapter7.html?scrollActivationWidth=0#/regression-splines) · [7C](teaching-map.qmd#block-7c)
 
-**Meeting 2 · 75 minutes.** Use the [smoothing penalty](nonlinearity/smoothing-splines.qmd#criterion) and [effective degrees of freedom](nonlinearity/smoothing-splines.qmd#smoother-matrix), then connect [local fits](nonlinearity/local-regression.qmd#weighted-fit) and [additive models](nonlinearity/additive-models.qmd#gaussian). [Smoothing spline slides](slides/chapter7.qmd#/smoothing) · [7D](teaching-map.qmd#block-7d), [7E](teaching-map.qmd#block-7e), [7F](teaching-map.qmd#block-7f)
+**Meeting 2 · 75 minutes.** Use the [smoothing penalty](nonlinearity/smoothing-splines.qmd#criterion) and [effective degrees of freedom](nonlinearity/smoothing-splines.qmd#smoother-matrix), then connect [local fits](nonlinearity/local-regression.qmd#weighted-fit) and [additive models](nonlinearity/additive-models.qmd#gaussian). [Smoothing spline slides](slides/chapter7.html?scrollActivationWidth=0#/smoothing) · [7D](teaching-map.qmd#block-7d), [7E](teaching-map.qmd#block-7e), [7F](teaching-map.qmd#block-7f)
 
 **Follow-up.** Read the [logistic GAM application](nonlinearity/additive-models.qmd#logistic) and use the selected checkpoints from [Activity G (polynomials and steps)](nonlinearity/labs.qmd#activity-g), [Activity H (splines and local fits)](nonlinearity/labs.qmd#activity-h), and [Activity I (additive models)](nonlinearity/labs.qmd#activity-i). [7G](teaching-map.qmd#block-7g)
 
