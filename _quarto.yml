@@ -381,6 +381,16 @@ website:
         text: K-means and hierarchical clustering
       - href: unsupervised/completion.qmd
         text: Matrix completion and missing values
+    - section: Chapter 13 · Multiple Hypothesis Testing (supplementary)
+      contents:
+      - href: multiple-testing/index.qmd
+        text: Chapter 13 overview (supplementary)
+      - href: multiple-testing/familywise.qmd
+        text: Testing, family-wise error, and Holm
+      - href: multiple-testing/discovery.qmd
+        text: False discovery rate and step-up testing
+      - href: multiple-testing/permutation.qmd
+        text: Permutation nulls and multiple testing
   page-footer:
     left: MATH 318 · Khalifa University · Laurent Najman
     right: "[Course textbook · ISL with Python](https://www.statlearning.com/)"
