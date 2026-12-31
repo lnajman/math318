@@ -81,6 +81,10 @@ pre code { overflow-wrap: normal; }
 }
 .nav-page-previous .nav-page-text::before { content: "Previous"; }
 .nav-page-next .nav-page-text::before { content: "Next"; }
+@media (max-width: 991.98px) {
+  /* Let Quarto's calculated maximum height keep the mobile sidebar scrollable. */
+  #quarto-sidebar { min-height: 0; }
+}
 .nav-footer { font-size: .8rem; border-top: 1px solid var(--line); background: #f2f4ee; }
 @media (min-width: 1200px) { .home .page-columns { grid-template-columns: [screen-start] 1.5em [screen-start-inset] 1fr [page-start page-start-inset] 40px [body-start-outset] 40px [body-start] minmax(500px, 1100px) [body-end] 40px [body-end-outset] 40px [page-end-inset page-end] 1fr [screen-end-inset] 1.5em [screen-end]; } }
 @media (max-width: 900px) { .hero { grid-template-columns: 1fr; gap: 1.8rem; padding-top: 1.5rem; } .hero h1 { max-width: 14ch; } .hero-lead { max-width: 55ch; } .hero-figure { max-width: 650px; } .route-grid { gap: 1rem; } }
