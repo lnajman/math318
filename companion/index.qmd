@@ -37,3 +37,11 @@ The readings follow the chapter numbering of [An Introduction to Statistical Lea
 4. [Smoothing splines](../nonlinearity/smoothing-splines.qmd) — Roughness penalties, smoother matrices, and effective degrees of freedom.
 5. [Local regression](../nonlinearity/local-regression.qmd) — Weighted least squares, span, and robust LOWESS.
 6. [Additive models](../nonlinearity/additive-models.qmd) — Gaussian and logistic GAMs, component functions, term comparisons, and interactions.
+
+### Chapter 8 · Tree-Based Methods {#chapter-8}
+
+[Chapter overview](../trees/index.qmd) · [Week 10](../weekly-plan.qmd#week-10) · [Week 11](../weekly-plan.qmd#week-11) · [Slides](../slides/chapter8.qmd) · [Labs](../trees/labs.qmd) · [Practice](../trees/practice.qmd)
+
+1. [Growing and pruning decision trees](../trees/trees.qmd) — Recursive binary splitting, cost-complexity pruning, and classification impurity.
+2. [Bagging, random forests, and boosting](../trees/ensembles.qmd) — Bootstrap aggregation, out-of-bag predictions, feature subsampling, residual updates, and variable importance.
+3. [Bayesian additive regression trees](../trees/bart.qmd) — Partial residuals, Bayesian tree updates, and prediction from retained ensembles.

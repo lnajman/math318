@@ -313,6 +313,16 @@ website:
         text: Local regression
       - href: nonlinearity/additive-models.qmd
         text: Additive models
+    - section: Chapter 8 · Tree-Based Methods
+      contents:
+      - href: trees/index.qmd
+        text: Chapter 8 overview
+      - href: trees/trees.qmd
+        text: Growing and pruning decision trees
+      - href: trees/ensembles.qmd
+        text: Bagging, random forests, and boosting
+      - href: trees/bart.qmd
+        text: Bayesian additive regression trees
   page-footer:
     left: MATH 318 · Khalifa University · Laurent Najman
     right: "[Course textbook · ISL with Python](https://www.statlearning.com/)"

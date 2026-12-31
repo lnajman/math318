@@ -158,11 +158,13 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 
 **Mar 15 – 19**
 
+[Chapter 8 companion book](companion/index.qmd#chapter-8)
+
 **Preparation.** Recall the apartment tree and review the Hitters example. [1B](teaching-map.qmd#block-1b) · [Hitters](trees/trees.qmd#hitters-tree)
 
-**Meeting 1 · 75 minutes.** Trace a Hitters prediction, compute the RSS reduction for a candidate split, and draw the resulting regions. [8A](teaching-map.qmd#block-8a)
+**Meeting 1 · 75 minutes.** Trace a [Hitters prediction](trees/trees.qmd#hitters-tree), compute the [RSS reduction for a candidate split](trees/trees.qmd#split-check), and draw the resulting [regions](trees/trees.qmd#hitters-boxes). [8A](teaching-map.qmd#block-8a)
 
-**Meeting 2 · 75 minutes.** Use cost-complexity pruning and compare Gini, entropy, and classification error on a node. [8B](teaching-map.qmd#block-8b) · [8C](teaching-map.qmd#block-8c)
+**Meeting 2 · 75 minutes.** Use [cost-complexity pruning](trees/trees.qmd#pruning-objective) and compare [Gini, entropy, and classification error](trees/trees.qmd#impurity) on a node. [8B](teaching-map.qmd#block-8b) · [8C](teaching-map.qmd#block-8c)
 
 **Follow-up.** Complete Questions 1–4 and the pruning/classification checkpoint. [Chapter 8 practice](trees/practice.qmd) · [Activity J](trees/labs.qmd#activity-j)
 
@@ -172,11 +174,11 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 
 **Preparation.** Refresh [the bootstrap](resampling/bootstrap.qmd) and identify [omitted observations](resampling/bootstrap.qmd#overlap). [5D](teaching-map.qmd#block-5d)
 
-**Meeting 1 · 75 minutes.** Compare bagging with random forests and construct an out-of-bag prediction from eligible trees. [8D](teaching-map.qmd#block-8d)
+**Meeting 1 · 75 minutes.** Compare [bagging](trees/ensembles.qmd#bag-mean) with [random forests](trees/ensembles.qmd#forest-splits) and construct an [out-of-bag prediction](trees/ensembles.qmd#oob-predict) from eligible trees. [8D](teaching-map.qmd#block-8d)
 
-**Meeting 2 · 75 minutes.** Calculate a boosting residual update and compare the tuning roles of learning rate, tree count, and tree size. Read the Heart importance plot. [8E](teaching-map.qmd#block-8e)
+**Meeting 2 · 75 minutes.** Calculate a [boosting residual update](trees/ensembles.qmd#boosting-update) and compare the [tuning roles of learning rate, tree count, and tree size](trees/ensembles.qmd#boosting-tuning). Read the [Heart importance plot](trees/ensembles.qmd#heart-importance-figure). [8E](teaching-map.qmd#block-8e)
 
-**Follow-up.** Inspect the staged boosting curve. Read the full BART development as Chapter 8 follow-up. [Activity J](trees/labs.qmd#activity-j) · [8F](teaching-map.qmd#block-8f)
+**Follow-up.** Inspect the staged boosting curve. Read the [full BART development](trees/bart.qmd) as Chapter 8 follow-up. [Activity J](trees/labs.qmd#activity-j) · [8F](teaching-map.qmd#block-8f)
 
 ## Week 12 · Support vector machines and margins {#week-12}
 
