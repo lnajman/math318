@@ -297,6 +297,22 @@ website:
         text: Lasso and tuning
       - href: model-selection/dimension-reduction.qmd
         text: PCA, PCR, and PLS
+    - section: Chapter 7 · Moving Beyond Linearity
+      contents:
+      - href: nonlinearity/index.qmd
+        text: Chapter 7 overview
+      - href: nonlinearity/polynomials.qmd
+        text: Polynomial regression
+      - href: nonlinearity/steps-bases.qmd
+        text: Steps and basis functions
+      - href: nonlinearity/splines.qmd
+        text: Regression splines
+      - href: nonlinearity/smoothing-splines.qmd
+        text: Smoothing splines
+      - href: nonlinearity/local-regression.qmd
+        text: Local regression
+      - href: nonlinearity/additive-models.qmd
+        text: Additive models
   page-footer:
     left: MATH 318 · Khalifa University · Laurent Najman
     right: "[Course textbook · ISL with Python](https://www.statlearning.com/)"

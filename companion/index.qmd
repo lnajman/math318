@@ -26,3 +26,14 @@ The readings follow the chapter numbering of [An Introduction to Statistical Lea
 3. [Ridge regression](../model-selection/ridge.qmd) — Standardization, the ridge solution, coefficient paths, and bias and variance.
 4. [Lasso and tuning](../model-selection/lasso.qmd) — Penalty geometry, sparsity, coefficient paths, and choosing and interpreting λ.
 5. [PCA, PCR, and PLS](../model-selection/dimension-reduction.qmd) — Principal components, regression on components, and response-aware dimension reduction.
+
+### Chapter 7 · Moving Beyond Linearity {#chapter-7}
+
+[Chapter overview](../nonlinearity/index.qmd) · [Week 9](../weekly-plan.qmd#week-9) · [Slides](../slides/chapter7.qmd) · [Labs](../nonlinearity/labs.qmd) · [Practice](../nonlinearity/practice.qmd)
+
+1. [Polynomial regression](../nonlinearity/polynomials.qmd) — Transformed predictors, pointwise uncertainty, degree selection, and polynomial logistic regression.
+2. [Steps and basis functions](../nonlinearity/steps-bases.qmd) — Indicators, cutpoints, and grouped slopes.
+3. [Regression splines](../nonlinearity/splines.qmd) — Hinge and truncated-power bases, knots, and natural boundary conditions.
+4. [Smoothing splines](../nonlinearity/smoothing-splines.qmd) — Roughness penalties, smoother matrices, and effective degrees of freedom.
+5. [Local regression](../nonlinearity/local-regression.qmd) — Weighted least squares, span, and robust LOWESS.
+6. [Additive models](../nonlinearity/additive-models.qmd) — Gaussian and logistic GAMs, component functions, term comparisons, and interactions.

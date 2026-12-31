@@ -144,13 +144,15 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 
 **Mar 8 – 12**
 
-**Preparation.** Recall polynomial terms and indicator coding. Use the step-function and polynomial examples as preparation. [7A](teaching-map.qmd#block-7a), [7B](teaching-map.qmd#block-7b)
+[Chapter 7 companion book](companion/index.qmd#chapter-7)
 
-**Meeting 1 · 75 minutes.** Build a spline from a hinge, count its degrees of freedom, and compare ordinary and natural boundary conditions. [7C](teaching-map.qmd#block-7c)
+**Preparation.** Recall polynomial terms and indicator coding. Use the [step-function examples](nonlinearity/steps-bases.qmd#bins) and [polynomial examples](nonlinearity/polynomials.qmd#polynomial-space) as preparation. [7A](teaching-map.qmd#block-7a), [7B](teaching-map.qmd#block-7b)
 
-**Meeting 2 · 75 minutes.** Use the smoothing penalty and effective degrees of freedom, then connect local fits and additive models. [7D](teaching-map.qmd#block-7d), [7E](teaching-map.qmd#block-7e), [7F](teaching-map.qmd#block-7f)
+**Meeting 1 · 75 minutes.** Build a [spline from a hinge](nonlinearity/splines.qmd#linear), count its degrees of freedom, and compare [ordinary and natural boundary conditions](nonlinearity/splines.qmd#natural-counts). [7C](teaching-map.qmd#block-7c)
 
-**Follow-up.** Read the logistic GAM application and use the selected checkpoints from [Activities G–I](nonlinearity/labs.qmd). [7G](teaching-map.qmd#block-7g)
+**Meeting 2 · 75 minutes.** Use the [smoothing penalty](nonlinearity/smoothing-splines.qmd#criterion) and [effective degrees of freedom](nonlinearity/smoothing-splines.qmd#smoother-matrix), then connect [local fits](nonlinearity/local-regression.qmd#weighted-fit) and [additive models](nonlinearity/additive-models.qmd#gaussian). [7D](teaching-map.qmd#block-7d), [7E](teaching-map.qmd#block-7e), [7F](teaching-map.qmd#block-7f)
+
+**Follow-up.** Read the [logistic GAM application](nonlinearity/additive-models.qmd#logistic) and use the selected checkpoints from [Activities G–I](nonlinearity/labs.qmd). [7G](teaching-map.qmd#block-7g)
 
 ## Week 10 · Grow and prune decision trees {#week-10}
 
