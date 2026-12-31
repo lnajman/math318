@@ -83,7 +83,7 @@
         "title": "Several rules can fit the same examples",
         "pages": "5-6",
         "topic": "2",
-        "body": "| Number $x$ | 4 | 13 | 6 | 11 | 8 |\n|---|---:|---:|---:|---:|---:|\n| Label $y$ | 0 | 1 | 0 | 1 | 0 |\n\nWhat label would you give **7**?\n\nParity (odd → 1), the rule $x>10$, and primality all fit these five observations. Adding $(2,1)$ rejects the first two rules. A finite sample still does not prove a universal rule.",
+        "body": "| Number $x$ | 4 | 13 | 6 | 11 | 8 |\n|---|---:|---:|---:|---:|---:|\n| Label $y$ | 0 | 1 | 0 | 1 | 0 |\n\nWhat label would you give **7**?\n\n::: {.fragment}\nParity (odd → 1), the rule $x>10$, and primality all fit these five observations. Adding $(2,1)$ rejects the first two rules. A finite sample still does not prove a universal rule.\n:::",
         "classes": ""
       },
       {

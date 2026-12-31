@@ -1,15 +1,15 @@
 ---
 title: Lecture slides
-subtitle: Redesigned decks for Chapters 1–9 and 12–13
+subtitle: MATH 318 · Khalifa University
 format: html
 toc: false
 search: true
 ---
 
-<p class="eyebrow">MATH 318 / Present, read, and review</p>
-
 [Learning and teaching map](teaching-map.qmd){.button-link}
 [Notation and conventions](notation.qmd) · [Official syllabus](syllabus.qmd) · [Weekly plan](weekly-plan.qmd)
+
+The deck numbers follow the [course textbook](resources.qmd#textbook), *An Introduction to Statistical Learning: With Applications in Python*. Slides are available for Chapters 1–9 and 12–13.
 
 Open a deck for full-screen teaching, or download its PDF for printing and annotation. The decks retain the original topics and mathematical development, including the relevant instructor explanations written in response to student questions. Original Auto, Credit, and Wage comparisons accompany the explanations; fresh diagrams and clearly labeled synthetic experiments develop the mathematical ideas.
 

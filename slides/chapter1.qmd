@@ -55,7 +55,9 @@ The original course references are *An Introduction to Statistical Learning* (R 
 
 What label would you give **7**?
 
+::: {.fragment}
 Parity (odd → 1), the rule $x>10$, and primality all fit these five observations. Adding $(2,1)$ rejects the first two rules. A finite sample still does not prove a universal rule.
+:::
 
 <!-- slide-sources -->
 <p class="source-line">Original Chapter 1, PDF pp. 5–6</p>

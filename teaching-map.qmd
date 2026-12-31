@@ -5,7 +5,7 @@ toc: true
 toc-depth: 2
 ---
 
-Use these blocks to move between the lecture slides, companion explanations, and activities. A block may span several classes, and shorter blocks may share a class. The stopping points preserve the complete chapter sequence.
+Use these blocks to move between the lecture slides, companion explanations, and activities. Chapter numbers follow the [course textbook](resources.qmd#textbook), and block labels such as 1A identify sections within each chapter. A block may span several classes, and shorter blocks may share a class.
 
 Begin with the linked slide, work toward the objectives, and use the discussion question to check understanding. The practice links provide follow-up. Use saved notebook outputs when a full calculation would interrupt the discussion.
 

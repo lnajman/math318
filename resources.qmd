@@ -7,6 +7,10 @@ subtitle: Downloads, software, and references for Chapters 1–9 and 12–13.
 
 [Notation and conventions across Chapters 1–7](notation.qmd) · [Learning map](teaching-map.qmd)
 
+## Course textbook {#textbook}
+
+Khalifa University’s MATH 318 uses Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani, and Jonathan Taylor’s *An Introduction to Statistical Learning: With Applications in Python* (Springer, 2023). The chapter numbers in the course slides and readings follow this edition. [Textbook website](https://www.statlearning.com/) · [Python labs, code, and datasets](https://www.statlearning.com/resources-python)
+
 ## Official syllabus
 
 [Read the syllabus and supplement](syllabus.qmd) · [Download the current PDF](downloads/math318-syllabus-with-updated-supplement.pdf) · [Download the original PDF](downloads/math318-official-syllabus-ucc-oct-2026.pdf) · [15-week teaching plan](weekly-plan.qmd)
@@ -152,7 +156,6 @@ Use the original Chapter 6 slides and Hitters lab with the [complete model-selec
 
 ## References
 
-- James, Witten, Hastie, Tibshirani, and Taylor, *An Introduction to Statistical Learning, with Applications in Python* (2023). See the [official book site](https://www.statlearning.com/) and the resampling and model-selection chapters.
 - Scikit-learn: [Cross-validation and choosing an evaluation split](https://scikit-learn.org/stable/modules/cross_validation.html).
 - Scikit-learn: [Data leakage and common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage).
 - Scikit-learn: [Pipelines and composite estimators](https://scikit-learn.org/stable/modules/compose.html).
