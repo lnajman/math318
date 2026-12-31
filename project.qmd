@@ -11,6 +11,10 @@ The project is worth 25% of the course grade. Work in groups of three or four. U
 
 Use the [expanded country-year dataset](data/urbanization-expanded-1991-2018.csv) and its [data dictionary](project-data.qmd). The file covers 174 economies from 1991 through 2018. The outcome is CO₂ emissions in tonnes per person. The main predictor is the percentage of the population living in urban areas. Use GDP per person and energy use per person as controls.
 
+[Open project starter in Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/project-starter.ipynb){.btn .btn-primary} [Download starter notebook](notebooks/project-starter.ipynb){.btn .btn-outline-secondary download="project-starter.ipynb"}
+
+In Colab, save a copy in Drive, run the data-loading cell, and add your group's analysis.
+
 Assign each economy to its World Bank income group in 1991 throughout the analysis. Use the low-, lower-middle-, and upper-middle-income groups for the main regression analysis. Use high-income economies for descriptive comparison. Report how many economies have no 1991 income classification and how many observations the modeling sample contains.
 
 ## Required analysis

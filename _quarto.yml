@@ -144,6 +144,7 @@ project:
   - notebooks/unsupervised-methods.ipynb
   - code/multiple_testing.py
   - notebooks/multiple-testing.ipynb
+  - notebooks/project-starter.ipynb
 website:
   title: MATH 318
   description: "MATH 318 Statistical Learning at Khalifa University, based on An Introduction to Statistical Learning: With Applications in Python."
