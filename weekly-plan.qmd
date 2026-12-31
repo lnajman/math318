@@ -12,7 +12,7 @@ The links identify teaching blocks and activity checkpoints. Use the complete ch
 
 | Week | Dates as printed | Focus |
 |---|---|---|
-| [Week 1](#week-1) | Jan 12 – 16 | Introduce statistical learning and install the course software |
+| [Week 1](#week-1) | Jan 12 – 16 | Introduce statistical learning, check Python setup, and start Chapter 2 |
 | [Week 2](#week-2) | Jan 19 – 23 | Fit and interpret linear regression |
 | [Week 3](#week-3) | Jan 26 – 30 | Extend linear regression |
 | [Week 4](#week-4) | Feb 2 – 6 | Start classification and launch the project |
@@ -32,17 +32,25 @@ The links identify teaching blocks and activity checkpoints. Use the complete ch
 
 A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 minutes for explanation and worked examples, 25 minutes for the selected activity or discussion, and 5 minutes for a check of understanding. Quiz meetings use the time available after the quiz. In Week 15, the wrap-up and project assessment share the available meetings according to the confirmed number of groups.
 
-## Week 1 · Introduce statistical learning and install the course software {#week-1}
+## Week 1 · Chapter 1 introduction, Python setup, and the start of Chapter 2 {#week-1}
 
 **Jan 12 – 16**
 
-**Preparation.** Set up Python and run the [first notebook](foundations/labs.qmd#chapter-1).
+**Preparation.** Follow the [Python installation instructions](resources.qmd#software) and open the [first notebook](foundations/labs.qmd#chapter-1) before class.
 
-**Meeting 1 · 75 minutes.** Use the number and apartment examples to contrast prediction and grouping. Compare two city thresholds. [1A](teaching-map.qmd#block-1a), [1B](teaching-map.qmd#block-1b)
+**Meeting 1 · 75 minutes · Chapter 1 introduction.** [Chapter 1 slides](slides/chapter1.qmd)
 
-**Meeting 2 · 75 minutes.** Define features and responses, compare model families, and split data for fitting, choosing, and testing. [1C](teaching-map.qmd#block-1c), [1D](teaching-map.qmd#block-1d), [1E](teaching-map.qmd#block-1e)
+- **15 minutes** to distinguish supervised and unsupervised learning and identify features and responses. [1A](teaching-map.qmd#block-1a) · [1C](teaching-map.qmd#block-1c)
+- **20 minutes** to work through the apartment example and compare the errors from two altitude thresholds. [1B](teaching-map.qmd#block-1b)
+- **20 minutes** to use the house-price example to discuss model flexibility and overfitting. [1D](teaching-map.qmd#block-1d)
+- **20 minutes** to distinguish training, validation, and test sets and check understanding. [1E](teaching-map.qmd#block-1e)
 
-**Follow-up.** Read the regression-function and local-learning background. [2A](teaching-map.qmd#block-2a), [2B](teaching-map.qmd#block-2b), [2C](teaching-map.qmd#block-2c), [2D](teaching-map.qmd#block-2d), [2E](teaching-map.qmd#block-2e), [2F](teaching-map.qmd#block-2f)
+**Meeting 2 · 75 minutes · Python setup check and the start of Chapter 2.**
+
+- **25 minutes** to check the Python environment and run the opening cells of the [first notebook](foundations/labs.qmd#chapter-1).
+- **50 minutes** to start Chapter 2. Use the Advertising example to distinguish prediction from inference, then introduce the regression function and explain why squared-error prediction targets the conditional mean. [2A](teaching-map.qmd#block-2a)
+
+**Follow-up.** Continue with the Chapter 2 readings and practice. [2B](teaching-map.qmd#block-2b) · [2C](teaching-map.qmd#block-2c) · [2D](teaching-map.qmd#block-2d) · [2E](teaching-map.qmd#block-2e) · [2F](teaching-map.qmd#block-2f)
 
 ## Week 2 · Fit and interpret linear regression {#week-2}
 
