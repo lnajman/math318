@@ -210,22 +210,24 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 
 **Apr 19 – 23**
 
+[Chapter 12 companion book](companion/index.qmd#chapter-12)
+
 **Preparation.** Recall the [PCA geometry](model-selection/dimension-reduction.qmd#pca) and open the [Chapter 12 route](unsupervised/index.qmd). [6G](teaching-map.qmd#block-6g)
 
-**Meeting 1 · 75 minutes.** Allow time for **Quiz 2 on support vector machines**. Use the remaining time to read scores, loadings, and the USArrests variance plot. [12A](teaching-map.qmd#block-12a) · [12B](teaching-map.qmd#block-12b) · [12C](teaching-map.qmd#block-12c)
+**Meeting 1 · 75 minutes.** Allow time for **Quiz 2 on support vector machines**. Use the remaining time to read [scores and loadings](unsupervised/pca.qmd#unsup-arrests-biplot) and the [USArrests variance plot](unsupervised/pca.qmd#unsup-scree). [12A](teaching-map.qmd#block-12a) · [12B](teaching-map.qmd#block-12b) · [12C](teaching-map.qmd#block-12c)
 
-**Meeting 2 · 75 minutes.** Run a K-means update and introduce the agglomerative merge rule. **Hand in the [group project report and code](project.qmd#submission)** during the week using the instructor’s announced submission arrangement. [12D](teaching-map.qmd#block-12d) · [12E](teaching-map.qmd#block-12e)
+**Meeting 2 · 75 minutes.** Run a [K-means update](unsupervised/clustering.qmd#unsup-kmeans-steps) and introduce the [agglomerative merge rule](unsupervised/clustering.qmd#unsup-hierarchy-start). **Hand in the [group project report and code](project.qmd#submission)** during the week using the instructor’s announced submission arrangement. [12D](teaching-map.qmd#block-12d) · [12E](teaching-map.qmd#block-12e)
 
-**Follow-up.** Compare scale and linkage choices in Activity L. Prepare for the confirmed [Week 15 assessment format](syllabus.qmd#syllabus-project). [PCA checkpoint](unsupervised/labs.qmd#pca-checkpoint) · [Clustering checkpoint](unsupervised/labs.qmd#clustering-checkpoint)
+**Follow-up.** Compare [scale and linkage choices](unsupervised/clustering.qmd#unsup-clustering-practice) in Activity L. Prepare for the confirmed [Week 15 assessment format](syllabus.qmd#syllabus-project). [PCA checkpoint](unsupervised/labs.qmd#pca-checkpoint) · [Clustering checkpoint](unsupervised/labs.qmd#clustering-checkpoint)
 
 ## Week 15 · Wrap up unsupervised learning and assess the group project {#week-15}
 
 **Apr 26 – 30**
 
-**Preparation.** Review the [project brief](project.qmd) and revisit the clustering comparison.
+**Preparation.** Review the [project brief](project.qmd) and revisit the [clustering comparison](unsupervised/clustering.qmd#unsup-clustering-practice).
 
-**Meetings 1 and 2 · 75 minutes each.** Wrap up clustering and introduce the observed-entry loss for matrix completion around the confirmed project assessment schedule. Up to five groups give 25-minute presentations. With six or more groups, reserve one 35-minute slot for the supervised individual written defense. [Assessment supplement](syllabus.qmd#syllabus-project) · [12E](teaching-map.qmd#block-12e) · [12F](teaching-map.qmd#block-12f)
+**Meetings 1 and 2 · 75 minutes each.** Wrap up [clustering](unsupervised/clustering.qmd#unsup-clustering-conclusion) and introduce the [observed-entry loss for matrix completion](unsupervised/completion.qmd#unsup-observed-loss) around the confirmed project assessment schedule. Up to five groups give 25-minute presentations. With six or more groups, reserve one 35-minute slot for the supervised individual written defense. [Assessment supplement](syllabus.qmd#syllabus-project) · [12E](teaching-map.qmd#block-12e) · [12F](teaching-map.qmd#block-12f)
 
-**Follow-up.** Work through the matrix-completion algorithm and masked rank validation in the complete block. Connect the project conclusions to the evidence, including the method’s assumptions and limits. [Completion checkpoint](unsupervised/labs.qmd#completion-checkpoint) · [Chapter 12 practice](unsupervised/practice.qmd)
+**Follow-up.** Work through the [matrix-completion algorithm](unsupervised/completion.qmd#unsup-completion-algorithm) and [masked rank validation](unsupervised/completion.qmd#unsup-choose-rank) in the complete block. Connect the project conclusions to the evidence, including the method’s assumptions and limits. [Completion checkpoint](unsupervised/labs.qmd#completion-checkpoint) · [Chapter 12 practice](unsupervised/practice.qmd)
 
 The syllabus lists the final examination date as TBA. [Assessment and policies](syllabus.qmd#syllabus-page-2) · [Project requirements](project.qmd)

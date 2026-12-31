@@ -53,3 +53,11 @@ The readings follow the chapter numbering of [An Introduction to Statistical Lea
 1. [Separating hyperplanes and soft margins](../svm/margins.qmd) — Signed distance, maximal margins, slack, and regularization.
 2. [Feature maps and kernels](../svm/kernels.qmd) — Support-vector scores, Gram matrices, and polynomial and radial kernels.
 3. [Tuning, ROC, and multiclass SVMs](../svm/evaluation.qmd) — Heart ROC comparisons, multiclass decisions, hinge and logistic loss, and the Khan lab case.
+
+### Chapter 12 · Unsupervised Learning {#chapter-12}
+
+[Chapter overview](../unsupervised/index.qmd) · [Week 14](../weekly-plan.qmd#week-14) · [Week 15](../weekly-plan.qmd#week-15) · [Slides](../slides/chapter12.qmd) · [Labs](../unsupervised/labs.qmd) · [Practice](../unsupervised/practice.qmd)
+
+1. [PCA scores, scaling, and explained variance](../unsupervised/pca.qmd) — Loadings, reconstruction error, covariance versus correlation, and the USArrests scree plot.
+2. [K-means and hierarchical clustering](../unsupervised/clustering.qmd) — Centroid updates, local optima, dendrograms, linkage, and the tumor-expression example.
+3. [Matrix completion and missing values](../unsupervised/completion.qmd) — Observed-entry loss, low-rank approximation, iterative filling, and masked rank validation.

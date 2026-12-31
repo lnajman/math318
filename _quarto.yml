@@ -333,6 +333,16 @@ website:
         text: Feature maps and kernels
       - href: svm/evaluation.qmd
         text: Tuning, ROC, and multiclass SVMs
+    - section: Chapter 12 · Unsupervised Learning
+      contents:
+      - href: unsupervised/index.qmd
+        text: Chapter 12 overview
+      - href: unsupervised/pca.qmd
+        text: PCA scores, scaling, and explained variance
+      - href: unsupervised/clustering.qmd
+        text: K-means and hierarchical clustering
+      - href: unsupervised/completion.qmd
+        text: Matrix completion and missing values
   page-footer:
     left: MATH 318 · Khalifa University · Laurent Najman
     right: "[Course textbook · ISL with Python](https://www.statlearning.com/)"
