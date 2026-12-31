@@ -36,31 +36,35 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 
 **Jan 12 – 16**
 
+[Chapter 1 companion book](companion/index.qmd#chapter-1) · [Chapter 2 companion book](companion/index.qmd#chapter-2)
+
 **Preparation.** [Open the first notebook in Google Colab](https://colab.research.google.com/github/lnajman/math318/blob/main/notebooks/foundations-basics.ipynb), or follow the [local Python setup](resources.qmd#local-python) and [download the notebook](notebooks/foundations-basics.ipynb).
 
 **Meeting 1 · 75 minutes · Chapter 1 introduction.** [Chapter 1 slides](slides/chapter1.qmd)
 
-- **15 minutes** to distinguish supervised and unsupervised learning and identify features and responses. [1A](teaching-map.qmd#block-1a) · [1C](teaching-map.qmd#block-1c)
-- **20 minutes** to work through the apartment example and compare the errors from two altitude thresholds. [1B](teaching-map.qmd#block-1b)
-- **20 minutes** to use the house-price example to discuss model flexibility and overfitting. [1D](teaching-map.qmd#block-1d)
-- **20 minutes** to distinguish training, validation, and test sets and check understanding. [1E](teaching-map.qmd#block-1e)
+- **15 minutes** to distinguish [supervised and unsupervised learning](introduction/concepts.qmd#learning-types) and identify [features and responses](introduction/concepts.qmd#data-table). [1A](teaching-map.qmd#block-1a) · [1C](teaching-map.qmd#block-1c)
+- **20 minutes** to work through the apartment example and compare the errors from [two altitude thresholds](introduction/concepts.qmd#city-thresholds). [1B](teaching-map.qmd#block-1b)
+- **20 minutes** to use the [house-price example](introduction/evaluation.qmd#house-question) to discuss model flexibility and overfitting. [1D](teaching-map.qmd#block-1d)
+- **20 minutes** to distinguish [training, validation, and test sets](introduction/evaluation.qmd#three-splits) and check understanding. [1E](teaching-map.qmd#block-1e)
 
 **Meeting 2 · 75 minutes · Python setup check and the start of Chapter 2.**
 
 - **25 minutes** to run the opening code cell of the [first notebook](foundations/labs.qmd#chapter-1) in Colab or a local Python environment. Check the imports and the first data summary.
-- **50 minutes** to start Chapter 2. Use the Advertising example to distinguish prediction from inference, then introduce the regression function and explain why squared-error prediction targets the conditional mean. [2A](teaching-map.qmd#block-2a)
+- **50 minutes** to start Chapter 2. Use the [Advertising example](statistical-learning/prediction.qmd#advertising) to distinguish prediction from inference, then introduce the regression function and explain [why squared-error prediction targets the conditional mean](statistical-learning/prediction.qmd#regression-function). [2A](teaching-map.qmd#block-2a)
 
-**Follow-up.** Continue with the Chapter 2 readings and practice. [2B](teaching-map.qmd#block-2b) · [2C](teaching-map.qmd#block-2c) · [2D](teaching-map.qmd#block-2d) · [2E](teaching-map.qmd#block-2e) · [2F](teaching-map.qmd#block-2f)
+**Follow-up.** Read [neighborhoods and dimensionality](statistical-learning/prediction.qmd#topic-s03), [parametric and flexible fits](statistical-learning/prediction.qmd#topic-s04), [prediction error and flexibility](statistical-learning/assessment.qmd), and [class probabilities and nearest neighbors](statistical-learning/classification.qmd). Review the [computing foundations](statistical-learning/classification.qmd#computing-foundations) and use [Chapter 2 practice](statistical-learning/practice.qmd). [2B](teaching-map.qmd#block-2b) · [2C](teaching-map.qmd#block-2c) · [2D](teaching-map.qmd#block-2d) · [2E](teaching-map.qmd#block-2e) · [2F](teaching-map.qmd#block-2f)
 
 ## Week 2 · Fit and interpret linear regression {#week-2}
 
 **Jan 19 – 23**
 
-**Preparation.** Review the conditional mean and the [Advertising example](statistical-learning/prediction.qmd#advertising).
+[Chapter 3 companion book](companion/index.qmd#chapter-3)
 
-**Meeting 1 · 75 minutes.** Derive the simple least-squares line and check the three-point RSS example. [3A](teaching-map.qmd#block-3a)
+**Preparation.** Review the [conditional mean](statistical-learning/prediction.qmd#conditional-mean) and the [Advertising example](statistical-learning/prediction.qmd#advertising).
 
-**Meeting 2 · 75 minutes.** Interpret standard errors and fit, then compare marginal and conditional slopes in multiple regression. [3B](teaching-map.qmd#block-3b), [3C](teaching-map.qmd#block-3c)
+**Meeting 1 · 75 minutes.** Derive the [simple least-squares line](linear-regression/least-squares.qmd#least-squares) and check the [three-point RSS example](linear-regression/least-squares.qmd#rss-example). [3A](teaching-map.qmd#block-3a)
+
+**Meeting 2 · 75 minutes.** Interpret [standard errors](linear-regression/least-squares.qmd#standard-errors) and [measures of fit](linear-regression/least-squares.qmd#rse-rsquared), then compare [marginal and conditional slopes](linear-regression/multiple.qmd#conditional-examples) in multiple regression. [3B](teaching-map.qmd#block-3b), [3C](teaching-map.qmd#block-3c)
 
 **Follow-up.** Run the design and residual checks in [Foundations 3](foundations/labs.qmd#chapter-3).
 
@@ -68,11 +72,11 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 
 **Jan 26 – 30**
 
-**Preparation.** Review the reference level in a two-group comparison.
+**Preparation.** Review the [reference level in a two-group comparison](linear-regression/extensions.qmd#qualitative-variables).
 
-**Meeting 1 · 75 minutes.** Build indicator columns and interpret group means and interactions. [3D](teaching-map.qmd#block-3d), [3E](teaching-map.qmd#block-3e)
+**Meeting 1 · 75 minutes.** Build [indicator columns](linear-regression/extensions.qmd#three-levels) and interpret group means and [interactions](linear-regression/extensions.qmd#interaction-model). [3D](teaching-map.qmd#block-3d), [3E](teaching-map.qmd#block-3e)
 
-**Meeting 2 · 75 minutes.** Fit a quadratic feature and read residual and leverage plots. Rehearse interpreting a conditional slope. [3F](teaching-map.qmd#block-3f)
+**Meeting 2 · 75 minutes.** Fit a [quadratic feature](linear-regression/extensions.qmd#quadratic-auto) and read [residual and leverage plots](linear-regression/extensions.qmd#regression-diagnostics). Rehearse [interpreting a conditional slope](linear-regression/multiple.qmd#conditional-examples). [3F](teaching-map.qmd#block-3f)
 
 **Follow-up.** Use [Chapter 3 practice](linear-regression/practice.qmd) to prepare for Quiz 1.
 
@@ -80,25 +84,27 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 
 **Feb 2 – 6**
 
-**Preparation.** Review odds, 0–1 loss, and the [linear regression practice](linear-regression/practice.qmd).
+[Chapter 4 companion book](companion/index.qmd#chapter-4)
 
-**Meeting 1 · 75 minutes.** Allow time for **Quiz 1 on linear regression**. Use the remaining time to introduce binary classification and fit a logistic probability model. [4A](teaching-map.qmd#block-4a)
+**Preparation.** Review [odds](classification/logistic.qmd#logistic-link), [0–1 loss](statistical-learning/classification.qmd#classification-error), and the [linear regression practice](linear-regression/practice.qmd).
 
-**Meeting 2 · 75 minutes.** Introduce Bayes classification and the shared-covariance idea in LDA. Allow time to **assign the [group project](project.qmd)** and introduce the [dataset](project-data.qmd). [4D](teaching-map.qmd#block-4d)
+**Meeting 1 · 75 minutes.** Allow time for **Quiz 1 on linear regression**. Use the remaining time to introduce [binary classification](classification/logistic.qmd#classification-route) and [fit a logistic probability model](classification/logistic.qmd#logistic-likelihood). [4A](teaching-map.qmd#block-4a)
 
-**Follow-up.** Complete the Default comparisons and read the case-control correction. [4B](teaching-map.qmd#block-4b), [4C](teaching-map.qmd#block-4c)
+**Meeting 2 · 75 minutes.** Introduce [Bayes classification](classification/discriminant.qmd#generative-bayes) and the [shared-covariance idea in LDA](classification/discriminant.qmd#lda-multivariate). Allow time to **assign the [group project](project.qmd)** and introduce the [dataset](project-data.qmd). [4D](teaching-map.qmd#block-4d)
+
+**Follow-up.** Complete the [Default comparisons](classification/logistic.qmd#confounding) and read the [case-control correction](classification/logistic.qmd#case-control-correction). [4B](teaching-map.qmd#block-4b), [4C](teaching-map.qmd#block-4c)
 
 ## Week 5 · Compare classifiers and decision rules {#week-5}
 
 **Feb 9 – 13**
 
-**Preparation.** Revisit the LDA score and the distinction between probability and class prediction. [4D](teaching-map.qmd#block-4d)
+**Preparation.** Revisit the [LDA score](classification/discriminant.qmd#lda-multivariate) and the [distinction between probability and class prediction](classification/discriminant.qmd#lda-posteriors). [4D](teaching-map.qmd#block-4d)
 
-**Meeting 1 · 75 minutes.** Finish LDA and compare thresholds with the Default confusion matrix and ROC curve. [4D](teaching-map.qmd#block-4d), [4E](teaching-map.qmd#block-4e)
+**Meeting 1 · 75 minutes.** Finish LDA and compare thresholds with the [Default confusion matrix](classification/discriminant.qmd#default-confusion) and [ROC curve](classification/discriminant.qmd#roc-curve). [4D](teaching-map.qmd#block-4d), [4E](teaching-map.qmd#block-4e)
 
-**Meeting 2 · 75 minutes.** Compare QDA, naïve Bayes, KNN, and multinomial logistic regression through their assumptions. [4F](teaching-map.qmd#block-4f)
+**Meeting 2 · 75 minutes.** Compare [QDA](classification/discriminant.qmd#qda-score), [naïve Bayes](classification/multiclass-counts.qmd#mixed-naive-bayes), [KNN](statistical-learning/classification.qmd#knn-rule), and [multinomial logistic regression](classification/multiclass-counts.qmd#multinomial-logit) through their assumptions. [4F](teaching-map.qmd#block-4f)
 
-**Follow-up.** Use the [classification activity](foundations/labs.qmd#chapter-4) and read the Poisson and GLM extension. [4G](teaching-map.qmd#block-4g)
+**Follow-up.** Use the [classification activity](foundations/labs.qmd#chapter-4) and read the [Poisson and GLM extension](classification/multiclass-counts.qmd#topic-c11). [4G](teaching-map.qmd#block-4g)
 
 ## Week 6 · Estimate prediction error and sampling uncertainty {#week-6}
 
@@ -160,7 +166,7 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 
 [Chapter 8 companion book](companion/index.qmd#chapter-8)
 
-**Preparation.** Recall the apartment tree and review the Hitters example. [1B](teaching-map.qmd#block-1b) · [Hitters](trees/trees.qmd#hitters-tree)
+**Preparation.** Recall the [apartment tree](introduction/concepts.qmd#city-shallow-tree) and review the Hitters example. [1B](teaching-map.qmd#block-1b) · [Hitters](trees/trees.qmd#hitters-tree)
 
 **Meeting 1 · 75 minutes.** Trace a [Hitters prediction](trees/trees.qmd#hitters-tree), compute the [RSS reduction for a candidate split](trees/trees.qmd#split-check), and draw the resulting [regions](trees/trees.qmd#hitters-boxes). [8A](teaching-map.qmd#block-8a)
 
@@ -198,7 +204,7 @@ A regular 75-minute meeting can use 10 minutes to recall the previous topic, 35 
 
 **Apr 12 – 16**
 
-**Preparation.** Review logistic scores and the circular feature lift. [4A](teaching-map.qmd#block-4a) · [Feature lift](svm/kernels.qmd#svm-circle-lift)
+**Preparation.** Review [logistic scores](classification/logistic.qmd#logistic-link) and the circular feature lift. [4A](teaching-map.qmd#block-4a) · [Feature lift](svm/kernels.qmd#svm-circle-lift)
 
 **Meeting 1 · 75 minutes.** Use [feature expansions](svm/kernels.qmd#svm-quadratic-basis), [inner products](svm/kernels.qmd#svm-inner-products), [polynomial kernels](svm/kernels.qmd#svm-poly-kernel), and [radial kernels](svm/kernels.qmd#svm-rbf-kernel) to explain a nonlinear boundary. Check a polynomial kernel by hand. [9C](teaching-map.qmd#block-9c) · [9D](teaching-map.qmd#block-9d)
 

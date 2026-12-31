@@ -271,6 +271,44 @@ website:
     contents:
     - href: companion/index.qmd
       text: Table of contents
+    - section: Chapter 1 · Introduction to Statistical Learning
+      contents:
+      - href: introduction/index.qmd
+        text: Chapter 1 overview
+      - href: introduction/concepts.qmd
+        text: Learning from examples
+      - href: introduction/evaluation.qmd
+        text: Models and generalization
+    - section: Chapter 2 · Statistical Learning
+      contents:
+      - href: statistical-learning/index.qmd
+        text: Chapter 2 overview
+      - href: statistical-learning/prediction.qmd
+        text: Prediction and regression functions
+      - href: statistical-learning/assessment.qmd
+        text: Prediction error and flexibility
+      - href: statistical-learning/classification.qmd
+        text: Class probabilities and nearest neighbors
+    - section: Chapter 3 · Linear Regression
+      contents:
+      - href: linear-regression/index.qmd
+        text: Chapter 3 overview
+      - href: linear-regression/least-squares.qmd
+        text: Least squares and uncertainty
+      - href: linear-regression/multiple.qmd
+        text: Multiple regression and model choice
+      - href: linear-regression/extensions.qmd
+        text: Indicators, interactions, and nonlinear features
+    - section: Chapter 4 · Classification and Generalized Linear Models
+      contents:
+      - href: classification/index.qmd
+        text: Chapter 4 overview
+      - href: classification/logistic.qmd
+        text: Logistic regression and sampling
+      - href: classification/discriminant.qmd
+        text: Discriminant analysis and assessment
+      - href: classification/multiclass-counts.qmd
+        text: Multiclass models, naïve Bayes, and GLMs
     - section: Chapter 5 · Resampling Methods
       contents:
       - href: resampling/index.qmd

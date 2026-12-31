@@ -8,6 +8,37 @@ The readings follow the chapter numbering of [An Introduction to Statistical Lea
 
 ## Table of contents {#contents}
 
+### Chapter 1 · Introduction to Statistical Learning {#chapter-1}
+
+[Chapter overview](../introduction/index.qmd) · [Week 1](../weekly-plan.qmd#week-1) · [Slides](../slides/chapter1.qmd) · [Labs](../foundations/labs.qmd#chapter-1) · [Practice](../introduction/practice.qmd)
+
+1. [Learning from examples](../introduction/concepts.qmd) — Supervised and unsupervised learning, the apartment classification case, and how to represent observations.
+2. [Models and generalization](../introduction/evaluation.qmd) — The house-price example, model flexibility, and the roles of training, validation, and test data.
+
+### Chapter 2 · Statistical Learning {#chapter-2}
+
+[Chapter overview](../statistical-learning/index.qmd) · [Week 1](../weekly-plan.qmd#week-1) · [Slides](../slides/chapter2.qmd) · [Labs](../foundations/labs.qmd#chapter-2) · [Practice](../statistical-learning/practice.qmd)
+
+1. [Prediction and regression functions](../statistical-learning/prediction.qmd) — The Advertising example, conditional means, dimensionality, and flexible fits.
+2. [Prediction error and flexibility](../statistical-learning/assessment.qmd) — Training and test error, bias, variance, and noise.
+3. [Class probabilities and nearest neighbors](../statistical-learning/classification.qmd) — Bayes decisions, KNN, and computing foundations.
+
+### Chapter 3 · Linear Regression {#chapter-3}
+
+[Chapter overview](../linear-regression/index.qmd) · [Week 2](../weekly-plan.qmd#week-2) · [Week 3](../weekly-plan.qmd#week-3) · [Slides](../slides/chapter3.qmd) · [Labs](../foundations/labs.qmd#chapter-3) · [Practice](../linear-regression/practice.qmd)
+
+1. [Least squares and uncertainty](../linear-regression/least-squares.qmd) — Residual sum of squares, the normal equations, coefficient uncertainty, and fit.
+2. [Multiple regression and model choice](../linear-regression/multiple.qmd) — Conditional slopes, global F tests, and model selection.
+3. [Indicators, interactions, and nonlinear features](../linear-regression/extensions.qmd) — Reference levels, interactions, polynomial predictors, and diagnostics.
+
+### Chapter 4 · Classification and Generalized Linear Models {#chapter-4}
+
+[Chapter overview](../classification/index.qmd) · [Week 4](../weekly-plan.qmd#week-4) · [Week 5](../weekly-plan.qmd#week-5) · [Slides](../slides/chapter4.qmd) · [Labs](../foundations/labs.qmd#chapter-4) · [Practice](../classification/practice.qmd)
+
+1. [Logistic regression and sampling](../classification/logistic.qmd) — Binary probabilities, likelihood, confounding, and the case-control correction.
+2. [Discriminant analysis and assessment](../classification/discriminant.qmd) — Bayes classification, LDA, QDA, thresholds, and ROC curves.
+3. [Multiclass models, naïve Bayes, and GLMs](../classification/multiclass-counts.qmd) — Multinomial logistic regression, mixed-feature naïve Bayes, and Poisson models for Bikeshare counts.
+
 ### Chapter 5 · Resampling Methods {#chapter-5}
 
 [Chapter overview](../resampling/index.qmd) · [Week 6](../weekly-plan.qmd#week-6) · [Slides](../slides/chapter5.qmd) · [Labs](../resampling/labs.qmd) · [Practice](../resampling/practice.qmd)
